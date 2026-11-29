@@ -63,13 +63,18 @@ function buildStarter({uid,plantById,hardObject}){
  // Worn and sparse patches within the low mixed ground cover.
  surface([[68,125],[73,124],[77,128],[75,132],[68,132]],'soil');
  surface([[72,138],[80,137],[84,140],[80,144],[72,143]],'grass',{groundHabitat:{coverage:'sparse'}});
+ surface([[65,114],[71,113],[74,116],[72,120],[66,119]],'grass',{groundHabitat:{coverage:'patchy'}});
+ surface([[81,128],[86,125],[91,127],[89,131],[84,133]],'leaflitter',{groundHabitat:{coverage:'sparse'}});
  surface([[101,94],[93,94],[89,100],[86,104],[84,110],[85,115],[88,119],[92,122],[97,122],[101,121]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
  surface([[47,104],[53,103],[59,106],[63,111],[65,116],[64,122],[60,125],[54,126],[47,127]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
  surface([[48,133],[56,130],[62,133],[65,139],[59,144],[49,145]],'soil');
  surface([[53,143],[64,141],[66,146],[63,148],[53,148]],'gravel');
  surface([[102,156],[105.5,156],[105.5,146],[102,146]],'soil',{walkway:true});
  surface([[52,148],[98,148],[98,157.9],[52,157.9]],'gravel');
- surface([[91,90],[95,90],[96,96],[94,101],[91,99],[90,95]],'gravel',{walkway:true});
+ surface([[90.6,87],[95.4,87],[95,90],[91,90]],'gravel',{walkway:true});
+ surface([[91,90],[95,90],[96,96],[94,99],[91,98],[90.5,95]],'gravel',{walkway:true});
+ surface([[84,94],[89,93],[90,96],[87,99],[83,98]],'grass',{groundHabitat:{coverage:'patchy'}});
+ surface([[97,92],[102,92],[102,97],[99,99],[96.5,96]],'grass',{groundHabitat:{coverage:'patchy'}});
  // Rectangular single-story house; front faces the street in local coordinates.
  add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true,rearFacade:'photoAsymmetric'}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
@@ -112,7 +117,7 @@ function buildStarter({uid,plantById,hardObject}){
   objects.push({...o,h:refined?1.15+n*.70:.85,height:refined?run.height*(.85+n*.45):run.height,stone:{material:'limestone',piece:refined?1.65+n*1.25:1.25,course:refined?.50+n*.24:.45,gap:.025}});
  }
  // Exposed limestone patches and larger partially embedded stones, approximate photo interpretation.
- const outcrops=[[75,119,4.6,3.2,.18,24],[78,127,4,2.7,.15,115],[68,137,3.8,2.5,.2,47],[83,136,3,2,.15,12],[51,106,3.4,2.6,.28,70],[91,211,5.8,3.4,.22,27],[111,202,4.4,3,.25,54],[121,216,6.5,3.1,.3,115],[94,251,6,3.8,.18,20],[119,263,5.2,4,.24,68],[85,278,5.6,3.2,.2,8],[104,271,3.5,2.8,.35,38],[129,183,5.2,3.2,.32,95],[116,172,3.5,2.5,.21,24],[130,148,4.8,3.1,.38,120]];
+ const outcrops=[[75,119,4.6,3.2,.18,24],[72.8,117.8,1.7,1.2,.09,45],[78,127,4,2.7,.15,115],[79.8,126.1,1.3,.9,.08,80],[68,137,3.8,2.5,.2,47],[83,136,3,2,.15,12],[51,106,3.4,2.6,.28,70],[91,211,5.8,3.4,.22,27],[111,202,4.4,3,.25,54],[121,216,6.5,3.1,.3,115],[94,251,6,3.8,.18,20],[119,263,5.2,4,.24,68],[85,278,5.6,3.2,.2,8],[104,271,3.5,2.8,.35,38],[129,183,5.2,3.2,.32,95],[116,172,3.5,2.5,.21,24],[130,148,4.8,3.1,.38,120]];
  for(const [x,y,w,h,height,angle] of outcrops)objects.push({...hardObject('buriedslab',x,y,w,angle),h,height,stone:{material:'limestone',burial:50}});
  // Permanent deadwood and rocks, without temporary garden clutter.
  objects.push({...hardObject('habitatlog',89,141,5.5,28),h:1.4,height:1.3,log:{wildness:2,piece:5.5}});
@@ -147,9 +152,9 @@ function buildStarter({uid,plantById,hardObject}){
  }
  // Photo shows a tubular mesh farm gate at the house-side entry; drawn closed, not a collision barrier.
  objects.push({...hardObject('hogpanel',106,154,4,90),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
- // Rear gate and independent wire-panel arbor in existing opening.
+ // Rear gate and separate box-like trellis on exterior side. Five feet wide, slightly over six feet tall.
  objects.push({...hardObject('hogpanel',93,90,4,0),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
- objects.push({...hardObject('wirearch',93,90,4.4,0),h:3.3,height:7.4});
+ objects.push({...hardObject('boxtrellis',93,88.5,5,0),h:3,height:6.25});
  // Visible above-ground utility proxies only; no underground routing or surveyed service layout.
  objects.push({...hardObject('acunit',50.6,153.7,2.8,0),h:2.8,height:2.9});
  objects.push({...hardObject('utilitylid',59.3,145,2.1,0),h:2.1,height:.12});

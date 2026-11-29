@@ -1,13 +1,24 @@
 /* Original terrain-relative rustic fence geometry. Local [along, across, height] feet. */
 (function(g){
 'use strict';
-const kinds=['splitrail','cedarposts','ranchwire','hogpanel','wovenbranch','wirearch'];
+const kinds=['splitrail','cedarposts','ranchwire','hogpanel','wovenbranch','wirearch','boxtrellis'];
 const palette=['#877257','#a28b6d','#73624f','#b09a7c','#927b5d'];
 function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
 function rng(s){let n=hash(s);return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);}
 function style(o){const a=o.fence||{},num=(v,d,l,h)=>Number.isFinite(v)?Math.max(l,Math.min(h,v)):d;return {spacing:num(a.spacing,o.kind==='wovenbranch'?2.5:['ranchwire','hogpanel'].includes(o.kind)?8:6,1,20),rails:Math.round(num(a.rails,o.kind==='wovenbranch'?9:o.kind==='hogpanel'?8:o.kind==='ranchwire'?4:2,1,12)),wildness:[0,1,2].includes(a.wildness)?a.wildness:1,postMaterial:['wood','mixed'].includes(a.postMaterial)?a.postMaterial:'metal',gate:a.gate===true};}
 function valid(o){const a=o.fence;return a===undefined||kinds.includes(o.kind)&&!!a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='spacing'?Number.isFinite(a[k])&&a[k]>=1&&a[k]<=20:k==='rails'?Number.isInteger(a[k])&&a[k]>=1&&a[k]<=12:k==='wildness'?[0,1,2].includes(a[k]):o.kind==='hogpanel'&&(k==='postMaterial'?['wood','metal','mixed'].includes(a[k]):k==='gate'&&typeof a[k]==='boolean'));}
 function pieces(o,detail=true){if(!kinds.includes(o.kind)||![o.w,o.h,o.height].every(v=>Number.isFinite(v)&&v>0))return [];const a=style(o),r=rng(o.id+'-fence'),w=o.w,H=o.height,depth=o.h,amp=[.025,.15,.30][a.wildness],spans=Math.min(detail?160:36,Math.max(1,Math.ceil(w/a.spacing))),step=w/spans,wood=()=>palette[Math.floor(r()*palette.length)],out=[],posts=[],d=Math.max(.045,Math.min(depth*.40,.26,H*.10,step*.12)),add=(pts,radius,color,kind)=>out.push({pts,radius,color,kind,variant:Math.floor(r()*8)}),offset=()=> (r()-.5)*2;
+ if(o.kind==='boxtrellis'){
+  const c='#68736b',x=w/2-.045,z=depth/2-.045,top=H-.045;
+  for(const side of [-1,1])for(const end of [-1,1])add([[side*x,end*z,0],[side*x,end*z,top]],.045,c,'post');
+  for(const end of [-1,1])add([[-x,end*z,top],[x,end*z,top]],.045,c,'rail');
+  for(const side of [-1,1]){add([[side*x,-z,top],[side*x,z,top]],.045,c,'rail');
+   const n=detail?12:6,m=detail?6:3;for(let j=1;j<=n;j++){const y=H*j/(n+1);add([[side*x,-z,y],[side*x,z,y]],.016,c,'wire');}
+   for(let j=1;j<m;j++){const p=-z+2*z*j/m;add([[side*x,p,.15],[side*x,p,top]],.016,c,'wire');}}
+  for(let j=1;j<7;j++){const p=-x+2*x*j/7;add([[p,-z,top],[p,z,top]],.018,c,'wire');}
+  for(let j=1;j<4;j++){const p=-z+2*z*j/4;add([[-x,p,top],[x,p,top]],.018,c,'wire');}
+  return out;
+ }
  if(o.kind==='wirearch'){
   const n=detail?18:10,rows=detail?9:5,spring=H*.62,arc=t=>[-w*.48*Math.cos(t),spring+(H-spring)*Math.sin(t)],c='#737e79';
   const points=z=>[[-w*.48,z,0],...Array.from({length:n+1},(_,j)=>{const [x,y]=arc(Math.PI*j/n);return [x,z,y]}),[w*.48,z,0]];
