@@ -4,7 +4,7 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Anonymous acreage starter example
 - **Acreage example** now loads an editable approximate one-acre square with a provisional single-story house shell. Dimensions, position and appearance are conceptual placeholders, not surveyed site geometry. No address, coordinates, parcel record, imagery, personal notes or property link is included.
-- The driveway and other unconfirmed site features are deliberately omitted. The former fictional planted acreage generator remains available internally as `StudioAcreageExample.buildGarden`; the smaller Garden example is unchanged. Loading the starter remains undoable.
+- An editable straight gravel driveway now connects the side of the house to the assumed front lot boundary; its dimensions, location and material are illustrative, not measured. Other unconfirmed site features are omitted. The former fictional planted acreage generator remains available internally as `StudioAcreageExample.buildGarden`; the smaller Garden example is unchanged. Loading the starter remains undoable.
 - Deterministic starter construction and JavaScript syntax checks passed. Live deployment and browser regression scenarios have not been verified.
 
 ## Ground habitat and mowing zones (v0.14.16)
