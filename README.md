@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.16
+# Glass Root Landscape Studio v0.14.17
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -14,6 +14,13 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Raised ponds and pondless waterfalls (v0.14.17)
+- **3D Studio → Water Feature Studio** adds Raised masonry water garden and Pondless rocky waterfall templates, and a construction-type selector independent of outline. Raised ponds render an elevated horizontal water surface, continuous perimeter walls, capped coping and selectable limestone, sandstone, fieldstone-look, brick or smooth concrete finishes. Set nominal wall height (0.5–6 ft), thickness (0.35–2 ft), water freeboard and coping. Sloped terrain uses the highest sampled perimeter vertex as its elevation reference; lower sides may be taller.
+- Pondless mode uses a gravel/pebble-covered receiving footprint without an open-water surface, retains the seven existing waterfall/channel styles and manual accent rocks, and estimates concealed reservoir depth and user-defined void storage percentage. Raised/pondless modes do not excavate the visible terrain; pondless underground storage is conceptual metadata only.
+- Quantities include nominal wall face/volume, raised water depth and volume, reservoir gross/void storage and excavation estimates. Simplified flat-grade footprint calculations exclude footing, actual inside-wall footprint, reservoir equipment, water-in-transit and hydraulic requirements. No structural certification or pump sizing.
+- Existing ordinary pond objects and old saves remain supported. Seasonal habitat pools are excluded from the advanced editor to avoid overwriting ecology work. The shared bed/pond record is retained for backward compatibility; ordinary 2D drawings and ecology inventory may still classify a pondless feature as a pond. No ecology scoring logic was modified. Concurrent v0.14.16 ground habitat/mowing updates retained.
+- Verification: 37 JS isolate configuration/quantity checks for all three modes, legacy data, presets, round trips, grade reference and bounds. Builder, renderer and inline script syntax parsed. Browser/GPU rendering, touch, live Pages deployment and real save/reopen not verified.
 
 ## Advanced waterfalls and connected streams (v0.14.15)
 - **3D Studio → Water Feature Studio** now offers seven styles: natural cascade, broad sheet, twin spillway, winding stream, layered stone steps, formal architectural spillway and boulder crevice. Adjust 0–8 tiers, total rise up to 12 ft, requested width up to 16 ft (limited by pond footprint), run up to 45 ft or automatic, direction offset, signed bend, independent stone material, bank stones and foam.
