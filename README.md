@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.40
+# Glass Root Landscape Studio v0.14.41
+
+## Crossing Studio (v0.14.41)
+- Editable bridges, boardwalks and irregular polygon stone crossings, straight/winding/angular/custom route up to 24 points, width, elevation profile (follow ground, endpoint span, arch), finish, rails, support posts or piers, board and stone spacing. Shared 2D/print footprint and Three.js geometry; supports use rendered terrain elevations, including modeled basin bottoms. Dedicated flat-ground 3D preview, plan drag editing and simple surface/length counts. Access from Deck or Shade Sail designer or selected crossing; client snapshot included.
+- Span uses endpoint ground elevations, not water surface clearance or hydraulic design. Preview uses flat ground, plan clearance estimate uses basic grade/landforms, not basin-bottom grid. No structural, accessible slope, flood clearance, sharp bend or route self-intersection validation; board density capped at 600 segments. Stone outlines are illustrative, not exact rock forms. Visual QA pending.
+
 
 ## Shade Sail Studio (v0.14.40)
 - Up to four independently editable triangular, rectangular, pentagonal or convex custom sails (3–8 corners) in one assembly. Draggable anchors, relative heights, visual wall anchors or posts, post lean and thickness, separate fabric color, edge curvature and sag. Original triangulated fabric mesh, shared 2D/print plan and client snapshot, approximate union projected coverage on a 90 × 90 grid. Invalid convex polygons block apply; checks site bounds including post feet. Older quick-place sails preserved.
