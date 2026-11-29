@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.41
+# Glass Root Landscape Studio v0.14.42
+
+## Connected structures (v0.14.42)
+- Structure Connections dialog from 3D toolbar or selected structure inspector. Connect crossing start/end to primary deck side at adjustable position; persistent plan snap and rendered deck-surface endpoint matching, including when deck dimensions/elevation change. Mount pergolas at deck-relative offsets and rotation, rendered on deck top. Optional persistent movement groups (merge groups, translate via 2D drag or 3D move, remove individual memberships). Objects remain individually editable; unlink independently. Links are saved/exported with objects; duplicate starts unlinked; deleted targets are pruned.
+- No automatic railing opening, attachment engineering, stair/footprint/collision, grade/ADA or water clearance validation. Connections target primary deck edges only; grouping translates but does not rotate/scale all members. Isolated builder previews remain independent, classic fallback schematic, 3D picking is approximate. Visual browser QA pending.
+
 
 ## Crossing Studio (v0.14.41)
 - Editable bridges, boardwalks and irregular polygon stone crossings, straight/winding/angular/custom route up to 24 points, width, elevation profile (follow ground, endpoint span, arch), finish, rails, support posts or piers, board and stone spacing. Shared 2D/print footprint and Three.js geometry; supports use rendered terrain elevations, including modeled basin bottoms. Dedicated flat-ground 3D preview, plan drag editing and simple surface/length counts. Access from Deck or Shade Sail designer or selected crossing; client snapshot included.
