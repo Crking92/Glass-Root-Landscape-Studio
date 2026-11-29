@@ -89,6 +89,13 @@ function buildStarter({uid,plantById,hardObject}){
   const o=hardObject(run.height>.7?'fieldstonewall':'fieldstoneborder',(ax+bx)/2,(ay+by)/2,len+.08,Math.atan2(by-ay,bx-ax)*180/Math.PI);
   objects.push({...o,h:.85,height:run.height,stone:{material:'limestone',piece:1.25,course:.45,gap:.025}});
  }
+ // Existing welded metal panel enclosure; right-hand side of reference aerial is plan-left.
+ // Open access gap is an approximate location, no gate hardware inferred.
+ const fenceRuns=[[[99,153],[106,153],[100,118],[94,90],[40,95],[45,140]],[[45.5,144],[47,158],[51,158]]];
+ for(const run of fenceRuns)for(let i=1;i<run.length;i++){
+  const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
+  objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0}});
+ }
  // Representative canopy proxies, not identified or individually surveyed trees.
  const oak=plantById('p8');
  if(!oak||oak.id!=='p8')throw Error('Missing canopy proxy');
@@ -104,6 +111,6 @@ function buildStarter({uid,plantById,hardObject}){
  ];
  for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(i*137.5)%360});
  // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
- return {version:1,width,depth,grade:{x:-.8,y:-2},boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
+ return {version:1,width,depth,grade:{x:-.8,y:-2},planBearing:135,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
 }
 g.StudioAcreageExample={build:buildStarter,buildGarden:build};})(globalThis);
