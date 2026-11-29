@@ -24,12 +24,16 @@ export function normalizeRocks(list){
  });
 }
 export function rockPositions(points,rocks){const b=bounds(points);return normalizeRocks(rocks).map(a=>({...a,siteX:b.x+a.x,siteY:b.y+a.y}));}
+export const FALL_STYLES={
+ cascade:'Natural rock cascade',sheet:'Broad sheet waterfall',split:'Split / twin spillway',stream:'Winding rocky stream',steps:'Layered stone staircase',formal:'Formal architectural spillway',crevice:'Boulder crevice waterfall'
+};
 export function normalizePond(v={}){
  const p=PRESETS[own(PRESETS,v?.preset)?v.preset:'natural'];
  return {preset:own(PRESETS,v?.preset)?v.preset:'natural',shape:['organic','rectangle','oval','kidney','rounded','existing'].includes(v?.shape)?v.shape:p.shape,
  irregularity:cap(v?.irregularity,0,100,55),length:cap(v?.length,3,100,p.length),width:cap(v?.width,3,100,p.width),depth:cap(v?.depth,.3,10,p.depth),stone:own(STONES,v?.stone)?v.stone:p.stone,
  edgeWidth:cap(v?.edgeWidth,.1,3,p.edgeWidth),edgeHeight:cap(v?.edgeHeight,.05,2,p.edgeHeight),edgePiece:cap(v?.edgePiece,.15,8,p.edgePiece),
- tiers:Math.round(cap(v?.tiers,0,5,p.tiers)),fallHeight:cap(v?.fallHeight,.3,6,p.fallHeight),fallWidth:cap(v?.fallWidth,.75,10,p.fallWidth),
+ tiers:Math.round(cap(v?.tiers,0,8,p.tiers)),fallHeight:cap(v?.fallHeight,.3,12,p.fallHeight),fallWidth:cap(v?.fallWidth,.75,16,p.fallWidth),
+ fallStyle:own(FALL_STYLES,v?.fallStyle)?v.fallStyle:'cascade',fallRun:cap(v?.fallRun,0,45,0),fallAngle:cap(v?.fallAngle,-45,45,0),fallBend:cap(v?.fallBend,-12,12,0),fallStone:own(ROCK_STYLES,v?.fallStone)?v.fallStone:'auto',fallBanks:v?.fallBanks!==false,fallFoam:v?.fallFoam!==false,
  rocks:normalizeRocks(v?.rocks),side:['north','east','south','west'].includes(v?.side)?v.side:'north',pads:v?.pads===true,bridge:v?.bridge===true,seed:Math.round(cap(v?.seed,1,999999,42))};
 }
 export function bounds(pts){const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),a=Math.min(...x),b=Math.max(...x),c=Math.min(...y),d=Math.max(...y);return {x:(a+b)/2,y:(c+d)/2,length:b-a,width:d-c};}
@@ -52,6 +56,16 @@ export function validPondOutline(p){
  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),on=(a,b,c)=>Math.abs(cross(a,b,c))<1e-8&&c[0]>=Math.min(a[0],b[0])-1e-8&&c[0]<=Math.max(a[0],b[0])+1e-8&&c[1]>=Math.min(a[1],b[1])-1e-8&&c[1]<=Math.max(a[1],b[1])+1e-8;
  let area=0;for(let i=0;i<p.length;i++){const a=p[i],z=p[(i+1)%p.length];if(Math.hypot(a[0]-z[0],a[1]-z[1])<.001)return false;area+=a[0]*z[1]-a[1]*z[0];for(let j=i+2;j<p.length;j++){if(i===0&&j===p.length-1)continue;const c=p[j],d=p[(j+1)%p.length],u=cross(a,z,c),v=cross(a,z,d),w=cross(c,d,a),t=cross(c,d,z);if((u*v<0&&w*t<0)||on(a,z,c)||on(a,z,d)||on(c,d,a)||on(c,d,z))return false;}}
  return Math.abs(area)>.02;
+}
+// A center-relative, continuous stepped channel. The first node lies just inside the pond.
+export function waterfallLayout(points,config){
+ const c=normalizePond(config);if(!c.tiers||!points||points.length<3)return {nodes:[],width:0,run:0};
+ const b=bounds(points),a=({north:-90,east:0,south:90,west:180}[c.side]+c.fallAngle)*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),tx=-dy,ty=dx;
+ // Ray/segment intersection, including concave shorelines. Last positive crossing.
+ let edge=0;for(let i=0;i<points.length;i++){const p=points[i],q=points[(i+1)%points.length],sx=q[0]-p[0],sy=q[1]-p[1],den=dx*sy-dy*sx;if(Math.abs(den)<1e-10)continue;const px=p[0]-b.x,py=p[1]-b.y,t=(px*sy-py*sx)/den,u=(px*dy-py*dx)/den;if(t>=0&&u>=-1e-9&&u<=1+1e-9)edge=Math.max(edge,t);}
+ const width=Math.min(c.fallWidth,Math.min(b.length,b.width)*.75),run=c.fallRun||Math.max(.7,width*.36)*c.tiers*(c.fallStyle==='stream'?3:1),bend=c.fallBend||(c.fallStyle==='stream'?Math.min(3,run*.18):0),start=Math.max(0,edge-Math.min(.45,width*.2)),nodes=[];
+ for(let i=0;i<=c.tiers;i++){const f=i/c.tiers,d=start+run*f,offset=bend*Math.sin(Math.PI*f),x=b.x+dx*d+tx*offset,y=b.y+dy*d+ty*offset;nodes.push({x,y,z:c.fallHeight*f});}
+ return {nodes,width,run};
 }
 export function estimatePond(pts,config){
  const c=normalizePond(config),b=bounds(pts);let area=0,perimeter=0;
@@ -85,25 +99,34 @@ export function addPondDetails(T,{o,points,level,world,geo,mat,addMesh,stoneGeom
   addMesh(g,m,at(a.siteX,a.siteY,level+a.bottom+a.height/2),[a.length,a.height,a.width],-a.angle*Math.PI/180);count++;
  }
  if(c.tiers){
-  const dirs={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]},[dx,dy]=dirs[c.side],tx=-dy,ty=dx;
-  // Find the last point inside the pond along the selected cardinal ray.
-  let last=0,reach=Math.hypot(b.length,b.width);
-  for(let i=0;i<=160;i++){const d=reach*i/160;if(inside([b.x+dx*d,b.y+dy*d],points))last=d;}
-  const rx=b.x+dx*last,ry=b.y+dy*last,fw=Math.min(c.fallWidth,Math.min(b.length,b.width)*.75),step=Math.max(.7,fw*.36),rise=c.fallHeight/c.tiers;
-  const angle=Math.atan2(-ty,tx),water=mat('#a8d9d9',{transparent:true,opacity:.62,roughness:.23,metalness:.05,side:T.DoubleSide,depthWrite:false});
-  const foam=mat('#e2f3ef',{transparent:true,opacity:.55,roughness:.45,depthWrite:false});
-  for(let i=0;i<c.tiers;i++){
-   const d=i*step-step*.23,x=rx+dx*d,y=ry+dy*d,h=level+(i+1)*rise;
-   rock(x,y,h-.20,fw*1.18,.48,step*1.22,angle,i);
-   for(const sign of [-1,1])rock(x+tx*fw*.53*sign,y+ty*fw*.53*sign,h-rise*.48,fw*.43,Math.max(.48,rise*1.22),step*1.38,angle+(rng()-.5)*.5,i+2);
-   for(let j=0;j<9;j++){
-    const u=(j-4)*fw*.082,sw=fw*.043*(.7+rng()*.55),p=[x+tx*u,y+ty*u],q=[x-dx*step*.84+tx*u,y-dy*step*.84+ty*u],verts=[];
-    const corners=[[p[0]-tx*sw,p[1]-ty*sw,h+.035],[p[0]+tx*sw,p[1]+ty*sw,h+.035],[q[0]+tx*sw,q[1]+ty*sw,h-rise+.035],[q[0]-tx*sw,q[1]-ty*sw,h-rise+.035]].map(v=>at(v[0],v[1],v[2]));
-    for(const k of [0,1,2,0,2,3])verts.push(...corners[k].toArray());
-    const g=geo(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.computeVertexNormals();const m=addMesh(g,water);m.castShadow=false;m.renderOrder=126;count++;
+  const {nodes,width:fw}=waterfallLayout(points,c),style=c.fallStyle,styleKey=c.fallStone==='auto'?(c.stone.includes('sandstone')?'sandstone':'slab'):c.fallStone,styleDef=ROCK_STYLES[styleKey];
+  const flowMat=mat('#a6d7d4',{transparent:true,opacity:style==='sheet'||style==='formal'?.78:.72,roughness:.24,metalness:.04,side:T.DoubleSide,depthWrite:false}),foamMat=mat('#e3f4ef',{transparent:true,opacity:.56,roughness:.45,depthWrite:false}),stoneMat=mat(styleDef.color,{roughness:.94,flatShading:true,vertexColors:style!=='formal'&&!!stoneGeometry&&styleDef.shape==='slab'});
+  const fallGeos=Array.from({length:4},(_,i)=>style==='formal'||styleDef.shape==='block'?block:geo(styleDef.shape==='slab'&&stoneGeometry?stoneGeometry(T,(c.seed+i*7)%24):styleDef.shape==='rough'&&roughGeometry?roughGeometry(T,i,'rough'):new T.IcosahedronGeometry(.5,styleDef.shape==='round'?2:1)));
+  const ring=geo(new T.TorusGeometry(1,.035,5,32));
+  function slab(x,y,h,l,t,d,a,i){addMesh(fallGeos[i%4],stoneMat,at(x,y,h),[l,t,d],a);count++;}
+  function ribbon(rows,offset,half){const verts=[];for(let j=0;j<rows.length-1;j++){const p=rows[j],q=rows[j+1],v=[at(p.x+p.tx*(offset-half),p.y+p.ty*(offset-half),level+p.z),at(p.x+p.tx*(offset+half),p.y+p.ty*(offset+half),level+p.z),at(q.x+q.tx*(offset+half),q.y+q.ty*(offset+half),level+q.z),at(q.x+q.tx*(offset-half),q.y+q.ty*(offset-half),level+q.z)];for(const k of [0,1,2,0,2,3])verts.push(...v[k].toArray());}const g=geo(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.computeVertexNormals();const m=addMesh(g,flowMat);m.castShadow=false;m.renderOrder=126;count++;}
+  // Each reach has a pool shelf at its upper end and a drop towards the lower reach.
+  for(let i=0;i<nodes.length-1;i++){
+   const lo=nodes[i],hi=nodes[i+1],len=Math.hypot(hi.x-lo.x,hi.y-lo.y),dx=(hi.x-lo.x)/len,dy=(hi.y-lo.y)/len,tx=-dy,ty=dx,angle=Math.atan2(-ty,tx),rise=hi.z-lo.z,lip=style==='stream'?.30:style==='sheet'||style==='formal'?.18:.42;
+   const upper={x:hi.x,y:hi.y,z:hi.z+.035,tx,ty},edge={x:lo.x+dx*len*lip,y:lo.y+dy*len*lip,z:hi.z+.035,tx,ty},lower={x:lo.x,y:lo.y,z:lo.z+.035,tx,ty};
+   const mx=(upper.x+edge.x)/2,my=(upper.y+edge.y)/2,deckLen=Math.max(.18,len*(1-lip)),thick=style==='steps'?.30:.42;
+   const deckWidth=style==='crevice'?fw*.88:fw*1.16;
+   slab(mx,my,level+hi.z-thick/2,deckWidth,thick,deckLen*1.08,angle,i);
+   // Model visual retaining mass below each shelf, stopping at the waterline.
+   const support=Math.max(.12,hi.z-thick);if(support>.14)slab(mx,my,level+support/2,deckWidth*.93,support,deckLen*.95,angle,i+1);
+   if(c.fallBanks&&style!=='formal')for(const sign of [-1,1]){
+    const off=fw*(style==='crevice'?.29:.60)*sign,t=style==='crevice'?Math.max(.9,rise*.9):Math.max(.4,rise*.62);
+    slab(mx+tx*off,my+ty*off,level+hi.z+t*.20,fw*(style==='crevice'?.43:.33),t,deckLen*1.14,angle+(rng()-.5)*.36,i+2+(sign>0?1:0));
    }
+   const rows=[upper,edge,lower];
+   if(style==='split'){ribbon(rows,-fw*.25,fw*.17);ribbon(rows,fw*.25,fw*.17);slab(edge.x,edge.y,level+hi.z+.12,fw*.15,.36,.55,angle,i);}
+   else if(style==='sheet'||style==='formal')ribbon(rows,0,fw*.43);
+   else if(style==='crevice')ribbon(rows,0,fw*.115);
+   else if(style==='stream')ribbon(rows,0,fw*.35);
+   else if(style==='steps')ribbon(rows,0,fw*.38);
+   else for(let j=0;j<7;j++)ribbon(rows,(j-3)*fw*.105,fw*.045*(.72+rng()*.35));
+   if(c.fallFoam){const m=addMesh(ring,foamMat,at(lo.x,lo.y,level+lo.z+.05),[fw*.28,fw*.12,1]);m.rotation.x=-Math.PI/2;m.castShadow=false;m.renderOrder=127;count++;}
   }
-  const ring=geo(new T.TorusGeometry(1,.035,5,32));for(let i=0;i<3;i++){const m=addMesh(ring,foam,at(rx-dx*step*.95,ry-dy*step*.95,level+.025+i*.005),[fw*.24+i*.17,fw*.16+i*.12,1]);m.rotation.x=-Math.PI/2;m.castShadow=false;count++;}
  }
  if(c.pads){const shape=new T.Shape();shape.moveTo(0,0);for(let i=0;i<=30;i++){const a=.25+i*(Math.PI*2-.52)/30;shape.lineTo(Math.cos(a)*.5,Math.sin(a)*.5);}shape.closePath();const g=geo(new T.ShapeGeometry(shape));g.rotateX(-Math.PI/2);
  const green=[mat('#6f9146',{side:T.DoubleSide}),mat('#8d9f53',{side:T.DoubleSide}),mat('#526f37',{side:T.DoubleSide})];
@@ -133,9 +156,9 @@ export function openPondBuilder({model,selected,onApply,settings}){
  select('shape','Outline',{organic:'Natural irregular',rectangle:'Rectangle',oval:'Oval',kidney:'Kidney / lagoon',rounded:'Rounded rectangle',existing:'Custom / existing outline'},()=>{activeVertex=-1;update();});num('irregularity','Natural irregularity (%)',0,100,5);
  num('length','Length (ft)',3,100,.5);num('width','Width (ft)',3,100,.5);num('depth','Basin depth (ft)',.3,10,.1);
  select('stone','Stone border',STONES,update);num('edgeWidth','Stone width (ft)',.1,3,.1);num('edgeHeight','Stone height (ft)',.05,2,.05);num('edgePiece','Stone length (ft)',.15,8,.1);
- num('tiers','Waterfall tiers',0,5,1);num('fallHeight','Total fall (ft)',.3,6,.1);num('fallWidth','Fall width (ft)',.75,10,.25);select('side','Waterfall side',{north:'North / top',east:'East / right',south:'South / bottom',west:'West / left'},update);num('seed','Variation seed',1,999999,1);
+ select('fallStyle','Waterfall style',FALL_STYLES,update);num('tiers','Waterfall tiers',0,8,1);num('fallHeight','Total fall (ft)',.3,12,.1);num('fallWidth','Fall width (ft)',.75,16,.25);num('fallRun','Channel length (ft; 0 = auto)',0,45,.5);num('fallAngle','Direction offset (°)',-45,45,5);num('fallBend','Channel bend (ft; 0 = auto)',-12,12,.5);select('fallStone','Waterfall stone',{auto:'Match pond edging',...Object.fromEntries(Object.entries(ROCK_STYLES).map(([k,p])=>[k,p.name]))},update);select('side','Waterfall side',{north:'North / top',east:'East / right',south:'South / bottom',west:'West / left'},update);num('seed','Variation seed',1,999999,1);
  num('x','Site center X (ft)',0,model.width,.5);num('y','Site center Y (ft)',0,model.depth,.5);
- for(const [k,label] of [['pads','Decorative lily pads'],['bridge','Wood plank crossing']]){const l=el('label'),e=el('input');e.type='checkbox';e.onchange=update;inputs[k]=e;l.append(e,document.createTextNode(label));fields.append(l);}
+ for(const [k,label] of [['pads','Decorative lily pads'],['bridge','Wood plank crossing'],['fallBanks','Waterfall bank rocks'],['fallFoam','Waterfall foam rings']]){const l=el('label'),e=el('input');e.type='checkbox';e.onchange=update;inputs[k]=e;l.append(e,document.createTextNode(label));fields.append(l);}
  const row=el('div');row.className='pb-row';const preview=el('button','Refresh 3D preview'),apply=el('button','Apply to landscape');apply.className='primary';row.append(preview,apply);panel.append(row);
  const quantities=el('div');quantities.style.cssText='font-size:12px;line-height:1.55;white-space:pre-line;border-top:1px solid #526456;padding-top:8px';panel.append(quantities);
  const host=el('div');host.className='pb-preview';right.append(host);
@@ -144,7 +167,7 @@ export function openPondBuilder({model,selected,onApply,settings}){
  const controls=el('div');controls.className='pb-row';const insert=el('button','Insert after selected'),del=el('button','Remove selected'),vertexNote=el('small');controls.append(insert,del,vertexNote);outlinePanel.append(svg,controls,el('small','Click a corner to select it. Drag to reshape, or use arrow keys on the plan to move it 3 inches. Refresh 3D preview to see changes.'));right.append(outlinePanel);
  let activeVertex=-1,dragVertex=null,frame=null;
  function setCustom(pts){original=pts.map(p=>p.slice());const b=bounds(original);x=b.x;y=b.y;c=normalizePond({...c,shape:'existing',length:b.length,width:b.width});fill();}
- function drawOutline(o){const pts=o.points,b=bounds(pts);if(!dragVertex)frame={x:b.x,y:b.y,k:Math.min(286/Math.max(b.length,3),142/Math.max(b.width,3))};const {x:cx,y:cy,k}=frame;const map=p=>[170+(p[0]-cx)*k,95+(p[1]-cy)*k];svg.replaceChildren();const poly=document.createElementNS(ns,'polygon');poly.setAttribute('points',pts.map(p=>map(p).join(',')).join(' '));poly.setAttribute('fill','#426c68');poly.setAttribute('stroke',validPondOutline(pts)?'#b6d2bb':'#f39a85');poly.setAttribute('stroke-width','2');svg.append(poly);for(const [i,p] of pts.entries()){const [px,py]=map(p),dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.setAttribute('r',i===activeVertex?5.5:3.6);dot.setAttribute('fill',i===activeVertex?'#f3d39b':'#e2e9d9');dot.setAttribute('stroke','#263b33');dot.dataset.vertex=i;svg.append(dot);}insert.disabled=activeVertex<0||pts.length>=512;del.disabled=activeVertex<0||pts.length<=3;vertexNote.textContent=pts.length+' corners'+(activeVertex>=0?' · selected '+(activeVertex+1):'');}
+ function drawOutline(o){const pts=o.points,b=bounds(pts);if(!dragVertex){const falls=waterfallLayout(pts,c),extent=falls.nodes.reduce((a,p)=>[Math.max(a[0],Math.abs(p.x-b.x)+falls.width/2),Math.max(a[1],Math.abs(p.y-b.y)+falls.width/2)],[b.length/2,b.width/2]);frame={x:b.x,y:b.y,k:Math.min(143/Math.max(extent[0],1.5),71/Math.max(extent[1],1.5))};}const {x:cx,y:cy,k}=frame;const map=p=>[170+(p[0]-cx)*k,95+(p[1]-cy)*k];svg.replaceChildren();const poly=document.createElementNS(ns,'polygon');poly.setAttribute('points',pts.map(p=>map(p).join(',')).join(' '));poly.setAttribute('fill','#426c68');poly.setAttribute('stroke',validPondOutline(pts)?'#b6d2bb':'#f39a85');poly.setAttribute('stroke-width','2');svg.append(poly);const falls=waterfallLayout(pts,c);if(falls.nodes.length){const line=document.createElementNS(ns,'polyline');line.setAttribute('points',falls.nodes.map(p=>map([p.x,p.y]).join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#9dd7d7');line.setAttribute('stroke-width','3');line.setAttribute('stroke-dasharray','5 3');svg.append(line);}for(const [i,p] of pts.entries()){const [px,py]=map(p),dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.setAttribute('r',i===activeVertex?5.5:3.6);dot.setAttribute('fill',i===activeVertex?'#f3d39b':'#e2e9d9');dot.setAttribute('stroke','#263b33');dot.dataset.vertex=i;svg.append(dot);}insert.disabled=activeVertex<0||pts.length>=512;del.disabled=activeVertex<0||pts.length<=3;vertexNote.textContent=pts.length+' corners'+(activeVertex>=0?' · selected '+(activeVertex+1):'');}
  function localPoint(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();if(!m)return null;const q=p.matrixTransform(m.inverse());return [frame.x+(q.x-170)/frame.k,frame.y+(q.y-95)/frame.k];}
  svg.addEventListener('pointerdown',e=>{if(e.button!==0||!frame)return;const p=localPoint(e);if(!p)return;const o=read(),ds=o.points.map(q=>Math.hypot(q[0]-p[0],q[1]-p[1])*frame.k),i=ds.indexOf(Math.min(...ds));if(ds[i]>13)return;e.preventDefault();activeVertex=i;dragVertex={id:e.pointerId,pts:o.points.map(q=>q.slice()),start:p};svg.setPointerCapture(e.pointerId);svg.focus();drawOutline(o);});
  svg.addEventListener('pointermove',e=>{if(dragVertex?.id!==e.pointerId)return;const p=localPoint(e);if(!p)return;const pts=dragVertex.pts.map(q=>q.slice()),a=pts[activeVertex];a[0]+=p[0]-dragVertex.start[0];a[1]+=p[1]-dragVertex.start[1];const b=bounds(pts);if(b.length<3||b.width<3||b.length>100||b.width>100||!pts.every(q=>q[0]>=0&&q[0]<=model.width&&q[1]>=0&&q[1]<=model.depth))return;setCustom(pts);update();});
@@ -173,10 +196,10 @@ export function openPondBuilder({model,selected,onApply,settings}){
  function fill(){for(const [k,e] of Object.entries(inputs)){if(e.type==='checkbox')e.checked=!!c[k];else e.value=k==='x'?x:k==='y'?y:c[k];}inputs.shape.querySelector('option[value="existing"]').disabled=!original;if(!original&&inputs.shape.value==='existing')inputs.shape.value='organic';}
  function read(){const v={rocks:c.rocks};for(const [k,e] of Object.entries(inputs))v[k]=e.type==='checkbox'?e.checked:e.value;c=normalizePond(v);x=cap(v.x,0,model.width,model.width/2);y=cap(v.y,0,model.depth,model.depth/2);return pondObject(c,x,y,original,targetId||'pond-preview');}
  function fits(o){const p=o.points;return p.every(([a,b])=>a>=0&&b>=0&&a<=model.width&&b<=model.depth)&&validPondOutline(p);}
- function update(){const o=read(),q=estimatePond(o.points,c),fmt=n=>Math.round(n).toLocaleString();quantities.textContent='Planning quantities (approx.)\nWater footprint: '+fmt(q.area)+' sq ft\nShoreline: '+fmt(q.perimeter)+' ft\nWater volume: '+fmt(q.gallonsLow)+'–'+fmt(q.gallonsHigh)+' gal\nExcavation: '+q.excavationLow.toFixed(1)+'–'+q.excavationHigh.toFixed(1)+' yd³\nLiner: '+q.linerLength.toFixed(1)+' × '+q.linerWidth.toFixed(1)+' ft ('+fmt(q.linerArea)+' sq ft)\nEdge pieces: ~'+fmt(q.edgePieces)+' | Manual rocks: '+c.rocks.length+'\nVolume assumes 50–80% of maximum-depth prism. Liner includes 1 ft allowance on each side; excludes falls and overlap. Verify all dimensions on site.';if(activeVertex>=o.points.length)activeVertex=-1;drawOutline(o);syncRocks(o);apply.disabled=!fits(o)||closed;preview.disabled=!fits(o)||closed;status.textContent=fits(o)?'Changes ready. Refresh preview to see them.':'Outline is outside the site, crossed, collapsed or exceeds size/point limits. Adjust the corners.';}
+ function update(){const o=read(),q=estimatePond(o.points,c),fmt=n=>Math.round(n).toLocaleString();quantities.textContent='Planning quantities (approx.)\nWater footprint: '+fmt(q.area)+' sq ft\nShoreline: '+fmt(q.perimeter)+' ft\nWater volume: '+fmt(q.gallonsLow)+'–'+fmt(q.gallonsHigh)+' gal\nExcavation: '+q.excavationLow.toFixed(1)+'–'+q.excavationHigh.toFixed(1)+' yd³\nLiner: '+q.linerLength.toFixed(1)+' × '+q.linerWidth.toFixed(1)+' ft ('+fmt(q.linerArea)+' sq ft)\nEdge pieces: ~'+fmt(q.edgePieces)+' | Manual rocks: '+c.rocks.length+' | Cascade run: '+waterfallLayout(o.points,c).run.toFixed(1)+' ft'+'\nVolume assumes 50–80% of maximum-depth prism. Liner includes 1 ft allowance on each side; excludes falls and overlap. Verify all dimensions on site.';if(activeVertex>=o.points.length)activeVertex=-1;drawOutline(o);syncRocks(o);apply.disabled=!fits(o)||closed;preview.disabled=!fits(o)||closed;status.textContent=fits(o)?'Changes ready. Refresh preview to see them.':'Outline is outside the site, crossed, collapsed or exceeds size/point limits. Adjust the corners.';}
  function choose(){activeVertex=-1;activeRock=-1;targetId=target.value;const old=ponds.find(p=>p.id===targetId);if(old){original=old.points.map(p=>p.slice());const b=bounds(original);x=b.x;y=b.y;c=normalizePond({...old.pondDesign,shape:'existing',length:b.length,width:b.width,depth:old.basinDepth||2,stone:old.edging?.kind||'none',edgeWidth:old.edging?.width,edgeHeight:old.edging?.height,edgePiece:old.edging?.piece,tiers:old.pondDesign?.tiers||0});}else{original=null;c=normalizePond(PRESETS.natural);x=model.width/2;y=model.depth/2;}fill();update();}
  async function show(){const o=read();if(!fits(o))return;const id=++token;session?.dispose();session=null;host.replaceChildren();status.textContent='Building isolated 3D preview…';preview.disabled=true;
- try{const mod=await import('./studio-three.js?v=pond3');if(closed||id!==token)return;const b=bounds(o.points),margin=Math.max(8,c.fallHeight+c.fallWidth+4,...c.rocks.map(a=>Math.max(Math.abs(a.x)-b.length/2,Math.abs(a.y)-b.width/2,0)+Math.max(a.length,a.width)/2+3)),w=Math.max(20,b.length+2*margin),d=Math.max(20,b.width+2*margin);o.points=o.points.map(p=>[p[0]-b.x+w/2,p[1]-b.y+d/2]);const mount=el('div');mount.style.cssText='position:absolute;inset:0';host.append(mount);const result=await mod.openStudio({host:mount,status,model:{version:1,width:w,depth:d,objects:[o]},plants:{},settings:{...settings,detail:'standard',prototypes:false},editing:{mode:'orbit'},helpers:{elevation:()=>0,bedPoints:p=>p.points,surfaceColor:()=> '#6a9fa7',surfaceKind:()=>null,style:()=>'',appearance:()=>null}});if(closed||id!==token){result.dispose();return;}session=result;status.textContent='3D preview ready. Waterfalls and accessories are conceptual.';}catch(e){if(!closed&&id===token)status.textContent='3D preview unavailable: '+(e.message||'WebGL or network error')+'. You can still apply the plan.';}finally{if(!closed&&id===token)preview.disabled=!fits(read());}}
+ try{const mod=await import('./studio-three.js?v=pond4');if(closed||id!==token)return;const b=bounds(o.points),margin=Math.max(8,c.fallHeight+c.fallWidth+4,waterfallLayout(o.points,c).run+Math.abs(c.fallBend)+c.fallWidth+4,...c.rocks.map(a=>Math.max(Math.abs(a.x)-b.length/2,Math.abs(a.y)-b.width/2,0)+Math.max(a.length,a.width)/2+3)),w=Math.max(20,b.length+2*margin),d=Math.max(20,b.width+2*margin);o.points=o.points.map(p=>[p[0]-b.x+w/2,p[1]-b.y+d/2]);const mount=el('div');mount.style.cssText='position:absolute;inset:0';host.append(mount);const result=await mod.openStudio({host:mount,status,model:{version:1,width:w,depth:d,objects:[o]},plants:{},settings:{...settings,detail:'standard',prototypes:false},editing:{mode:'orbit'},helpers:{elevation:()=>0,bedPoints:p=>p.points,surfaceColor:()=> '#6a9fa7',surfaceKind:()=>null,style:()=>'',appearance:()=>null}});if(closed||id!==token){result.dispose();return;}session=result;status.textContent='3D preview ready. Waterfalls and accessories are conceptual.';}catch(e){if(!closed&&id===token)status.textContent='3D preview unavailable: '+(e.message||'WebGL or network error')+'. You can still apply the plan.';}finally{if(!closed&&id===token)preview.disabled=!fits(read());}}
  target.onchange=choose;preview.onclick=show;close.onclick=()=>dialog.close();apply.onclick=()=>{const o=read();if(!fits(o))return;try{onApply(o,targetId);dialog.close();}catch(e){status.textContent=e.message||'Could not apply pond';}};
  dialog.addEventListener('close',()=>{closed=true;token++;session?.dispose();dialog.remove();},{once:true});document.body.append(dialog);dialog.showModal();target.value=targetId;choose();show();
 }
