@@ -18,10 +18,14 @@
     "tz-salvia-farinacea",
     "tz-lantana-urticoides",
     "tz-melampodium-leucanthum",
-    "tz-callicarpa-americana"
+    "tz-callicarpa-americana",
+    "tz-asclepias-asperula",
+    "tz-asclepias-tuberosa",
+    "p2",
+    "p8"
   ],
   "needsRevision": [],
-  "note": "Twelve prior species plus boxed cenizo accepted; mealy blue sage, Texas lantana, blackfoot daisy and American beautyberry pending visual review. No production promotion.",
+  "note": "Twelve species plus boxed cenizo accepted; eight published species pending visual review, including four validated automation drafts. No production promotion.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
