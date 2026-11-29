@@ -63,15 +63,15 @@ function buildStarter({uid,plantById,hardObject}){
  // Worn and sparse patches within the low mixed ground cover.
  surface([[68,125],[73,124],[77,128],[75,132],[68,132]],'soil');
  surface([[72,138],[80,137],[84,140],[80,144],[72,143]],'grass',{groundHabitat:{coverage:'sparse'}});
- surface([[104,94],[93,94],[86,99],[85,111],[88,118],[95,122],[104,121]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
- surface([[47,104],[54,103],[61,107],[65,115],[64,122],[59,126],[47,127]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+ surface([[101,94],[93,94],[89,100],[86,104],[84,110],[85,115],[88,119],[92,122],[97,122],[101,121]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+ surface([[47,104],[53,103],[59,106],[63,111],[65,116],[64,122],[60,125],[54,126],[47,127]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
  surface([[48,133],[56,130],[62,133],[65,139],[59,144],[49,145]],'soil');
  surface([[53,143],[64,141],[66,146],[63,148],[53,148]],'gravel');
  surface([[102,156],[105.5,156],[105.5,146],[102,146]],'soil',{walkway:true});
  surface([[52,148],[98,148],[98,157.9],[52,157.9]],'gravel');
  surface([[91,90],[95,90],[96,96],[94,101],[91,99],[90,95]],'gravel',{walkway:true});
  // Rectangular single-story house; front faces the street in local coordinates.
- add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true}});
+ add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true,rearFacade:'photoAsymmetric'}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
  // Existing walking trails: four connected, independently editable natural-surface strips.
@@ -85,7 +85,7 @@ function buildStarter({uid,plantById,hardObject}){
  // Independent editable deck platforms, flush with the provisional raised floor.
  const deck=(x,y,w,h,edges,finish='cedar')=>{const o={...hardObject('deck',x,y,w,0),h,height:4};o.deck=g.StudioDeck.normalize({deck:{shape:'rectangle',finish,edges}});objects.push(o);};
  // Rear: long rectangle, open house edge, wider centered stair facing the yard.
- deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:9,offset:.48,railHeight:3,tread:.92},{rail:'wood'},{rail:'none'},{rail:'wood'}]);
+ deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:9,offset:.30,railHeight:3,tread:.92},{rail:'wood'},{rail:'none'},{rail:'wood'}]);
  // Front: minimal screen-door landing, exit to west toward the driveway.
  deck(75,192,4.5,4,[{rail:'none'},{rail:'wood'},{rail:'wood'},{rail:'wood',stair:true,stairWidth:3,offset:.5}],'hardwood');
  // Existing low stone edges: generalized local plan, open runs stay open.
@@ -134,10 +134,10 @@ function buildStarter({uid,plantById,hardObject}){
  [100,225,35,26],[125,249,31,29],[137,268,25,24],
  [17,150,17,19],[37,132,20,20],[98,109,42,25],[105,98,19,20]
  ];
- for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(x===98&&y===109)?65:(i*137.5)%360});
+ for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(x===98&&y===109)?65:(i*137.5)%360,...(x===98&&y===109?{treeForm:'leaningSpread'}:{})});
  // Photo-derived additional front and side vegetation structure; provisional species proxies only.
  const juniper=plantById('tz-juniperus-ashei');if(!juniper||juniper.id!=='tz-juniperus-ashei')throw Error('Missing juniper proxy');
- for(const [i,[x,y,w,height]] of [[73,240,12,12],[28,222,11,10],[32,235,9,9],[121,194,12,13],[132,173,12,15],[132,151,11,12],[139,209,12,13],[54,117,16,16]].entries())add({type:'plant',species:i===0?oak.id:juniper.id,x,y,w,h:w,height,angle:(i*137.5)%360});
+ for(const [i,[x,y,w,height]] of [[73,240,12,12],[28,222,11,10],[32,235,9,9],[121,194,12,13],[132,173,12,15],[132,151,11,12],[139,209,12,13],[54,117,16,16]].entries())add({type:'plant',species:i===0?oak.id:juniper.id,x,y,w,h:w,height,angle:(i*137.5)%360,...(x===54&&y===117?{treeForm:'lowBranched'}:{})});
  // Existing welded metal panel enclosure; entries beside the house and near the upper-right corner of the rear enclosure.
  // Two approximate 4-ft entrances, both pictured as tubular mesh gates.
  const fenceRuns=[[[101,158],[106,158],[106,156]],[[106,152],[106,90],[95,90]],[[91,90],[45,90],[45,158],[49,158]]];
