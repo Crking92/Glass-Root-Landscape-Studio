@@ -2,7 +2,7 @@
 
 ## Conventional edging and selected sides (v0.14.49)
 - Eight original conventional borders: aluminum, flexible plastic, composite, concrete curb, scalloped concrete, soldier-course brick, manufactured paver border and concrete border block. Existing 14 styles retained. Selected object inspector includes clickable numbered outline and checkboxes, all/none; changing material keeps selected sides. Shared geometry, plan, print, Three.js, quantity totals, proposal and hardscape CSV respect selected sides. JSON/client snapshot preserves selection. Five showcase borders updated. No new external assets.
-- 209 computational, mocked drawing and syntax checks passed; browser/mobile testing pending. One edging material per shape; partial sides use approximate smooth-corner transitions; topology changes clear partial selection to none (undo restores). Outlines with >200 corners use all/none in UI. Scalloped geometry is approximate; no engineering or installation specification. Client viewer pin update follows.
+- 209 computational, mocked drawing and syntax checks passed; browser/mobile testing pending. One edging material per shape; partial sides use approximate smooth-corner transitions; topology changes clear partial selection to none (undo restores). Outlines with >200 corners use all/none in UI. Scalloped geometry is approximate; no engineering or installation specification. Client viewer pinned to edging release; exported HTML browser test pending.
 
 
 ## Everyday ground materials (v0.14.48)
