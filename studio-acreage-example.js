@@ -45,5 +45,5 @@ const clusters=[
  ['tz-carex-texensis',[[14,93],[16,95],[15,98],[26,131],[27,135],[14,199],[17,202]]]
 ];for(const [id,pts] of clusters)for(let j=0;j<pts.length;j++)plant(id,...pts[j],.85+(j%4)*.08,(j*137.5)%360);
 return {version:1,width:200,depth:218,boundary:[[1,1],[199,1],[199,217],[1,217]],objects};}
-function buildStarter({uid}){const width=210,depth=210;return {version:1,width,depth,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects:[{id:uid(),type:'house',x:79,y:89,w:52,h:32,height:10,architecture:{roof:'gable',finish:'siding',roofFinish:'charcoal',garage:false,porch:false,windows:true}}]};}
+function buildStarter({uid}){const width=210,depth=210;return {version:1,width,depth,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects:[{id:uid(),type:'house',x:79,y:89,w:52,h:32,height:10,architecture:{roof:'gable',finish:'siding',roofFinish:'charcoal',garage:false,porch:false,windows:true}},{id:uid(),type:'path',x:131,y:110,w:14,h:100,material:'gravel'}]};}
 g.StudioAcreageExample={build:buildStarter,buildGarden:build};})(globalThis);
