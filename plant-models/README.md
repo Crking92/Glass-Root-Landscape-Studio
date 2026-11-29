@@ -2,6 +2,14 @@
 
 Owners: botanical-model chat owns this directory and species-mesh-lab/. Studio chat owns studio-three.js and main editor. Coordinate before replacing the working Studio muhly generator.
 
+## Species 017–020 — first automation draft publication (lab 0.14)
+
+- Antelope-horns milkweed (`tz-asclepias-asperula`): manually triggered Lane 1 draft, low ascending stems, narrow alternate leaves, pale green umbels with dark floral hoods and curved follicles. [Wildflower Center](https://www.wildflower.org/plants/result.php?id_plant=ASAS). Mature seed 42 high/medium/low triangles: 48,582 / 21,084 / 8,980.
+- Butterflyweed (`tz-asclepias-tuberosa`): unattended Lane 1 draft, upright branching stems, narrow alternate leaves, orange flattened umbels and spindle pods. [Wildflower Center](https://www.wildflower.org/plants/result.php?id_plant=ASTU), [UW Extension](https://hort.extension.wisc.edu/articles/butterflyweed-asclepias-tuberosa/). 49,280 / 31,790 / 20,770.
+- Sideoats grama (`p2`): automated draft, narrow basal foliage, unilateral pendent flowering branches and orange-red accents, tan dry heads. [Wildflower Center](https://www.wildflower.org/plants/result.php?id_plant=BOCU). 46,272 / 24,360 / 9,880.
+- Escarpment live oak (`p8`): automated draft, short trunk, broad branching canopy, elliptic foliage, acorns and spring catkins. [Wildflower Center](https://www.wildflower.org/plants/result.php?id_plant=QUFU). 234,310 / 107,590 / 49,990. Canopy leaf sprays and twig connectivity need particular visual review. Registry adapts array metadata to text notes, with primary URL used as morphology link.
+- 300 raw and 300 normalized configurations passed, including exact stable ID/scientific match to palette, repeatability and seed variation. No existing geometry altered; eight pending owner reviews, twelve approved. All new shapes are original procedural interpretations; source prose and images not imported. Live browser/deployment and botanical visual review outstanding; low-detail oak and butterflyweed remain comparatively expensive. The manual publication completed the pending drafts while unattended publisher had reported zero publications.
+
 ## Species 015–016 — blackfoot daisy and American beautyberry (lab 0.13)
 
 - Blackfoot daisy, stable ID `tz-melampodium-leucanthum`: [Wildflower Center MELE2](https://www.wildflower.org/plants/result.php?id_plant=MELE2), [Flora of North America](https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250067172). Low branching mound, opposite narrow gray-green leaves with occasional lobing, individual terminal heads with 8–12 cream-white rays and yellow disk florets. Buds, dry heads and partial winter foliage illustrative; hair and fruit detail simplified. Mature seed 42 high/medium/low triangles 86,322 / 27,132 / 8,287. Default 1.5 ft height × 2.5 ft spread unchanged.
