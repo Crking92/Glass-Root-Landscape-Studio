@@ -91,7 +91,7 @@ function buildStarter({uid,plantById,hardObject}){
  }
  // Existing welded metal panel enclosure; right-hand side of reference aerial is plan-left.
  // Open access gap is an approximate location, no gate hardware inferred.
- const fenceRuns=[[[99,153],[106,153],[100,118],[94,90],[40,95],[45,140]],[[45.5,144],[47,158],[51,158]]];
+ const fenceRuns=[[[101,158],[106,158],[106,90],[45,90],[45,140]],[[45,144],[45,158],[49,158]]];
  for(const run of fenceRuns)for(let i=1;i<run.length;i++){
   const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
   objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0}});
