@@ -716,3 +716,7 @@ Photo-derived rear-only asymmetric window/door preset, adjusted stair position a
 
 ### Rear trellis and backyard transition refinement
 User-confirmed rear trellis width is five feet and height is slightly over six feet. Separate box-like walk-through trellis placed on exterior side of rear gate; 6.25-ft height, 3-ft depth and muted metal frame are visual estimates. Existing 4-ft gate stays independent. Added five local surface patches (including exterior gravel approach) and two small limestone companions. Model now has 198 editable objects; 12 mocked model/geometry checks passed, with front and conceptual garden unchanged. Updated acreage browser-smoke expectations for the current model. Browser rendering and deployment remain unverified.
+
+
+### Backyard understory and weathering
+Five editable generic vine patches and six arching grass clumps fill selected fence/bed areas without taxonomic claims. Generic foliage uses tapered blades/leaves in shared habitat geometry, with reduced-detail counts. Rear deck uses the existing weathered treated-wood palette; visible rear limestone slab burial varies. The existing trellis, gate, front and conceptual garden are unchanged. 209 objects; nine local model/syntax/geometry checks passed. Photo interpretation and dimensions remain provisional; browser review pending.

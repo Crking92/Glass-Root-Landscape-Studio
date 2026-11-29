@@ -8,7 +8,7 @@ const groups=[
  ['Stone & walls','stone','buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
  ['Patios & paving','patios','flagstonepaving stepping'],
  ['Water features','water','birdbath rainbarrel'],
- ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems compostbin nestbox gardensign'],
+ ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
 const surfaceSection=k=>k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds';
 const hardSection=k=>groups.find(v=>v[2].includes(k))?.[1]||'utility';

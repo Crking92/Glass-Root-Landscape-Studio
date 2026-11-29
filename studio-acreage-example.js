@@ -90,7 +90,7 @@ function buildStarter({uid,plantById,hardObject}){
  // Independent editable deck platforms, flush with the provisional raised floor.
  const deck=(x,y,w,h,edges,finish='cedar')=>{const o={...hardObject('deck',x,y,w,0),h,height:4};o.deck=g.StudioDeck.normalize({deck:{shape:'rectangle',finish,edges}});objects.push(o);};
  // Rear: long rectangle, open house edge, wider centered stair facing the yard.
- deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:9,offset:.30,railHeight:3,tread:.92},{rail:'wood'},{rail:'none'},{rail:'wood'}]);
+ deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:9,offset:.30,railHeight:3,tread:.92},{rail:'wood'},{rail:'none'},{rail:'wood'}],'treated');
  // Front: minimal screen-door landing, exit to west toward the driveway.
  deck(75,192,4.5,4,[{rail:'none'},{rail:'wood'},{rail:'wood'},{rail:'wood',stair:true,stairWidth:3,offset:.5}],'hardwood');
  // Existing low stone edges: generalized local plan, open runs stay open.
@@ -118,7 +118,7 @@ function buildStarter({uid,plantById,hardObject}){
  }
  // Exposed limestone patches and larger partially embedded stones, approximate photo interpretation.
  const outcrops=[[75,119,4.6,3.2,.18,24],[72.8,117.8,1.7,1.2,.09,45],[78,127,4,2.7,.15,115],[79.8,126.1,1.3,.9,.08,80],[68,137,3.8,2.5,.2,47],[83,136,3,2,.15,12],[51,106,3.4,2.6,.28,70],[91,211,5.8,3.4,.22,27],[111,202,4.4,3,.25,54],[121,216,6.5,3.1,.3,115],[94,251,6,3.8,.18,20],[119,263,5.2,4,.24,68],[85,278,5.6,3.2,.2,8],[104,271,3.5,2.8,.35,38],[129,183,5.2,3.2,.32,95],[116,172,3.5,2.5,.21,24],[130,148,4.8,3.1,.38,120]];
- for(const [x,y,w,h,height,angle] of outcrops)objects.push({...hardObject('buriedslab',x,y,w,angle),h,height,stone:{material:'limestone',burial:50}});
+ for(const [x,y,w,h,height,angle] of outcrops)objects.push({...hardObject('buriedslab',x,y,w,angle),h,height,stone:{material:'limestone',burial:y<148&&x>45&&x<104?Math.round(35+30*(.5+.5*Math.sin(x*2.1+y))):50}});
  // Permanent deadwood and rocks, without temporary garden clutter.
  objects.push({...hardObject('habitatlog',89,141,5.5,28),h:1.4,height:1.3,log:{wildness:2,piece:5.5}});
  for(const [x,y,w,h,height,angle] of [[91,143,2.5,1.8,.9,20],[87,142,2.9,1.9,1,75],[51,105,2.2,1.5,.8,35],[49,109,2,1.4,.7,80]])objects.push({...hardObject('fieldstone',x,y,w,angle),h,height,stone:{material:'limestone'}});
@@ -166,6 +166,11 @@ function buildStarter({uid,plantById,hardObject}){
  for(const [species,x,y,w,height,angle] of [['tz-malvaviscus-arboreus-var-drummondii',104,150,3,3.4,40],['tz-malvaviscus-arboreus-var-drummondii',104,143,3.2,3.5,100],['tz-ageratina-havanensis',100,113,3.6,3,40],['tz-ageratina-havanensis',55,121,3.5,2.5,110]]){if(plantById(species)?.id!==species)throw Error('Missing flowering proxy '+species);add({type:'plant',species,x,y,w,h:w,height,angle});}
  // Representative understory structure, not a verified individual species inventory.
  for(const [x,y,w,h,height,angle] of [[98,115,4,3,2.2,20],[94,117,3.5,3,2.4,70],[53,120,3,2.5,2.8,12],[59,124,3,2.3,2.1,58]])objects.push({...hardObject('dormantstems',x,y,w,angle),h,height,ecoObject:{density:24,seedheads:true}});
+ // Photo-derived visual masses only: no implied taxonomic identification or exact stem count.
+ // Short discontinuous vine patches keep the two gate openings and utility access clear.
+ for(const [x,y,w,h,height,angle,density] of [[104.9,145,4.5,.8,3.1,90,26],[105.0,136,5.8,.8,3.7,90,34],[104.9,112,4.1,.9,2.6,90,19],[83.0,91,5.5,.8,3.4,0,32],[47,117,5.2,.9,2.8,90,24]])objects.push({...hardObject('vinepatch',x,y,w,angle),h,height,ecoObject:{density}});
+ // Arching green/tan bunches in the beds, distinct from the dry upright stems already modeled.
+ for(const [x,y,w,h,height,angle,density] of [[88,114,2.5,2.2,1.8,18,30],[91,120,3.2,2.5,2.6,45,38],[55,111,2.8,2.4,2.2,65,34],[60,123,2.4,1.9,1.7,12,27],[51,135,2.2,1.8,1.9,30,28],[97.7,100,2.7,2.0,2.1,95,32]])objects.push({...hardObject('grassclump',x,y,w,angle),h,height,ecoObject:{density}});
  // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
  return {version:1,width,depth,grade:{x:-.8,y:-2},planBearing:135,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
 }
