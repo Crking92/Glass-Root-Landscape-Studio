@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.29
+# Glass Root Landscape Studio v0.14.30
+
+## Deck edge design (v0.14.30)
+- Structure Studio: numbered deck edges, independent wood/black metal/white balusters or cable railing, adjustable rail height, optional straight stairs with width, position and tread depth. Railing gaps follow stairs; copy railing to all sides or clear edges. Moving corners preserves settings; preset or vertex count changes reset them.
+- Instanced original 3D geometry and 2D/print markings, total railing length and illustrative tread count. Old deck files remain valid. Client snapshot retains edge fields.
+- Concept only: stairs descend toward deck-center grade; no stair handrails, landings, terrain adaptation, collision checking, code compliance or engineering. Width clamps to side length. Existing scene part cap applies; 3D selection is deck-centered. Six geometry/compatibility assertions and five module syntax checks passed; visual review pending.
+
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
