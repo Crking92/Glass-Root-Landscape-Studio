@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.27
+# Glass Root Landscape Studio v0.14.28
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -19,6 +19,11 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Reusable water feature designs (v0.14.28)
+- **3D Studio → Water Feature Studio → Complete designs & my templates** includes six original assembled concepts: grand formal water garden, Hill Country limestone cascade, raised sandstone courtyard, pondless winding sandstone stream, woodland sandstone water garden and naturalistic shallow wetland pond. Includes style, excavation, waterfall, rock placement, aquatic accents, optional lighting and schematic equipment as appropriate. These are conceptual layouts, not exact reproductions of photographs or verified ecological planting palettes.
+- Load as new pond draft centers a copy in the current site; no existing pond is replaced. Review and adjust placement before Apply to landscape. Original basic shape/style presets retained. Save up to 40 named reusable templates in browser local storage, or export/import a versioned standalone JSON file (500 KB import limit). Custom outlines are stored relative to their own center, not original site position. No address, aerial imagery, property model, or unrelated project objects included. Template deletion does not delete placed ponds. Storage errors are handled with export fallback.
+- Verification: 59 isolated JS assertions covering six templates, valid outlines, accessory/rock/pipe counts, relocation, configuration roundtrips, finite quantities, storage and invalid-outline rejection; main script and modified modules parsed. Browser buttons, actual import/export downloads, local storage persistence on device, full 3D appearance and deployed Pages remain unverified. No ecology or plant registry changes.
 
 ## Underwater realism (v0.14.27)
 - Added adjustable underwater light patterns (caustics) on wet excavated in-ground pond floors and individually placed underwater rocks/gravel, using original procedural shaders. Depth fade and day/night factor; not ray-traced optics, no raised floor caustic overlay. Existing wet stone texture maintained.
