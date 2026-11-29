@@ -29,9 +29,14 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 - On startup error, the editor offers Retry 3D, Open 3D classic and Back to 2D without changing saved geometry. Embedded iOS browsers may still lack a usable WebGL 2 context; opening in Safari or using the classic view can help.
 - Four mocked startup cases passed (success, retry, missing precision information, constructor failure); editor JavaScript syntax passed. Physical iPhone, real WebGL and deployment verification pending.
 
+## Raised house and access decks
+- The anonymous acreage example uses an illustrative 4-ft floor elevation and 18-ft total roof height, tan vertical siding and charcoal shingles. A rear entry door matches the raised floor. Front landing is 4.5 × 4 ft with 3-ft side-exit stairs toward the driveway; the rectangular rear deck is 46 × 10 ft with centered 6-ft stairs facing the yard. Both use editable deck settings and wood perimeter railing except at the house edge. Stair direction and dimensions are provisional, not surveyed or construction specifications.
+- Floor above grade and rear door are reusable building controls, preserved in project and client exports. The floor is capped at 65% of total height to preserve a usable facade; decks are separate objects, not automatically linked. Classic 3D uses actual step and rail heights and posts for single-level decks, with existing plan-style fallback for tiered decks. Stair handrails, precise foundation construction, and field measurements are not included.
+- Tested 20 shared house profile cases, both normalized deck records, stair widths/directions/counts and 44-object scene size. Script syntax checked; actual browser/device rendering and deployment not verified.
+
 ## Shared house roof geometry and classic compatibility
 - New Front cross-gable roof option with centered secondary gable facing the selected front side. Shared pure geometry supplies the Three.js building renderer, Classic 3D pitched-roof silhouettes and illustrated plan/presentation roofs. Classic adds simple wall color, front door and generic windows; advanced rendering keeps its existing textured facade. The house footprint and project schema remain unchanged.
-- The acreage example uses the front cross-gable with a provisional 14-ft total height and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
+- The acreage example uses the front cross-gable with a provisional 18-ft total height, 4-ft raised floor and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
 - Twenty deterministic geometry cases across roof styles and cardinal fronts passed, including cross-gable plan area coverage; main editor, shared geometry and sheet script syntax checked. Actual iPhone and WebGL rendering remain unverified.
 
 ## Anonymous wooded acreage example
