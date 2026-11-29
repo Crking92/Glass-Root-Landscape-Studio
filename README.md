@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.45
+# Glass Root Landscape Studio v0.14.46
+
+## Customizable tool sections (v0.14.46)
+- Eleven locally remembered tool-section switches and Everyday, All tools and Clear presets. Enabled sections supply direct shortcuts; plant/mass, new surface, hardscape, water and ecological creation menus are filtered. Object inspector, selection, project data, rendering, quantities and exports remain intact; switching sections never removes existing objects. All tools default on. Everyday keeps plants, beds, patios, rock, wood, utilities and terrain. Crossing objects are available in the catalog. Existing object material editing remains unrestricted. Changing sections clears unfinished drawing/preview.
+- 86 classification, preference and syntax checks passed; browser/mobile QA pending. These are tool preferences, not scene visibility layers; categories are tool families rather than construction materials. No new hardscape geometry.
+
 
 ## Furnished decks and luxury showcase (v0.14.45)
 - Individual outdoor living objects can attach to a primary deck by placing in plan or using Placement surface in the inspector. Relative position and rotation follow deck movement, resizing and rotation; deck height determines 3D base elevation. Move or rotate furniture independently; objects that no longer fit detach to ground. Deleting a deck detaches furnishings. Automatic attachment excludes fire pits, fireplaces and grills. Manual assignment may center an object if its current position does not fit. JSON, undo and client snapshots preserve links; Three.js picking and drag preview use deck height. Luxury example includes 13 additional deck furnishings and an expanded lounge terrace.
