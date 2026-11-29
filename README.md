@@ -1,9 +1,15 @@
-# Glass Root Landscape Studio v0.14.11
+# Glass Root Landscape Studio v0.14.12
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Pond outline editing (v0.14.12)
+- In **3D Studio → Water Feature Studio**, choose a new kidney/lagoon or rounded rectangle outline in addition to natural, rectangular and oval options. Natural irregularity is adjustable independently of the deterministic seed.
+- The dedicated 3D workspace now includes a top-view perimeter editor. Select and drag corners, insert a midpoint after the selected corner, remove a corner or nudge by 0.25 ft using the arrow keys. Direct editing switches the draft to custom/existing outline; geometry is retained on Apply in the ordinary bed polygon. Refresh the 3D preview explicitly to view the draft.
+- Reject crossed, collapsed, duplicate-edge and out-of-site outlines for preview/apply. Bounds are 3–100 ft per axis and 3–512 corners. No ecology or plant-model changes. Editing is in the plan inset, not direct 3D vertex picking; old pond shapes outside these bounds may need adjustment.
+- Verification: 35 automated checks in JS isolate for five generated shapes at three irregularity settings, exact width, crossed/duplicate/small rejection, midpoint insertion and custom shape retention. Module and main inline script syntax parsed. Browser pointer/touch, actual GPU rendering, project save/reopen, and deployment not verified.
 
 ## Water Feature Studio (v0.14.11 — first implementation)
 Open **3D Studio → Water Feature Studio**. Create a new pond or choose an existing pond from the dropdown. The dedicated modal previews the pond in the same Three.js renderer without changing the current landscape until Apply; Cancel discards the draft. Use the ordinary 2D pond tool as before. Applied ponds retain their version-1 bed polygon, basin depth, standard edging and optional pondDesign metadata, and participate in the existing undo and JSON/local-save pipeline.
