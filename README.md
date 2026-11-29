@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.20
+# Glass Root Landscape Studio v0.14.21
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -20,7 +20,12 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
 
-## Equipment and plumbing planning (v0.14.20)
+## Simplified equipment planning (v0.14.21)
+- Current Equipment & plumbing UI focuses on component placement, pipe routing, pipe diameter, total pipe length, length grouped by diameter, and component counts. Desired flow and approximate vertical lift are optional user-entered notes only.
+- Removed friction, velocity, equivalent fitting lengths, roughness coefficients, series-path and total dynamic head controls/results from the UI. Legacy hydraulic metadata and helper functions remain for backward compatibility but are not called by the current editor. No automatic pump or pipe sizing; verify with suppliers.
+- Existing equipment layouts, 3D overlay, saved projects and pond quantity estimates remain intact. Nine isolated JS checks for takeoff, grouped lengths, component counts, empty layouts, legacy data and removal of hydraulic UI calculation; syntax checks passed. Live browser and Pages deployment unverified.
+
+## Equipment and plumbing planning — original implementation, superseded by v0.14.21 (v0.14.20)
 - **3D Studio → Water Feature Studio → Equipment & plumbing** supports 12 generic component types: submersible/external pumps, skimmer, biological/bog filters, bottom drain, return jet, pump vault, reservoir block zone, valve, waterfall outlet and UV clarifier. Add/remove up to 60 components, set dimensions, offsets from pond center and elevation relative to waterline. Select components in the schematic plan and connect up to 100 direct or X/Y elbow routes. Removing a component removes attached pipes.
 - Each route stores actual inside diameter, user-entered flow, additional fitting equivalent length and Hazen–Williams roughness C. Calculates 3D route length, estimated friction head and velocity. Single-series duty calculation uses explicitly included runs at a common target flow plus user-entered static lift and equipment head; not a network solver. No automatic fitting counts, parallel-flow calculation, pump selection, sizing certification or pump curve integration.
 - Preview toggle shows a schematic colored 3D equipment and pipe overlay; buried components are lifted above the waterline for visibility rather than rendered underground. Finished view hides the overlay. Equipment data persists as pondDesign.equipment and is relative to the pond center. No ecological or plant-model work changed.
