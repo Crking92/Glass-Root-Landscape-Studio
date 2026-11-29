@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.26
+# Glass Root Landscape Studio v0.14.27
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -19,6 +19,11 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Underwater realism (v0.14.27)
+- Added adjustable underwater light patterns (caustics) on wet excavated in-ground pond floors and individually placed underwater rocks/gravel, using original procedural shaders. Depth fade and day/night factor; not ray-traced optics, no raised floor caustic overlay. Existing wet stone texture maintained.
+- Three ornamental fish appearances (original orange, white/orange, dark) with procedural body, fins, eyes and tail movement. Conservative sampled circular swim paths shrink for narrow water, and fish are skipped in shallow or pondless features. No collision, schooling or ecological simulation. Subtle rocking on ordinary floating lily pads and sway on submerged ribbon leaves. Separate saved aquatic-life motion and caustic intensity settings. All use the existing animation scheduler; reduced motion and scene performance limits apply. At most 240 animation callbacks and 24,000 floor-effect triangles per scene.
+- Verification: four configuration bounds, seven fish path/catalog checks, eleven mocked material and animation checks, JavaScript syntax checks. Real GPU shader compilation, visibility, touch and performance still require browser testing. No new paid assets, ecological changes or engineering calculations.
 
 ## Nighttime water gardens (v0.14.26)
 - Three accessory light types: submersible spotlight (existing light marker upgraded), shoreline/waterfall spotlight and concealed deck/stone light. Each stores custom color, relative placement/offset, brightness, reach, aim bearing, tilt and beam half-angle. Position via existing planting plan. Actual Three.js spotlights illuminate ordinary geometry; custom water shaders use a bounded distance-based colored glow approximation, not physical directional underwater optics.
