@@ -1,6 +1,9 @@
-# Glass Root Landscape Studio v0.14.9
+# Glass Root Landscape Studio v0.14.10
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
+
+## Free and open-source software; separate data terms
+The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
 
 ## Official graphics direction
 **Three.js is the authoritative engine for future 3D development.** Use **3D Studio** for the new visual direction and retain 3D classic only as a compatibility fallback. The 2D editor and existing saved-project model remain authoritative for editing and quantities. Target a highly realistic stylized cartoon aesthetic, with dense natural foliage and original assets. The Wildflower Center is the primary botanical reference; BONAP/NAPA remains the county nativity reference.
