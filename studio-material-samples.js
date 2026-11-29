@@ -4,7 +4,7 @@
 const surfaceColors={leaflitter:'#947451',mulch:'#8c765b',gravel:'#b9b6a7',concrete:'#c4c8c5',dg:'#c5a47e',grass:'#7b9c62',soil:'#a38160'};
 function poly(c,p,color,stroke){if(!p.length)return;c.beginPath();p.forEach((v,j)=>j?c.lineTo(...v):c.moveTo(...v));c.closePath();c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=.65;c.stroke();}}
 function shade(hex,k){const n=parseInt(hex.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.min(255,Math.max(0,Math.round(v*k))).toString(16).padStart(2,'0')).join('');}
-function surface(c,key,pts,scale){if(g.PlanGraphics)g.PlanGraphics.surface(c,pts,key,'illustrated',scale,[0,0]);else poly(c,pts,surfaceColors[key]||'#a38160');}
+function surface(c,key,pts,scale){if(g.PlanGraphics)g.PlanGraphics.surface(c,pts,key,'illustrated',scale,[0,0]);else poly(c,pts,g.StudioGroundCatalog?.info(key)?.color||surfaceColors[key]||'#a38160');}
 function blank(c){c.strokeStyle='#827d70';c.lineWidth=2;c.setLineDash([5,4]);c.strokeRect(20,24,120,80);c.setLineDash([]);}
 function edge(c,key){const E=g.StudioEdging,F=g.StudioFieldstone,e=E.defaults(key),preset=E.presets[key],length=key==='rusticlog'?16:Math.max(6,Math.min(9,e.piece*5)),scale=114/length,p=(x,z,y=0)=>[18+x*scale+(2-z)*11,86+x*.08*scale+z*9-y*scale],foot=[[0,0],[length,0],[length,4],[0,4]];
  poly(c,foot.map(v=>p(...v)),'#aaad84','#777b62');poly(c,[[0,0],[length,0],[length,1.95],[0,1.95]].map(v=>p(...v)),'#94765a');

@@ -16,7 +16,7 @@ async function clientBoot(){
  const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent),m=data.project,views=data.views,plants=data.plants;
  $('heading').textContent=data.title;document.title=data.title+' — Glass Root Garden';
  $('credit').textContent=m.aerial?'Imagery: '+m.aerial.credit:'';
- const colors={leaflitter:'#947451',mulch:'#8c765b',gravel:'#b9b6a7',concrete:'#c4c8c5',dg:'#c5a47e',grass:'#7b9c62',soil:'#a38160'},water={pond:'#6a9fa7',rain:'#799b73',creek:'#b3aa93'};
+ const colors={leaflitter:'#947451',mulch:'#8c765b',gravel:'#b9b6a7',concrete:'#c4c8c5',dg:'#c5a47e',grass:'#7b9c62',soil:'#a38160',hardwoodmulch:'#685039',cedarmulch:'#ac7850',darkmulch:'#4b3931',barknuggets:'#82563c',riverrock:'#a79d8a',peagravel:'#b6a58e',crushedlimestone:'#d1c8b5',blackgravel:'#535a59',granitegravel:'#b88e7a',whiterock:'#ddd8cd',compost:'#493d2c',topsoil:'#927454',sod:'#5f8347',dormantturf:'#ab9a63'},water={pond:'#6a9fa7',rain:'#799b73',creek:'#b3aa93'};
  const kind=o=>Object.hasOwn(colors,o.material)?o.material:o.type==='path'?'concrete':'mulch';
  const isWater=o=>o.type==='bed'&&Object.hasOwn(water,o.feature);
  const smooth=p=>{for(let k=0;k<2;k++)p=p.flatMap((a,i)=>{const b=p[(i+1)%p.length];return [[a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]];});return p;};

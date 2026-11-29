@@ -10,7 +10,7 @@ const groups=[
  ['Water features','water','birdbath rainbarrel'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
-const surfaceSection=k=>k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds';
+const surfaceSection=k=>g.StudioGroundCatalog?.info(k)?.section||(k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds');
 const hardSection=k=>groups.find(v=>v[2].includes(k))?.[1]||'utility';
 const preset=name=>Object.fromEntries(sections.map(([id,n,e])=>[id,name==='all'||name==='everyday'&&e]));
 function normalize(v){const a=preset('all');if(v&&typeof v==='object'&&!Array.isArray(v))for(const [id] of sections)if(typeof v[id]==='boolean')a[id]=v[id];return a;}
