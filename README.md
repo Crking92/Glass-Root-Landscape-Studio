@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.18
+# Glass Root Landscape Studio v0.14.19
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -19,6 +19,12 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Excavation and construction views (v0.14.19)
+- **3D Studio → Water Feature Studio → Excavation profile & construction view** offers original smooth basin, gradual bank, steep side, one shelf and two shelves for in-ground ponds. Maximum depth, transition width, shelf widths and depth percentages control a shared distance-to-perimeter profile in the actual Three.js terrain. Profiles auto-compress horizontally to fit the nominal narrow dimension; the cross-section shows effective widths and depths, not a surveyed section. Narrow or concave areas may not reach maximum depth.
+- The isolated preview can switch between finished water, exposed excavation, underlayment and liner. Construction views hide water, pond edging, waterfalls and other pond accessories; material colors drape on the same excavated surface without physical layer thickness. The full landscape remains in finished mode. Raised and pondless modes retain their prior behavior.
+- Custom in-ground profiles use a 40×40 flat-grade polygon sampling calculation for approximate excavation, water volume and wetted area; liner and underlayment use the existing bounding-dimension allowance. Original smooth profile retains its previous range estimates. These are conceptual estimates, not measured site quantities or structural/engineering instructions.
+- Verification: 24 shared terrain profile checks and 25 builder configuration/quantity checks in JS isolate; syntax of builder, terrain, renderer and inline script parsed. Live browser/GPU, terrain grid fidelity on large sites, save/reopen and deployed Pages not verified. Steep banks are narrow transitions, not true vertical mesh walls; grid resolution can smooth small shelves. No ecology or plant-model work changed; concurrent updates retained.
 
 ## Raised ponds and pondless waterfalls (v0.14.17)
 - **3D Studio → Water Feature Studio** adds Raised masonry water garden and Pondless rocky waterfall templates, and a construction-type selector independent of outline. Raised ponds render an elevated horizontal water surface, continuous perimeter walls, capped coping and selectable limestone, sandstone, fieldstone-look, brick or smooth concrete finishes. Set nominal wall height (0.5–6 ft), thickness (0.35–2 ft), water freeboard and coping. Sloped terrain uses the highest sampled perimeter vertex as its elevation reference; lower sides may be taller.
