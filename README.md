@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.13
+# Glass Root Landscape Studio v0.14.14
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -9,6 +9,12 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Individual pond stonework (v0.14.14)
+- **3D Studio → Water Feature Studio → Individual stonework** adds a separate top-down rock placement plan, selection list, add/duplicate/delete, draggable rock placement, six stone styles, editable length/width/thickness, rotation, base elevation relative to water and deterministic variation. Use alongside automatic edging or disable that border for fully manual composition.
+- Manual stones are stored in pondDesign.rocks (up to 120), in feet relative to the pond bounding-box center; moving the parent pond moves them, resizing preserves the offsets and physical dimensions. The isolated preview and full scene share the geometry renderer; no external assets or ecology edits.
+- Quantity panel counts manual stones separately. Placement, stacking and submergence are visual concepts, not structural checks. Manual stone footprints may extend outside the site or intersect other objects; no collision/support validation, true porous holes, or direct 3D picking yet. Refresh preview after editing. Existing plan exports do not show the new manual stones.
+- Verification: 21 JS isolate checks for defaults, input limits, legacy saves, relative placement, translation and JSON round trip; syntax parse of builder, renderer and main inline script. Real browser/GPU and deployment not verified. Concurrent ecological v0.14.13 changes were retained.
 
 ## Pond outline editing (v0.14.12)
 - In **3D Studio → Water Feature Studio**, choose a new kidney/lagoon or rounded rectangle outline in addition to natural, rectangular and oval options. Natural irregularity is adjustable independently of the deterministic seed.
