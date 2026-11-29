@@ -2,10 +2,10 @@
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
-## Fictional acreage garden example (v0.14.18)
-- New **Acreage example** button loads an editable, fictional approximately one-acre Hill Country botanical garden with a house, driveway, looping trail, planted meadow, woodland leaf litter, rain garden, seasonal pool, wildlife features and mowing zones. Existing small Garden example preserved; replacement is undoable.
-- All geometry is invented in local feet, without an address, geolocation, aerial imagery, real parcel outline, survey or actual property record. Plant records reused from the current palette; no additional county-nativity validation or external data imported. Concept only, not a site plan or recommendation for a particular real parcel.
-- Syntax and deterministic model validation checks; browser scenario added.
+## Anonymous acreage starter example
+- **Acreage example** now loads an editable approximate one-acre square with a provisional single-story house shell. Dimensions, position and appearance are conceptual placeholders, not surveyed site geometry. No address, coordinates, parcel record, imagery, personal notes or property link is included.
+- The driveway and other unconfirmed site features are deliberately omitted. The former fictional planted acreage generator remains available internally as `StudioAcreageExample.buildGarden`; the smaller Garden example is unchanged. Loading the starter remains undoable.
+- Deterministic starter construction and JavaScript syntax checks passed. Live deployment and browser regression scenarios have not been verified.
 
 ## Ground habitat and mowing zones (v0.14.16)
 - Existing leaf litter and grass surfaces support sparse, patchy and dense original procedural cover textures, no new plant taxa. Patchy grass includes bounded generic 3D tufts (up to 800/zone, 5,000/scene), not true native species models or measured percentage coverage. Generic graphics do not change plant counts.
