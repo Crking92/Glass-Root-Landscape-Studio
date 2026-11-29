@@ -34,7 +34,7 @@ function render(m,r,data,h,aerial){
  c.restore();poly(c,lot,null,'#596957',1.2);
  // North arrow and adaptive scale bar outside clipped plan, always full view.
  c.fillStyle='#354c39';c.font='bold 12px Arial,sans-serif';c.textBaseline='middle';c.textAlign='left';c.fillText('LANDSCAPE PLAN',ox,25);
- c.textAlign='center';c.fillText('N',W-23,14);poly(c,[[W-23,22],[W-29,43],[W-23,39],[W-17,43]],'#354c39',null);
+ c.save();c.translate(W-31,26);c.rotate(-(m.geo?0:m.planBearing||0)*Math.PI/180);poly(c,[[0,-15],[-5,9],[0,5],[5,9]],'#354c39',null);c.restore();c.textAlign='center';const theta=-(m.geo?0:m.planBearing||0)*Math.PI/180;c.fillText(m.geo?'N':Number.isFinite(m.planBearing)?'N~':'N*',W-31+Math.sin(theta)*22,26-Math.cos(theta)*22);
  const bar=[.5,1,2,5,10,20,25,50,100,200,500,1000].filter(v=>v*scale<=155).at(-1)||.5,by=oy+depth+22;
  line(c,[[ox,by],[ox+bar*scale,by]],'#354c39',2);for(const x of [ox,ox+bar*scale/2,ox+bar*scale])line(c,[[x,by-4],[x,by+4]],'#354c39',1);
  c.font='11px Arial,sans-serif';c.fillStyle='#354c39';c.textAlign='left';c.fillText('0',ox,by+12);c.textAlign='center';c.fillText(bar+' ft',ox+bar*scale,by+12);
