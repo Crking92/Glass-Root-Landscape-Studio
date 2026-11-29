@@ -2,7 +2,7 @@
 
 ## Manufactured retaining and garden walls (v0.14.50)
 - Four independent wall catalog types: split-face segmental, smooth concrete, tumbled garden wall, large block. Draw chord using the existing segment tool; adjust signed curvature, finish, block face, length, width, height, nominal block/course dimensions, bond, cap and visual setback. Editable plan, Three.js geometry, thumbnails, print, JSON/client exports; curved length totals and approximate course/block/cap positions in inspector. Four showcase wall concepts. Corrected prior undefined paving variable in natural fieldstone renderer and manufactured paving texture branch.
-- 461 computational, mocked drawing and syntax checks passed; browser/mobile visual QA pending. Arc is a single parabolic segment, not freeform multi-point wall; 3D picking uses expanded bounding box, ground follows part center grade, no automatic retained soil or foundation, load or drainage engineering. Blocks are visual approximations and large layouts use coarser geometry. Client pin update follows.
+- 461 computational, mocked drawing and syntax checks passed; browser/mobile visual QA pending. Arc is a single parabolic segment, not freeform multi-point wall; 3D picking uses expanded bounding box, ground follows part center grade, no automatic retained soil or foundation, load or drainage engineering. Blocks are visual approximations and large layouts use coarser geometry. Client viewer pinned to retaining-wall release; exported HTML live test pending.
 
 
 ## Conventional edging and selected sides (v0.14.49)
