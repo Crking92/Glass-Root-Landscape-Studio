@@ -113,7 +113,23 @@ const pondModule=await optionalModule('./studio-pond-builder.js?v=15','Advanced 
 let renderer,disposed=false,frame=0,motionFrame=0,settleTimer=0,observer=null,scene=null;const cleanup=new Set(),geometries=new Set(),materials=new Set(),textures=new Set();
 function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(motionFrame);clearTimeout(settleTimer);observer?.disconnect();for(const f of cleanup)f();scene?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer?.dispose();renderer?.forceContextLoss();host.replaceChildren();}
 try{
-renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});const basePixelRatio=Math.min(window.devicePixelRatio||1,1.5);renderer.setPixelRatio(basePixelRatio);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.replaceChildren(renderer.domElement);const cv=renderer.domElement;cv.style.cssText='width:100%;height:100%;display:block;touch-action:none;cursor:grab';cv.tabIndex=0;cv.setAttribute('aria-label','Interactive 3D landscape. In walkthrough mode use WASD or arrow keys to move.');
+const mobileGPU=window.matchMedia?.('(pointer: coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'');
+const attempts=mobileGPU?[{antialias:false,powerPreference:'default'},{antialias:false,powerPreference:'low-power'}]:[{antialias:true,powerPreference:'high-performance'},{antialias:false,powerPreference:'default'}];
+let startupError;
+for(const opts of attempts){
+ const canvas=document.createElement('canvas');let gl;
+ try{
+  gl=canvas.getContext('webgl2',{...opts,alpha:false,depth:true,stencil:false,premultipliedAlpha:true,preserveDrawingBuffer:false,failIfMajorPerformanceCaveat:false});
+  if(!gl||gl.isContextLost())throw Error('WebGL 2 context is unavailable');
+  for(const stage of [gl.VERTEX_SHADER,gl.FRAGMENT_SHADER])for(const level of [gl.HIGH_FLOAT,gl.MEDIUM_FLOAT,gl.LOW_FLOAT,gl.HIGH_INT,gl.MEDIUM_INT,gl.LOW_INT]){
+   if(!gl.getShaderPrecisionFormat(stage,level))throw Error('WebGL shader precision information is unavailable');
+  }
+  renderer=new T.WebGLRenderer({canvas,context:gl,alpha:false,...opts});
+  break;
+ }catch(err){startupError=err;try{renderer?.dispose();gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{}renderer=null;}
+}
+if(!renderer)throw Error('This browser could not initialize a usable WebGL 2 graphics context. '+(startupError?.message||''));
+const basePixelRatio=Math.min(window.devicePixelRatio||1,mobileGPU?1:1.5);renderer.setPixelRatio(basePixelRatio);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.replaceChildren(renderer.domElement);const cv=renderer.domElement;cv.style.cssText='width:100%;height:100%;display:block;touch-action:none;cursor:grab';cv.tabIndex=0;cv.setAttribute('aria-label','Interactive 3D landscape. In walkthrough mode use WASD or arrow keys to move.');
 scene=new T.Scene();scene.background=new T.Color('#b9c9c4');let count=model.objects.filter(o=>o.type==='plant').length,shadowOn=lightConfig(settings.lighting,count).shadow;renderer.shadowMap.enabled=shadowOn;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 const camera=new T.PerspectiveCamera(43,1,.05,Math.max(1000,Math.hypot(model.width,model.depth)*15));
 const constructionView=['excavation','underlayment','liner'].includes(settings.pondConstructionView)?settings.pondConstructionView:null;
