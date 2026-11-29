@@ -1,6 +1,11 @@
-# Glass Root Landscape Studio v0.14.12
+# Glass Root Landscape Studio v0.14.13
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
+
+## Ecological habitat expansion (v0.14.13)
+- Three new habitat objects: shallow stone drinking basin (limestone/sandstone, filled/dry), linear dead hedge (loose stacked branches between two post rows, adjustable density), generic retained dormant stems (density and seedheads). 44 hardscape objects, 8 in ecological habitat catalog. Shared editor, plan, thumbnails, client export and designed habitat inventory. Original procedural graphics only.
+- Seasonal pool uses existing pond and basin excavation. Manual filled, low and dry states; low level is 35% of nominal filled depth above basin bottom; dry retains excavation. 2D shows footprint rather than exact wetted area. Advanced pond decorations hidden in seasonal mode; existing pond editor preserved. Small pools may be limited by terrain grid resolution. No hydrology or wildlife occupancy simulation.
+- Procedural layout and syntax checks; browser scenario added, live visual QA pending.
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
