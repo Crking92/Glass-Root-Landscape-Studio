@@ -1,4 +1,4 @@
-import './studio-fieldstone.js?v=3';
+import './studio-fieldstone.js?v=4';
 import './studio-paving.js?v=2';
 import './studio-fences.js?v=1';
 import './studio-habitat.js?v=1';

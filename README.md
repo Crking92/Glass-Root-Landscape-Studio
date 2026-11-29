@@ -1,6 +1,11 @@
-# Glass Root Landscape Studio v0.14.15
+# Glass Root Landscape Studio v0.14.16
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
+
+## Ground habitat and mowing zones (v0.14.16)
+- Existing leaf litter and grass surfaces support sparse, patchy and dense original procedural cover textures, no new plant taxa. Patchy grass includes bounded generic 3D tufts (up to 800/zone, 5,000/scene), not true native species models or measured percentage coverage. Generic graphics do not change plant counts.
+- Ecological workspace draws patchy vegetation, no-mow and reduced-mow areas. Management tags on existing editable surfaces, visible dashed 2D and plan outlines; intended mowing regime only, no automatic mowing events or changes to existing individual plants. Inventory and proposal ecology list tagged plan areas; overlapping areas counted independently.
+- Loose wildlife rock pile uses seeded individual faceted stones, limestone/sandstone and count 2–30, dimensions editable. Gaps and overlap illustrative, not engineered structural stability or verified refuges. 45 hardscape objects, 9 dedicated habitat objects, 7 base surface materials. Client export preserves settings. Original geometry and textures, no new dependencies. Computational checks and new browser test; live visual QA pending.
 
 ## Ecological habitat expansion (v0.14.13)
 - Three new habitat objects: shallow stone drinking basin (limestone/sandstone, filled/dry), linear dead hedge (loose stacked branches between two post rows, adjustable density), generic retained dormant stems (density and seedheads). 44 hardscape objects, 8 in ecological habitat catalog. Shared editor, plan, thumbnails, client export and designed habitat inventory. Original procedural graphics only.

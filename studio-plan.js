@@ -56,7 +56,7 @@ function sprite(style,kind,ap,variant,mode){
  c.restore();sprites.set(key,canvas);if(sprites.size>LIMIT)sprites.delete(sprites.keys().next().value);return canvas;
 }
 const surfaceColors={leaflitter:'#947451',ground:'#aab995',mulch:'#92775c',gravel:'#b9b8a9',concrete:'#c9cbc4',dg:'#c4ab85',grass:'#839e68',soil:'#aa8969',pond:'#76a7a7',rain:'#879b73',creek:'#b7ad95'};
-function tile(kind){if(tiles.has(kind))return tiles.get(kind);const canvas=make(128),c=canvas.getContext('2d'),random=rng(hash(kind)),base=surfaceColors[kind]||surfaceColors.soil;c.fillStyle=base;c.fillRect(0,0,128,128);
+function tile(kind){if(tiles.has(kind))return tiles.get(kind);const canvas=make(128),c=canvas.getContext('2d'),random=rng(hash(kind)),base=surfaceColors[kind]||surfaceColors.soil;if(globalThis.StudioEcoGround?.paint(canvas,kind)){tiles.set(kind,canvas);return canvas;}c.fillStyle=base;c.fillRect(0,0,128,128);
  const n=(a,b)=>a+(b-a)*random();
  for(let i=0;i<(kind==='ground'?340:kind==='concrete'?180:620);i++){
   const x=n(0,128),y=n(0,128),col=tint(base,n(-.21,.22));
