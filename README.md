@@ -689,3 +689,7 @@ Conceptual terrain, rectangular buildings and paths, rounded polygon surfaces, a
 
 ## Next phase
 Test drawing and aerial calibration in the live browser. Next improve proposal and 3D presentation (v0.9.5), then performance and release QA. v0.9.3 insect dataset integration remains on hold; retain the existing regional plant library as the foundation and verify outstanding dimensions and county-level nativity separately. Verify regional native species using BONAP and botanical references in the dedicated plant library phase. Keep dependencies free and assets original or license-compatible.
+
+
+### Anonymous acreage backyard photo refinement
+The existing-conditions acreage example now includes an approximate patchy central groundcover, separate oak and juniper beds, rear gate, gravel access/service surfaces, revised stone borders, limestone slabs, habitat deadwood, dormant stems and broader rear deck stairs. Uses existing editable object types and local coordinates only; no private imagery, address or georeference. The front objects and separate conceptual garden were unchanged in a mocked model-build comparison. Object count 146 → 173; 12 lightweight checks passed (syntax, garden equality, boundary, privacy, IDs, finite coordinates, bounds, gates, front objects, catalog kinds and tree proxies). No live browser rendering or dimensional survey performed; wire arch and dedicated utility equipment remain unmodeled.
