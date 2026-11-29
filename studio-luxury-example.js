@@ -74,5 +74,10 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  for(const x of [86.5,89.5]){onDeck(main,'diningchair',x,81.5,180,'teak','sage');onDeck(main,'diningchair',x,88.5,0,'teak','sage');}
  onDeck(main,'gardenpot',60,90,0,'terracotta');onDeck(main,'gardenpot',96,90,0,'terracotta');
  onDeck(viewing,'adirondack',74,69,180,'cedar');onDeck(viewing,'adirondack',82,69,180,'cedar');
+ // Independent demonstration walls: concept garden enclosure and short terrace boundaries.
+ hard('segmentalwall',23,112,20,1.1,2.2,0,{retaining:{...g.StudioRetaining.defaults('segmentalwall'),bend:.11,finish:'buff',cap:'light'}});
+ hard('smoothwall',119,100,15,.85,1.5,0,{retaining:{...g.StudioRetaining.defaults('smoothwall'),finish:'charcoal',cap:'match'}});
+ hard('tumbledwall',62,11,20,.9,1.2,0,{retaining:{...g.StudioRetaining.defaults('tumbledwall'),bend:-.13,cap:'light'}});
+ hard('largeblockwall',126,113,10,1.5,1.7,90,{retaining:{...g.StudioRetaining.defaults('largeblockwall'),cap:'none'}});
  const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);g.StudioFurniture.reconcile(model);return model;
 }

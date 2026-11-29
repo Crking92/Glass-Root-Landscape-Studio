@@ -122,7 +122,7 @@ import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),
 import('./studio-terrain.js?v=3'),
 optionalModule('./studio-buildings.js?v=5',"Building module unavailable; using basic building models."),
 optionalModule('./studio-materials.js?v=1450-ground',"Ground texture module unavailable; using flat materials."),
-optionalModule('./studio-hardscape.js?v=1449-pavers',"Hardscape module unavailable; using basic objects."),
+optionalModule('./studio-hardscape.js?v=1452-walls',"Hardscape module unavailable; using basic objects."),
 optionalModule('./studio-structure-materials.js?v=2',"Structure texture module unavailable"),
 optionalModule('./studio-occlusion.js?v=2',"Ambient occlusion unavailable"),
 optionalModule('./studio-motion.js?v=1',"Environmental motion unavailable"),
@@ -241,7 +241,7 @@ const ringMat=new T.LineBasicMaterial({color:'#fff09a',depthTest:false,transpare
 function selectable(o){return ['plant','house','hard'].includes(o.type);}
 const furnitureBase=(o,x=o.x,y=o.y)=>o.deckMount&&globalThis.StudioFurniture?globalThis.StudioFurniture.base(model,o,elev):elev(x,y);
 function centerOf(o){return o.type==='house'?[o.x+o.w/2,o.y+o.h/2]:[o.x,o.y];}
-function updateSelection(){const o=model.objects.find(p=>p.id===selectedId&&selectable(p));ring.visible=!!o&&editMode!=='walk'&&!presenting;if(o){const [x,y]=dragPreview?.id===o.id?centerOf({...o,x:dragPreview.x,y:dragPreview.y}):centerOf(o);ring.position.copy(world(x,y,.13));if(o.deckMount)ring.position.y=furnitureBase(o,x,y)+.13;ring.scale.set(Math.max(.22,o.w*.54),1,Math.max(.22,(o.type==='plant'?o.w:o.h)*.54));ring.rotation.y=o.type==='hard'?-(o.angle||0)*Math.PI/180:0;}}
+function updateSelection(){const o=model.objects.find(p=>p.id===selectedId&&selectable(p));ring.visible=!!o&&editMode!=='walk'&&!presenting;if(o){const [x,y]=dragPreview?.id===o.id?centerOf({...o,x:dragPreview.x,y:dragPreview.y}):centerOf(o);ring.position.copy(world(x,y,.13));if(o.deckMount)ring.position.y=furnitureBase(o,x,y)+.13;const bounds=globalThis.StudioRetaining?.kinds.includes(o.kind)?globalThis.StudioRetaining.bounds(o):null;ring.scale.set(Math.max(.22,bounds?bounds.x:o.w*.54),1,Math.max(.22,bounds?bounds.z:(o.type==='plant'?o.w:o.h)*.54));ring.rotation.y=o.type==='hard'?-(o.angle||0)*Math.PI/180:0;}}
 const staticSignature=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null,m.objects.filter(o=>o.type!=='plant')]);
 const fixedSignature=staticSignature(model);
 function updateModel(next){if(disposed||staticSignature(next)!==fixedSignature)return false;model.objects=next.objects;model.aerial=next.aerial;updateAerial(model.aerial);const nextPlants=model.objects.filter(o=>o.type==='plant'&&plants[o.species]),nextKey=plantListKey(nextPlants),oldCount=count;plantObjects=nextPlants;count=nextPlants.length;if(nextKey!==plantKey){plantKey=nextKey;groundDetails?.refreshContacts(model.objects);const ids=new Set(plantObjects.map(o=>o.id));for(const id of previousQuality.keys())if(!ids.has(id))previousQuality.delete(id);if(!model.objects.some(o=>o.id===selectedId&&selectable(o)))selectedId=null;settingsRevision++;}if(count!==oldCount)applyLighting();request();return true;}
@@ -260,7 +260,7 @@ function pointerRay(e){const r=cv.getBoundingClientRect();if(!r.width||!r.height
 function screenPoint(v,r){const p=v.clone().project(camera);return {x:r.left+(p.x+1)*r.width/2,y:r.top+(1-p.y)*r.height/2,z:p.z};}
 function pickObject(e){
  if(!pointerRay(e))return null;const rect=cv.getBoundingClientRect(),candidates=[],fallback=[];
- for(const o of model.objects){if(!selectable(o))continue;const [x,y]=centerOf(o),base=world(x,y),w=Math.max(.08,o.w*.56),d=Math.max(.08,(o.type==='plant'?o.w:o.h)*.56),height=Math.max(.1,o.height),angle=o.type==='hard'?-(o.angle||0)*Math.PI/180:0;
+ for(const o of model.objects){if(!selectable(o))continue;const [x,y]=centerOf(o),base=world(x,y),w=Math.max(.08,globalThis.StudioRetaining?.kinds.includes(o.kind)?globalThis.StudioRetaining.bounds(o).x:o.w*.56),d=Math.max(.08,globalThis.StudioRetaining?.kinds.includes(o.kind)?globalThis.StudioRetaining.bounds(o).z:(o.type==='plant'?o.w:o.h)*.56),height=Math.max(.1,o.height),angle=o.type==='hard'?-(o.angle||0)*Math.PI/180:0;
   if(o.deckMount)base.y=furnitureBase(o,x,y);pickTransform.makeRotationY(angle);pickTransform.setPosition(base);inv.copy(pickTransform).invert();localRay.copy(raycaster.ray).applyMatrix4(inv);boxPick.min.set(-w,-.10,-d);boxPick.max.set(w,height*1.04+.10,d);
   const hit=localRay.intersectBox(boxPick,hitPoint),center=screenPoint(base.clone().add(new T.Vector3(0,height*.50,0)),rect),root=screenPoint(base,rect);if(center.z>1||center.z< -1)continue;
   const near=Math.min(Math.hypot(e.clientX-root.x,e.clientY-root.y),Math.hypot(e.clientX-center.x,e.clientY-center.y));

@@ -5,7 +5,7 @@ const groups=[
  ['Outdoor furniture','furniture','adirondack loungechair outdoorsofa outdoorarmchair diningchair diningtable coffeetable patioumbrella firepit fireplace grill gardenpot bench table'],
  ['Landscape lighting','lights','pathlight'],
  ['Wood & structures','wood','deck crossing pergola pavilion gazebo shadesail rusticlogborder woodfence splitrail cedarposts ranchwire hogpanel wovenbranch shed trellis planter wirearch boxtrellis'],
- ['Stone & walls','stone','buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
+ ['Stone & walls','stone','segmentalwall smoothwall tumbledwall largeblockwall buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
  ['Patios & paving','patios','flagstonepaving stepping'],
  ['Water features','water','birdbath rainbarrel'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
