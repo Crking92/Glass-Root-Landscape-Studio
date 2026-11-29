@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.48
+# Glass Root Landscape Studio v0.14.49
+
+## Conventional edging and selected sides (v0.14.49)
+- Eight original conventional borders: aluminum, flexible plastic, composite, concrete curb, scalloped concrete, soldier-course brick, manufactured paver border and concrete border block. Existing 14 styles retained. Selected object inspector includes clickable numbered outline and checkboxes, all/none; changing material keeps selected sides. Shared geometry, plan, print, Three.js, quantity totals, proposal and hardscape CSV respect selected sides. JSON/client snapshot preserves selection. Five showcase borders updated. No new external assets.
+- 209 computational, mocked drawing and syntax checks passed; browser/mobile testing pending. One edging material per shape; partial sides use approximate smooth-corner transitions; topology changes clear partial selection to none (undo restores). Outlines with >200 corners use all/none in UI. Scalloped geometry is approximate; no engineering or installation specification. Client viewer pin update follows.
+
 
 ## Everyday ground materials (v0.14.48)
 - Four mulch, six decorative aggregate, two imported soil/compost and two generic turf finishes. Original shared seamless artwork for plan, material samples and Three.js world-scaled textures. Use existing surface drawing tools or select a shape to change materials; switches classify aggregates under stone, others under beds. Area totals and loose-material volume estimates by material with editable global depths (paving underlay and bare existing soil excluded from bulk totals); proposal mulch variants use existing proposal depth. Showcase uses hardwood, cedar and dark mulch, crushed limestone, pea gravel and river rock. No external assets or new botanical records.

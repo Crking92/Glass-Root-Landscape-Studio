@@ -131,7 +131,7 @@ optionalModule('./studio-water.js?v=7',"Advanced water unavailable"),
 optionalModule('./studio-background.js?v=5',"Background unavailable"),
 optionalModule('./studio-ground-detail.js?v=2',"Ground details unavailable"),
 optionalModule('./plant-models/registry.js',"Shared plant models unavailable; using existing meshes."),
-optionalModule('./studio-edging.js?v=6','Edging module unavailable')
+optionalModule('./studio-edging.js?v=7','Edging module unavailable')
 ]);
 const pondModule=await optionalModule('./studio-pond-builder.js?v=15','Advanced pond details unavailable');
 let renderer,disposed=false,frame=0,motionFrame=0,settleTimer=0,observer=null,scene=null;const cleanup=new Set(),geometries=new Set(),materials=new Set(),textures=new Set();
