@@ -59,9 +59,9 @@ function buildStarter({uid,plantById,hardObject}){
  add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
- // Existing walking trails: three connected, independently editable natural-surface strips.
+ // Existing walking trails: four connected, independently editable natural-surface strips.
  // Approximate 3-ft width; no future trail routes or aerial imagery included.
- const trailRoutes=[[[76,201],[91,199],[103,198],[110,190],[111,178],[112,165]],[[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[112,165],[111,160],[110,156],[109,154],[106,154],[103,154],[101,152],[101,147],[101,141],[99,136],[95,131],[87,129],[76,129],[65,129],[59,125],[58,118],[58,108],[59,101],[65,95]]];
+ const trailRoutes=[[[76,201],[91,199],[103,198],[110,190],[111,178],[112,165]],[[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[112,165],[111,160],[110,156],[109,154],[106,154],[103,154],[101,152],[101,147],[101,141],[99,136],[95,131],[87,129],[76,129],[65,129],[59,125],[58,118],[58,108],[59,101],[65,95]],[[95,131],[97,125],[96,118],[94,110],[93,102],[93,95],[93,90],[93,88]]];
  const trailPolygon=(pts,w)=>{const normals=pts.slice(1).map((p,i)=>{const dx=p[0]-pts[i][0],dy=p[1]-pts[i][1],d=Math.hypot(dx,dy);return [-dy/d,dx/d];}),left=[],right=[];
   for(let i=0;i<pts.length;i++){const a=normals[Math.max(0,i-1)],b=normals[Math.min(normals.length-1,i)],nx=a[0]+b[0],ny=a[1]+b[1],n=Math.hypot(nx,ny),ux=nx/n,uy=ny/n,off=w/2/(ux*b[0]+uy*b[1]);left.push([pts[i][0]+ux*off,pts[i][1]+uy*off]);right.push([pts[i][0]-ux*off,pts[i][1]-uy*off]);}
   return [...left,...right.reverse()];};
@@ -104,9 +104,9 @@ function buildStarter({uid,plantById,hardObject}){
  [17,150,17,19],[37,132,20,20],[87,113,22,23],[105,98,19,20]
  ];
  for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(i*137.5)%360});
- // Existing welded metal panel enclosure; entry beside the house at lower-right of local plan.
- // Open access gap is an approximate location, no gate hardware inferred.
- const fenceRuns=[[[101,158],[106,158],[106,156]],[[106,152],[106,90],[45,90],[45,158],[49,158]]];
+ // Existing welded metal panel enclosure; entries beside the house and near the upper-right corner of the rear enclosure.
+ // Two approximate 4-ft openings; rear trail ends just beyond the second gate. No gate hardware inferred.
+ const fenceRuns=[[[101,158],[106,158],[106,156]],[[106,152],[106,90],[95,90]],[[91,90],[45,90],[45,158],[49,158]]];
  for(const run of fenceRuns)for(let i=1;i<run.length;i++){
   const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
   objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0}});
