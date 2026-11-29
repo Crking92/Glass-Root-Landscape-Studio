@@ -12,20 +12,20 @@
     "tz-leucophyllum-frutescens",
     "tz-opuntia-engelmannii",
     "tz-malvaviscus-arboreus-var-drummondii",
-    "tz-pavonia-lasiopetala"
-  ],
-  "publishedPending": [
+    "tz-pavonia-lasiopetala",
     "tz-salvia-farinacea",
     "tz-lantana-urticoides",
     "tz-melampodium-leucanthum",
     "tz-callicarpa-americana",
     "tz-asclepias-asperula",
     "tz-asclepias-tuberosa",
-    "p2",
     "p8"
   ],
+  "publishedPending": [
+    "p2"
+  ],
   "needsRevision": [],
-  "note": "Twelve species plus boxed cenizo accepted; eight published species pending visual review, including four validated automation drafts. No production promotion.",
+  "note": "Owner approved seven additional named species on 2026-11-29. Sideoats grama (p2) remains pending; flame acanthus approval not mapped to p2 because it is a different species. No production promotion.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
