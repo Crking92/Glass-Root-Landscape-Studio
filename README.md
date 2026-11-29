@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.24
+# Glass Root Landscape Studio v0.14.25
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -19,6 +19,11 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Stone and waterfall detail (v0.14.25)
+- Water Feature Studio adds independent saved stone texture detail, splash/foam intensity and submerged gravel accent controls (0–100%). Manual rock and waterfall materials gain world-space procedural sedimentary banding, mottling and pore/grain coloration; sandstone has stronger layering than limestone. Existing stone geometry and wet shading retained; basic border stone and masonry materials are unchanged.
+- Each waterfall impact can render a translucent animated foam patch and bounded spray point cloud (maximum 36 points per impact, 64 impacts per scene). The existing water motion clock, performance limits and reduced-motion handling are reused. No external textures or assets. Optional submerged gravel scatters up to 160 small stone accents on the actual in-ground terrain and skips dry/shallow locations. This is decorative scatter, not a gravel quantity estimate.
+- Verification: six configuration bounds checks, four stone shader patch assertions, six mocked impact/material checks, and JS syntax checks. Actual WebGL shader compilation, texture appearance, spray visibility and mobile performance still require browser verification. No engineering calculations or ecology/plant changes.
 
 ## Water realism and motion (v0.14.24)
 - Water Feature Studio includes four saved water appearances (clear, natural green, dark reflective and blue-green), ripple strength, waterfall/fountain motion speed and wet stone shading. Clear water lowers opacity to improve underwater visibility; existing Fresnel and reflection system retained. Wet shading darkens waterfall stone and manually placed rocks near/below the waterline and reduces surface roughness.
