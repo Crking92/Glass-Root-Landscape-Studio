@@ -27,8 +27,8 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  if(!validPondOutline(pond.points))throw Error('Invalid showcase pond');objects.push(pond);
  bed([[16,119],[31,117],[37,124],[35,139],[25,145],[13,138],[11,128]],'soil',{feature:'rain',basinDepth:.6,smooth:true});
  objects.push(pondObject({preset:'raised',length:10,width:6,wallHeight:1.6,tiers:1,fallStyle:'formal',fallWidth:2,fallRun:1,fallHeight:.6,accessories:[accessory('whiteLily',-2,0,2),lamp('light',2,0)]},62,145,null,uid()));
- for(const [x,y,a] of [[21,57,90],[37,57,90],[29,65,0],[117,43,90],[117,90,0],[51,88,0]])hard('bench',x,y,5,2,3,a);
- for(const [x,y] of [[24,77],[35,79],[72,86],[84,86]])hard('table',x,y,6,5,3);
+ for(const [x,y,a] of [[117,43,90],[117,90,0],[51,88,0]])hard('bench',x,y,5,2,3,a);
+ for(const [x,y] of [[35,82]])hard('table',x,y,6,5,3);
  for(const [x,y,a] of [[19,48,0],[40,48,0],[116,83,0],[126,83,0],[56,95,0],[100,95,0]])hard('planter',x,y,5,2.5,1.7,a);
  for(const [x,y] of [[13,98],[36,145],[105,144],[53,20],[113,22],[61,63],[109,59],[15,104]])hard('boulder',x,y,3.5,2.8,2);
  const line=(kind,pts,height,h,extra={})=>{for(let i=1;i<pts.length;i++){const [a,b]=[pts[i-1],pts[i]],len=Math.hypot(b[0]-a[0],b[1]-a[1]);hard(kind,(a[0]+b[0])/2,(a[1]+b[1])/2,len+.02,h,height,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,extra);}};
@@ -57,5 +57,12 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  ];
  for(const [[x,y,w,h],ids,step,rain] of zones){if(!rain)bed(rect(x,y,w,h),'mulch');let row=0;for(let py=y+step*.5;py<y+h-step*.25;py+=step,row++){let col=0;for(let px=x+step*.5+(row%2)*step*.32;px<x+w-step*.25;px+=step,col++){const id=ids[(Math.floor(col/2)+Math.floor(row/2)*2)%ids.length],s=plantById(id);if(s.id!==id)throw Error('Missing '+id);plant(id,px,py,Math.min(.9,step*1.08/s.w)*(.9+(col+row)%3*.05));}}}
  for(const [id,x,y,k] of [['p8',16,19,.58],['tz-quercus-laceyi',119,18,.55],['tz-quercus-buckleyi',17,107,.5],['tz-diospyros-texana',12,151,.6],['tz-ungnadia-speciosa',108,149,.65],['p7',40,119,.55],['p7',117,97,.55],['tz-diospyros-texana',37,17,.6],['tz-callicarpa-americana',8,40,.7],['tz-callicarpa-americana',8,48,.7],['tz-malvaviscus-arboreus-var-drummondii',8,57,.7],['tz-ageratina-havanensis',8,67,.7]])plant(id,x,y,k);
+ // Independently editable ground-mounted furnishings.
+ const furnishing=(kind,x,y,angle=0,finish,fabric,lit=false)=>{const s=g.StudioFurniture.catalog[kind];return hard(kind,x,y,s.w,s.h,s.height,angle,{furniture:{finish:finish||g.StudioFurniture.style({kind}).finish,fabric:fabric||'sand',lit}});};
+ furnishing('firepit',29,59,0,'limestone','sand',true);for(const [x,y,a] of [[29,52.8,180],[29,65.2,0],[22.8,59,270],[35.2,59,90]])furnishing('adirondack',x,y,a,'cedar');
+ furnishing('outdoorsofa',28,71,0,'darkwood','sage');furnishing('coffeetable',28,74.5,0,'darkwood');furnishing('outdoorarmchair',23.5,74.5,270,'darkwood','sage');furnishing('outdoorarmchair',32.5,74.5,90,'darkwood','sage');
+ furnishing('diningtable',29,44,0,'teak');for(const x of [27.2,30.8]){furnishing('diningchair',x,40.8,180,'teak','cream');furnishing('diningchair',x,47.2,0,'teak','cream');}furnishing('grill',40,37,90,'steel');
+ furnishing('loungechair',119,49,0,'cedar','navy');furnishing('loungechair',122.5,49,0,'cedar','navy');furnishing('patioumbrella',121,49,0,'charcoal','sand');furnishing('fireplace',38,85,90,'limestone','sand',true);
+ for(const [x,y] of [[45,95],[110,95],[112,67],[129,67]])furnishing('gardenpot',x,y,0,'terracotta');for(const [x,y] of [[73,149],[84,153],[54,42],[57,60],[124,43],[124,62],[49,88],[129,89]])furnishing('pathlight',x,y,0,'charcoal','sand',true);
  const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);return model;
 }

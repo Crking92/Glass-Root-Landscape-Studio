@@ -11,6 +11,7 @@ import './studio-pavilion.js?v=1';
 import './studio-sail.js?v=1';
 import './studio-crossing.js?v=2';
 import './studio-assembly.js?v=1';
+import './studio-furniture.js?v=1';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
 const shadeCoverColors={sand:'#d5c4a0',charcoal:'#4e5656',terracotta:'#a56d50',green:'#617b65',silver:'#aeb8b5'};
@@ -36,6 +37,7 @@ export function jaggedGeometry(T,variant){const F=globalThis.StudioFieldstone;re
 export function stoneStyle(o){const a=o.stone||{},num=(v,d,lo,hi)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d;return {finish:a.finish==='sawn'?'sawn':'rough',course:num(a.course,.5,.15,2),piece:num(a.piece,1.3,.25,8),cap:a.cap!==false,layout:a.layout==='irregular'?'irregular':'coursed'};}
 export function rusticLogGeometry(T,variant,wildness){return globalThis.StudioRustic.geometry(T,variant,wildness);}
 export function hardParts(o,detail=true){
+ if(globalThis.StudioFurniture.kinds.includes(o.kind))return globalThis.StudioFurniture.parts(o,detail);
  const out=[],kind=o.kind,seed=[...String(o.id)].reduce((s,c)=>Math.imul(s,31)+c.charCodeAt(0)|0,7);let s=seed>>>0;const r=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
  const part=(shape,color,x,y,z,w,h,d)=>out.push({shape,color,x,y,z,w,h,d});
  const b=(c,x,y,z,w,h,d)=>part('box',c,x,y,z,w,h,d);
@@ -102,6 +104,8 @@ export function makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadow
  else if(shape.startsWith('rock')){g=new T.IcosahedronGeometry(.5,2);const a=g.attributes.position,seed=Number(shape.slice(4))+1,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),n=.89+.13*Math.sin(x*12.7+y*8.5+z*15.3+seed*3.7)+.045*Math.cos(x*31+y*24-z*29+seed),v=[x*n+Math.sin(y*8+seed)*.045,Math.max(-.36,y*n)*.87,z*n+Math.cos(x*7+seed)*.04];for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],v[j]);hi[j]=Math.max(hi[j],v[j]);}a.setXYZ(i,...v);}for(let i=0;i<a.count;i++)a.setXYZ(i,...[a.getX(i),a.getY(i),a.getZ(i)].map((v,j)=>(v-lo[j])/(hi[j]-lo[j])-.5));g.computeVertexNormals();}
  else if(shape==='bowl'||shape==='pedestal'){const points=shape==='bowl'?[[0,0],[.28,0],[.34,.23],[.43,.57],[.5,.84],[.5,1],[.43,1],[.39,.74],[.29,.5],[0,.5]]:[[0,0],[.5,0],[.5,.12],[.29,.19],[.23,.43],[.32,.69],[.45,.85],[.45,1],[0,1]];g=new T.LatheGeometry(points.map(([x,y])=>new T.Vector2(x,y-.5)),24);}
  else if(shape==='octroof'){g=new T.CylinderGeometry(0,.5/Math.cos(Math.PI/8),1,8,1,false,Math.PI/8);}
+ else if(shape==='umbrella-cone'){g=new T.ConeGeometry(.5,1,24);}
+ else if(shape==='pot-shell'){g=new T.LatheGeometry([[.28,-.5],[.33,-.46],[.44,.34],[.5,.38],[.5,.5],[.42,.5],[.40,.36],[.24,-.36],[0,-.36],[0,-.5]].map(([x,y])=>new T.Vector2(x,y)),24);}
  else if(shape==='octdeck'){g=new T.CylinderGeometry(.5/Math.cos(Math.PI/8),.5/Math.cos(Math.PI/8),1,8,1,false,Math.PI/8);}
  else if(shape==='hiproof'){const A=[-.5,-.5,-.5],B=[.5,-.5,-.5],C=[.5,-.5,.5],D=[-.5,-.5,.5],E=[-.23,.5,0],F=[.23,.5,0];g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([A,B,F,A,F,E,D,E,F,D,F,C,A,D,E,B,F,C,A,D,C,A,C,B].flat(),3));g.computeVertexNormals();}
  else if(shape==='sailroof'){g=new T.PlaneGeometry(1,1,12,12);g.rotateX(-Math.PI/2);const a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),z=a.getZ(i);a.setY(i,.15+1.2*x*z-.25*(1-4*x*x)*(1-4*z*z));}g.computeVertexNormals();}
