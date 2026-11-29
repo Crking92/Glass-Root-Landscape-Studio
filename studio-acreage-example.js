@@ -59,12 +59,16 @@ function buildStarter({uid,plantById,hardObject}){
  surface([[64,219],[84,205],[102,200],[118,203],[133,219],[146,245],[150,290],[51,290],[59,264],[65,239]],'grass',{groundHabitat:{coverage:'sparse'}});
  surface([[82,195],[101,193],[113,204],[111,219],[93,227],[80,218]],'grass',{groundHabitat:{coverage:'patchy'}});
  // Enclosed rear garden: approximate photo interpretation, not a survey.
- surface([[48,92],[104,92],[104,144],[98,148],[53,148],[46,144]],'grass',{groundHabitat:{coverage:'patchy',mowing:'reduced'}});
+ surface([[48,92],[104,92],[104,144],[98,148],[53,148],[46,144]],'grass',{groundHabitat:{coverage:'dense'}});
+ // Worn and sparse patches within the low mixed ground cover.
+ surface([[68,125],[73,124],[77,128],[75,132],[68,132]],'soil');
+ surface([[72,138],[80,137],[84,140],[80,144],[72,143]],'grass',{groundHabitat:{coverage:'sparse'}});
  surface([[104,94],[93,94],[86,99],[85,111],[88,118],[95,122],[104,121]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
  surface([[47,104],[54,103],[61,107],[65,115],[64,122],[59,126],[47,127]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
  surface([[48,133],[56,130],[62,133],[65,139],[59,144],[49,145]],'soil');
  surface([[53,143],[64,141],[66,146],[63,148],[53,148]],'gravel');
- surface([[102,152],[105,152],[105,139],[102,139]],'gravel',{walkway:true});
+ surface([[102,156],[105.5,156],[105.5,146],[102,146]],'soil',{walkway:true});
+ surface([[52,148],[98,148],[98,157.9],[52,157.9]],'gravel');
  surface([[91,90],[95,90],[96,96],[94,101],[91,99],[90,95]],'gravel',{walkway:true});
  // Rectangular single-story house; front faces the street in local coordinates.
  add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true}});
@@ -72,7 +76,7 @@ function buildStarter({uid,plantById,hardObject}){
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
  // Existing walking trails: four connected, independently editable natural-surface strips.
  // Approximate 3-ft width; no future trail routes or aerial imagery included.
- const trailRoutes=[[[76,201],[91,199],[103,198],[110,190],[111,178],[112,165]],[[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[112,165],[111,160],[110,156],[109,154],[106,154],[103,154],[101,152],[101,147],[101,141],[99,136],[95,131],[87,129],[76,129],[65,129],[59,125],[58,118],[58,108],[59,101],[65,95]],[[95,131],[97,125],[96,118],[94,110],[93,102],[93,95],[93,90],[93,88]]];
+ const trailRoutes=[[[76,201],[91,199],[103,198],[110,190],[111,178],[112,165]],[[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[112,165],[111,160],[110,156],[109,154],[106,154],[103.5,154],[103.5,148],[102,141],[99,135],[96,130],[93,126]],[[103.5,148],[103.5,135],[103.5,125],[103.5,117],[103.5,108],[103.5,100],[100,96],[96,94],[93,92],[93,90],[93,88]]];
  const trailPolygon=(pts,w)=>{const normals=pts.slice(1).map((p,i)=>{const dx=p[0]-pts[i][0],dy=p[1]-pts[i][1],d=Math.hypot(dx,dy);return [-dy/d,dx/d];}),left=[],right=[];
   for(let i=0;i<pts.length;i++){const a=normals[Math.max(0,i-1)],b=normals[Math.min(normals.length-1,i)],nx=a[0]+b[0],ny=a[1]+b[1],n=Math.hypot(nx,ny),ux=nx/n,uy=ny/n,off=w/2/(ux*b[0]+uy*b[1]);left.push([pts[i][0]+ux*off,pts[i][1]+uy*off]);right.push([pts[i][0]-ux*off,pts[i][1]-uy*off]);}
   return [...left,...right.reverse()];};
@@ -81,7 +85,7 @@ function buildStarter({uid,plantById,hardObject}){
  // Independent editable deck platforms, flush with the provisional raised floor.
  const deck=(x,y,w,h,edges,finish='cedar')=>{const o={...hardObject('deck',x,y,w,0),h,height:4};o.deck=g.StudioDeck.normalize({deck:{shape:'rectangle',finish,edges}});objects.push(o);};
  // Rear: long rectangle, open house edge, wider centered stair facing the yard.
- deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:8,offset:.5},{rail:'wood'},{rail:'none'},{rail:'wood'}]);
+ deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:9,offset:.48,railHeight:3,tread:.92},{rail:'wood'},{rail:'none'},{rail:'wood'}]);
  // Front: minimal screen-door landing, exit to west toward the driveway.
  deck(75,192,4.5,4,[{rail:'none'},{rail:'wood'},{rail:'wood'},{rail:'wood',stair:true,stairWidth:3,offset:.5}],'hardwood');
  // Existing low stone edges: generalized local plan, open runs stay open.
@@ -93,15 +97,17 @@ function buildStarter({uid,plantById,hardObject}){
   {"height":1,"points":[[127,151],[126,143],[124,133],[119,127],[113,122],[110,114],[107,101],[103,90],[98,82],[97,74],[96,65]]},
   {"height":1,"points":[[115,157],[116,153],[117,141],[115,130],[110,125],[106,120],[104,108],[101,97],[96,89],[90,80],[89,71]]},
   {"height":0.65,"points":[[98,144],[95,141],[90,140],[86,141],[83,145]]},
-  {"height":0.7,"points":[[104,121],[99,122],[94,122],[89,120],[86,116],[85,110],[86,104],[89,100]]},
+  {"height":0.7,"points":[[101,121],[97,122],[92,122],[88,119],[85,115],[84,110],[86,104],[89,100]]},
   {"height":0.65,"points":[[47,104],[53,103],[59,106],[63,111],[65,116],[64,122],[60,125],[54,126],[47,127]]},
   {"height":0.65,"points":[[48,133],[53,131],[59,131],[63,134],[65,139]]},
-  {"height":0.6,"points":[[48,148],[52,147],[58,147],[64,148]]}
+  {"height":0.6,"points":[[48,148],[52,147],[58,147],[64,148]]},
+  {"height":0.45,"points":[[52,148],[52,157.5]]},
+  {"height":0.4,"points":[[98,148],[98,157.5]]}
  ];
  for(const run of stoneRuns)for(let i=1;i<run.points.length;i++){
   const [ax,ay]=run.points[i-1],[bx,by]=run.points[i],len=Math.hypot(bx-ax,by-ay);
   const o=hardObject(run.height>.7?'fieldstonewall':'fieldstoneborder',(ax+bx)/2,(ay+by)/2,len+.08,Math.atan2(by-ay,bx-ax)*180/Math.PI);
-  const visibleFront=ay>=180&&by>=180,visibleSide=ax>=110&&bx>=110&&ay>=133&&by>=133,refined=visibleFront||visibleSide;
+  const visibleFront=ay>=180&&by>=180,visibleSide=ax>=110&&bx>=110&&ay>=133&&by>=133,refined=visibleFront||visibleSide||(ax>=45&&ax<=106&&bx>=45&&bx<=106&&ay>=92&&ay<=158&&by>=92&&by<=158);
   const n=(Math.sin(ax*3.7+ay*1.9+bx)*.5+.5);
   objects.push({...o,h:refined?1.15+n*.70:.85,height:refined?run.height*(.85+n*.45):run.height,stone:{material:'limestone',piece:refined?1.65+n*1.25:1.25,course:refined?.50+n*.24:.45,gap:.025}});
  }
@@ -109,7 +115,7 @@ function buildStarter({uid,plantById,hardObject}){
  const outcrops=[[75,119,4.6,3.2,.18,24],[78,127,4,2.7,.15,115],[68,137,3.8,2.5,.2,47],[83,136,3,2,.15,12],[51,106,3.4,2.6,.28,70],[91,211,5.8,3.4,.22,27],[111,202,4.4,3,.25,54],[121,216,6.5,3.1,.3,115],[94,251,6,3.8,.18,20],[119,263,5.2,4,.24,68],[85,278,5.6,3.2,.2,8],[104,271,3.5,2.8,.35,38],[129,183,5.2,3.2,.32,95],[116,172,3.5,2.5,.21,24],[130,148,4.8,3.1,.38,120]];
  for(const [x,y,w,h,height,angle] of outcrops)objects.push({...hardObject('buriedslab',x,y,w,angle),h,height,stone:{material:'limestone',burial:50}});
  // Permanent deadwood and rocks, without temporary garden clutter.
- objects.push({...hardObject('habitatlog',89,141,5.5,28),h:1.4,height:1.3});
+ objects.push({...hardObject('habitatlog',89,141,5.5,28),h:1.4,height:1.3,log:{wildness:2,piece:5.5}});
  for(const [x,y,w,h,height,angle] of [[91,143,2.5,1.8,.9,20],[87,142,2.9,1.9,1,75],[51,105,2.2,1.5,.8,35],[49,109,2,1.4,.7,80]])objects.push({...hardObject('fieldstone',x,y,w,angle),h,height,stone:{material:'limestone'}});
  // Three chairs and a small table below the front oak; generic furniture proxies.
  for(const [kind,x,y,w,h,height,angle] of [['diningtable',103,228,3,3,2.5,0],['diningchair',100,228,1.9,2.1,3.1,90],['diningchair',105.7,228,1.9,2.1,3.1,-90],['loungechair',100,233,2.4,5.7,2.4,25]])objects.push({...hardObject(kind,x,y,w,angle),h,height,furniture:{finish:'steel',fabric:'sand'}});
@@ -126,23 +132,33 @@ function buildStarter({uid,plantById,hardObject}){
  [91,87,26,24],[114,110,33,30],[137,118,24,24],[109,125,25,25],
  [119,145,29,27],[137,160,25,23],[121,178,27,25],[137,201,26,24],
  [100,225,35,26],[125,249,31,29],[137,268,25,24],
- [17,150,17,19],[37,132,20,20],[98,109,36,26],[105,98,19,20]
+ [17,150,17,19],[37,132,20,20],[98,109,42,25],[105,98,19,20]
  ];
- for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(i*137.5)%360});
+ for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(x===98&&y===109)?65:(i*137.5)%360});
  // Photo-derived additional front and side vegetation structure; provisional species proxies only.
  const juniper=plantById('tz-juniperus-ashei');if(!juniper||juniper.id!=='tz-juniperus-ashei')throw Error('Missing juniper proxy');
- for(const [i,[x,y,w,height]] of [[73,240,12,12],[28,222,11,10],[32,235,9,9],[121,194,12,13],[132,173,12,15],[132,151,11,12],[139,209,12,13],[54,117,14,15]].entries())add({type:'plant',species:i===0?oak.id:juniper.id,x,y,w,h:w,height,angle:(i*137.5)%360});
+ for(const [i,[x,y,w,height]] of [[73,240,12,12],[28,222,11,10],[32,235,9,9],[121,194,12,13],[132,173,12,15],[132,151,11,12],[139,209,12,13],[54,117,16,16]].entries())add({type:'plant',species:i===0?oak.id:juniper.id,x,y,w,h:w,height,angle:(i*137.5)%360});
  // Existing welded metal panel enclosure; entries beside the house and near the upper-right corner of the rear enclosure.
  // Two approximate 4-ft entrances, both pictured as tubular mesh gates.
  const fenceRuns=[[[101,158],[106,158],[106,156]],[[106,152],[106,90],[95,90]],[[91,90],[45,90],[45,158],[49,158]]];
  for(const run of fenceRuns)for(let i=1;i<run.length;i++){
   const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
-  objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood'}});
+  objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'mixed'}});
  }
  // Photo shows a tubular mesh farm gate at the house-side entry; drawn closed, not a collision barrier.
  objects.push({...hardObject('hogpanel',106,154,4,90),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
- // Rear gate in existing fence gap; curved overhead wire arch not yet available as an asset.
+ // Rear gate and independent wire-panel arbor in existing opening.
  objects.push({...hardObject('hogpanel',93,90,4,0),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
+ objects.push({...hardObject('wirearch',93,90,4.4,0),h:3.3,height:7.4});
+ // Visible above-ground utility proxies only; no underground routing or surveyed service layout.
+ objects.push({...hardObject('acunit',50.6,153.7,2.8,0),h:2.8,height:2.9});
+ objects.push({...hardObject('utilitylid',59.3,145,2.1,0),h:2.1,height:.12});
+ objects.push({...hardObject('utilitycontrol',61.5,145,1.15,0),h:.7,height:3.0});
+ // Retain selected planters and outdoor equipment, not temporary clutter.
+ for(const [x,y,w,h,height,finish] of [[96.4,93.5,2.4,2.4,2.2,'terracotta'],[99.1,93.4,2.2,2.2,1.9,'charcoal'],[60.3,118.7,2.1,2.1,1.8,'steel'],[61.9,118.2,2.3,2.3,2.0,'limestone']])objects.push({...hardObject('gardenpot',x,y,w,0),h,height,furniture:{finish}});
+ objects.push({...hardObject('firepit',67,141,2.5,0),h:2.5,height:1.2,furniture:{finish:'charcoal'}});
+ // Representative flowering proxies only; no verified species inventory.
+ for(const [species,x,y,w,height,angle] of [['tz-malvaviscus-arboreus-var-drummondii',104,150,3,3.4,40],['tz-malvaviscus-arboreus-var-drummondii',104,143,3.2,3.5,100],['tz-ageratina-havanensis',100,113,3.6,3,40],['tz-ageratina-havanensis',55,121,3.5,2.5,110]]){if(plantById(species)?.id!==species)throw Error('Missing flowering proxy '+species);add({type:'plant',species,x,y,w,h:w,height,angle});}
  // Representative understory structure, not a verified individual species inventory.
  for(const [x,y,w,h,height,angle] of [[98,115,4,3,2.2,20],[94,117,3.5,3,2.4,70],[53,120,3,2.5,2.8,12],[59,124,3,2.3,2.1,58]])objects.push({...hardObject('dormantstems',x,y,w,angle),h,height,ecoObject:{density:24,seedheads:true}});
  // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
