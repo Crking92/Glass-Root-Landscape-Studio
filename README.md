@@ -2,10 +2,12 @@
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
-## Anonymous acreage starter example
-- **Acreage example** now loads an editable approximate one-acre square with a provisional single-story house shell. Dimensions, position and appearance are conceptual placeholders, not surveyed site geometry. No address, coordinates, parcel record, imagery, personal notes or property link is included.
-- An editable straight gravel driveway now connects the side of the house to the assumed front lot boundary; its dimensions, location and material are illustrative, not measured. Other unconfirmed site features are omitted. The former fictional planted acreage generator remains available internally as `StudioAcreageExample.buildGarden`; the smaller Garden example is unchanged. Loading the starter remains undoable.
-- Deterministic starter construction and JavaScript syntax checks passed. Live deployment and browser regression scenarios have not been verified.
+## Anonymous wooded acreage example
+- **Acreage example** loads an editable approximately one-acre rectangular concept site (150 × 290 ft), rectangular single-story house, irregular gravel driveway with parking apron, rear wood deck, small front landing, cleared ground and surrounding woodland.
+- Local plan faces the road at the bottom. House, setbacks, driveway, decks, lot dimensions and canopy placement are approximate; no survey, georeference, source imagery, address, parcel record or property links included. Main roof uses the existing gable template, not a custom intersecting roof. Road itself is outside the editable parcel and not modeled.
+- 36 representative canopy proxies reuse the existing p8 tree record for visual context; not a tree inventory, verified identification, or existing-condition habitat assessment. Do not interpret derived plant counts/ecological metrics as field observations.
+- The former fictional planted acreage generator remains available internally as `StudioAcreageExample.buildGarden`; the smaller Garden example is unchanged. Loading remains undoable.
+- JavaScript syntax and deterministic scene checks passed, including polygon intersections, bounds, frontage connection, IDs and absence of georeference/aerial fields. Live deployment and browser rendering are not yet verified.
 
 ## Ground habitat and mowing zones (v0.14.16)
 - Existing leaf litter and grass surfaces support sparse, patchy and dense original procedural cover textures, no new plant taxa. Patchy grass includes bounded generic 3D tufts (up to 800/zone, 5,000/scene), not true native species models or measured percentage coverage. Generic graphics do not change plant counts.
