@@ -2,7 +2,7 @@
 
 ## Everyday patios and pavers (v0.14.47)
 - Seven original pattern options: running bond, stack bond, herringbone, basketweave, square slabs, scored and stamped concrete. Choose concrete and an optional pattern before drawing a patio, polygon or curved path; edit pattern, color, size, joints and angle after placement. Five manufactured palettes; natural stone remains. Shared plan, thumbnail and Three.js geometry. Concept piece/10% extra estimates or 4-inch poured volume in inspector. Luxury driveway and three patios updated. Client snapshot retains angle.
-- 191 computational and syntax checks; browser/mobile QA pending. Large areas use coarser visual modules; boundary clipping may split pieces. Scored/stamped concrete represents appearance only. Estimates exclude base, cuts, engineering; footprint totals can overlap with underlying surfaces. Client renderer pin update follows.
+- 191 computational and syntax checks; browser/mobile QA pending. Large areas use coarser visual modules; boundary clipping may split pieces. Scored/stamped concrete represents appearance only. Estimates exclude base, cuts, engineering; footprint totals can overlap with underlying surfaces. Client renderer pinned to paving release; exported HTML live test pending.
 
 
 
