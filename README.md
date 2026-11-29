@@ -706,3 +706,7 @@ Sixteen backyard views cross-referenced by overlap (entry, side fence, far gate,
 
 ### Backyard individual forms and rear façade
 Photo-derived rear-only asymmetric window/door preset, adjusted stair position and matching stone bed polygons, and two editable individual-tree silhouette options (leaning spread and low-branched evergreen) with deterministic five-tier mesh generation. These are existing-condition visual proxies, not new botanical species assets. 9 mocked checks and ten mesh variants validated; 191 objects retained, front objects and separate garden unchanged, shared house footprint/height preserved. No measured dimensions or live visual verification; deck elevation and individual branch directions are approximate.
+
+
+### Rear trellis and backyard transition refinement
+User-confirmed rear trellis width is five feet and height is slightly over six feet. Separate box-like walk-through trellis placed on exterior side of rear gate; 6.25-ft height, 3-ft depth and muted metal frame are visual estimates. Existing 4-ft gate stays independent. Added five local surface patches (including exterior gravel approach) and two small limestone companions. Model now has 198 editable objects; 12 mocked model/geometry checks passed, with front and conceptual garden unchanged. Updated acreage browser-smoke expectations for the current model. Browser rendering and deployment remain unverified.
