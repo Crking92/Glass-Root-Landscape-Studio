@@ -2,7 +2,7 @@
 
 ## Outdoor living catalog (v0.14.44)
 - 13 individually placeable hardscape concepts: Adirondack, chaise lounge, outdoor sofa and armchair, dining chair/table, coffee table, umbrella, round fire pit, outdoor fireplace, grill, garden pot and path light. Edit dimensions, rotation, frame/finish, applicable fabric color and optional ember/lens color. Shared original geometry for Three.js, catalog thumbnails, 2D plan, print and classic view. JSON saves and client snapshot preserve settings. Luxury example adds 31 new furnishings and removes six old overlapping pieces. Existing examples preserved.
-- 619 isolated computational and syntax checks; browser/mobile visual QA pending. Client renderer pin needs update before client HTML can display new geometry. Ground mounted only (no automatic deck elevation); ember/lens color only, no emitted illumination or fire simulation. No construction/utility/fire clearance, collision or engineering validation. No external assets.
+- 619 isolated computational and syntax checks; browser/mobile visual QA pending. Client renderer pinned to the furniture release; exported HTML browser test pending. Ground mounted only (no automatic deck elevation); ember/lens color only, no emitted illumination or fire simulation. No construction/utility/fire clearance, collision or engineering validation. No external assets.
 
 
 ## Luxury Hill Country residence (v0.14.43)
