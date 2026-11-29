@@ -3,10 +3,10 @@ export function reflectionChoice(ponds,x,y,z){let best=null,score=Infinity;for(c
 export function reflectedPoint(p,level){return [p[0],2*level-p[1],p[2]];}
 export function waterFresnel(cosine){return .025+.975*(1-Math.max(0,Math.min(1,cosine)))**5;}
 export const WATER_LOOKS={clear:{shallow:[.29,.43,.35],deep:[.055,.24,.27],alpha:[.18,.35]},natural:{shallow:[.25,.31,.17],deep:[.038,.145,.125],alpha:[.43,.48]},dark:{shallow:[.18,.24,.15],deep:[.023,.072,.066],alpha:[.66,.28]},blue:{shallow:[.20,.41,.43],deep:[.025,.16,.29],alpha:[.30,.45]}};
-export function normalizeWaterLook(v={}){const n=(x,lo,hi,d)=>Number.isFinite(Number(x))&&x!==null&&x!==''?Math.max(lo,Math.min(hi,Number(x))):d;return {waterLook:Object.hasOwn(WATER_LOOKS,v?.waterLook)?v.waterLook:'natural',waterRipples:n(v?.waterRipples,0,100,55),flowSpeed:n(v?.flowSpeed,0,200,100),wetStone:v?.wetStone!==false,stoneDetail:n(v?.stoneDetail,0,100,65),splashAmount:n(v?.splashAmount,0,100,55),bottomGravel:n(v?.bottomGravel,0,100,0)};}
+export function normalizeWaterLook(v={}){const n=(x,lo,hi,d)=>Number.isFinite(Number(x))&&x!==null&&x!==''?Math.max(lo,Math.min(hi,Number(x))):d;return {waterLook:Object.hasOwn(WATER_LOOKS,v?.waterLook)?v.waterLook:'natural',waterRipples:n(v?.waterRipples,0,100,55),flowSpeed:n(v?.flowSpeed,0,200,100),wetStone:v?.wetStone!==false,stoneDetail:n(v?.stoneDetail,0,100,65),splashAmount:n(v?.splashAmount,0,100,55),bottomGravel:n(v?.bottomGravel,0,100,0),caustics:n(v?.caustics,0,100,45),lifeMotion:n(v?.lifeMotion,0,100,55)};}
 export function makeWaterKit(T,{renderer,scene,materials,cleanup}){
  const ponds=[],mirror=new T.PerspectiveCamera(),matrix=new T.Matrix4(),clip=new T.Plane(new T.Vector3(0,1,0),0),size=new T.Vector2();
- const dir=new T.Vector3(),up=new T.Vector3(),eye=new T.Vector3();let target=null,failed=false,active=null;const flowClock={value:0},flowMaterials=new Map(),impactMaterials=new Map();let impactCount=0;const lights=[],lightPositions={value:Array.from({length:8},()=>new T.Vector4())},lightColors={value:Array.from({length:8},()=>new T.Vector4())},nightFactor={value:0};
+ const dir=new T.Vector3(),up=new T.Vector3(),eye=new T.Vector3();let target=null,failed=false,active=null;const flowClock={value:0},flowMaterials=new Map(),impactMaterials=new Map();let impactCount=0;const motions=[],floorEffects=[];let floorTriangles=0;const lights=[],lightPositions={value:Array.from({length:8},()=>new T.Vector4())},lightColors={value:Array.from({length:8},()=>new T.Vector4())},nightFactor={value:0};
  // Shared bounded light approximation for custom water shaders; ordinary meshes use actual spotlights.
  const lightGLSL=`
  uniform vec4 pondLightPositions[8];uniform vec4 pondLightColors[8];uniform float pondNight;
@@ -16,6 +16,25 @@ export function makeWaterKit(T,{renderer,scene,materials,cleanup}){
  function addLight({position,target,color,intensity,range,angle,lens}){
   if(lights.length>=8||intensity<=0)return false;const light=new T.SpotLight(color,0,range,angle*Math.PI/180,.5,2);light.position.copy(position);light.target.position.copy(target);light.castShadow=false;scene.add(light,light.target);lights.push({light,position:position.clone(),color:new T.Color(color),intensity,range,lens});return true;
  }
+ const causticGLSL=`
+ float pondCaustic(vec2 p,float t){vec2 q=p*4.;float a=sin(q.x+sin(q.y*.83+t*.7)*1.6+t*.54);float b=sin(q.y+sin(q.x*.72-t*.55)*1.45-t*.37);float c=sin((q.x+q.y)*.64+sin(q.x*.4-q.y*.5+t*.3));return pow(1.-abs(a*b*.65+c*.35),9.);}
+ `;
+ function addMotion(fn){if(motions.length>=240)return false;motions.push(fn);return true;}
+ function addSwimmer(group,fn){scene.add(group);return addMotion(fn);}
+ function addFloorCaustics(config,{vertices,depths,geo}){
+  const c=normalizeWaterLook(config);if(!c.caustics||!vertices.length||floorTriangles+vertices.length/9>24000)return 0;
+  const g=geo(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));g.setAttribute('waterDepth',new T.Float32BufferAttribute(depths,1));g.computeVertexNormals();
+  const m=new T.ShaderMaterial({uniforms:{clock:flowClock,amount:{value:c.caustics/100},night:nightFactor,speed:{value:c.flowSpeed/100}},vertexShader:`attribute float waterDepth;varying vec3 wp;varying float wd;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;wd=waterDepth;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 wp;varying float wd;uniform float clock;uniform float amount;uniform float night;uniform float speed;${causticGLSL}
+   void main(){float pattern=pondCaustic(wp.xz,clock*speed);float fade=smoothstep(.035,.2,wd)*exp(-wd*.38);gl_FragColor=vec4(.72,.86,.65,pattern*fade*amount*(1.-night)*.32);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+   }`,transparent:true,depthWrite:false,side:T.DoubleSide});materials.add(m);const mesh=new T.Mesh(g,m);mesh.renderOrder=123;mesh.castShadow=false;scene.add(mesh);floorEffects.push(mesh);floorTriangles+=vertices.length/9;return 1;
+ }
+ function addStoneCaustics(m,config,level){const c=normalizeWaterLook(config);if(!c.caustics)return m;const prior=m.onBeforeCompile,priorKey=m.customProgramCacheKey.bind(m);m.onBeforeCompile=function(shader,renderer){prior.call(this,shader,renderer);shader.uniforms.pondCausticClock=flowClock;shader.uniforms.pondCausticNight=nightFactor;shader.uniforms.pondCausticLevel={value:level};shader.uniforms.pondCausticAmount={value:c.caustics/100};shader.uniforms.pondCausticSpeed={value:c.flowSpeed/100};
+  shader.vertexShader='varying vec3 pondCausticP;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\npondCausticP=(modelMatrix*vec4(transformed,1.)).xyz;');
+  shader.fragmentShader=`varying vec3 pondCausticP;uniform float pondCausticClock,pondCausticNight,pondCausticLevel,pondCausticAmount,pondCausticSpeed;${causticGLSL}\n`+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  float pcDepth=pondCausticLevel-pondCausticP.y;float pc=pondCaustic(pondCausticP.xz,pondCausticClock*pondCausticSpeed)*smoothstep(.02,.15,pcDepth)*exp(-max(0.,pcDepth)*.38);diffuseColor.rgb+=vec3(.22,.27,.15)*pc*pondCausticAmount*(1.-pondCausticNight);
+  `);};const key=priorKey();m.customProgramCacheKey=()=>key+'|pond-caustics-v1';return m;}
  const vertex=`
  attribute float waterDepth;
  varying vec3 vWorld;
@@ -93,15 +112,15 @@ uniform float clock;uniform float speed;uniform float jet;
  function lighting(light){const night=light.style==='night'?1:light.style==='dusk'?.75:0;nightFactor.value=night;for(let i=0;i<lights.length;i++){const a=lights[i];a.light.intensity=a.intensity*night*45;lightPositions.value[i].set(a.position.x,a.position.y,a.position.z,a.range);lightColors.value[i].set(a.color.r,a.color.g,a.color.b,a.intensity*.16);if(a.lens)a.lens.emissiveIntensity=night*a.intensity*.6;}for(const p of ponds){const u=p.mesh.material.uniforms;u.sky.value.set(light.sky).lerp(new T.Color(night?'#17283c':light.style==='evening'?'#8297b5':'#77a5cc'),.4);u.horizon.value.set(light.sky).lerp(new T.Color(night?'#293748':'#e2e5cf'),.5);u.sunColor.value.set(light.sun).multiplyScalar(light.style==='cloud'?.12:1);u.sunDirection.value.set(...light.direction);}}
  function reflect(camera,enabled,scenery){active=null;for(const p of ponds)p.mesh.material.uniforms.hasReflection.value=0;if(failed||!enabled||!ponds.length)return;
  const p=reflectionChoice(ponds,camera.position.x,camera.position.y,camera.position.z);if(!p)return;
- const oldTarget=renderer.getRenderTarget(),oldClip=renderer.clippingPlanes,oldShadow=renderer.shadowMap.needsUpdate,oldAuto=renderer.shadowMap.autoUpdate;const vis=ponds.map(p=>p.mesh.visible);
+ const oldTarget=renderer.getRenderTarget(),oldClip=renderer.clippingPlanes,oldShadow=renderer.shadowMap.needsUpdate,oldAuto=renderer.shadowMap.autoUpdate;const vis=ponds.map(p=>p.mesh.visible),floorVis=floorEffects.map(m=>m.visible);
  try{
   renderer.getSize(size);const long=Math.min(768,renderer.capabilities.maxTextureSize),ratio=size.x/Math.max(1,size.y),rw=Math.max(1,Math.round(long*Math.min(1,ratio))),rh=Math.max(1,Math.round(long/Math.max(1,ratio)));
   if(!target){target=new T.WebGLRenderTarget(rw,rh,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true});target.texture.colorSpace=T.LinearSRGBColorSpace;}else if(target.width!==rw||target.height!==rh)target.setSize(rw,rh);
   mirror.position.set(...reflectedPoint(camera.position.toArray(),p.level));camera.getWorldDirection(dir);dir.y=-dir.y;up.set(0,1,0).applyQuaternion(camera.quaternion);up.y=-up.y;mirror.up.copy(up);mirror.lookAt(eye.copy(mirror.position).add(dir));mirror.near=camera.near;mirror.far=camera.far;mirror.projectionMatrix.copy(camera.projectionMatrix);mirror.projectionMatrixInverse.copy(camera.projectionMatrixInverse);mirror.updateMatrixWorld(true);matrix.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
-  for(const q of ponds)q.mesh.visible=false;clip.constant=-p.level+.012;renderer.clippingPlanes=[clip];renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;scenery?.follow(mirror);renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,mirror);
+  for(const q of ponds)q.mesh.visible=false;for(const m of floorEffects)m.visible=false;clip.constant=-p.level+.012;renderer.clippingPlanes=[clip];renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;scenery?.follow(mirror);renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,mirror);
   const u=p.mesh.material.uniforms;u.reflectionMap.value=target.texture;u.reflectionMatrix.value.copy(matrix);u.hasReflection.value=1;active=p;
- }catch(e){failed=true;console.warn('Pond reflection unavailable; using sky reflection',e);}finally{renderer.setRenderTarget(oldTarget);renderer.clippingPlanes=oldClip;renderer.shadowMap.autoUpdate=oldAuto;renderer.shadowMap.needsUpdate=oldShadow;for(let i=0;i<ponds.length;i++)ponds[i].mesh.visible=vis[i];scenery?.follow(camera);}
+ }catch(e){failed=true;console.warn('Pond reflection unavailable; using sky reflection',e);}finally{renderer.setRenderTarget(oldTarget);renderer.clippingPlanes=oldClip;renderer.shadowMap.autoUpdate=oldAuto;renderer.shadowMap.needsUpdate=oldShadow;for(let i=0;i<ponds.length;i++)ponds[i].mesh.visible=vis[i];for(let i=0;i<floorEffects.length;i++)floorEffects[i].visible=floorVis[i];scenery?.follow(camera);}
  }
  cleanup.add(()=>target?.dispose());
- return {material,flowMaterial,impact,addLight,add,lighting,reflect,setMotion(t,s){flowClock.value=t;for(const p of ponds){p.mesh.material.uniforms.rippleTime.value=t;p.mesh.material.uniforms.rippleStrength.value=s;}},get count(){return ponds.length;},get reflected(){return !!active;}};
+ return {material,flowMaterial,impact,addLight,addMotion,addSwimmer,addFloorCaustics,addStoneCaustics,add,lighting,reflect,setMotion(t,s){flowClock.value=t;for(const fn of motions)fn(t);for(const p of ponds){p.mesh.material.uniforms.rippleTime.value=t;p.mesh.material.uniforms.rippleStrength.value=s;}},get count(){return ponds.length;},get reflected(){return !!active;}};
 }
