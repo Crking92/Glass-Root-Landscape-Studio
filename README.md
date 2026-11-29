@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.25
+# Glass Root Landscape Studio v0.14.26
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -19,6 +19,11 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Nighttime water gardens (v0.14.26)
+- Three accessory light types: submersible spotlight (existing light marker upgraded), shoreline/waterfall spotlight and concealed deck/stone light. Each stores custom color, relative placement/offset, brightness, reach, aim bearing, tilt and beam half-angle. Position via existing planting plan. Actual Three.js spotlights illuminate ordinary geometry; custom water shaders use a bounded distance-based colored glow approximation, not physical directional underwater optics.
+- Dusk and Night scene palettes in global 3D lighting, including sky, cloud and horizon; saved camera views accept both. Isolated Water Feature Studio includes a separate preview lighting selector. Lights are off by day, dimmer at dusk, on at night. Up to eight active fixtures per scene, no spotlight shadows. Additional fixtures remain visible as housings; brightness is artistic, not electrical or photometric sizing. Existing accessory records remain valid.
+- Verification: 14 configuration/direction checks and nine mocked light/material checks; syntax parsed for changed modules and main script. Actual WebGL rendering, light strength, GPU shader compilation, saved view recall, and Pages deployment not verified. No ecology, plant registry or hydraulic calculations changed.
 
 ## Stone and waterfall detail (v0.14.25)
 - Water Feature Studio adds independent saved stone texture detail, splash/foam intensity and submerged gravel accent controls (0–100%). Manual rock and waterfall materials gain world-space procedural sedimentary banding, mottling and pore/grain coloration; sandstone has stronger layering than limestone. Existing stone geometry and wet shading retained; basic border stone and masonry materials are unchanged.
