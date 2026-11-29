@@ -56,13 +56,15 @@ function buildStarter({uid,plantById,hardObject}){
  surface([[112,178],[133,190],[150,178],[150,290],[103,290],[99,267],[117,242],[108,220]],'grass',{groundHabitat:{coverage:'patchy'}});
  surface([[40,146],[102,145],[113,165],[110,187],[99,204],[77,220],[45,216],[33,195],[35,170]],'soil');
  // Rectangular single-story house; front faces the street in local coordinates.
- add({type:'house',x:49,y:158,w:52,h:32,height:14,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'siding',roofFinish:'brown',pitch:4,garage:false,porch:false,windows:true}});
+ add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
- // Rear deck: centered just left of the house center; independent editable object.
- objects.push({...hardObject('deck',71,153,36,0),h:10,height:1.2});
- // Small front entry landing, generic wood platform.
- objects.push({...hardObject('deck',78,192.5,6,0),h:5,height:.8});
+ // Independent editable deck platforms, flush with the provisional raised floor.
+ const deck=(x,y,w,h,edges)=>{const o={...hardObject('deck',x,y,w,0),h,height:4};o.deck=g.StudioDeck.normalize({deck:{shape:'rectangle',finish:'cedar',edges}});objects.push(o);};
+ // Rear: long rectangle, open house edge, wider centered stair facing the yard.
+ deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:6,offset:.5},{rail:'wood'},{rail:'none'},{rail:'wood'}]);
+ // Front: minimal screen-door landing, exit to west toward the driveway.
+ deck(75,192,4.5,4,[{rail:'none'},{rail:'wood'},{rail:'wood'},{rail:'wood',stair:true,stairWidth:3,offset:.5}]);
  // Representative canopy proxies, not identified or individually surveyed trees.
  const oak=plantById('p8');
  if(!oak||oak.id!=='p8')throw Error('Missing canopy proxy');
