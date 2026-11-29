@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.28
+# Glass Root Landscape Studio v0.14.29
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -19,6 +19,12 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Independent deck design (v0.14.29)
+- New independent Custom deck / platform object in Seating & shade, quick placement with standard dimensions and contextual Open Structure Studio. Dedicated **3D Studio → Structure Studio** creates or reopens a deck with an isolated orbit preview; apply through normal undoable project editing.
+- Rectangle, L, clipped-corner, oval and custom outlines (3–64 vertices, draggable corners and add/remove); saved normalized outline scales with dimensions. Adjustable width/depth, rotation, position, surface elevation above center grade, five visual finishes, straight/crosswise/diagonal board pattern, board width/gap/thickness and optional illustrative support spacing. Board strips clipped to the triangulated outline; one merged board mesh per deck, support posts instanced and ground-relative. Large board counts simplified at 320 rows. No structural design, stairs, railings, multilevel joining, foundations, herringbone or automatic building attachment yet. Sloped ground can intersect a level deck.
+- Basic surface area, perimeter, approximate board linear length before waste, and illustrative post count; no engineering calculations. Shared 2D drawing, exact footprint hit testing in 2D, catalog thumbnail and printable sheet; classic fallback shows simple outline, 3D selection uses bounding box. Optional validated deck metadata in project and client export; new client renderer pinned to 1643921114bb81fcd0c457ba63c247b4c7ffbeae. Prior client files remain pinned.
+- Verification: six initial geometry assertions plus 25 outline/area/board clipping/support/roundtrip/validation assertions, JS syntax checks. Actual browser WebGL, device touch interactions, downloadable client viewer and printed output unverified. No changes to pond builder, ecology or plant assets.
 
 ## Reusable water feature designs (v0.14.28)
 - **3D Studio → Water Feature Studio → Complete designs & my templates** includes six original assembled concepts: grand formal water garden, Hill Country limestone cascade, raised sandstone courtyard, pondless winding sandstone stream, woodland sandstone water garden and naturalistic shallow wetland pond. Includes style, excavation, waterfall, rock placement, aquatic accents, optional lighting and schematic equipment as appropriate. These are conceptual layouts, not exact reproductions of photographs or verified ecological planting palettes.
