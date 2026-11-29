@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.23
+# Glass Root Landscape Studio v0.14.24
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -19,6 +19,11 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 
 ## Free and open-source software; separate data terms
 The original software and procedural graphics are MIT-licensed. See [software and third-party data notices](DATA-AND-LICENSE-NOTICES.md). The source-linked botanical and ecological data have separate conditions; the Wildflower Center restricts commercial use of its data. Treat the current botanical bundle as noncommercial pending source/permission review. Optional mapping services and GitHub Pages also have separate terms. The public app remains free; no new external assets or paid dependencies were added. v0.14.10 adds visible notices, not a new habitat feature or a completed licensing audit.
+
+## Water realism and motion (v0.14.24)
+- Water Feature Studio includes four saved water appearances (clear, natural green, dark reflective and blue-green), ripple strength, waterfall/fountain motion speed and wet stone shading. Clear water lowers opacity to improve underwater visibility; existing Fresnel and reflection system retained. Wet shading darkens waterfall stone and manually placed rocks near/below the waterline and reduces surface roughness.
+- Waterfall ribbons use distance-based UVs and a shared procedural flowing-water shader; fountain and bubbler cylinders use the same animated streak material. No external textures or per-frame mesh allocation. Isolated preview enables existing scene animation when flow speed is nonzero; full landscape uses the existing Animate setting. Reduced-motion and performance limits still apply. Zero speed stops flow streaks; wave movement in the full scene follows its separate animation setting. Foam rings remain static. Water appearance is illustrative, not optical or hydraulic simulation.
+- Verification: six configuration checks and eight mocked water-material/clock checks; JavaScript syntax parsed across affected modules and main script. Shader compilation, real reflections, submerged visibility, wet stone appearance, mobile frame rate and live Pages deployment require browser verification. No botanical or ecological changes.
 
 ## Aquatic planting zones (v0.14.23)
 - Expanded to 36 named plant-form entries (35 distinct taxa, including two Bacopa monnieri growth forms), plus one ornamental Victoria form and six decorative objects. Five groups: moist shoreline (9), marginal (16), floating-leaved (5), free-floating (3), submerged (3). All original entries retained.
