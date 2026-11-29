@@ -29,9 +29,14 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 - On startup error, the editor offers Retry 3D, Open 3D classic and Back to 2D without changing saved geometry. Embedded iOS browsers may still lack a usable WebGL 2 context; opening in Safari or using the classic view can help.
 - Four mocked startup cases passed (success, retry, missing precision information, constructor failure); editor JavaScript syntax passed. Physical iPhone, real WebGL and deployment verification pending.
 
+## Shared house roof geometry and classic compatibility
+- New Front cross-gable roof option with centered secondary gable facing the selected front side. Shared pure geometry supplies the Three.js building renderer, Classic 3D pitched-roof silhouettes and illustrated plan/presentation roofs. Classic adds simple wall color, front door and generic windows; advanced rendering keeps its existing textured facade. The house footprint and project schema remain unchanged.
+- The acreage example uses the front cross-gable with a provisional 14-ft total height and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
+- Twenty deterministic geometry cases across roof styles and cardinal fronts passed, including cross-gable plan area coverage; main editor, shared geometry and sheet script syntax checked. Actual iPhone and WebGL rendering remain unverified.
+
 ## Anonymous wooded acreage example
 - **Acreage example** loads an editable approximately one-acre rectangular concept site (150 × 290 ft), rectangular single-story house, irregular gravel driveway with parking apron, rear wood deck, small front landing, cleared ground and surrounding woodland.
-- Local plan faces the road at the bottom. House, setbacks, driveway, decks, lot dimensions and canopy placement are approximate; no survey, georeference, source imagery, address, parcel record or property links included. Main roof uses the existing gable template, not a custom intersecting roof. Road itself is outside the editable parcel and not modeled.
+- Local plan faces the road at the bottom. House, setbacks, driveway, decks, lot dimensions and canopy placement are approximate; no survey, georeference, source imagery, address, parcel record or property links included. The house uses a generic front cross-gable roof; roof proportions, facade details and height are illustrative. Road itself is outside the editable parcel and not modeled.
 - 36 representative canopy proxies reuse the existing p8 tree record for visual context; not a tree inventory, verified identification, or existing-condition habitat assessment. Do not interpret derived plant counts/ecological metrics as field observations.
 - The former fictional planted acreage generator remains available internally as `StudioAcreageExample.buildGarden`; the smaller Garden example is unchanged. Loading remains undoable.
 - JavaScript syntax and deterministic scene checks passed, including polygon intersections, bounds, frontage connection, IDs and absence of georeference/aerial fields. Live deployment and browser rendering are not yet verified.
