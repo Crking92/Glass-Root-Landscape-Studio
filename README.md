@@ -80,7 +80,10 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 - The acreage example uses the front cross-gable with a provisional 18-ft total height, 4-ft raised floor and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
 - Twenty deterministic geometry cases across roof styles and cardinal fronts passed, including cross-gable plan area coverage; main editor, shared geometry and sheet script syntax checked. Actual iPhone and WebGL rendering remain unverified.
 
-## Acreage trail and enclosure refinement
+## Corrected acreage entry and trails
+- The sole fence opening is now at the lower-right corner of the local plan beside the house (4-ft gap centered at x=106, y=154), with a continuous left enclosure side. The right-side trail branches through the opening into the backyard; the erroneously added opposite-side house trail is removed, and the original adjacent stone run is restored. Three curved editable trail strips remain; approximate alignment, not survey data. Deterministic checks passed: 119 objects, six axis-aligned fence segments, three simple trail polygons, gate center inside the entrance path, no fence intersections or trail along the left house wall. Four approximate trail/stone centerline crossings still need field review. Browser smoke assertions updated but live rendering not verified.
+
+## Acreage trail and enclosure refinement (superseded)
 - Four curved, editable soil trail strips connect the driveway and exterior woodland routes with a dedicated path through the sole left-plan/right-aerial fence opening. Two passes of corner-cutting smooth the route before buffering to 3 ft. Fence segments draw above canopy symbols in the plan, and Classic 3D metal panels follow local grade. A provisional short gap in the adjacent stone edge allows entry without changing the total 66 stone segments. Other rock edges have not been surveyed; three approximate exterior trail/stone centerline intersections remain for field review.
 - Deterministic checks passed: 120 objects, four simple in-bounds trail polygons, no intersection with any of the six fence centerlines, and the entry path contains the gate center. Browser smoke assertions updated, live rendering not verified.
 
