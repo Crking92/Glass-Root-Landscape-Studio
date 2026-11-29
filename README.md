@@ -60,6 +60,10 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 - The acreage example uses the front cross-gable with a provisional 18-ft total height, 4-ft raised floor and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
 - Twenty deterministic geometry cases across roof styles and cardinal fronts passed, including cross-gable plan area coverage; main editor, shared geometry and sheet script syntax checked. Actual iPhone and WebGL rendering remain unverified.
 
+## Acreage concept grade
+- The anonymous example now starts with a generalized planar grade falling from local back-left toward front-right: 0.8% along plan width and 2% along depth, approximately 7 ft corner-to-corner. This is an illustrative relative grade informed by a single elevation transect and reported direction, not a DEM, survey or verified two-dimensional drainage model. No location coordinates, absolute elevation samples, private identifiers or source imagery are stored. Retaining terrace elevations and structure-to-grade alignment are not field verified.
+- Deterministic corner relief and 110-object scene checks passed. Browser smoke assertions updated; live device rendering not verified.
+
 ## Existing stone edges in acreage example
 - Eight generalized runs of low natural stone border/terrace edges, including two roughly parallel woodland edges, a closed front ring, and open curves near the house and rear garden. 66 editable fieldstone segments reuse the existing irregular stone kit; approximate heights 0.65–1 ft, limestone visual assumption, not measurements. Existing house, deck, access and tree geometry unchanged. No terrain elevation or filled-bed footprint inferred; retaining side, height, and material require confirmation. No imagery or georeference included.
 - Deterministic scene checks passed: 110 objects, 36 original canopy proxies, unique IDs and finite in-bounds stone segment centers; main script syntax checked. Browser smoke scenario updated but live rendering not verified.
