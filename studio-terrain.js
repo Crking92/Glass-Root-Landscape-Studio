@@ -33,6 +33,28 @@ function creekStones(points,random,limit=180){
  out.push({x,y,w,d,h:w*(.22+.2*random()),angle:random()*Math.PI*2,tone:random()});}
  return out;
 }
+// Excavation profile is measured inward from the actual pond perimeter, in feet.
+const profileClamp=(v,min,max,def)=>typeof v==='number'&&Number.isFinite(v)?Math.max(min,Math.min(max,v)):def;
+function normalizeExcavation(v={}){
+ return {kind:['legacy','slope','steep','shelf','double'].includes(v?.kind)?v.kind:'legacy',bankWidth:profileClamp(v?.bankWidth,.15,12,1.2),shelfWidth:profileClamp(v?.shelfWidth,.25,12,1.5),shelfDepth:profileClamp(v?.shelfDepth,.05,.85,.28),secondWidth:profileClamp(v?.secondWidth,.25,12,1.25),secondDepth:profileClamp(v?.secondDepth,.1,.95,.62)};
+}
+function excavationProfile(input,width,depth){
+ const c=normalizeExcavation(input),max=Math.max(.01,width/2),D=Math.max(0,depth);
+ const bank=c.bankWidth,sd=c.shelfDepth*D,dd=Math.max(c.shelfDepth+.01,c.secondDepth)*D;
+ let nodes;
+ if(c.kind==='legacy')nodes=[[0,0],[Math.min(4,Math.max(.25,width*.24)),D]];
+ else if(c.kind==='slope')nodes=[[0,0],[bank,D]];
+ else if(c.kind==='steep')nodes=[[0,0],[Math.min(.18,bank),D]];
+ else if(c.kind==='shelf')nodes=[[0,0],[bank,sd],[bank+c.shelfWidth,sd],[2*bank+c.shelfWidth,D]];
+ else nodes=[[0,0],[bank,sd],[bank+c.shelfWidth,sd],[2*bank+c.shelfWidth,dd],[2*bank+c.shelfWidth+c.secondWidth,dd],[3*bank+c.shelfWidth+c.secondWidth,D]];
+ if(c.kind!=='legacy'){const scale=Math.min(1,max*.92/nodes.at(-1)[0]);nodes=nodes.map(([x,y])=>[x*scale,y]);}
+ return nodes;
+}
+function excavationDepthAt(nodes,distance,legacy=false){
+ if(distance<=0)return 0;
+ for(let i=1;i<nodes.length;i++){const a=nodes[i-1],b=nodes[i];if(distance<=b[0]){let t=(distance-a[0])/(b[0]-a[0]);if(legacy)t=t*t*(3-2*t);return a[1]+(b[1]-a[1])*t;}}
+ return nodes.at(-1)[1];
+}
 function basinModel(features,base){
  const basins=[],skipped=[];
  for(const f of features){
@@ -44,13 +66,14 @@ function basinModel(features,base){
   let rim=Infinity;
   for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],n=Math.min(2048,Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.5)));for(let k=0;k<=n;k++){const t=k/n;rim=Math.min(rim,base(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t));}}
   const depth=f.basinDepth,bank=Math.min(4,Math.max(.25,Math.min(w,h)*.24)),level=rim-Math.min(.15,depth*.15),bottom=rim-depth;
-  basins.push({id:f.id,points,minX,maxX,minY,maxY,w:bank*2,h:bank*2,bank,level,bottom});
+  const custom=f.feature==='pond'&&!f.seasonalState&&f.pondDesign?.mode!=='raised'&&f.pondDesign?.mode!=='pondless'?normalizeExcavation(f.pondDesign?.excavation):null,profile=custom&&custom.kind!=='legacy'?excavationProfile(custom,Math.min(w,h),depth):null;
+  basins.push({id:f.id,points,minX,maxX,minY,maxY,w:bank*2,h:bank*2,bank,level,bottom,rim,profile});
  }
  function at(x,y){const original=base(x,y);let result=original;
   for(const b of basins){if(x<=b.minX||x>=b.maxX||y<=b.minY||y>=b.maxY)continue;
    let inside=false,edge=Infinity;const p=b.points;
    for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[j],c=p[i],dx=c[0]-a[0],dy=c[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));edge=Math.min(edge,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy));if((a[1]>y)!==(c[1]>y)&&x<(c[0]-a[0])*(y-a[1])/(c[1]-a[1])+a[0])inside=!inside;}
-   if(!inside)continue;const t=Math.min(1,edge/b.bank),s=t*t*(3-2*t);result=Math.min(result,original+(Math.min(original,b.bottom)-original)*s);
+   if(!inside)continue;if(b.profile){const target=b.rim-excavationDepthAt(b.profile,edge);result=Math.min(result,target);continue;}const t=Math.min(1,edge/b.bank),s=t*t*(3-2*t);result=Math.min(result,original+(Math.min(original,b.bottom)-original)*s);
   }return result;
  }
  return {basins,skipped,at};
@@ -61,4 +84,4 @@ function wetFaces(faces,grid,level){
  for(const face of faces){const p=clipHalf(face,q=>level-.012-grid.at(...q));for(let i=1;i+1<p.length;i++){const a=p[0],b=p[i],c=p[i+1];if(Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))>1e-10)out.push([a,b,c]);}}
  return out;
 }
-export {terrainGrid,drapeTriangles,pondLevel,creekStones,basinModel,wetFaces};
+export {terrainGrid,drapeTriangles,pondLevel,creekStones,basinModel,wetFaces,normalizeExcavation,excavationProfile,excavationDepthAt};
