@@ -56,7 +56,7 @@ function buildStarter({uid,plantById,hardObject}){
  surface([[112,178],[133,190],[150,178],[150,290],[103,290],[99,267],[117,242],[108,220]],'grass',{groundHabitat:{coverage:'patchy'}});
  surface([[40,146],[102,145],[113,165],[110,187],[99,204],[77,220],[45,216],[33,195],[35,170]],'soil');
  // Rectangular single-story house; front faces the street in local coordinates.
- add({type:'house',x:49,y:158,w:52,h:32,height:10,architecture:{roof:'gable',ridge:'x',front:'south',finish:'siding',roofFinish:'brown',pitch:4,garage:false,porch:false,windows:true}});
+ add({type:'house',x:49,y:158,w:52,h:32,height:14,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'siding',roofFinish:'brown',pitch:4,garage:false,porch:false,windows:true}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
  // Rear deck: centered just left of the house center; independent editable object.
