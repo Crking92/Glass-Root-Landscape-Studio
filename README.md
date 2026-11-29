@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.32
+# Glass Root Landscape Studio v0.14.33
+
+## Decorative decking (v0.14.33)
+- Herringbone (alternating perpendicular rectangular boards) and chevron (mirrored diagonal panels) supplement straight, crosswise and diagonal patterns. Adjustable pattern board length, perimeter picture-frame width, contrasting finish and optional center breaker strip. Shared clipped board polygons render in 3D and plan/print; lower platforms inherit settings. Existing decks and client exports preserved.
+- Borders use finite edge-aligned bands clipped to the outline, not individually mitered construction pieces; seams and corner joins are illustrative. Center accent runs along the local depth axis. Large decks simplify board density and plan previews use lower density. Quantities remain gross surface estimates, not decorative cut lists. Original geometry, no new dependencies. Live visual QA pending.
+
 
 ## Integrated deck furniture (v0.14.32)
 - Each primary deck edge can have one built-in backless or backed bench, soil-filled raised planter, or vertical slatted privacy screen. Adjustable length, position, height, depth (except thin screens) and matching/dark/gray/white finish. Accessories live in a collapsed edge section, move with the deck, and use the original shared instanced geometry and 2D/print drawing.

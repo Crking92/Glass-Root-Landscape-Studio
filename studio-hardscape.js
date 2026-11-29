@@ -4,7 +4,7 @@ import './studio-fences.js?v=1';
 import './studio-habitat.js?v=1';
 import './studio-eco-objects.js?v=1';
 import './studio-rustic.js?v=1';
-import './studio-deck.js?v=4';
+import './studio-deck.js?v=5';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
 const shadeCoverColors={sand:'#d5c4a0',charcoal:'#4e5656',terracotta:'#a56d50',green:'#617b65',silver:'#aeb8b5'};
