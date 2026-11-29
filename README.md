@@ -724,3 +724,7 @@ Five editable generic vine patches and six arching grass clumps fill selected fe
 
 ### Backyard photo-review viewpoints
 The existing acreage starter includes seven named eye-level review stations: side gate, raised deck, fence corridor, exterior rear trellis, opposite corner, utility side and main oak. Approximate camera positions/directions come from the established model and photo-walk descriptions, not calibrated photo poses. Deck view uses 9.5 ft above terrain (4-ft modeled deck + 5.5-ft eye height); walk mode does not automatically follow elevated decking. All 209 objects and the conceptual garden are unchanged. Eight local checks passed; browser recall assertion added, live visual comparison pending.
+
+
+### House-side entrance alignment correction
+Moved the existing side gate to face the narrow corridor alongside the house and redirected its connecting trail toward the house wall rather than into the side yard. Kept rear gate/trellis, continuous opposite fence, separate woodland route and all other objects unchanged. Woodland route remains independent until its junction is confirmed. Ten local checks passed; 209 editable objects retained. Gate position and corridor width are approximate; live rendering pending.

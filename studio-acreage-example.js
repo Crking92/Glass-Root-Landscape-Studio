@@ -79,9 +79,9 @@ function buildStarter({uid,plantById,hardObject}){
  add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true,rearFacade:'photoAsymmetric'}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
- // Existing walking trails: four connected, independently editable natural-surface strips.
+ // Existing walking trails: house-side access and separate woodland routes; independently editable.
  // Approximate 3-ft width; no future trail routes or aerial imagery included.
- const trailRoutes=[[[76,201],[91,199],[103,198],[110,190],[111,178],[112,165]],[[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[112,165],[111,160],[110,156],[109,154],[106,154],[103.5,154],[103.5,148],[102,141],[99,135],[96,130],[93,126]],[[103.5,148],[103.5,135],[103.5,125],[103.5,117],[103.5,108],[103.5,100],[100,96],[96,94],[93,92],[93,90],[93,88]]];
+ const trailRoutes=[[[76,201],[91,199],[100,197],[104,193],[104,186],[104,176],[104,165]],[[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[104,165],[104,161],[103.5,158],[103.5,154],[103.5,148],[102,141],[99,135],[96,130],[93,126]],[[103.5,148],[103.5,135],[103.5,125],[103.5,117],[103.5,108],[103.5,100],[100,96],[96,94],[93,92],[93,90],[93,88]]];
  const trailPolygon=(pts,w)=>{const normals=pts.slice(1).map((p,i)=>{const dx=p[0]-pts[i][0],dy=p[1]-pts[i][1],d=Math.hypot(dx,dy);return [-dy/d,dx/d];}),left=[],right=[];
   for(let i=0;i<pts.length;i++){const a=normals[Math.max(0,i-1)],b=normals[Math.min(normals.length-1,i)],nx=a[0]+b[0],ny=a[1]+b[1],n=Math.hypot(nx,ny),ux=nx/n,uy=ny/n,off=w/2/(ux*b[0]+uy*b[1]);left.push([pts[i][0]+ux*off,pts[i][1]+uy*off]);right.push([pts[i][0]-ux*off,pts[i][1]-uy*off]);}
   return [...left,...right.reverse()];};
@@ -145,13 +145,13 @@ function buildStarter({uid,plantById,hardObject}){
  for(const [i,[x,y,w,height]] of [[73,240,12,12],[28,222,11,10],[32,235,9,9],[121,194,12,13],[132,173,12,15],[132,151,11,12],[139,209,12,13],[54,117,16,16]].entries())add({type:'plant',species:i===0?oak.id:juniper.id,x,y,w,h:w,height,angle:(i*137.5)%360,...(x===54&&y===117?{treeForm:'lowBranched'}:{})});
  // Existing welded metal panel enclosure; entries beside the house and near the upper-right corner of the rear enclosure.
  // Two approximate 4-ft entrances, both pictured as tubular mesh gates.
- const fenceRuns=[[[101,158],[106,158],[106,156]],[[106,152],[106,90],[95,90]],[[91,90],[45,90],[45,158],[49,158]]];
+ const fenceRuns=[[[101,158],[101.5,158]],[[105.5,158],[106,158],[106,90],[95,90]],[[91,90],[45,90],[45,158],[49,158]]];
  for(const run of fenceRuns)for(let i=1;i<run.length;i++){
   const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
   objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'mixed'}});
  }
- // Photo shows a tubular mesh farm gate at the house-side entry; drawn closed, not a collision barrier.
- objects.push({...hardObject('hogpanel',106,154,4,90),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
+ // House-side entry faces along the house corridor, not outward into the side yard; drawn closed.
+ objects.push({...hardObject('hogpanel',103.5,158,4,0),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
  // Rear gate and separate box-like trellis on exterior side. Five feet wide, slightly over six feet tall.
  objects.push({...hardObject('hogpanel',93,90,4,0),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
  objects.push({...hardObject('boxtrellis',93,88.5,5,0),h:3,height:6.25});
@@ -173,7 +173,7 @@ function buildStarter({uid,plantById,hardObject}){
  for(const [x,y,w,h,height,angle,density] of [[88,114,2.5,2.2,1.8,18,30],[91,120,3.2,2.5,2.6,45,38],[55,111,2.8,2.4,2.2,65,34],[60,123,2.4,1.9,1.7,12,27],[51,135,2.2,1.8,1.9,30,28],[97.7,100,2.7,2.0,2.1,95,32]])objects.push({...hardObject('grassclump',x,y,w,angle),h,height,ecoObject:{density}});
  // Approximate review stations derived from the existing photo-walk layout, not calibrated cameras.
  const stations=[
-  ['back-entry','01 · Side gate looking into backyard',103,151,76,119,5.5,0],
+  ['back-entry','01 · House-side gate looking into backyard',104,163,103.5,148,5.5,0],
   ['back-deck','02 · Deck looking across backyard',77,150,77,106,9.5,-.10],
   ['back-fence','03 · Fence corridor toward rear gate',103,129,93,90,5.5,0],
   ['back-exit','04 · Rear trellis looking toward house',93,85,75,153,5.5,0],
