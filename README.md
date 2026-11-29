@@ -75,6 +75,11 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 - The acreage example uses the front cross-gable with a provisional 18-ft total height, 4-ft raised floor and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
 - Twenty deterministic geometry cases across roof styles and cardinal fronts passed, including cross-gable plan area coverage; main editor, shared geometry and sheet script syntax checked. Actual iPhone and WebGL rendering remain unverified.
 
+## Existing metal fence and plan orientation
+- Seven straight welded metal hog-panel fence segments represent the rear enclosure, approximately 189 linear ft, 4 ft high, with an approximately 4-ft access gap on the right side of the reference aerial (left side of the rotated local plan). Opening location, dimensions and material appearance are provisional; no gate hardware or energized wire is modeled. Existing trail crossings and tree positions are not field-verified.
+- The local plan top is assigned an approximate bearing of 135° (southeast), so the front at the bottom faces northwest (315°); true north points lower-left. Saved planBearing is validated and retained in client export; map-georeferenced plans remain north-up. Canvas compass in 2D and Classic 3D and presentation sheet north arrow respect the bearing. Optional 2D site key shows existing metal fence, stone borders and access surfaces. Advanced 3D fence renderer is updated; advanced camera compass and solar-bearing recalibration are not included.
+- Deterministic scene and fence geometry checks passed (120 objects, seven valid panel segments). Main script syntax checked. Browser smoke assertions updated, live device rendering not verified.
+
 ## Existing walking trails
 - Three editable soil-surface trail strips represent the front/side access and two connected woodland loop branches. Approximate 3-ft width and 342-ft combined centerline length; local conceptual alignment, not a survey. Minor spurs and future routes not modeled. Existing 66 stone segments, 36 tree proxies, structures and diagonal grade unchanged; no source imagery or georeference stored. Deterministic scene and simple-polygon checks passed (113 objects); browser smoke assertions updated, live device rendering not verified.
 
