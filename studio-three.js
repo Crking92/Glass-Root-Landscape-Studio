@@ -109,7 +109,7 @@ optionalModule('./studio-ground-detail.js?v=2',"Ground details unavailable"),
 optionalModule('./plant-models/registry.js',"Shared plant models unavailable; using existing meshes."),
 optionalModule('./studio-edging.js?v=6','Edging module unavailable')
 ]);
-const pondModule=await optionalModule('./studio-pond-builder.js?v=9','Advanced pond details unavailable');
+const pondModule=await optionalModule('./studio-pond-builder.js?v=10','Advanced pond details unavailable');
 let renderer,disposed=false,frame=0,motionFrame=0,settleTimer=0,observer=null,scene=null;const cleanup=new Set(),geometries=new Set(),materials=new Set(),textures=new Set();
 function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(motionFrame);clearTimeout(settleTimer);observer?.disconnect();for(const f of cleanup)f();scene?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer?.dispose();renderer?.forceContextLoss();host.replaceChildren();}
 try{
