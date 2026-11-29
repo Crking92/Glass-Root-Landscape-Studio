@@ -2,9 +2,11 @@ export function pondDepth(level,ground,auto){return auto?Math.max(0,Math.min(10,
 export function reflectionChoice(ponds,x,y,z){let best=null,score=Infinity;for(const p of ponds){if(y<=p.level+.05)continue;const d=(x-p.x)**2+(z-p.z)**2+(y-p.level)**2*.35;if(d<score){best=p;score=d;}}return best;}
 export function reflectedPoint(p,level){return [p[0],2*level-p[1],p[2]];}
 export function waterFresnel(cosine){return .025+.975*(1-Math.max(0,Math.min(1,cosine)))**5;}
+export const WATER_LOOKS={clear:{shallow:[.29,.43,.35],deep:[.055,.24,.27],alpha:[.18,.35]},natural:{shallow:[.25,.31,.17],deep:[.038,.145,.125],alpha:[.43,.48]},dark:{shallow:[.18,.24,.15],deep:[.023,.072,.066],alpha:[.66,.28]},blue:{shallow:[.20,.41,.43],deep:[.025,.16,.29],alpha:[.30,.45]}};
+export function normalizeWaterLook(v={}){const n=(x,lo,hi,d)=>Number.isFinite(Number(x))&&x!==null&&x!==''?Math.max(lo,Math.min(hi,Number(x))):d;return {waterLook:Object.hasOwn(WATER_LOOKS,v?.waterLook)?v.waterLook:'natural',waterRipples:n(v?.waterRipples,0,100,55),flowSpeed:n(v?.flowSpeed,0,200,100),wetStone:v?.wetStone!==false};}
 export function makeWaterKit(T,{renderer,scene,materials,cleanup}){
  const ponds=[],mirror=new T.PerspectiveCamera(),matrix=new T.Matrix4(),clip=new T.Plane(new T.Vector3(0,1,0),0),size=new T.Vector2();
- const dir=new T.Vector3(),up=new T.Vector3(),eye=new T.Vector3();let target=null,failed=false,active=null;
+ const dir=new T.Vector3(),up=new T.Vector3(),eye=new T.Vector3();let target=null,failed=false,active=null;const flowClock={value:0},flowMaterials=new Map();
  const vertex=`
  attribute float waterDepth;
  varying vec3 vWorld;
@@ -13,14 +15,14 @@ export function makeWaterKit(T,{renderer,scene,materials,cleanup}){
  const fragment=`
  varying vec3 vWorld;varying float vDepth;
  uniform vec3 sky;uniform vec3 horizon;uniform vec3 sunColor;uniform vec3 sunDirection;
- uniform sampler2D reflectionMap;uniform mat4 reflectionMatrix;uniform float hasReflection;uniform float rippleTime;uniform float rippleStrength;
+ uniform sampler2D reflectionMap;uniform mat4 reflectionMatrix;uniform float hasReflection;uniform float rippleTime;uniform float rippleStrength;uniform float waveScale;uniform vec3 shallowColor;uniform vec3 deepColor;uniform vec2 opacityRange;
  void main(){
   vec3 viewDir=normalize(cameraPosition-vWorld);
   vec2 q=vWorld.xz;
   float u=dot(q,vec2(.81,.39))+rippleTime*.55*rippleStrength,v=dot(q,vec2(-.44,1.12))-rippleTime*.32*rippleStrength;
   float wave=sin(u*2.1+.55*sin(v*.9))*.50+sin(v*3.3+.65*cos(u*.6))*.27+sin((u+v)*5.4)*.12;
   vec2 ripple=vec2(cos(u*2.1+.55*sin(v*.9))*.055+sin((u+v)*5.4)*.021,cos(v*3.3+.65*cos(u*.6))*.043+cos((u-v)*4.2)*.018);
-  vec3 n=normalize(vec3(ripple.x,1.,ripple.y));
+  ripple*=waveScale;vec3 n=normalize(vec3(ripple.x,1.,ripple.y));
   vec3 ray=reflect(-viewDir,n);
   float f=.025+.975*pow(1.-clamp(dot(n,viewDir),0.,1.),5.);
   vec3 refl=mix(horizon,sky,pow(clamp(ray.y,0.,1.),.6));
@@ -29,17 +31,33 @@ export function makeWaterKit(T,{renderer,scene,materials,cleanup}){
   float inside=step(.002,uv.x)*step(.002,uv.y)*step(uv.x,.998)*step(uv.y,.998)*step(.00001,uvp.w);
   if(hasReflection>.5&&inside>.5)refl=texture2D(reflectionMap,uv).rgb;
   float deep=1.-exp(-max(0.,vDepth)*1.6);
-  vec3 shallow=vec3(.25,.31,.17),dark=vec3(.038,.145,.125);
-  vec3 body=mix(shallow,dark,deep)*(1.+wave*.045);
+  vec3 body=mix(shallowColor,deepColor,deep)*(1.+wave*.045*waveScale);
   vec3 col=mix(body,refl,clamp(.11+f*.83,0.,.96));
   float glint=pow(max(0.,dot(ray,normalize(sunDirection))),95.);
   col+=sunColor*glint*.65;
-  float alpha=clamp(.54+deep*.40+f*.32,.54,1.);
+  float alpha=clamp(opacityRange.x+deep*opacityRange.y+f*.40,.12,1.);
   gl_FragColor=vec4(col,alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`;
- function material(){const m=new T.ShaderMaterial({uniforms:{sky:{value:new T.Color('#a9c9d7')},horizon:{value:new T.Color('#d3dbca')},sunColor:{value:new T.Color('#fff0d7')},sunDirection:{value:new T.Vector3(0,1,0)},reflectionMap:{value:null},reflectionMatrix:{value:new T.Matrix4()},hasReflection:{value:0},rippleTime:{value:0},rippleStrength:{value:0}},vertexShader:vertex,fragmentShader:fragment,transparent:true,depthWrite:false,side:T.DoubleSide});materials.add(m);return m;}
+ function material(config){const c=normalizeWaterLook(config),look=WATER_LOOKS[c.waterLook];const m=new T.ShaderMaterial({uniforms:{sky:{value:new T.Color('#a9c9d7')},horizon:{value:new T.Color('#d3dbca')},sunColor:{value:new T.Color('#fff0d7')},sunDirection:{value:new T.Vector3(0,1,0)},reflectionMap:{value:null},reflectionMatrix:{value:new T.Matrix4()},hasReflection:{value:0},rippleTime:{value:0},rippleStrength:{value:0},waveScale:{value:c.waterRipples/55},shallowColor:{value:new T.Vector3(...look.shallow)},deepColor:{value:new T.Vector3(...look.deep)},opacityRange:{value:new T.Vector2(...look.alpha)}},vertexShader:vertex,fragmentShader:fragment,transparent:true,depthWrite:false,side:T.DoubleSide});materials.add(m);return m;}
+ // Texture-free flowing water: UV v is distance down a spillway, or upward on a jet.
+ function flowMaterial(config,kind='cascade'){
+  const c=normalizeWaterLook(config),key=kind+'|'+c.flowSpeed;if(flowMaterials.has(key))return flowMaterials.get(key);
+  const m=new T.ShaderMaterial({uniforms:{clock:flowClock,speed:{value:c.flowSpeed/100},jet:{value:kind==='jet'?1:0}},vertexShader:`varying vec2 vFlow;void main(){vFlow=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`
+   varying vec2 vFlow;uniform float clock;uniform float speed;uniform float jet;
+   void main(){float x=vFlow.x,y=vFlow.y-clock*speed*1.65;
+    float streak=pow(.5+.5*sin(x*47.+.85*sin(y*6.)),4.);
+    float band=.5+.5*sin(y*18.+sin(x*23.)*1.1);
+    float detail=pow(.5+.5*sin(y*32.+x*13.),6.);
+    float foam=clamp(streak*.35+band*.23+detail*.18,0.,1.);
+    float edge=jet>.5?1.:smoothstep(0.,.07,x)*smoothstep(0.,.07,1.-x);
+    vec3 col=mix(vec3(.14,.40,.44),vec3(.84,.96,.94),clamp(.28+foam,0.,1.));
+    gl_FragColor=vec4(col,(.48+foam*.38)*edge);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`,transparent:true,depthWrite:false,side:T.DoubleSide});materials.add(m);flowMaterials.set(key,m);return m;
+ }
  function add(mesh,level,x,z){mesh.renderOrder=125;mesh.castShadow=false;mesh.receiveShadow=false;ponds.push({mesh,level,x,z});}
  function lighting(light){for(const p of ponds){const u=p.mesh.material.uniforms;u.sky.value.set(light.sky).lerp(new T.Color(light.style==='evening'?'#8297b5':'#77a5cc'),.4);u.horizon.value.set(light.sky).lerp(new T.Color('#e2e5cf'),.5);u.sunColor.value.set(light.sun).multiplyScalar(light.style==='cloud'?.12:1);u.sunDirection.value.set(...light.direction);}}
  function reflect(camera,enabled,scenery){active=null;for(const p of ponds)p.mesh.material.uniforms.hasReflection.value=0;if(failed||!enabled||!ponds.length)return;
@@ -54,5 +72,5 @@ export function makeWaterKit(T,{renderer,scene,materials,cleanup}){
  }catch(e){failed=true;console.warn('Pond reflection unavailable; using sky reflection',e);}finally{renderer.setRenderTarget(oldTarget);renderer.clippingPlanes=oldClip;renderer.shadowMap.autoUpdate=oldAuto;renderer.shadowMap.needsUpdate=oldShadow;for(let i=0;i<ponds.length;i++)ponds[i].mesh.visible=vis[i];scenery?.follow(camera);}
  }
  cleanup.add(()=>target?.dispose());
- return {material,add,lighting,reflect,setMotion(t,s){for(const p of ponds){p.mesh.material.uniforms.rippleTime.value=t;p.mesh.material.uniforms.rippleStrength.value=s;}},get count(){return ponds.length;},get reflected(){return !!active;}};
+ return {material,flowMaterial,add,lighting,reflect,setMotion(t,s){flowClock.value=t;for(const p of ponds){p.mesh.material.uniforms.rippleTime.value=t;p.mesh.material.uniforms.rippleStrength.value=s;}},get count(){return ponds.length;},get reflected(){return !!active;}};
 }
