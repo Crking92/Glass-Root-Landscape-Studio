@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.37
+# Glass Root Landscape Studio v0.14.38
+
+## Dedicated gazebo designer (v0.14.38)
+- Structure Studio adds rectangular, hexagonal and octagonal gazebos; flat, hip, pyramid or double-tier roof, adjustable roof rise/overhang, frame/roof finishes, decorative cupola, timber posts or masonry bases, wood/stone/concrete floor or open ground. Per-side entrance, open, rail or coarse screened rail; optional seating on railed sides and illustrative stairs at raised entrances.
+- Shared original 3D geometry and 2D/print footprint, simple footprint/roof projected area and post/entrance counts, undoable project apply and client export. Existing quick-place gazebos are unchanged until upgraded. Hip and pyramid coincide for regular polygon footprints. No structural/terrain/engineering or general collision checks; screens are coarse visual grid, cupola extends above entered roof height. Visual QA pending.
+
 
 ## Advanced pergola details (v0.14.37)
 - Move individual posts along either supporting beam by dragging a numbered-row post in the plan or using a position slider; reset spacing, preserve normalized positions on resizing, reset on count change. Post/base spacing conflicts block apply in the dedicated builder. Optional diagonal knee braces, layered limestone/sandstone/brick column bases with cap, tapered beam ends, procedural wood grain for timber frames.
