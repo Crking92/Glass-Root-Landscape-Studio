@@ -80,7 +80,10 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 - The acreage example uses the front cross-gable with a provisional 18-ft total height, 4-ft raised floor and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
 - Twenty deterministic geometry cases across roof styles and cardinal fronts passed, including cross-gable plan area coverage; main editor, shared geometry and sheet script syntax checked. Actual iPhone and WebGL rendering remain unverified.
 
-## Corrected acreage entry and trails
+## Acreage second rear gate
+- Added a second approximate 4-ft opening along the rear fence near the upper-right corner of the local plan, connected to the existing interior trail by a curved spur ending about 2 ft outside the enclosure. The original house-side entrance, exterior trail, fence alignment, rock borders, trees and grade are unchanged. No gate hardware or future trail construction is inferred. Deterministic checks passed: 121 objects, seven fence segments, four simple trail polygons, both gate centers inside trail polygons, connected interior spur, no trail/fence centerline intersections and no additional rock-centerline intersections. Four previous approximate trail/stone crossings remain for field review; live browser rendering not verified.
+
+## Corrected acreage entry and trails (prior revision)
 - The sole fence opening is now at the lower-right corner of the local plan beside the house (4-ft gap centered at x=106, y=154), with a continuous left enclosure side. The right-side trail branches through the opening into the backyard; the erroneously added opposite-side house trail is removed, and the original adjacent stone run is restored. Three curved editable trail strips remain; approximate alignment, not survey data. Deterministic checks passed: 119 objects, six axis-aligned fence segments, three simple trail polygons, gate center inside the entrance path, no fence intersections or trail along the left house wall. Four approximate trail/stone centerline crossings still need field review. Browser smoke assertions updated but live rendering not verified.
 
 ## Acreage trail and enclosure refinement (superseded)
