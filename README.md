@@ -2,7 +2,7 @@
 
 ## Furnished decks and luxury showcase (v0.14.45)
 - Individual outdoor living objects can attach to a primary deck by placing in plan or using Placement surface in the inspector. Relative position and rotation follow deck movement, resizing and rotation; deck height determines 3D base elevation. Move or rotate furniture independently; objects that no longer fit detach to ground. Deleting a deck detaches furnishings. Automatic attachment excludes fire pits, fireplaces and grills. Manual assignment may center an object if its current position does not fit. JSON, undo and client snapshots preserve links; Three.js picking and drag preview use deck height. Luxury example includes 13 additional deck furnishings and an expanded lounge terrace.
-- 83 isolated computational/schema and syntax checks passed, including actual deck outlines, relative position, detach behavior, JSON and stubbed showcase integration. Browser/mobile review pending; client renderer pin update follows. Primary deck surfaces only, no stairs/tier/pavilion mounting or collision/engineering/load/fire checks. Classic 3D remains approximate. Path-light illumination and walkable deck surfaces not implemented.
+- 83 isolated computational/schema and syntax checks passed, including actual deck outlines, relative position, detach behavior, JSON and stubbed showcase integration. Browser/mobile review pending; client renderer pinned to the furnished-deck release; exported HTML browser test pending. Primary deck surfaces only, no stairs/tier/pavilion mounting or collision/engineering/load/fire checks. Classic 3D remains approximate. Path-light illumination and walkable deck surfaces not implemented.
 
 
 ## Outdoor living catalog (v0.14.44)
