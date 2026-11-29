@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.42
+# Glass Root Landscape Studio v0.14.43
+
+## Luxury Hill Country residence (v0.14.43)
+- New **Luxury example** project-menu action loads an anonymous 140 × 156 ft fictional subdivision lot, 2,800 sq ft residence, 631 individually editable plants (51 catalog species), 89 hardscape objects, 44 × 32 ft main pond with winding cascade, second raised pond, rain garden, paved paths, decks, linked pergola/boardwalk, arched bridge, kitchen pavilion, gazebo and shade sails. Existing examples unchanged; uses normal project JSON, undo and editable objects. No external imagery or personal property information.
+- 630 computational checks with real structure normalizers and stubbed pond factory, catalog IDs, coordinates, JSON round trip and inline syntax passed. Live browser, pond integration, mobile and GPU performance/visual review pending. Species selected from existing palette; county nativity and aquatic suitability not independently reverified. No engineering/clearance/collision certification; no dedicated fire pit asset yet. Concept layout only.
+
 
 ## Connected structures (v0.14.42)
 - Structure Connections dialog from 3D toolbar or selected structure inspector. Connect crossing start/end to primary deck side at adjustable position; persistent plan snap and rendered deck-surface endpoint matching, including when deck dimensions/elevation change. Mount pergolas at deck-relative offsets and rotation, rendered on deck top. Optional persistent movement groups (merge groups, translate via 2D drag or 3D move, remove individual memberships). Objects remain individually editable; unlink independently. Links are saved/exported with objects; duplicate starts unlinked; deleted targets are pruned.
