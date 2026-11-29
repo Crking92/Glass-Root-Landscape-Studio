@@ -1,0 +1,48 @@
+/* Fictional, location-independent one-acre garden example. Local coordinates only. */
+(function(g){'use strict';
+function build({uid,plantById,hardObject}){const objects=[],add=o=>objects.push({id:uid(),...o}),bed=(points,material,extra={})=>add({type:'bed',points,material,...extra}),path=(x,y,w,h,material='dg')=>add({type:'path',x,y,w,h,material}),hard=(k,x,y,w=null,angle=0,extra={})=>objects.push({...hardObject(k,x,y,w,angle),...extra}),plant=(id,x,y,scale=1,angle=0)=>{const s=plantById(id);if(!s||s.id!==id)throw Error('Example plant missing: '+id);add({type:'plant',species:id,x,y,w:s.w*scale,h:s.w*scale,height:s.h*scale,angle});};
+add({type:'house',x:68,y:17,w:52,h:36,height:13,architecture:{roof:'gable',finish:'limestone',roofFinish:'metal',porch:true,garage:false}});
+path(126,0,14,55,'gravel');path(92,53,8,19,'dg');path(65,55,23,11,'gravel');
+bed([[58,8],[118,8],[122,15],[60,15]],'mulch');
+bed([[49,20],[65,18],[65,49],[48,54],[43,37]],'mulch');
+bed([[12,26],[38,22],[44,47],[36,63],[13,58]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+bed([[146,15],[190,13],[190,67],[166,75],[146,56]],'grass',{groundHabitat:{coverage:'patchy',mowing:'reduced'}});
+bed([[11,83],[29,78],[35,98],[29,139],[10,146]],'leaflitter',{groundHabitat:{coverage:'dense'}});
+bed([[46,89],[89,84],[140,91],[158,113],[149,153],[110,171],[62,164],[42,141]],'grass',{groundHabitat:{coverage:'patchy',mowing:'none'}});
+bed([[10,165],[40,165],[55,193],[49,209],[11,209]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+bed([[157,166],[188,160],[190,204],[157,205],[145,188]],'grass',{groundHabitat:{coverage:'patchy',mowing:'none'}});
+bed([[153,81],[176,83],[188,102],[181,120],[158,114],[150,99]],'soil',{feature:'rain',basinDepth:.45,smooth:true});
+bed([[119,179],[138,176],[148,188],[142,204],[124,207],[111,194]],'soil',{feature:'pond',basinDepth:.75,seasonalState:'filled',smooth:true});
+bed([[68,73],[87,68],[113,69],[137,78],[132,85],[109,78],[87,77],[71,81]],'dg',{walkway:true});
+bed([[68,73],[48,76],[35,93],[35,144],[52,171],[75,182],[73,189],[46,177],[28,147],[28,90],[44,69],[68,66]],'dg',{walkway:true});
+bed([[75,182],[106,181],[111,189],[107,195],[101,189],[75,190]],'dg',{walkway:true});
+bed([[137,78],[151,84],[165,112],[162,145],[146,171],[119,186],[114,179],[140,165],[155,142],[157,114],[145,91],[132,85]],'dg',{walkway:true});
+path(78,90,5,68,'dg');path(83,124,43,5,'dg');
+hard('bench',65,173,null,12);hard('bench',150,136,null,90);
+hard('wildlifebasin',53,60,null,18,{ecoObject:{stone:'limestone',water:'filled'}});
+hard('rockpile',164,182,null,25,{stone:{material:'limestone',fragments:15}});
+hard('brushpile',19,192,null,35,{habitat:{density:35,decay:1}});
+hard('hollowlog',25,123,null,72,{habitat:{decay:2,density:3}});
+hard('rootedstump',21,97,null,5);
+hard('deadhedge',178,139,25,90,{ecoObject:{density:15}});
+hard('dormantstems',115,151,null,0,{ecoObject:{density:38,seedheads:true}});
+hard('splitrail',38,6,56,0,{fence:{spacing:8,wildness:1,rails:2}});
+hard('splitrail',165,6,40,0,{fence:{spacing:8,wildness:1,rails:2}});
+for(const [id,x,y,k] of [['p8',23,43,.9],['tz-quercus-buckleyi',23,111,.8],['p8',29,183,.9],['tz-diospyros-texana',45,202,.8],['tz-diospyros-texana',180,33,.75],['p7',59,9,.55],['p7',153,32,.75],['tz-ilex-decidua',174,91,.55],['tz-forestiera-pubescens',18,70,.7],['tz-ageratina-havanensis',19,53,.8],['tz-ageratina-havanensis',26,51,.8],['tz-ageratina-havanensis',31,48,.8]])plant(id,x,y,k);
+const clusters=[
+ ['p6',[[51,25],[49,31],[49,38],[53,46],[74,11],[83,11],[104,11],[113,11]]],
+ ['p9',[[58,58],[64,62],[68,64],[145,60],[151,65],[155,70]]],
+ ['tz-salvia-farinacea',[[52,53],[56,52],[59,51],[63,53],[87,11],[91,11],[95,11],[98,11],[103,8],[146,75],[149,73],[152,72]]],
+ ['p4',[[60,9],[66,10],[70,12],[111,13],[115,12],[52,22],[55,24],[58,27],[54,41],[58,44],[62,47]]],
+ ['p1',[[46,62],[40,65],[66,88],[69,92],[93,91],[137,94],[144,98],[151,105],[151,134],[145,147],[139,155],[132,161],[102,166],[96,167],[64,154],[50,143],[156,95],[160,103],[167,109],[176,108]]],
+ ['p0',[[52,100],[54,103],[58,102],[67,111],[70,114],[62,123],[65,126],[69,133],[57,140],[61,145],[89,100],[94,103],[105,111],[110,114],[118,105],[123,109],[131,118],[135,115],[136,139],[133,143],[127,148],[119,158],[104,156],[99,149],[88,142],[89,135]]],
+ ['p2',[[48,111],[51,114],[55,118],[59,128],[62,130],[67,142],[70,145],[89,112],[94,114],[99,115],[105,117],[116,118],[125,119],[139,125],[145,130],[130,133],[122,138],[117,141],[109,144],[95,160],[92,157],[86,155]]],
+ ['tz-ratibida-columnifera',[[57,106],[59,109],[61,110],[66,117],[68,119],[87,96],[91,98],[107,104],[110,106],[126,112],[128,114],[140,137],[143,140],[127,154],[130,156],[98,148]]],
+ ['tz-asclepias-asperula',[[63,96],[65,99],[95,107],[98,109],[127,102],[130,104],[140,151],[142,153]]],
+ ['tz-asclepias-viridis',[[53,135],[55,137],[105,154],[108,157],[117,135],[120,137]]],
+ ['tz-symphyotrichum-oblongifolium',[[43,50],[45,53],[48,55],[147,56],[150,58],[154,58],[168,151],[170,155]]],
+ ['tz-ruellia-nudiflora',[[21,55],[23,58],[25,60],[14,117],[16,120],[20,126],[13,181],[16,184],[35,194]]],
+ ['tz-carex-texensis',[[14,93],[16,95],[15,98],[26,131],[27,135],[14,199],[17,202]]]
+];for(const [id,pts] of clusters)for(let j=0;j<pts.length;j++)plant(id,...pts[j],.85+(j%4)*.08,(j*137.5)%360);
+return {version:1,width:200,depth:218,boundary:[[1,1],[199,1],[199,217],[1,217]],objects};}
+g.StudioAcreageExample={build};})(globalThis);
