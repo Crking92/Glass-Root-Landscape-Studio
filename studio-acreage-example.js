@@ -45,5 +45,38 @@ const clusters=[
  ['tz-carex-texensis',[[14,93],[16,95],[15,98],[26,131],[27,135],[14,199],[17,202]]]
 ];for(const [id,pts] of clusters)for(let j=0;j<pts.length;j++)plant(id,...pts[j],.85+(j%4)*.08,(j*137.5)%360);
 return {version:1,width:200,depth:218,boundary:[[1,1],[199,1],[199,217],[1,217]],objects};}
-function buildStarter({uid}){const width=210,depth=210;return {version:1,width,depth,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects:[{id:uid(),type:'house',x:79,y:89,w:52,h:32,height:10,architecture:{roof:'gable',finish:'siding',roofFinish:'charcoal',garage:false,porch:false,windows:true}},{id:uid(),type:'path',x:131,y:110,w:14,h:100,material:'gravel'}]};}
+/* Anonymous, approximate existing-conditions scene. Front/street at bottom in local plan.
+   No georeference, source imagery, survey, personal details, or verified species inventory. */
+function buildStarter({uid,plantById,hardObject}){
+ const width=150,depth=290,objects=[],add=o=>objects.push({id:uid(),...o});
+ const surface=(points,material,extra={})=>add({type:'bed',points,material,...extra});
+ // Wooded setting and irregular cleared ground, before drawing structures and access.
+ surface([[0,0],[150,0],[150,174],[133,190],[108,158],[104,143],[47,143],[34,171],[0,193]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+ surface([[0,193],[24,183],[39,200],[36,222],[28,244],[28,266],[27,290],[0,290]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+ surface([[112,178],[133,190],[150,178],[150,290],[103,290],[99,267],[117,242],[108,220]],'grass',{groundHabitat:{coverage:'patchy'}});
+ surface([[40,146],[102,145],[113,165],[110,187],[99,204],[77,220],[45,216],[33,195],[35,170]],'soil');
+ // Rectangular single-story house; front faces the street in local coordinates.
+ add({type:'house',x:49,y:158,w:52,h:32,height:10,architecture:{roof:'gable',ridge:'x',front:'south',finish:'siding',roofFinish:'brown',pitch:4,garage:false,porch:false,windows:true}});
+ // One editable polygon combines the driveway, curved transition and widened parking apron.
+ surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
+ // Rear deck: centered just left of the house center; independent editable object.
+ objects.push({...hardObject('deck',71,153,36,0),h:10,height:1.2});
+ // Small front entry landing, generic wood platform.
+ objects.push({...hardObject('deck',78,192.5,6,0),h:5,height:.8});
+ // Representative canopy proxies, not identified or individually surveyed trees.
+ const oak=plantById('p8');
+ if(!oak||oak.id!=='p8')throw Error('Missing canopy proxy');
+ const canopies=[
+ [13,271,20,22],[12,246,25,24],[15,219,28,26],[19,191,31,28],[14,164,26,25],
+ [22,137,33,28],[13,109,26,25],[25,81,34,30],[15,50,25,23],[22,23,31,29],
+ [47,117,30,27],[62,101,28,26],[47,77,29,27],[72,57,32,29],[49,34,26,25],[79,22,29,26],
+ [103,29,30,29],[124,17,23,23],[137,45,28,25],[110,62,30,27],[136,84,27,24],
+ [91,87,26,24],[114,110,33,30],[137,118,24,24],[99,133,25,25],
+ [119,145,29,27],[137,160,25,23],[121,178,27,25],[137,201,26,24],
+ [100,224,25,23],[125,249,31,29],[137,268,25,24],
+ [17,150,17,19],[37,132,20,20],[87,113,22,23],[105,98,19,20]
+ ];
+ for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(i*137.5)%360});
+ return {version:1,width,depth,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
+}
 g.StudioAcreageExample={build:buildStarter,buildGarden:build};})(globalThis);
