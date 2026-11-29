@@ -747,3 +747,7 @@ Added four review viewpoints along the user-confirmed house-side access and sepa
 
 ### Side corridor stone clearance
 Three existing limestone border segments are reconciled with the approved house-side trail; narrowed house-side sections and corner transition clear both path and building footprints in nine local model checks. This is a provisional geometry adjustment, not a newly observed or measured border location. All 209 objects, trail geometry, backyard and eleven viewpoints retained. Separate woodland trail junction remains unverified; live browser review pending.
+
+
+### Front-yard first refinement
+Using the previously photo-derived model (original front photos unavailable for direct reinspection), aligned two leaf-litter surface interiors with existing limestone beds, added an illustrative low-cover sitting clearing beneath the front oak, applied the existing spreading-oak form as a provisional visual proxy and varied front rock burial. Driveway, trails, furniture locations, rear and side objects preserved. Added four approximate front review viewpoints. 212 editable objects, 15 viewpoints; ten local checks passed. No new species identifications or surveyed measurements; visual review pending.

@@ -58,6 +58,11 @@ function buildStarter({uid,plantById,hardObject}){
  // Photo-based front meadow, patchy cover rather than a manicured lawn.
  surface([[64,219],[84,205],[102,200],[118,203],[133,219],[146,245],[150,290],[51,290],[59,264],[65,239]],'grass',{groundHabitat:{coverage:'sparse'}});
  surface([[82,195],[101,193],[113,204],[111,219],[93,227],[80,218]],'grass',{groundHabitat:{coverage:'patchy'}});
+ // Front bed interiors follow the existing stone outlines; these are surface proxies, not measured cover.
+ surface([[114,217],[113,224],[109,233],[102,240],[94,240],[87,236],[83,230],[82,224],[86,216]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+ surface([[82,242],[79,247],[72,248],[66,246],[63,241],[64,236],[69,231],[75,231],[80,235]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
+ // Keep the established furniture under the oak on an irregular, low-cover clearing.
+ surface([[96,225],[105,224],[109,229],[106,235],[100,236],[96,232]],'soil');
  // Enclosed rear garden: approximate photo interpretation, not a survey.
  surface([[48,92],[104,92],[104,144],[98,148],[53,148],[46,144]],'grass',{groundHabitat:{coverage:'dense'}});
  // Worn and sparse patches within the low mixed ground cover.
@@ -119,7 +124,7 @@ function buildStarter({uid,plantById,hardObject}){
  }
  // Exposed limestone patches and larger partially embedded stones, approximate photo interpretation.
  const outcrops=[[75,119,4.6,3.2,.18,24],[72.8,117.8,1.7,1.2,.09,45],[78,127,4,2.7,.15,115],[79.8,126.1,1.3,.9,.08,80],[68,137,3.8,2.5,.2,47],[83,136,3,2,.15,12],[51,106,3.4,2.6,.28,70],[91,211,5.8,3.4,.22,27],[111,202,4.4,3,.25,54],[121,216,6.5,3.1,.3,115],[94,251,6,3.8,.18,20],[119,263,5.2,4,.24,68],[85,278,5.6,3.2,.2,8],[104,271,3.5,2.8,.35,38],[129,183,5.2,3.2,.32,95],[116,172,3.5,2.5,.21,24],[130,148,4.8,3.1,.38,120]];
- for(const [x,y,w,h,height,angle] of outcrops)objects.push({...hardObject('buriedslab',x,y,w,angle),h,height,stone:{material:'limestone',burial:y<148&&x>45&&x<104?Math.round(35+30*(.5+.5*Math.sin(x*2.1+y))):50}});
+ for(const [x,y,w,h,height,angle] of outcrops)objects.push({...hardObject('buriedslab',x,y,w,angle),h,height,stone:{material:'limestone',burial:(y<148&&x>45&&x<104)||y>=200?Math.round(35+30*(.5+.5*Math.sin(x*2.1+y))):50}});
  // Permanent deadwood and rocks, without temporary garden clutter.
  objects.push({...hardObject('habitatlog',89,141,5.5,28),h:1.4,height:1.3,log:{wildness:2,piece:5.5}});
  for(const [x,y,w,h,height,angle] of [[91,143,2.5,1.8,.9,20],[87,142,2.9,1.9,1,75],[51,105,2.2,1.5,.8,35],[49,109,2,1.4,.7,80]])objects.push({...hardObject('fieldstone',x,y,w,angle),h,height,stone:{material:'limestone'}});
@@ -140,7 +145,7 @@ function buildStarter({uid,plantById,hardObject}){
  [100,225,35,26],[125,249,31,29],[137,268,25,24],
  [17,150,17,19],[37,132,20,20],[98,109,42,25],[105,98,19,20]
  ];
- for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(x===98&&y===109)?65:(i*137.5)%360,...(x===98&&y===109?{treeForm:'leaningSpread'}:{})});
+ for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(x===98&&y===109)?65:(i*137.5)%360,...((x===98&&y===109)||(x===100&&y===225)?{treeForm:'leaningSpread'}:{})});
  // Photo-derived additional front and side vegetation structure; provisional species proxies only.
  const juniper=plantById('tz-juniperus-ashei');if(!juniper||juniper.id!=='tz-juniperus-ashei')throw Error('Missing juniper proxy');
  for(const [i,[x,y,w,height]] of [[73,240,12,12],[28,222,11,10],[32,235,9,9],[121,194,12,13],[132,173,12,15],[132,151,11,12],[139,209,12,13],[54,117,16,16]].entries())add({type:'plant',species:i===0?oak.id:juniper.id,x,y,w,h:w,height,angle:(i*137.5)%360,...(x===54&&y===117?{treeForm:'lowBranched'}:{})});
@@ -185,7 +190,11 @@ function buildStarter({uid,plantById,hardObject}){
   ['side-from-gate','08 · Side trail toward front yard',104,161,104,188,5.5,-.06],
   ['side-toward-gate','09 · Side trail looking back to gate',104,178,103.5,158,5.5,0],
   ['side-front-corner','10 · Front corner toward house-side trail',104,192,104,165,5.5,-.04],
-  ['side-woodland-review','11 · Separate woodland trail — junction unverified',112,165,119,160,5.5,0]
+  ['side-woodland-review','11 · Separate woodland trail — junction unverified',112,165,119,160,5.5,0],
+  ['front-landing','12 · Front landing looking toward road',75,192,63,275,9.5,-.08],
+  ['front-drive','13 · Driveway looking toward house',43,279,69,195,5.5,0],
+  ['front-oak','14 · Front oak and sitting area',92,220,103,230,5.5,0],
+  ['front-meadow','15 · Meadow looking toward house',106,268,78,192,5.5,0]
  ];
  const views=stations.map(([id,name,x,y,tx,ty,eye,pitch])=>({id,name,mode:'walk',camera:{az:0,el:.6,dist:95,target:[0,0,0],walk:{x,y,yaw:Math.atan2(tx-x,y-ty),pitch,height:eye,step:1.25}},lighting:{style:'day',az:150,alt:48,exposure:1,shadows:true,look:'natural',ao:true},month:-1,detail:'standard',prototypes:false}));
  // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
