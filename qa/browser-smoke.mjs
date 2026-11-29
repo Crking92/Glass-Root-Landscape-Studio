@@ -331,7 +331,7 @@ await run('ecological-workspace-and-leaf-litter',async p=>{
 });
 await run('anonymous-wooded-acreage-example',async p=>{
  await button(p,'acreageDemo').click();await until(p,()=>JSON.parse(localStorage.getItem('glassroot-studio-v1'))?.width===150);const m=await project(p);assert.equal(m.depth,290);assert(!m.geo&&!m.aerial);assert.equal(m.objects.length,44);assert.equal(m.objects.filter(o=>o.type==='plant').length,36);
- const house=m.objects.find(o=>o.type==='house');assert.equal(house.w*house.h,1664);assert.equal(house.architecture.front,'south');const drive=m.objects.find(o=>o.walkway&&o.material==='gravel');assert(drive&&drive.points.filter(pt=>pt[1]===m.depth).length===2);assert(drive.points.filter(pt=>pt[1]===m.depth).every(pt=>pt[0]<house.x+house.w/2));assert.equal(m.objects.filter(o=>o.kind==='deck').length,2);
+ const house=m.objects.find(o=>o.type==='house');assert.equal(house.w*house.h,1664);assert.equal(house.architecture.front,'south');assert.equal(house.architecture.roof,'crossgable');assert.equal(house.height,14);const drive=m.objects.find(o=>o.walkway&&o.material==='gravel');assert(drive&&drive.points.filter(pt=>pt[1]===m.depth).length===2);assert(drive.points.filter(pt=>pt[1]===m.depth).every(pt=>pt[0]<house.x+house.w/2));assert.equal(m.objects.filter(o=>o.kind==='deck').length,2);
  await png(p,'#export','acreage-example-plan.png');await enter3(p,0);await screenshot(p,'acreage-example-3d');await button(p,'studioClose').click();await button(p,'undo').click();assert.notEqual((await project(p)).width,150);await button(p,'redo').click();assert.deepEqual(await project(p),m);return {objects:m.objects.length,plants:m.objects.filter(o=>o.type==='plant').length};
 });
 await run('ground-habitat-management',async p=>{
