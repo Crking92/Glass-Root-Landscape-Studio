@@ -19,13 +19,12 @@
     "tz-callicarpa-americana",
     "tz-asclepias-asperula",
     "tz-asclepias-tuberosa",
-    "p8"
-  ],
-  "publishedPending": [
+    "p8",
     "p2"
   ],
+  "publishedPending": [],
   "needsRevision": [],
-  "note": "Owner approved seven additional named species on 2026-11-29. Sideoats grama (p2) remains pending; flame acanthus approval not mapped to p2 because it is a different species. No production promotion.",
+  "note": "Owner approved sideoats grama on 2026-11-29, following seven additional named species approvals. No production promotion.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
