@@ -59,6 +59,13 @@ function buildStarter({uid,plantById,hardObject}){
  add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
+ // Existing walking trails: three connected, independently editable natural-surface strips.
+ // Approximate 3-ft width; no future trail routes or aerial imagery included.
+ const trailRoutes=[[[76,201],[84,201],[94,199],[103,198],[109,193],[111,185],[111,174],[112,165]],[[112,165],[119,160],[121,152],[121,143],[120,135],[116,130],[112,124],[108,117],[107,108],[104,99],[100,91],[96,84],[93,76],[93,68],[92,57]],[[112,165],[109,157],[106,149],[103,143],[102,135],[98,130],[91,129],[83,129],[75,128],[65,129],[59,125],[58,118],[58,108],[59,101],[65,94],[71,86],[80,79],[83,70],[84,63],[92,57]]];
+ const trailPolygon=(pts,w)=>{const normals=pts.slice(1).map((p,i)=>{const dx=p[0]-pts[i][0],dy=p[1]-pts[i][1],d=Math.hypot(dx,dy);return [-dy/d,dx/d];}),left=[],right=[];
+  for(let i=0;i<pts.length;i++){const a=normals[Math.max(0,i-1)],b=normals[Math.min(normals.length-1,i)],nx=a[0]+b[0],ny=a[1]+b[1],n=Math.hypot(nx,ny),ux=nx/n,uy=ny/n,off=w/2/(ux*b[0]+uy*b[1]);left.push([pts[i][0]+ux*off,pts[i][1]+uy*off]);right.push([pts[i][0]-ux*off,pts[i][1]-uy*off]);}
+  return [...left,...right.reverse()];};
+ for(const pts of trailRoutes)surface(trailPolygon(pts,3),'soil',{walkway:true,smooth:false});
  // Independent editable deck platforms, flush with the provisional raised floor.
  const deck=(x,y,w,h,edges)=>{const o={...hardObject('deck',x,y,w,0),h,height:4};o.deck=g.StudioDeck.normalize({deck:{shape:'rectangle',finish:'cedar',edges}});objects.push(o);};
  // Rear: long rectangle, open house edge, wider centered stair facing the yard.
