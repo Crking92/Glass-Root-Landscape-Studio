@@ -103,13 +103,13 @@ optionalModule('./studio-structure-materials.js?v=2',"Structure texture module u
 optionalModule('./studio-occlusion.js?v=2',"Ambient occlusion unavailable"),
 optionalModule('./studio-motion.js?v=1',"Environmental motion unavailable"),
 optionalModule('./studio-performance.js?v=1',"Adaptive graphics unavailable"),
-optionalModule('./studio-water.js?v=4',"Advanced water unavailable"),
+optionalModule('./studio-water.js?v=5',"Advanced water unavailable"),
 optionalModule('./studio-background.js?v=4',"Background unavailable"),
 optionalModule('./studio-ground-detail.js?v=2',"Ground details unavailable"),
 optionalModule('./plant-models/registry.js',"Shared plant models unavailable; using existing meshes."),
 optionalModule('./studio-edging.js?v=6','Edging module unavailable')
 ]);
-const pondModule=await optionalModule('./studio-pond-builder.js?v=11','Advanced pond details unavailable');
+const pondModule=await optionalModule('./studio-pond-builder.js?v=12','Advanced pond details unavailable');
 let renderer,disposed=false,frame=0,motionFrame=0,settleTimer=0,observer=null,scene=null;const cleanup=new Set(),geometries=new Set(),materials=new Set(),textures=new Set();
 function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(motionFrame);clearTimeout(settleTimer);observer?.disconnect();for(const f of cleanup)f();scene?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer?.dispose();renderer?.forceContextLoss();host.replaceChildren();}
 try{
