@@ -59,13 +59,14 @@ function buildStarter({uid,plantById,hardObject}){
  add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true}});
  // One editable polygon combines the driveway, curved transition and widened parking apron.
  surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
- // Existing walking trails: three connected, independently editable natural-surface strips.
+ // Existing walking trails: four connected, independently editable natural-surface strips.
  // Approximate 3-ft width; no future trail routes or aerial imagery included.
- const trailRoutes=[[[76,201],[84,201],[94,199],[103,198],[109,193],[111,185],[111,174],[112,165]],[[112,165],[119,160],[121,152],[121,143],[120,135],[116,130],[112,124],[108,117],[107,108],[104,99],[100,91],[96,84],[93,76],[93,68],[92,57]],[[112,165],[109,157],[106,149],[103,143],[102,135],[98,130],[91,129],[83,129],[75,128],[65,129],[59,125],[58,118],[58,108],[59,101],[65,94],[71,86],[80,79],[83,70],[84,63],[92,57]]];
+ const trailRoutes=[[[76,201],[91,199],[103,198],[110,190],[111,178],[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[92,57],[84,63],[80,73],[70,80],[56,81],[43,83],[36,90],[34,103],[35,116],[37,131],[39,142]],[[39,142],[35,153],[34,168],[35,181],[40,194],[49,204]],[[39,142],[45,142],[51,142],[58,143],[65,143],[71,142],[75,141]]];
  const trailPolygon=(pts,w)=>{const normals=pts.slice(1).map((p,i)=>{const dx=p[0]-pts[i][0],dy=p[1]-pts[i][1],d=Math.hypot(dx,dy);return [-dy/d,dx/d];}),left=[],right=[];
   for(let i=0;i<pts.length;i++){const a=normals[Math.max(0,i-1)],b=normals[Math.min(normals.length-1,i)],nx=a[0]+b[0],ny=a[1]+b[1],n=Math.hypot(nx,ny),ux=nx/n,uy=ny/n,off=w/2/(ux*b[0]+uy*b[1]);left.push([pts[i][0]+ux*off,pts[i][1]+uy*off]);right.push([pts[i][0]-ux*off,pts[i][1]-uy*off]);}
   return [...left,...right.reverse()];};
- for(const pts of trailRoutes)surface(trailPolygon(pts,3),'soil',{walkway:true,smooth:false});
+ const curve=pts=>{for(let pass=0;pass<2;pass++){const q=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];q.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]);}q.push(pts.at(-1));pts=q;}return pts;};
+ for(const pts of trailRoutes)surface(trailPolygon(curve(pts),3),'soil',{walkway:true,smooth:false});
  // Independent editable deck platforms, flush with the provisional raised floor.
  const deck=(x,y,w,h,edges)=>{const o={...hardObject('deck',x,y,w,0),h,height:4};o.deck=g.StudioDeck.normalize({deck:{shape:'rectangle',finish:'cedar',edges}});objects.push(o);};
  // Rear: long rectangle, open house edge, wider centered stair facing the yard.
@@ -82,19 +83,13 @@ function buildStarter({uid,plantById,hardObject}){
   {"height":1,"points":[[115,157],[116,153],[117,141],[115,130],[110,125],[106,120],[104,108],[101,97],[96,89],[90,80],[89,71]]},
   {"height":0.8,"points":[[91,137],[88,133],[82,132],[76,133],[71,135],[70,140]]},
   {"height":1,"points":[[94,124],[86,125],[78,125],[74,123],[70,118],[68,113],[70,106],[73,103],[78,101]]},
-  {"height":1,"points":[[48,150],[51,146],[52,140],[51,132],[49,121],[50,112],[48,107],[49,104],[55,103],[64,103]]}
+  {"height":1,"points":[[48,150],[51,146],[51.25,144.5]]},
+  {"height":1,"points":[[52,139.5],[51,132],[49,121],[50,112],[48,107],[49,104],[55,103],[64,103]]}
  ];
  for(const run of stoneRuns)for(let i=1;i<run.points.length;i++){
   const [ax,ay]=run.points[i-1],[bx,by]=run.points[i],len=Math.hypot(bx-ax,by-ay);
   const o=hardObject(run.height>.7?'fieldstonewall':'fieldstoneborder',(ax+bx)/2,(ay+by)/2,len+.08,Math.atan2(by-ay,bx-ax)*180/Math.PI);
   objects.push({...o,h:.85,height:run.height,stone:{material:'limestone',piece:1.25,course:.45,gap:.025}});
- }
- // Existing welded metal panel enclosure; right-hand side of reference aerial is plan-left.
- // Open access gap is an approximate location, no gate hardware inferred.
- const fenceRuns=[[[101,158],[106,158],[106,90],[45,90],[45,140]],[[45,144],[45,158],[49,158]]];
- for(const run of fenceRuns)for(let i=1;i<run.length;i++){
-  const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
-  objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0}});
  }
  // Representative canopy proxies, not identified or individually surveyed trees.
  const oak=plantById('p8');
@@ -110,6 +105,13 @@ function buildStarter({uid,plantById,hardObject}){
  [17,150,17,19],[37,132,20,20],[87,113,22,23],[105,98,19,20]
  ];
  for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(i*137.5)%360});
+ // Existing welded metal panel enclosure; right-hand side of reference aerial is plan-left.
+ // Open access gap is an approximate location, no gate hardware inferred.
+ const fenceRuns=[[[101,158],[106,158],[106,90],[45,90],[45,140]],[[45,144],[45,158],[49,158]]];
+ for(const run of fenceRuns)for(let i=1;i<run.length;i++){
+  const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
+  objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0}});
+ }
  // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
  return {version:1,width,depth,grade:{x:-.8,y:-2},planBearing:135,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
 }
