@@ -1,4 +1,4 @@
-/* Fictional, location-independent one-acre garden example. Local coordinates only. */
+/* Anonymous conceptual acreage examples. Local coordinates only. */
 (function(g){'use strict';
 function build({uid,plantById,hardObject}){const objects=[],add=o=>objects.push({id:uid(),...o}),bed=(points,material,extra={})=>add({type:'bed',points,material,...extra}),path=(x,y,w,h,material='dg')=>add({type:'path',x,y,w,h,material}),hard=(k,x,y,w=null,angle=0,extra={})=>objects.push({...hardObject(k,x,y,w,angle),...extra}),plant=(id,x,y,scale=1,angle=0)=>{const s=plantById(id);if(!s||s.id!==id)throw Error('Example plant missing: '+id);add({type:'plant',species:id,x,y,w:s.w*scale,h:s.w*scale,height:s.h*scale,angle});};
 add({type:'house',x:68,y:17,w:52,h:36,height:13,architecture:{roof:'gable',finish:'limestone',roofFinish:'metal',porch:true,garage:false}});
@@ -45,4 +45,5 @@ const clusters=[
  ['tz-carex-texensis',[[14,93],[16,95],[15,98],[26,131],[27,135],[14,199],[17,202]]]
 ];for(const [id,pts] of clusters)for(let j=0;j<pts.length;j++)plant(id,...pts[j],.85+(j%4)*.08,(j*137.5)%360);
 return {version:1,width:200,depth:218,boundary:[[1,1],[199,1],[199,217],[1,217]],objects};}
-g.StudioAcreageExample={build};})(globalThis);
+function buildStarter({uid}){const width=210,depth=210;return {version:1,width,depth,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects:[{id:uid(),type:'house',x:79,y:89,w:52,h:32,height:10,architecture:{roof:'gable',finish:'siding',roofFinish:'charcoal',garage:false,porch:false,windows:true}}]};}
+g.StudioAcreageExample={build:buildStarter,buildGarden:build};})(globalThis);
