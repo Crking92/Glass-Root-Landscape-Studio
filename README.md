@@ -2,6 +2,11 @@
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
+## Mobile WebGL startup recovery
+- Main 3D Studio explicitly checks WebGL 2 context and shader precision objects before constructing Three.js. Touch/mobile devices try non-antialiased default then low-power contexts on fresh canvases, with a 1× initial pixel ratio. Desktop retains the high-performance first attempt with a lighter retry. Failed contexts are released where possible.
+- On startup error, the editor offers Retry 3D, Open 3D classic and Back to 2D without changing saved geometry. Embedded iOS browsers may still lack a usable WebGL 2 context; opening in Safari or using the classic view can help.
+- Four mocked startup cases passed (success, retry, missing precision information, constructor failure); editor JavaScript syntax passed. Physical iPhone, real WebGL and deployment verification pending.
+
 ## Anonymous wooded acreage example
 - **Acreage example** loads an editable approximately one-acre rectangular concept site (150 × 290 ft), rectangular single-story house, irregular gravel driveway with parking apron, rear wood deck, small front landing, cleared ground and surrounding woodland.
 - Local plan faces the road at the bottom. House, setbacks, driveway, decks, lot dimensions and canopy placement are approximate; no survey, georeference, source imagery, address, parcel record or property links included. Main roof uses the existing gable template, not a custom intersecting roof. Road itself is outside the editable parcel and not modeled.
