@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.38
+# Glass Root Landscape Studio v0.14.39
+
+## Dedicated pavilion designer (v0.14.39)
+- Structure Studio now includes rectangular pavilions up to 100 × 80 ft: gable, hip, shed or flat roof, standing-seam detail, exposed king/queen-post or vaulted concept framing, adjustable column rows, knee braces, masonry bases and floor finishes. Four independent wall treatments and optional picnic layout, kitchen or decorative fireplace. Tables clip to available room; dimensions and overhang checked against site. Shared original 3D and 2D/print geometry, save/undo and client export.
+- Interior arrangements are mutually exclusive, schematic and nonfunctional. No appliance connections, fireplace flue or fire-clearance design, code or load calculations, structural certification, building attachment, terrain adaptation or general collision checks. Verify eave clearance, circulation, accessibility and actual construction requirements independently. Roof seams and framing are visual approximations. Older quick-place pavilions remain unchanged until upgraded. 527 computational/syntax checks passed; visual QA pending.
+
 
 ## Dedicated gazebo designer (v0.14.38)
 - Structure Studio adds rectangular, hexagonal and octagonal gazebos; flat, hip, pyramid or double-tier roof, adjustable roof rise/overhang, frame/roof finishes, decorative cupola, timber posts or masonry bases, wood/stone/concrete floor or open ground. Per-side entrance, open, rail or coarse screened rail; optional seating on railed sides and illustrative stairs at raised entrances.
