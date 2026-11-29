@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.31
+# Glass Root Landscape Studio v0.14.32
+
+## Integrated deck furniture (v0.14.32)
+- Each primary deck edge can have one built-in backless or backed bench, soil-filled raised planter, or vertical slatted privacy screen. Adjustable length, position, height, depth (except thin screens) and matching/dark/gray/white finish. Accessories live in a collapsed edge section, move with the deck, and use the original shared instanced geometry and 2D/print drawing.
+- Accessory length clips to the available span beside a stair opening; placement checks polygon containment and conflicts between built-in accessories. An unfit accessory blocks apply/preview in Structure Studio with a side-specific message. Existing deck files and client edge export remain compatible. No automatic planting, structural/load or railing safety checks, independently editable lower-tier furniture, or general scene collision checking. Changing outline topology resets edge settings. Visual review pending.
+
 
 ## Connected multilevel decks (v0.14.31)
 - Each stair edge can lead to ground or an attached lower rectangular platform. Set lower platform width/depth/drop and optional three-sided railing; lower decks inherit main board finish/pattern. Stair count follows the actual elevation difference, and platform width is at least the stair width. Entire assembly moves, rotates, saves and exports as one deck; footprints participate in site bounds checks in Structure Studio and 2D selection.
