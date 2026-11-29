@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.33
+# Glass Root Landscape Studio v0.14.36
+
+## Dedicated pergola designer (v0.14.36)
+- Structure Studio switches between deck and pergola designers; selecting an existing pergola opens its editor. Freestanding or visual ledger-mounted, 2–8 posts per supported row, adjustable post inset, beam sizes, rafter spacing, flat/sloped/segmented arch profiles, open slats/solid panels/tilting louvers, separate frame and roof finishes, stepped beam ends and optional side privacy panel. Independent preview and normal undoable project apply; 2D/print and client snapshot support.
+- Original instanced box geometry with bounded counts. Attached mode does not snap to or validate a building; shade percentage is approximate projected overhead coverage, not sunlight simulation. Solid curved roofs use segmented strips, pale blue finish is opaque, posts are evenly spaced; no structural sizing, terrain-adaptive posts, or custom post coordinates. Classic rendering remains schematic; older shade objects remain unchanged until upgraded. Visual QA pending.
+
 
 ## Decorative decking (v0.14.33)
 - Herringbone (alternating perpendicular rectangular boards) and chevron (mirrored diagonal panels) supplement straight, crosswise and diagonal patterns. Adjustable pattern board length, perimeter picture-frame width, contrasting finish and optional center breaker strip. Shared clipped board polygons render in 3D and plan/print; lower platforms inherit settings. Existing decks and client exports preserved.
