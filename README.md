@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.30
+# Glass Root Landscape Studio v0.14.31
+
+## Connected multilevel decks (v0.14.31)
+- Each stair edge can lead to ground or an attached lower rectangular platform. Set lower platform width/depth/drop and optional three-sided railing; lower decks inherit main board finish/pattern. Stair count follows the actual elevation difference, and platform width is at least the stair width. Entire assembly moves, rotates, saves and exports as one deck; footprints participate in site bounds checks in Structure Studio and 2D selection.
+- Shared 3D and printed/2D geometry; total surface, board length, railing length, supports and tread count include lower platforms. Earlier edge records without tier fields are accepted. All geometry is original. No new dependencies.
+- Lower decks are one level below the main deck, not independently editable or chainable yet; no overlap/collision checking, terrain-adaptive stair bottoms, stair handrails or engineering. Optional lower rails leave the entire entrance side open. Classic 3D is schematic. Visual review pending.
+
 
 ## Deck edge design (v0.14.30)
 - Structure Studio: numbered deck edges, independent wood/black metal/white balusters or cable railing, adjustable rail height, optional straight stairs with width, position and tread depth. Railing gaps follow stairs; copy railing to all sides or clear edges. Moving corners preserves settings; preset or vertex count changes reset them.
