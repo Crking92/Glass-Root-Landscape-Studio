@@ -171,7 +171,18 @@ function buildStarter({uid,plantById,hardObject}){
  for(const [x,y,w,h,height,angle,density] of [[104.9,145,4.5,.8,3.1,90,26],[105.0,136,5.8,.8,3.7,90,34],[104.9,112,4.1,.9,2.6,90,19],[83.0,91,5.5,.8,3.4,0,32],[47,117,5.2,.9,2.8,90,24]])objects.push({...hardObject('vinepatch',x,y,w,angle),h,height,ecoObject:{density}});
  // Arching green/tan bunches in the beds, distinct from the dry upright stems already modeled.
  for(const [x,y,w,h,height,angle,density] of [[88,114,2.5,2.2,1.8,18,30],[91,120,3.2,2.5,2.6,45,38],[55,111,2.8,2.4,2.2,65,34],[60,123,2.4,1.9,1.7,12,27],[51,135,2.2,1.8,1.9,30,28],[97.7,100,2.7,2.0,2.1,95,32]])objects.push({...hardObject('grassclump',x,y,w,angle),h,height,ecoObject:{density}});
+ // Approximate review stations derived from the existing photo-walk layout, not calibrated cameras.
+ const stations=[
+  ['back-entry','01 · Side gate looking into backyard',103,151,76,119,5.5,0],
+  ['back-deck','02 · Deck looking across backyard',77,150,77,106,9.5,-.10],
+  ['back-fence','03 · Fence corridor toward rear gate',103,129,93,90,5.5,0],
+  ['back-exit','04 · Rear trellis looking toward house',93,85,75,153,5.5,0],
+  ['back-corner','05 · Opposite corner looking across yard',49,94,89,132,5.5,0],
+  ['back-utility','06 · Utility side looking toward deck',68,145,53,153,5.5,-.08],
+  ['back-oak','07 · Central clearing toward main oak',76,130,98,109,5.5,.06]
+ ];
+ const views=stations.map(([id,name,x,y,tx,ty,eye,pitch])=>({id,name,mode:'walk',camera:{az:0,el:.6,dist:95,target:[0,0,0],walk:{x,y,yaw:Math.atan2(tx-x,y-ty),pitch,height:eye,step:1.25}},lighting:{style:'day',az:150,alt:48,exposure:1,shadows:true,look:'natural',ao:true},month:-1,detail:'standard',prototypes:false}));
  // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
- return {version:1,width,depth,grade:{x:-.8,y:-2},planBearing:135,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
+ return {version:1,width,depth,grade:{x:-.8,y:-2},planBearing:135,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects,views};
 }
 g.StudioAcreageExample={build:buildStarter,buildGarden:build};})(globalThis);

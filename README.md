@@ -720,3 +720,7 @@ User-confirmed rear trellis width is five feet and height is slightly over six f
 
 ### Backyard understory and weathering
 Five editable generic vine patches and six arching grass clumps fill selected fence/bed areas without taxonomic claims. Generic foliage uses tapered blades/leaves in shared habitat geometry, with reduced-detail counts. Rear deck uses the existing weathered treated-wood palette; visible rear limestone slab burial varies. The existing trellis, gate, front and conceptual garden are unchanged. 209 objects; nine local model/syntax/geometry checks passed. Photo interpretation and dimensions remain provisional; browser review pending.
+
+
+### Backyard photo-review viewpoints
+The existing acreage starter includes seven named eye-level review stations: side gate, raised deck, fence corridor, exterior rear trellis, opposite corner, utility side and main oak. Approximate camera positions/directions come from the established model and photo-walk descriptions, not calibrated photo poses. Deck view uses 9.5 ft above terrain (4-ft modeled deck + 5.5-ft eye height); walk mode does not automatically follow elevated decking. All 209 objects and the conceptual garden are unchanged. Eight local checks passed; browser recall assertion added, live visual comparison pending.
