@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.39
+# Glass Root Landscape Studio v0.14.40
+
+## Shade Sail Studio (v0.14.40)
+- Up to four independently editable triangular, rectangular, pentagonal or convex custom sails (3–8 corners) in one assembly. Draggable anchors, relative heights, visual wall anchors or posts, post lean and thickness, separate fabric color, edge curvature and sag. Original triangulated fabric mesh, shared 2D/print plan and client snapshot, approximate union projected coverage on a 90 × 90 grid. Invalid convex polygons block apply; checks site bounds including post feet. Older quick-place sails preserved.
+- No tensile simulation, wind/structural analysis, attachment to a building, collision/intersection checking between sails or posts, solar or time-of-day shade calculations. Coincident identical post geometry deduplicated, not a shared-anchor engineering system. 150 computational/syntax checks passed; visual QA pending.
+
 
 ## Dedicated pavilion designer (v0.14.39)
 - Structure Studio now includes rectangular pavilions up to 100 × 80 ft: gable, hip, shed or flat roof, standing-seam detail, exposed king/queen-post or vaulted concept framing, adjustable column rows, knee braces, masonry bases and floor finishes. Four independent wall treatments and optional picnic layout, kitchen or decorative fireplace. Tables clip to available room; dimensions and overhang checked against site. Shared original 3D and 2D/print geometry, save/undo and client export.
