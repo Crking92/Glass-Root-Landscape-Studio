@@ -179,7 +179,12 @@ function buildStarter({uid,plantById,hardObject}){
   ['back-exit','04 · Rear trellis looking toward house',93,85,75,153,5.5,0],
   ['back-corner','05 · Opposite corner looking across yard',49,94,89,132,5.5,0],
   ['back-utility','06 · Utility side looking toward deck',68,145,53,153,5.5,-.08],
-  ['back-oak','07 · Central clearing toward main oak',76,130,98,109,5.5,.06]
+  ['back-oak','07 · Central clearing toward main oak',76,130,98,109,5.5,.06],
+  // Review the user-confirmed house-side route without inventing unobserved geometry.
+  ['side-from-gate','08 · Side trail toward front yard',104,161,104,188,5.5,-.06],
+  ['side-toward-gate','09 · Side trail looking back to gate',104,178,103.5,158,5.5,0],
+  ['side-front-corner','10 · Front corner toward house-side trail',104,192,104,165,5.5,-.04],
+  ['side-woodland-review','11 · Separate woodland trail — junction unverified',112,165,119,160,5.5,0]
  ];
  const views=stations.map(([id,name,x,y,tx,ty,eye,pitch])=>({id,name,mode:'walk',camera:{az:0,el:.6,dist:95,target:[0,0,0],walk:{x,y,yaw:Math.atan2(tx-x,y-ty),pitch,height:eye,step:1.25}},lighting:{style:'day',az:150,alt:48,exposure:1,shadows:true,look:'natural',ao:true},month:-1,detail:'standard',prototypes:false}));
  // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.

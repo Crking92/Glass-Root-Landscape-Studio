@@ -734,3 +734,7 @@ The existing acreage starter includes seven named eye-level review stations: sid
 
 ### House-side entrance alignment correction
 Moved the existing side gate to face the narrow corridor alongside the house and redirected its connecting trail toward the house wall rather than into the side yard. Kept rear gate/trellis, continuous opposite fence, separate woodland route and all other objects unchanged. Woodland route remains independent until its junction is confirmed. Ten local checks passed; 209 editable objects retained. Gate position and corridor width are approximate; live rendering pending.
+
+
+### Side trail review stations
+Added four review viewpoints along the user-confirmed house-side access and separate provisional woodland route. Current rear entrance photos support the narrow access transition; older front/side original photographs were not available for direct reinspection in this pass. No new unverified physical features or woodland junctions added. All 209 objects, seven backyard views and conceptual garden preserved; seven local checks passed. Camera poses approximate and live rendering pending.
