@@ -1,6 +1,6 @@
 import './studio-fieldstone.js?v=4';
 import './studio-paving.js?v=2';
-import './studio-fences.js?v=1';
+import './studio-fences.js?v=2';
 import './studio-habitat.js?v=1';
 import './studio-eco-objects.js?v=1';
 import './studio-rustic.js?v=1';
