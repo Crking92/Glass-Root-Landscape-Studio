@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.36
+# Glass Root Landscape Studio v0.14.37
+
+## Advanced pergola details (v0.14.37)
+- Move individual posts along either supporting beam by dragging a numbered-row post in the plan or using a position slider; reset spacing, preserve normalized positions on resizing, reset on count change. Post/base spacing conflicts block apply in the dedicated builder. Optional diagonal knee braces, layered limestone/sandstone/brick column bases with cap, tapered beam ends, procedural wood grain for timber frames.
+- Retractable fabric roof replaces slats with original segmented fabric strips, adjustable extension (0–100%), fold depth and four colors. Approximate overhead coverage includes the extended fabric and rafters. Extension is a static design state, not animated mechanical simulation. Plan and client snapshot updated, older pergolas accepted.
+- Post movement is constrained to beam rows, not arbitrary 2D placement. Braces and masonry are illustrative, not engineered; no automatic building connection, terrain adaptation, real solar calculations, fabric physics or general collision checks. Visual QA pending.
+
 
 ## Dedicated pergola designer (v0.14.36)
 - Structure Studio switches between deck and pergola designers; selecting an existing pergola opens its editor. Freestanding or visual ledger-mounted, 2–8 posts per supported row, adjustable post inset, beam sizes, rafter spacing, flat/sloped/segmented arch profiles, open slats/solid panels/tilting louvers, separate frame and roof finishes, stepped beam ends and optional side privacy panel. Independent preview and normal undoable project apply; 2D/print and client snapshot support.
