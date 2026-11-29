@@ -65,6 +65,23 @@ function buildStarter({uid,plantById,hardObject}){
  deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:6,offset:.5},{rail:'wood'},{rail:'none'},{rail:'wood'}]);
  // Front: minimal screen-door landing, exit to west toward the driveway.
  deck(75,192,4.5,4,[{rail:'none'},{rail:'wood'},{rail:'wood'},{rail:'wood',stair:true,stairWidth:3,offset:.5}]);
+ // Existing low stone edges: generalized local plan, open runs stay open.
+ // Heights are visual placeholders; no implied surveyed terrain or soil volume.
+ const stoneRuns=[
+  {"height":0.65,"points":[[114,217],[113,224],[109,233],[102,240],[94,240],[87,236],[83,230],[82,224],[86,216]]},
+  {"height":0.65,"points":[[82,242],[79,247],[72,248],[66,246],[63,241],[64,236],[69,231],[75,231],[80,235],[82,242]]},
+  {"height":0.65,"points":[[104,180],[104,187],[102,192],[96,193],[91,193],[86,196],[82,196],[80,194]]},
+  {"height":1,"points":[[127,151],[126,143],[124,133],[119,127],[113,122],[110,114],[107,101],[103,90],[98,82],[97,74],[96,65]]},
+  {"height":1,"points":[[115,157],[116,153],[117,141],[115,130],[110,125],[106,120],[104,108],[101,97],[96,89],[90,80],[89,71]]},
+  {"height":0.8,"points":[[91,137],[88,133],[82,132],[76,133],[71,135],[70,140]]},
+  {"height":1,"points":[[94,124],[86,125],[78,125],[74,123],[70,118],[68,113],[70,106],[73,103],[78,101]]},
+  {"height":1,"points":[[48,150],[51,146],[52,140],[51,132],[49,121],[50,112],[48,107],[49,104],[55,103],[64,103]]}
+ ];
+ for(const run of stoneRuns)for(let i=1;i<run.points.length;i++){
+  const [ax,ay]=run.points[i-1],[bx,by]=run.points[i],len=Math.hypot(bx-ax,by-ay);
+  const o=hardObject(run.height>.7?'fieldstonewall':'fieldstoneborder',(ax+bx)/2,(ay+by)/2,len+.08,Math.atan2(by-ay,bx-ax)*180/Math.PI);
+  objects.push({...o,h:.85,height:run.height,stone:{material:'limestone',piece:1.25,course:.45,gap:.025}});
+ }
  // Representative canopy proxies, not identified or individually surveyed trees.
  const oak=plantById('p8');
  if(!oak||oak.id!=='p8')throw Error('Missing canopy proxy');
