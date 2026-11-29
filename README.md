@@ -743,3 +743,7 @@ Moved the existing side gate to face the narrow corridor alongside the house and
 
 ### Side trail review stations
 Added four review viewpoints along the user-confirmed house-side access and separate provisional woodland route. Current rear entrance photos support the narrow access transition; older front/side original photographs were not available for direct reinspection in this pass. No new unverified physical features or woodland junctions added. All 209 objects, seven backyard views and conceptual garden preserved; seven local checks passed. Camera poses approximate and live rendering pending.
+
+
+### Side corridor stone clearance
+Three existing limestone border segments are reconciled with the approved house-side trail; narrowed house-side sections and corner transition clear both path and building footprints in nine local model checks. This is a provisional geometry adjustment, not a newly observed or measured border location. All 209 objects, trail geometry, backyard and eleven viewpoints retained. Separate woodland trail junction remains unverified; live browser review pending.

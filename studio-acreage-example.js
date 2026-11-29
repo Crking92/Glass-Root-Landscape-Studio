@@ -98,7 +98,7 @@ function buildStarter({uid,plantById,hardObject}){
  const stoneRuns=[
   {"height":0.65,"points":[[114,217],[113,224],[109,233],[102,240],[94,240],[87,236],[83,230],[82,224],[86,216]]},
   {"height":0.65,"points":[[82,242],[79,247],[72,248],[66,246],[63,241],[64,236],[69,231],[75,231],[80,235],[82,242]]},
-  {"height":0.65,"points":[[104,180],[104,187],[102,192],[96,193],[91,193],[86,196],[82,196],[80,194]]},
+  {"height":0.65,"houseSide":true,"points":[[101.65,180],[101.65,187],[101.65,192],[96,193],[91,193],[86,196],[82,196],[80,194]]},
   {"height":1,"points":[[127,151],[126,143],[124,133],[119,127],[113,122],[110,114],[107,101],[103,90],[98,82],[97,74],[96,65]]},
   {"height":1,"points":[[115,157],[116,153],[117,141],[115,130],[110,125],[106,120],[104,108],[101,97],[96,89],[90,80],[89,71]]},
   {"height":0.65,"points":[[98,144],[95,141],[90,140],[86,141],[83,145]]},
@@ -114,7 +114,8 @@ function buildStarter({uid,plantById,hardObject}){
   const o=hardObject(run.height>.7?'fieldstonewall':'fieldstoneborder',(ax+bx)/2,(ay+by)/2,len+.08,Math.atan2(by-ay,bx-ax)*180/Math.PI);
   const visibleFront=ay>=180&&by>=180,visibleSide=ax>=110&&bx>=110&&ay>=133&&by>=133,refined=visibleFront||visibleSide||(ax>=45&&ax<=106&&bx>=45&&bx<=106&&ay>=92&&ay<=158&&by>=92&&by<=158);
   const n=(Math.sin(ax*3.7+ay*1.9+bx)*.5+.5);
-  objects.push({...o,h:refined?1.15+n*.70:.85,height:refined?run.height*(.85+n*.45):run.height,stone:{material:'limestone',piece:refined?1.65+n*1.25:1.25,course:refined?.50+n*.24:.45,gap:.025}});
+  const narrowHouseEdge=run.houseSide&&i<=3;
+  objects.push({...o,h:narrowHouseEdge?.75:refined?1.15+n*.70:.85,height:refined?run.height*(.85+n*.45):run.height,stone:{material:'limestone',piece:narrowHouseEdge?1.4:refined?1.65+n*1.25:1.25,course:refined?.50+n*.24:.45,gap:.025}});
  }
  // Exposed limestone patches and larger partially embedded stones, approximate photo interpretation.
  const outcrops=[[75,119,4.6,3.2,.18,24],[72.8,117.8,1.7,1.2,.09,45],[78,127,4,2.7,.15,115],[79.8,126.1,1.3,.9,.08,80],[68,137,3.8,2.5,.2,47],[83,136,3,2,.15,12],[51,106,3.4,2.6,.28,70],[91,211,5.8,3.4,.22,27],[111,202,4.4,3,.25,54],[121,216,6.5,3.1,.3,115],[94,251,6,3.8,.18,20],[119,263,5.2,4,.24,68],[85,278,5.6,3.2,.2,8],[104,271,3.5,2.8,.35,38],[129,183,5.2,3.2,.32,95],[116,172,3.5,2.5,.21,24],[130,148,4.8,3.1,.38,120]];
