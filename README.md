@@ -55,6 +55,10 @@ Free, independent, stylized landscape concept editor. [Open the web app](https:/
 - The acreage example uses the front cross-gable with a provisional 18-ft total height, 4-ft raised floor and 4:12 requested pitch. Exact elevations, doors, windows, foundation, porch and roof details require field confirmation.
 - Twenty deterministic geometry cases across roof styles and cardinal fronts passed, including cross-gable plan area coverage; main editor, shared geometry and sheet script syntax checked. Actual iPhone and WebGL rendering remain unverified.
 
+## Existing stone edges in acreage example
+- Eight generalized runs of low natural stone border/terrace edges, including two roughly parallel woodland edges, a closed front ring, and open curves near the house and rear garden. 66 editable fieldstone segments reuse the existing irregular stone kit; approximate heights 0.65–1 ft, limestone visual assumption, not measurements. Existing house, deck, access and tree geometry unchanged. No terrain elevation or filled-bed footprint inferred; retaining side, height, and material require confirmation. No imagery or georeference included.
+- Deterministic scene checks passed: 110 objects, 36 original canopy proxies, unique IDs and finite in-bounds stone segment centers; main script syntax checked. Browser smoke scenario updated but live rendering not verified.
+
 ## Anonymous wooded acreage example
 - **Acreage example** loads an editable approximately one-acre rectangular concept site (150 × 290 ft), rectangular single-story house, irregular gravel driveway with parking apron, rear wood deck, small front landing, cleared ground and surrounding woodland.
 - Local plan faces the road at the bottom. House, setbacks, driveway, decks, lot dimensions and canopy placement are approximate; no survey, georeference, source imagery, address, parcel record or property links included. The house uses a generic front cross-gable roof; roof proportions, facade details and height are illustrative. Road itself is outside the editable parcel and not modeled.
