@@ -96,6 +96,7 @@ function buildStarter({uid,plantById,hardObject}){
  [17,150,17,19],[37,132,20,20],[87,113,22,23],[105,98,19,20]
  ];
  for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(i*137.5)%360});
- return {version:1,width,depth,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
+ // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
+ return {version:1,width,depth,grade:{x:-.8,y:-2},boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects};
 }
 g.StudioAcreageExample={build:buildStarter,buildGarden:build};})(globalThis);
