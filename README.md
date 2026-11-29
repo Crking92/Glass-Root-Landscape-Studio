@@ -2,7 +2,7 @@
 
 ## Everyday ground materials (v0.14.48)
 - Four mulch, six decorative aggregate, two imported soil/compost and two generic turf finishes. Original shared seamless artwork for plan, material samples and Three.js world-scaled textures. Use existing surface drawing tools or select a shape to change materials; switches classify aggregates under stone, others under beds. Area totals and loose-material volume estimates by material with editable global depths (paving underlay and bare existing soil excluded from bulk totals); proposal mulch variants use existing proposal depth. Showcase uses hardwood, cedar and dark mulch, crushed limestone, pea gravel and river rock. No external assets or new botanical records.
-- 81 catalog, instrumented texture, section, calculation and syntax checks passed. Browser/mobile visual QA pending. Ground textures are illustrative, not individual stones, sod is generic appearance only, volume excludes compaction and waste. Bulk depths are session inputs, not project specifications; proposal aggregate/soil lines remain area. Client renderer pin update follows.
+- 81 catalog, instrumented texture, section, calculation and syntax checks passed. Browser/mobile visual QA pending. Ground textures are illustrative, not individual stones, sod is generic appearance only, volume excludes compaction and waste. Bulk depths are session inputs, not project specifications; proposal aggregate/soil lines remain area. Client renderer pinned to ground-material release; exported HTML browser test pending.
 
 
 
