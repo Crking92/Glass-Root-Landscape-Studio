@@ -1,4 +1,4 @@
-# Glass Root Landscape Studio v0.14.8
+# Glass Root Landscape Studio v0.14.9
 
 Free, independent, stylized landscape concept editor. [Open the web app](https://crking92.github.io/Glass-Root-Landscape-Studio/). No installation or paid assets are required. The core 2D editor and legacy Canvas view run locally; GIS services and the new Three.js engine have optional online dependencies.
 
@@ -12,6 +12,11 @@ Read [AGENTS.md](AGENTS.md) before any development work. It defines cross-chat o
 - [Open the independent WebGL plant library](https://crking92.github.io/Glass-Root-Landscape-Studio/species-mesh-lab/). Two original species-specific prototypes: Lindheimer's muhly and little bluestem, five seeded individuals, five illustrative appearances, three detail levels, orbit and zoom. No external dependencies or copied photos.
 - Wildflower Center primary profiles and read-only Hays Botany Poaceae Grass ID Lab records inform visible morphology; species-level artistic geometry is not an identification key. Source links are shown for each species. No variety, cultivar or county-level nativity claim added.
 - Mesh generator checks: 150 species × stage × detail × individual combinations (2 × 5 × 3 × 5), finite matching position/normal/color arrays and deterministic seed variation. Mature individual 01 plant triangles: muhly 119,800 / 37,140 / 9,000; little bluestem 123,828 / 36,184 / 9,052 (high/medium/low). Ground shading is illustrative; no real cast shadows. Browser visual/performance testing and integration of the latest lab models remain pending. The main editor now has an independent Three.js preview; saved project schema remains unchanged.
+
+## Ecological workspace (v0.14.9)
+- New Ecological workspace tab centralizes existing deadwood, rock, water, terrain and native groundcover tools. Habitat catalog opens filtered to its existing category; quick buttons use existing placement tools and object types. Seasonal shortcuts change the existing January/all-season plant view; no dormant-stem management simulation. Shallow pool shortcut draws an existing pond at nominal 0.25 ft basin depth; no custom stone basin or seasonal hydrology yet. Dead hedges and dedicated standing-stem objects remain future work.
+- Leaf litter / woodland floor is a new selectable surface finish with original seamless leaf shapes and veins in 2D and Three.js; available in material samples, saved models, quantities, plan export and client presentations. Seven surface materials, 41 hardscape objects, 14 attached edging choices.
+- Live designed-habitat inventory and ecological report section list counts, lengths and plan areas of selected feature types; overlapping areas counted separately, paved soil/litter excluded. No habitat quality or wildlife occupancy scores. Existing botanical data untouched. Added browser scenario; full browser/visual QA pending.
 
 ## Ecological habitat features (v0.14.8)
 - Four new individually placed objects: wildlife brush pile, standing deadwood snag, hollow decaying fallen log, rooted stump. Dedicated Ecological habitat category also contains the existing crooked fallen log. Natural log border remains under Rustic wood. 41 hardscape objects, 14 attached edging materials.

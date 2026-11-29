@@ -1,7 +1,7 @@
 /* Original, lightweight material samples derived from the editor's procedural geometry. */
 (function(g){
 'use strict';
-const surfaceColors={mulch:'#8c765b',gravel:'#b9b6a7',concrete:'#c4c8c5',dg:'#c5a47e',grass:'#7b9c62',soil:'#a38160'};
+const surfaceColors={leaflitter:'#947451',mulch:'#8c765b',gravel:'#b9b6a7',concrete:'#c4c8c5',dg:'#c5a47e',grass:'#7b9c62',soil:'#a38160'};
 function poly(c,p,color,stroke){if(!p.length)return;c.beginPath();p.forEach((v,j)=>j?c.lineTo(...v):c.moveTo(...v));c.closePath();c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=.65;c.stroke();}}
 function shade(hex,k){const n=parseInt(hex.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.min(255,Math.max(0,Math.round(v*k))).toString(16).padStart(2,'0')).join('');}
 function surface(c,key,pts,scale){if(g.PlanGraphics)g.PlanGraphics.surface(c,pts,key,'illustrated',scale,[0,0]);else poly(c,pts,surfaceColors[key]||'#a38160');}

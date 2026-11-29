@@ -55,7 +55,7 @@ function sprite(style,kind,ap,variant,mode){
  }
  c.restore();sprites.set(key,canvas);if(sprites.size>LIMIT)sprites.delete(sprites.keys().next().value);return canvas;
 }
-const surfaceColors={ground:'#aab995',mulch:'#92775c',gravel:'#b9b8a9',concrete:'#c9cbc4',dg:'#c4ab85',grass:'#839e68',soil:'#aa8969',pond:'#76a7a7',rain:'#879b73',creek:'#b7ad95'};
+const surfaceColors={leaflitter:'#947451',ground:'#aab995',mulch:'#92775c',gravel:'#b9b8a9',concrete:'#c9cbc4',dg:'#c4ab85',grass:'#839e68',soil:'#aa8969',pond:'#76a7a7',rain:'#879b73',creek:'#b7ad95'};
 function tile(kind){if(tiles.has(kind))return tiles.get(kind);const canvas=make(128),c=canvas.getContext('2d'),random=rng(hash(kind)),base=surfaceColors[kind]||surfaceColors.soil;c.fillStyle=base;c.fillRect(0,0,128,128);
  const n=(a,b)=>a+(b-a)*random();
  for(let i=0;i<(kind==='ground'?340:kind==='concrete'?180:620);i++){
@@ -64,7 +64,7 @@ function tile(kind){if(tiles.has(kind))return tiles.get(kind);const canvas=make(
   // Identical marks wrap at edges; random values are sampled once per mark.
   for(const dx of [-128,0,128])for(const dy of [-128,0,128]){
    const X=x+dx,Y=y+dy;if(X<-12||Y<-12||X>140||Y>140)continue;
-   if(kind==='mulch'){dot(c,X,Y,rx,ry*.63,col,angle);if(i%3===0)line(c,[[X-rx*.6*Math.cos(angle),Y-rx*.6*Math.sin(angle)],[X+rx*.6*Math.cos(angle),Y+rx*.6*Math.sin(angle)]],tint(base,.15),.45);}
+   if(kind==='leaflitter'){if(i%3===0){const L=5+rx*3,W=L*.30;c.save();c.translate(X,Y);c.rotate(angle);c.beginPath();c.moveTo(-L*.5,0);c.quadraticCurveTo(-L*.18,-W,L*.5,0);c.quadraticCurveTo(L*.10,W,-L*.5,0);c.fillStyle=col;c.fill();c.strokeStyle='#58412e66';c.lineWidth=.5;c.stroke();c.beginPath();c.moveTo(-L*.45,0);c.lineTo(L*.4,0);c.stroke();c.restore();}}else if(kind==='mulch'){dot(c,X,Y,rx,ry*.63,col,angle);if(i%3===0)line(c,[[X-rx*.6*Math.cos(angle),Y-rx*.6*Math.sin(angle)],[X+rx*.6*Math.cos(angle),Y+rx*.6*Math.sin(angle)]],tint(base,.15),.45);}
    else if(kind==='creek'||kind==='gravel'){dot(c,X+.6,Y+.8,rx,ry,tint(base,-.27),angle);dot(c,X,Y,rx,ry,col,angle);if(i%4===0)dot(c,X-.5,Y-.5,rx*.55,ry*.45,tint(base,.25),angle);}
    else if(kind==='pond'){if(i%13===0){c.beginPath();c.moveTo(X-6,Y);c.quadraticCurveTo(X,Y-1.5,X+6,Y);c.strokeStyle=tint(base,.22);c.lineWidth=.85;c.stroke();}}
    else if(['grass','ground','rain'].includes(kind)){if(i%2===0)line(c,[[X,Y+2],[X+bend,Y-1]],col,.85);}
