@@ -6,7 +6,7 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  add({type:'house',x:43,y:99,w:70,h:40,height:19,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'limestone',roofFinish:'metal',pitch:6,porch:true,garage:true,windows:true,rearDoor:true,floorHeight:1}});
  bed([[112,156],[134,156],[134,123],[125,116],[113,116]],'concrete',{walkway:true});
  pave([[73,139],[83,139],[83,146],[90,150],[90,156],[81,156],[81,151],[73,147]]);
- pave(rect(43,93,70,6));pave(rect(14,26,31,26));pave(rect(16,67,28,23),'mixed');pave(rect(111,65,19,20));
+ pave(rect(43,93,70,6));pave(rect(14,26,31,26));pave(rect(16,67,28,23),'mixed');pave(rect(111,65,19,20));pave([[115,44],[123,43],[126,45],[126,55],[115,55]],'mixed');
  const round=(x,y,r,n=20)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n)]);
  pave(round(29,59,9),'fitted','sandstone',2.2);
  pave([[45,34],[53,31],[57,37],[57,59],[64,69],[60,73],[51,63],[50,42],[45,41]]);
@@ -64,5 +64,15 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  furnishing('diningtable',29,44,0,'teak');for(const x of [27.2,30.8]){furnishing('diningchair',x,40.8,180,'teak','cream');furnishing('diningchair',x,47.2,0,'teak','cream');}furnishing('grill',40,37,90,'steel');
  furnishing('loungechair',119,49,0,'cedar','navy');furnishing('loungechair',122.5,49,0,'cedar','navy');furnishing('patioumbrella',121,49,0,'charcoal','sand');furnishing('fireplace',38,85,90,'limestone','sand',true);
  for(const [x,y] of [[45,95],[110,95],[112,67],[129,67]])furnishing('gardenpot',x,y,0,'terracotta');for(const [x,y] of [[73,149],[84,153],[54,42],[57,60],[124,43],[124,62],[49,88],[129,89]])furnishing('pathlight',x,y,0,'charcoal','sand',true);
- const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);return model;
+ // Main deck dining and lounge areas, with clear central boardwalk approach.
+ const onDeck=(d,kind,x,y,angle=0,finish,fabric)=>{const o=furnishing(kind,x,y,angle,finish,fabric);if(!g.StudioFurniture.attach(o,d))throw Error('Showcase deck furniture does not fit: '+kind);return o;};
+ onDeck(main,'outdoorsofa',66,89,180,'darkwood','cream');
+ onDeck(main,'coffeetable',66,85,0,'darkwood');
+ onDeck(main,'outdoorarmchair',61.8,84,270,'darkwood','cream');
+ onDeck(main,'outdoorarmchair',70.2,84,90,'darkwood','cream');
+ onDeck(main,'diningtable',88,85,0,'teak');
+ for(const x of [86.5,89.5]){onDeck(main,'diningchair',x,81.5,180,'teak','sage');onDeck(main,'diningchair',x,88.5,0,'teak','sage');}
+ onDeck(main,'gardenpot',60,90,0,'terracotta');onDeck(main,'gardenpot',96,90,0,'terracotta');
+ onDeck(viewing,'adirondack',74,69,180,'cedar');onDeck(viewing,'adirondack',82,69,180,'cedar');
+ const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);g.StudioFurniture.reconcile(model);return model;
 }

@@ -24,4 +24,18 @@ function parts(o,detail=true){const a=style(o),f=finishes[a.finish],c=fabrics[a.
  return out;
 }
 function draw(ctx,o,project,is3d=false){const ps=parts(o).sort((a,b)=>a.y-b.y);ctx.save();const polygon=(pts,fill)=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#39372b88';ctx.lineWidth=.65;ctx.stroke();};for(const a of ps){const co=Math.cos(a.turn||0),si=Math.sin(a.turn||0),ring=(a.shape==='box'?[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]:Array.from({length:20},(_,i)=>[.5*Math.cos(i*Math.PI/10),.5*Math.sin(i*Math.PI/10)])).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;polygon([A[i],A[j],B[j],B[i]],a.color);}polygon(B,a.color);}ctx.restore();}
-g.StudioFurniture={catalog,kinds,finishes,fabrics,style,valid,parts,draw};})(globalThis);
+
+// Furniture uses a deck-relative center and angle, not a fixed world height.
+const mountable=o=>o?.type==='hard'&&kinds.includes(o.kind),deck=o=>o?.type==='hard'&&o.kind==='deck';
+const rot=(x,z,a)=>[x*Math.cos(a)-z*Math.sin(a),x*Math.sin(a)+z*Math.cos(a)],rad=a=>(a||0)*Math.PI/180,wrap=a=>((a+180)%360+360)%360-180;
+function mountValid(o){const a=o.deckMount;if(a===undefined)return true;return mountable(o)&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).length===4&&typeof a.deck==='string'&&a.deck.length>0&&a.deck.length<=120&&[a.x,a.z,a.angle].every(Number.isFinite)&&Math.abs(a.x)<=.500001&&Math.abs(a.z)<=.500001&&Math.abs(a.angle)<=180;}
+function relative(d,o){const [x,z]=rot(o.x-d.x,o.y-d.y,-rad(d.angle));return {deck:d.id,x:x/d.w,z:z/d.h,angle:wrap((o.angle||0)-(d.angle||0))};}
+function pose(d,a){const [x,z]=rot(a.x*d.w,a.z*d.h,rad(d.angle));return {x:d.x+x,y:d.y+z,angle:wrap((d.angle||0)+a.angle)};}
+function fits(d,o,a=relative(d,o)){if(!deck(d)||!mountable(o)||!mountValid({...o,deckMount:a}))return false;const poly=g.StudioDeck.outline(d),cx=a.x*d.w,cz=a.z*d.h;const corners=[[-o.w/2,-o.h/2],[o.w/2,-o.h/2],[o.w/2,o.h/2],[-o.w/2,o.h/2]].map(([x,z])=>{const p=rot(x,z,rad(a.angle));return [p[0]+cx,p[1]+cz];});const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);return corners.every((p,i)=>{const q=corners[(i+1)%4];return [0,.25,.5,.75,1].every(t=>g.StudioDeck.inside([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],poly))&&!poly.some((v,j)=>{const w=poly[(j+1)%poly.length];return cross(p,q,v)*cross(p,q,w)<-1e-10&&cross(v,w,p)*cross(v,w,q)<-1e-10;});});}
+function attach(o,d){if(!d||!fits(d,o))return false;o.deckMount=relative(d,o);return true;}
+function findDeck(m,o){return m.objects.find(d=>deck(d)&&d.id===o?.deckMount?.deck)||null;}
+function autoMount(m,o){if(!mountable(o)||['firepit','fireplace','grill'].includes(o.kind))return false;const d=m.objects.filter(d=>deck(d)&&fits(d,o)).sort((a,b)=>b.height-a.height)[0];return !!d&&attach(o,d);}
+function reposition(m,o){if(!o.deckMount)return;const d=findDeck(m,o);if(!d||!attach(o,d))delete o.deckMount;}
+function reconcile(m){for(const o of m.objects){if(!o.deckMount)continue;const d=findDeck(m,o);if(!d||!mountValid(o)||!fits(d,o,o.deckMount)){delete o.deckMount;continue;}Object.assign(o,pose(d,o.deckMount));}return m;}
+function base(m,o,grade){const d=findDeck(m,o);return d?grade(d.x,d.y)+d.height:grade(o.x,o.y);}
+g.StudioFurniture={catalog,kinds,finishes,fabrics,style,valid,parts,draw,mountable,mountValid,relative,pose,fits,attach,findDeck,autoMount,reposition,reconcile,base};})(globalThis);

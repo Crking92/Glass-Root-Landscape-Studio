@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.44
+# Glass Root Landscape Studio v0.14.45
+
+## Furnished decks and luxury showcase (v0.14.45)
+- Individual outdoor living objects can attach to a primary deck by placing in plan or using Placement surface in the inspector. Relative position and rotation follow deck movement, resizing and rotation; deck height determines 3D base elevation. Move or rotate furniture independently; objects that no longer fit detach to ground. Deleting a deck detaches furnishings. Automatic attachment excludes fire pits, fireplaces and grills. Manual assignment may center an object if its current position does not fit. JSON, undo and client snapshots preserve links; Three.js picking and drag preview use deck height. Luxury example includes 13 additional deck furnishings and an expanded lounge terrace.
+- 83 isolated computational/schema and syntax checks passed, including actual deck outlines, relative position, detach behavior, JSON and stubbed showcase integration. Browser/mobile review pending; client renderer pin update follows. Primary deck surfaces only, no stairs/tier/pavilion mounting or collision/engineering/load/fire checks. Classic 3D remains approximate. Path-light illumination and walkable deck surfaces not implemented.
+
 
 ## Outdoor living catalog (v0.14.44)
 - 13 individually placeable hardscape concepts: Adirondack, chaise lounge, outdoor sofa and armchair, dining chair/table, coffee table, umbrella, round fire pit, outdoor fireplace, grill, garden pot and path light. Edit dimensions, rotation, frame/finish, applicable fabric color and optional ember/lens color. Shared original geometry for Three.js, catalog thumbnails, 2D plan, print and classic view. JSON saves and client snapshot preserve settings. Luxury example adds 31 new furnishings and removes six old overlapping pieces. Existing examples preserved.
