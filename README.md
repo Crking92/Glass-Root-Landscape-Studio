@@ -1,4 +1,8 @@
-# Glass Root Landscape Studio v0.14.55
+# Glass Root Landscape Studio v0.14.56
+
+## Editable curved wall assemblies (v0.14.56)
+- New multipoint straight and curved walls retain an open centerline and link ordinary hardscape sections. Whole-wall thickness, height, alignment, material, duplicate, delete and control-point editing; dragging translates all members. Existing unlinked walls unchanged. Undoable separation restores independent section controls; no automatic grouping of older walls.
+- Version-1 JSON and client snapshots retain metadata. Connected rendering may retain seams; individual section edits require separation, not per-stone overrides. Computational checks and browser scenario; live QA pending.
 
 ## Landscape lighting (v0.14.55)
 - Nine lighting catalog options: upgraded existing path light plus uplight, recessed well light, mounted downlight, step light, bollard, wall washer, deck/post cap light and post lantern. Individually editable finish, on/off, illustrative color temperature, relative intensity and reach; directional types also have full beam angle, tilt and bearing. Technical plan and sheet show fixture symbols and directional indications; shared original geometry and thumbnails. Three.js point and spot emitters activate in dusk/night, not day. Existing pathlight furniture settings and deck attachment remain compatible. Luxury example adds eight accent fixtures. Client snapshot now retains light and irrigation settings and advanced pond design, including bogs.
