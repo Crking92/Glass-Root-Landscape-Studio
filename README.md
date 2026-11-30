@@ -781,3 +781,7 @@ Three existing limestone border segments are reconciled with the approved house-
 
 ### Front-yard first refinement
 Using the previously photo-derived model (original front photos unavailable for direct reinspection), aligned two leaf-litter surface interiors with existing limestone beds, added an illustrative low-cover sitting clearing beneath the front oak, applied the existing spreading-oak form as a provisional visual proxy and varied front rock burial. Driveway, trails, furniture locations, rear and side objects preserved. Added four approximate front review viewpoints. 212 editable objects, 15 viewpoints; ten local checks passed. No new species identifications or surveyed measurements; visual review pending.
+
+
+### Ground surface selection and movement
+The Inspect panel now offers a direct ground-surface picker (material, area and bounding-box center), and independent X/Y center fields for polygon surfaces. Translation preserves corners and does not move overlapping equipment/plants. Existing projects remain compatible; no example data modified. Inline classic-script syntax and local polygon translation checked; browser regression added, not yet run.
