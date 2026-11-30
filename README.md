@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.61
+# Glass Root Landscape Studio v0.14.62
+
+## Woodland groundcover (v0.14.62)
+
+Added reusable horseherb, short grass and tall meadow grass surface materials. Horseherb uses original broadleaf texture with sparse yellow floral accents; grass species remain unspecified. In the acreage example, four enclosed backyard grass surfaces are now horseherb and three front grass surfaces use short grass. Twenty-four editable rectangular open-meadow patches (2,425 gross sq ft) approximate the far rear 80 ft, conservatively excluding modeled tree crown footprints using a 5-ft grid. These are illustrative, not surveyed vegetation boundaries, and overlap the underlying leaf litter surface, so summed surface quantities are not net cover estimates. Existing trail, hardscape, plant and view data retained (246 total objects, seven chip paths, 15 views). Existing near-camera instancing now supports low and tall grass tufts with conceptual height ranges; horseherb remains a surface texture. Older saved projects are unaffected.
+
+Validation: catalog paint calls mocked, example rebuilt and counts checked, tall grass cell exclusions checked, main script and renderer syntax compiled. Live browser appearance, performance and Pages deployment remain unverified.
 
 ## Natural arborist wood chips (v0.14.61)
 
