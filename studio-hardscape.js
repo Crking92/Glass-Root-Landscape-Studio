@@ -15,6 +15,7 @@ import './studio-furniture.js?v=2';
 import './studio-retaining.js?v=1';
 import './studio-access.js?v=1';
 import './studio-drainage.js?v=1';
+import './studio-irrigation.js?v=1';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
 const shadeCoverColors={sand:'#d5c4a0',charcoal:'#4e5656',terracotta:'#a56d50',green:'#617b65',silver:'#aeb8b5'};
@@ -40,6 +41,7 @@ export function jaggedGeometry(T,variant){const F=globalThis.StudioFieldstone;re
 export function stoneStyle(o){const a=o.stone||{},num=(v,d,lo,hi)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d;return {finish:a.finish==='sawn'?'sawn':'rough',course:num(a.course,.5,.15,2),piece:num(a.piece,1.3,.25,8),cap:a.cap!==false,layout:a.layout==='irregular'?'irregular':'coursed'};}
 export function rusticLogGeometry(T,variant,wildness){return globalThis.StudioRustic.geometry(T,variant,wildness);}
 export function hardParts(o,detail=true){
+ if(globalThis.StudioIrrigation.kinds.includes(o.kind))return globalThis.StudioIrrigation.parts(o,detail);
  if(globalThis.StudioDrainage.kinds.includes(o.kind))return globalThis.StudioDrainage.parts(o,detail);
  if(globalThis.StudioAccess.kinds.includes(o.kind))return globalThis.StudioAccess.parts(o,detail);
  if(globalThis.StudioRetaining.kinds.includes(o.kind))return globalThis.StudioRetaining.parts(o,detail);
