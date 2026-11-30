@@ -121,6 +121,558 @@ const acreageSnapshot={
       }
     },
     {
+      "id": "rear-meadow-1",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          0
+        ],
+        [
+          120,
+          5
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-2",
+      "type": "bed",
+      "points": [
+        [
+          130,
+          0
+        ],
+        [
+          150,
+          0
+        ],
+        [
+          150,
+          5
+        ],
+        [
+          130,
+          5
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-3",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-4",
+      "type": "bed",
+      "points": [
+        [
+          35,
+          5
+        ],
+        [
+          65,
+          5
+        ],
+        [
+          65,
+          10
+        ],
+        [
+          35,
+          10
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-5",
+      "type": "bed",
+      "points": [
+        [
+          90,
+          5
+        ],
+        [
+          110,
+          5
+        ],
+        [
+          110,
+          10
+        ],
+        [
+          90,
+          10
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-6",
+      "type": "bed",
+      "points": [
+        [
+          135,
+          5
+        ],
+        [
+          150,
+          5
+        ],
+        [
+          150,
+          10
+        ],
+        [
+          135,
+          10
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-7",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          40
+        ],
+        [
+          0,
+          40
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-8",
+      "type": "bed",
+      "points": [
+        [
+          40,
+          10
+        ],
+        [
+          65,
+          10
+        ],
+        [
+          65,
+          15
+        ],
+        [
+          40,
+          15
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-9",
+      "type": "bed",
+      "points": [
+        [
+          140,
+          10
+        ],
+        [
+          150,
+          10
+        ],
+        [
+          150,
+          25
+        ],
+        [
+          140,
+          25
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-10",
+      "type": "bed",
+      "points": [
+        [
+          40,
+          15
+        ],
+        [
+          60,
+          15
+        ],
+        [
+          60,
+          20
+        ],
+        [
+          40,
+          20
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-11",
+      "type": "bed",
+      "points": [
+        [
+          135,
+          25
+        ],
+        [
+          150,
+          25
+        ],
+        [
+          150,
+          30
+        ],
+        [
+          135,
+          30
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-12",
+      "type": "bed",
+      "points": [
+        [
+          120,
+          30
+        ],
+        [
+          125,
+          30
+        ],
+        [
+          125,
+          35
+        ],
+        [
+          120,
+          35
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-13",
+      "type": "bed",
+      "points": [
+        [
+          65,
+          35
+        ],
+        [
+          70,
+          35
+        ],
+        [
+          70,
+          40
+        ],
+        [
+          65,
+          40
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-14",
+      "type": "bed",
+      "points": [
+        [
+          30,
+          40
+        ],
+        [
+          35,
+          40
+        ],
+        [
+          35,
+          45
+        ],
+        [
+          30,
+          45
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-15",
+      "type": "bed",
+      "points": [
+        [
+          85,
+          40
+        ],
+        [
+          90,
+          40
+        ],
+        [
+          90,
+          45
+        ],
+        [
+          85,
+          45
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-16",
+      "type": "bed",
+      "points": [
+        [
+          115,
+          40
+        ],
+        [
+          120,
+          40
+        ],
+        [
+          120,
+          45
+        ],
+        [
+          115,
+          45
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-17",
+      "type": "bed",
+      "points": [
+        [
+          30,
+          45
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          40,
+          50
+        ],
+        [
+          30,
+          50
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-18",
+      "type": "bed",
+      "points": [
+        [
+          90,
+          45
+        ],
+        [
+          95,
+          45
+        ],
+        [
+          95,
+          55
+        ],
+        [
+          90,
+          55
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-19",
+      "type": "bed",
+      "points": [
+        [
+          30,
+          50
+        ],
+        [
+          55,
+          50
+        ],
+        [
+          55,
+          60
+        ],
+        [
+          30,
+          60
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-20",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          60
+        ],
+        [
+          5,
+          60
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          0,
+          65
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-21",
+      "type": "bed",
+      "points": [
+        [
+          130,
+          60
+        ],
+        [
+          150,
+          60
+        ],
+        [
+          150,
+          65
+        ],
+        [
+          130,
+          65
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-22",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          65
+        ],
+        [
+          10,
+          65
+        ],
+        [
+          10,
+          70
+        ],
+        [
+          0,
+          70
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-23",
+      "type": "bed",
+      "points": [
+        [
+          140,
+          65
+        ],
+        [
+          150,
+          65
+        ],
+        [
+          150,
+          70
+        ],
+        [
+          140,
+          70
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
+      "id": "rear-meadow-24",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          70
+        ],
+        [
+          5,
+          70
+        ],
+        [
+          5,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "material": "tallgrass"
+    },
+    {
       "id": "acreage-2",
       "type": "bed",
       "points": [
@@ -199,7 +751,7 @@ const acreageSnapshot={
           220
         ]
       ],
-      "material": "grass",
+      "material": "shortgrass",
       "groundHabitat": {
         "coverage": "patchy"
       }
@@ -249,7 +801,7 @@ const acreageSnapshot={
           239
         ]
       ],
-      "material": "grass",
+      "material": "shortgrass",
       "groundHabitat": {
         "coverage": "sparse"
       }
@@ -283,7 +835,7 @@ const acreageSnapshot={
           218
         ]
       ],
-      "material": "grass",
+      "material": "shortgrass",
       "groundHabitat": {
         "coverage": "patchy"
       }
@@ -440,7 +992,7 @@ const acreageSnapshot={
           144
         ]
       ],
-      "material": "grass",
+      "material": "horseherb",
       "groundHabitat": {
         "coverage": "dense"
       }
@@ -497,7 +1049,7 @@ const acreageSnapshot={
           119
         ]
       ],
-      "material": "grass",
+      "material": "horseherb",
       "groundHabitat": {
         "coverage": "patchy"
       }
@@ -783,7 +1335,7 @@ const acreageSnapshot={
           98
         ]
       ],
-      "material": "grass",
+      "material": "horseherb",
       "groundHabitat": {
         "coverage": "patchy"
       }
@@ -813,7 +1365,7 @@ const acreageSnapshot={
           96
         ]
       ],
-      "material": "grass",
+      "material": "horseherb",
       "groundHabitat": {
         "coverage": "patchy"
       }
