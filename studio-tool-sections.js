@@ -9,6 +9,7 @@ const groups=[
  ['Patios & paving','patios','flagstonepaving stepping'],
  ['Steps & ramps','patios','concretestairs limestonestairs blockstairs timberstairs floatingstairs concreteramp paverramp'],
  ['Water features','water','birdbath rainbarrel'],
+ ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
 const surfaceSection=k=>g.StudioGroundCatalog?.info(k)?.section||(k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds');

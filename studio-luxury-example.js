@@ -84,5 +84,12 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  access('limestonestairs',55.5,85,6,5,1.6,-90,{steps:3});
  access('blockstairs',100.5,85,6,5,1.6,90,{steps:3});
  access('concreteramp',78,62,4,8,1.6,0,{});
+ // Concept drainage demonstration, not a surveyed or sized system.
+ const D=g.StudioDrainage,fixture=(k,x,y,w,h,height,angle=0)=>hard(k,x,y,w,h,height,angle);
+ const drainLine=(k,a,b,opts={})=>{const dx=b[0]-a[0],dy=b[1]-a[1],s=D.catalog[k];return hard(k,(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(dx,dy),s.h,s.height,Math.atan2(dy,dx)*180/Math.PI,{drainage:{...D.defaults(k),...opts}});};
+ fixture('downspout',113.2,138.5,.35,.45,10);fixture('catchbasin',111,141,1,1,.08);fixture('popupemitter',111,153,.6,.6,.10);
+ drainLine('solidpipe',[113.2,138.5],[111,141],{diameter:4});drainLine('solidpipe',[111,141],[111,153],{diameter:4});
+ drainLine('channeldrain',[116,142],[132,142]);drainLine('solidpipe',[116,142],[111,141],{diameter:4});
+ drainLine('frenchdrain',[135,108],[135,130],{diameter:4,pipe:'corrugated'});fixture('rounddrain',135,108,.6,.6,.07);fixture('popupemitter',135,130,.6,.6,.10);fixture('draincleanout',135,117,.45,.45,.13);
  const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);g.StudioFurniture.reconcile(model);return model;
 }

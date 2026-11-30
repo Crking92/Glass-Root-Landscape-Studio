@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.51
+# Glass Root Landscape Studio v0.14.52
+
+## Landscape drainage (v0.14.52)
+- Nine independent components: catch basin, round drain, pop-up emitter, daylight outlet, downspout, channel grate, underground solid and French drain segments, cleanout. Terrain & drainage section offers Drainage shortcut; existing dry creek bed available from Water features. Select pipe to draw upstream/downstream endpoints; technical 2D style switches on automatically. Manual flow arrows, diameter, pipe material, depth and fall. Underground lines hidden from illustrated/presentation plans, 3D and 3D picking; technical printed plan shows them. Surface fixtures have original 3D parts. Totals include counts and lengths plus pipe material/diameter breakdown (not additive). Proposal and CSV retain existing category totals. Showcase includes a concept drainage run. JSON and client data preserve settings.
+- 83 computational, mocked drawing, catalog and syntax checks passed; browser/mobile QA pending. Concept only, no pipe network snapping, hydraulic sizing, grade-derived fall, excavation or permitted discharge checks. Pipe diameter/depth inputs are annotations, not 3D underground geometry. Existing dry creek uses separate water feature section. Client pin update follows.
+
 
 ## Standalone landscape steps and ramps (v0.14.51)
 - Seven independent catalog types: poured concrete, limestone slab, manufactured block/paver, timber/gravel and floating-look stairs; concrete and paver-style ramps. Concrete & patios section includes Steps / ramps shortcut. Editable width, depth, rise, angle, uphill direction, surface finish, top landing, automatic/manual step count and relevant tread thickness/overhang. Plan uphill arrows, original Three.js parts including continuous ramp wedge, thumbnails, print, saved/client project. Inspector gives nominal rise/tread or slope and surface area. Three showcase access objects near raised decks.
