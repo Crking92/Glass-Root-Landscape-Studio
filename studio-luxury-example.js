@@ -91,5 +91,12 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  drainLine('solidpipe',[113.2,138.5],[111,141],{diameter:4});drainLine('solidpipe',[111,141],[111,153],{diameter:4});
  drainLine('channeldrain',[116,142],[132,142]);drainLine('solidpipe',[116,142],[111,141],{diameter:4});
  drainLine('frenchdrain',[135,108],[135,130],{diameter:4,pipe:'corrugated'});fixture('rounddrain',135,108,.6,.6,.07);fixture('popupemitter',135,130,.6,.6,.10);fixture('draincleanout',135,117,.45,.45,.13);
+ // Concept irrigation only: two annotated zones, not hydraulically sized.
+ const I=g.StudioIrrigation,ir=(k,x,y,opt={},w=null,angle=0)=>{const v=I.catalog[k];return hard(k,x,y,w??v.w,v.h,v.height,angle,{irrigation:{...I.defaults(k),...opt}});};
+ const irLine=(k,a,b,opt)=>ir(k,(a[0]+b[0])/2,(a[1]+b[1])/2,opt,Math.hypot(b[0]-a[0],b[1]-a[1]),Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI);
+ ir('ircontroller',113,118);ir('irbackflow',115,118);ir('irvalve',118,118,{zone:1});ir('irvalve',118,120,{zone:2});irLine('irmain',[115,118],[118,118],{zone:0});irLine('irmain',[118,118],[118,120],{zone:0});
+ irLine('irlateral',[118,118],[126,118],{zone:1});irLine('irlateral',[126,118],[126,134],{zone:1});
+ for(const y of [118,126,134])ir('irspray',126,y,{zone:1,radius:8,arc:180,bearing:0});
+ irLine('irlateral',[118,120],[118,132],{zone:2});irLine('irdrip',[118,132],[105,132],{zone:2,spacing:12});irLine('irdrip',[105,132],[105,140],{zone:2,spacing:12});
  const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);g.StudioFurniture.reconcile(model);return model;
 }
