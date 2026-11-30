@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.58
+# Glass Root Landscape Studio v0.14.59
+
+## Safe 2D navigation (v0.14.59)
+
+Select / inspect is safe by default: a left click selects, while dragging five or more screen pixels pans the canvas even over objects. The new Move objects toolbar toggle intentionally enables the former drag-to-reposition behavior. Pan mode pans anywhere without placing objects or drawing points, including during drawing; right-drag, middle-drag and Space + left-drag also pan in 2D. Selecting a new tool or changing the view resets navigation toggles; drawing, vertex and group tools retain their explicit editing gestures. Camera pans do not mutate the model or enter undo history. 3D Studio and classic orbit/edit behavior are otherwise unchanged.
+
+Validation: inline editor syntax compiled and eleven isolated gesture-routing assertions passed. Live browser/desktop/mobile testing and Pages deployment verification remain pending.
 
 ## Lockable design layers (v0.14.58)
 
