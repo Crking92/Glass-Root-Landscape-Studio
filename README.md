@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.59
+# Glass Root Landscape Studio v0.14.60
+
+## Updated acreage example (v0.14.60)
+
+The anonymous illustrative Acreage example now loads the revised 150 × 290 ft local-coordinate landscape: 222 editable objects, two linked curved stone border runs, and 15 saved walkthrough views. Four new mulch trails use the same existing soil material as earlier woodland trails, as a temporary visual proxy for natural arborist wood chips. Gravel surfaces remain unchanged. The snapshot includes no address, aerial image or geographic coordinates; each load deep-copies the design and regenerates object IDs while retaining wall group references. The original garden and luxury examples remain unchanged.
+
+Validation: complete source JSON parsed; counts, material changes, unique fresh IDs and wall references checked; inline application syntax compiled. Live browser and deployment verification remain pending.
 
 ## Safe 2D navigation (v0.14.59)
 
