@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.56
+# Glass Root Landscape Studio v0.14.57
+
+## Design visibility layers (v0.14.57)
+
+The main 2D designer and integrated Three.js Studio share session-only visibility switches for eight plant categories, buildings, hardscape/structures, and ordinary beds/paths/patios. Show all restores every category; Hide plants hides vegetation without altering geometry, quantities, or project JSON. Canvas hit tests, plant box selection and the Studio object picker use visible objects. New objects on hidden layers remain hidden until their layer is shown. Terrain and water/basin geometry are kept intact; aerial imagery, grid and background scenery retain separate controls. Presentation/proposal documents still use the full project, while viewport images reflect the visible scene. Specialized builders remain full-project editors.
+
+Validation: inline JavaScript syntax compiled successfully and seven isolated model-filter assertions passed (default visibility, hiding trees/hardscape/surfaces, preserving water, restoring layers and unchanged source model). Live desktop/mobile browser and deployment verification pending. Hardscape and surface switches may require a Three.js scene rebuild; tree and plant switches use the existing plant update path. Layer choices reset on page reload.
 
 ## Editable curved wall assemblies (v0.14.56)
 - New multipoint straight and curved walls retain an open centerline and link ordinary hardscape sections. Whole-wall thickness, height, alignment, material, duplicate, delete and control-point editing; dragging translates all members. Existing unlinked walls unchanged. Undoable separation restores independent section controls; no automatic grouping of older walls.
