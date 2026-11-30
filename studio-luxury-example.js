@@ -98,5 +98,15 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  irLine('irlateral',[118,118],[126,118],{zone:1});irLine('irlateral',[126,118],[126,134],{zone:1});
  for(const y of [118,126,134])ir('irspray',126,y,{zone:1,radius:8,arc:180,bearing:0});
  irLine('irlateral',[118,120],[118,132],{zone:2});irLine('irdrip',[118,132],[105,132],{zone:2,spacing:12});irLine('irdrip',[105,132],[105,140],{zone:2,spacing:12});
+ // Landscape night presentation: accent fixtures are individually editable.
+ const L=g.StudioLandscapeLights,light=(k,x,y,opt={},angle=0)=>{const v=L.catalog[k];return hard(k,x,y,v.w,v.h,v.height,angle,{landscapeLight:{...L.defaults(k),...opt}});};
+ light('uplight',66,44,{temperature:2700,power:3,range:18,tilt:60,beam:50},135);
+ light('wallwasher',83,105,{temperature:3000,power:4,range:20,tilt:55,beam:95},90);
+ light('welllight',100,64,{temperature:2700,power:3,range:18,tilt:75});
+ light('downlight',31,45,{temperature:2700,power:3,range:18,tilt:-70},0);
+ light('steplight',59,86,{temperature:2400,power:1.5,range:6,tilt:-25},180);
+ light('bollardlight',117,81,{temperature:2700,power:2,range:8});
+ light('decklight',80,79,{temperature:2400,power:1,range:5});
+ light('lanternlight',49,135,{temperature:2700,power:2,range:12});
  const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);g.StudioFurniture.reconcile(model);return model;
 }
