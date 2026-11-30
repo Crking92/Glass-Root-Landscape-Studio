@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.60
+# Glass Root Landscape Studio v0.14.61
+
+## Natural arborist wood chips (v0.14.61)
+
+Added `arboristchips`, a shared original procedural material in Beds & mulch and the surface catalog. Mixed tan, golden wood and dark bark colors, irregular chip outlines and subtle grain/shading at approximately 0.7–3.5 inch fragment lengths; the plan and Three.js use the same tile generator. The texture is not individual 3D chip geometry. Existing mulch depth controls calculate cubic yards and proposal quantities. The seven woodland paths in the anonymous acreage example now use this material; their shapes, all five gravel surfaces and the remaining project data are unchanged. Gross modeled chip area is about 1,103 sq ft (10.21 cu yd at 3 inches, before overlap or waste adjustments). Previously saved projects are not automatically migrated.
+
+Validation: catalog metadata and volume checks, mocked 128/512-pixel canvas paint execution, example build/counts and exact material-only data diff, inline editor syntax. Live browser appearance and Pages deployment remain unverified.
 
 ## Updated acreage example (v0.14.60)
 
