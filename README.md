@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.57
+# Glass Root Landscape Studio v0.14.58
+
+## Lockable design layers (v0.14.58)
+
+The synchronized Layers menus now have separate Show and Lock columns and an Unlock all control. Locking a category keeps its geometry and shadows visible, but excludes existing objects from normal canvas/Three.js picking, group selection, and editable surface/vertex lists. The action and drag commit paths reject modifications or deletion of existing locked objects, including indirect assembly changes; new placement is allowed and inherits the current layer state. Locks and visibility are session-only. Whole-project replacement, reframing operations, and undo/redo are not constrained by locks. Specialized builders can still display locked objects, but main-editor non-reframing commits are checked. Existing project JSON and quantities are unchanged.
+
+Validation: inline editor syntax compiled, renderer syntax checked with module declarations stripped, and eleven isolated lock/visibility/model-change assertions passed. Live desktop/mobile browser testing and Pages deployment verification are pending.
 
 ## Design visibility layers (v0.14.57)
 
