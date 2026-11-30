@@ -1,0 +1,20 @@
+// Original MIT procedural Baptisia bracteata mesh.
+export function buildSpecies(seed=42,stage='mature',detail='high'){
+let state=seed>>>0;const rnd=()=>((state=Math.imul(1664525,state)+1013904223>>>0)/4294967296);
+const p=[],n=[],c=[],lod={high:3,medium:2,low:1}[detail]||2;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,s)=>a.map(v=>v*s),sub=(a,b)=>add(a,mul(b,-1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
+function tri(a,b,d,col){const normal=unit(cross(sub(b,a),sub(d,a)));for(const v of [a,b,d]){p.push(...v);n.push(...normal);c.push(...col);}}
+function tube(a,b,r,s,col){const axis=unit(sub(b,a)),u=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),v=cross(axis,u),k=lod+3;for(let i=0;i<k;i++){const ring=(o,w,j)=>add(o,mul(add(mul(u,Math.cos(j*2*Math.PI/k)),mul(v,Math.sin(j*2*Math.PI/k))),w));const A=ring(a,r,i),B=ring(a,r,i+1),C=ring(b,s,i),D=ring(b,s,i+1);tri(A,B,C,col);tri(B,D,C,col);}}
+function blade(o,dir,len,width,col,bend=.008){const u=unit(dir),v=unit(cross(u,[0,1,0]));let prev=[o,o,o];for(let i=1;i<=lod+2;i++){const t=i/(lod+2),mid=add(add(o,mul(u,len*t)),[0,bend*Math.sin(Math.PI*t),0]),w=width*Math.pow(Math.sin(Math.PI*t),.75)*(0.7+.5*t);const row=[add(mid,mul(v,w)),add(mid,[0,.002*Math.sin(Math.PI*t),0]),add(mid,mul(v,-w))];for(let j=0;j<2;j++){tri(prev[j],row[j],row[j+1],col);tri(prev[j],row[j+1],prev[j+1],col);tri(prev[j],row[j+1],row[j],col);tri(prev[j],prev[j+1],row[j+1],col);}prev=row;}}
+const dry=stage==='dry',fall=stage==='fall',young=stage==='young',flower=stage==='mature',scale=young?.58:1;
+const stem=dry?[.36,.27,.19]:[.29,.39,.23],leaf=fall?[.53,.51,.25]:[.34,.48,.32],cream=[.98,.91,.66];
+const count=(lod*3+5)*(young?.65:1);
+for(let i=0;i<count;i++){const a=i*2.39996+rnd()*.45,rad=[Math.cos(a),0,Math.sin(a)],side=[-rad[2],0,rad[0]],h=(.28+rnd()*.24)*scale,w=(.23+rnd()*.22)*scale;
+const path=t=>add(mul(rad,w*t*t),[0,h*Math.sin(t*1.65),0]);let last=path(0);
+for(let j=1;j<=8;j++){const t=j/8,o=path(t);tube(last,o,.005*(1-.65*t),.004*(1-.65*t),stem);last=o;
+if(!dry&&j<8){const d=unit(add(mul(side,j%2?1:-1),mul(rad,.35))),base=add(o,mul(d,.045*scale));tube(o,base,.0018,.001,stem);for(let k=-1;k<=1;k++){const direction=unit(add(add(d,mul(rad,k*.8)),[0,.18+rnd()*.25,0]));blade(base,direction,(.045+rnd()*.025)*scale,.012*scale,leaf);}}}
+if(flower||fall||dry){let prev=path(1);const len=.17+rnd()*.09;for(let j=1;j<=lod*3+4;j++){const t=j/(lod*3+4),o=add(path(1),add(mul(rad,len*t),[0,.035*Math.sin(Math.PI*t)-.11*t*t,0]));tube(prev,o,.002,.0014,stem);prev=o;const d=unit(add(mul(side,j%2?1:-1),[0,.35,0])),b=add(o,mul(d,.018));tube(o,b,.0015,.001,stem);
+if(flower){blade(o,d,.025,.004,leaf);blade(b,add(d,[0,.9,0]),.022,.009,cream,.004);blade(b,add(d,mul(rad,.65)),.019,.005,[.94,.85,.52]);blade(b,add(d,mul(rad,-.65)),.019,.005,cream);blade(b,add(d,[0,-.4,0]),.018,.005,[.83,.73,.39]);}else{const tip=add(b,mul(d,.035)),mid=add(b,mul(d,.016)),pod=[.22,.17,.12];tube(b,mid,.002,.009,pod);tube(mid,tip,.009,.001,pod);}}}}
+return {positions:new Float32Array(p),normals:new Float32Array(n),colors:new Float32Array(c)};
+}
+export const metadata={id:'tz-baptisia-bracteata',scientific:'Baptisia bracteata',common:'Wild Indigo',primary:'https://www.wildflower.org/plants/result.php?id_plant=BABR2',morphology:'Spreading arching stems, trifoliolate leaves, cream pea flowers on outward racemes, inflated dark pods.',notes:'Original stylized geometry; dimensions and stage timing illustrative. Wildflower Center gallery confirms taxon; exact profile text not verified. Dry stage represents retained stems and pods.',triangleCounts:{"leafy":{"high":14280,"medium":9042,"low":4992},"young":{"high":10200,"medium":6576,"low":3744},"mature":{"high":55048,"medium":28842,"low":12608},"fall":{"high":23016,"medium":13442,"low":6784},"dry":{"high":10080,"medium":5280,"low":2304}},tests:{smoke:15,repeatability:true,variation:true},stageLabels:{leafy:'Leafy',young:'Young',mature:'Flowering',fall:'Pods',dry:'Dry'},framing:'bounds',ready:true};
