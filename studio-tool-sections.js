@@ -7,6 +7,7 @@ const groups=[
  ['Wood & structures','wood','deck crossing pergola pavilion gazebo shadesail rusticlogborder woodfence splitrail cedarposts ranchwire hogpanel wovenbranch shed trellis planter wirearch boxtrellis'],
  ['Stone & walls','stone','segmentalwall smoothwall tumbledwall largeblockwall buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
  ['Patios & paving','patios','flagstonepaving stepping'],
+ ['Steps & ramps','patios','concretestairs limestonestairs blockstairs timberstairs floatingstairs concreteramp paverramp'],
  ['Water features','water','birdbath rainbarrel'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol']].map(([label,id,keys])=>[label,id,keys.split(' ')]);

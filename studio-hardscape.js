@@ -13,6 +13,7 @@ import './studio-crossing.js?v=2';
 import './studio-assembly.js?v=1';
 import './studio-furniture.js?v=2';
 import './studio-retaining.js?v=1';
+import './studio-access.js?v=1';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
 const shadeCoverColors={sand:'#d5c4a0',charcoal:'#4e5656',terracotta:'#a56d50',green:'#617b65',silver:'#aeb8b5'};
@@ -38,6 +39,7 @@ export function jaggedGeometry(T,variant){const F=globalThis.StudioFieldstone;re
 export function stoneStyle(o){const a=o.stone||{},num=(v,d,lo,hi)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d;return {finish:a.finish==='sawn'?'sawn':'rough',course:num(a.course,.5,.15,2),piece:num(a.piece,1.3,.25,8),cap:a.cap!==false,layout:a.layout==='irregular'?'irregular':'coursed'};}
 export function rusticLogGeometry(T,variant,wildness){return globalThis.StudioRustic.geometry(T,variant,wildness);}
 export function hardParts(o,detail=true){
+ if(globalThis.StudioAccess.kinds.includes(o.kind))return globalThis.StudioAccess.parts(o,detail);
  if(globalThis.StudioRetaining.kinds.includes(o.kind))return globalThis.StudioRetaining.parts(o,detail);
  if(globalThis.StudioFurniture.kinds.includes(o.kind))return globalThis.StudioFurniture.parts(o,detail);
  const out=[],kind=o.kind,seed=[...String(o.id)].reduce((s,c)=>Math.imul(s,31)+c.charCodeAt(0)|0,7);let s=seed>>>0;const r=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
@@ -105,6 +107,7 @@ export function makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadow
  function geometry(shape){if(geos.has(shape))return geos.get(shape);let g;
  if(shape.startsWith('rustic-')){const [,wild,v]=shape.split('-');g=rusticLogGeometry(T,+v,+wild);}
  else if(shape.startsWith('stone-')){const [,finish,variant]=shape.split('-');g=naturalStoneGeometry(T,Number(variant),finish);}
+ else if(shape==='access-ramp'){g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(globalThis.StudioAccess.wedgeVertices(),3));g.setIndex(globalThis.StudioAccess.wedgeIndices);g=g.toNonIndexed();g.computeVertexNormals();}
  else if(shape==='wall-split'||shape==='wall-tumbled'){const q=shape==='wall-split'?.055:.11,s=new T.Shape();[[-.5+q,-.5],[.5-q,-.5],[.5,-.5+q],[.5,.5-q],[.5-q,.5],[-.5+q,.5],[-.5,.5-q],[-.5,-.5+q]].forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false,steps:1});g.translate(0,0,-.5);g.rotateX(Math.PI/2);}
  else if(shape.startsWith('woodbox')){g=structureModule.woodGeometry(T,shape.slice(-1));}
  else if(shape.startsWith('rock')){g=new T.IcosahedronGeometry(.5,2);const a=g.attributes.position,seed=Number(shape.slice(4))+1,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),n=.89+.13*Math.sin(x*12.7+y*8.5+z*15.3+seed*3.7)+.045*Math.cos(x*31+y*24-z*29+seed),v=[x*n+Math.sin(y*8+seed)*.045,Math.max(-.36,y*n)*.87,z*n+Math.cos(x*7+seed)*.04];for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],v[j]);hi[j]=Math.max(hi[j],v[j]);}a.setXYZ(i,...v);}for(let i=0;i<a.count;i++)a.setXYZ(i,...[a.getX(i),a.getY(i),a.getZ(i)].map((v,j)=>(v-lo[j])/(hi[j]-lo[j])-.5));g.computeVertexNormals();}

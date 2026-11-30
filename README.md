@@ -1,4 +1,9 @@
-# Glass Root Landscape Studio v0.14.50
+# Glass Root Landscape Studio v0.14.51
+
+## Standalone landscape steps and ramps (v0.14.51)
+- Seven independent catalog types: poured concrete, limestone slab, manufactured block/paver, timber/gravel and floating-look stairs; concrete and paver-style ramps. Concrete & patios section includes Steps / ramps shortcut. Editable width, depth, rise, angle, uphill direction, surface finish, top landing, automatic/manual step count and relevant tread thickness/overhang. Plan uphill arrows, original Three.js parts including continuous ramp wedge, thumbnails, print, saved/client project. Inspector gives nominal rise/tread or slope and surface area. Three showcase access objects near raised decks.
+- 570 computational, mocked drawing, catalog and syntax checks passed; browser/mobile testing pending. Base is ground at object center; connections manual; no terrain excavation or collision/walkable surface handling; ramp paver finish schematic; no handrail/code/engineering/accessibility verification. Client pin update follows.
+
 
 ## Manufactured retaining and garden walls (v0.14.50)
 - Four independent wall catalog types: split-face segmental, smooth concrete, tumbled garden wall, large block. Draw chord using the existing segment tool; adjust signed curvature, finish, block face, length, width, height, nominal block/course dimensions, bond, cap and visual setback. Editable plan, Three.js geometry, thumbnails, print, JSON/client exports; curved length totals and approximate course/block/cap positions in inspector. Four showcase wall concepts. Corrected prior undefined paving variable in natural fieldstone renderer and manufactured paving texture branch.

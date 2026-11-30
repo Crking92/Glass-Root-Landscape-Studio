@@ -79,5 +79,10 @@ export function buildLuxury({uid,plantById,hardObject},g=globalThis){
  hard('smoothwall',119,100,15,.85,1.5,0,{retaining:{...g.StudioRetaining.defaults('smoothwall'),finish:'charcoal',cap:'match'}});
  hard('tumbledwall',62,11,20,.9,1.2,0,{retaining:{...g.StudioRetaining.defaults('tumbledwall'),bend:-.13,cap:'light'}});
  hard('largeblockwall',126,113,10,1.5,1.7,90,{retaining:{...g.StudioRetaining.defaults('largeblockwall'),cap:'none'}});
+ // Standalone access concepts near the raised deck.
+ const access=(k,x,y,w,h,height,angle,opts={})=>hard(k,x,y,w,h,height,angle,{access:{...g.StudioAccess.defaults(k),...opts}});
+ access('limestonestairs',55.5,85,6,5,1.6,-90,{steps:3});
+ access('blockstairs',100.5,85,6,5,1.6,90,{steps:3});
+ access('concreteramp',78,62,4,8,1.6,0,{});
  const model={version:1,width,depth,planBearing:0,boundary:rect(0,0,width,depth),objects};g.StudioAssembly.reconcile(model);g.StudioFurniture.reconcile(model);return model;
 }
