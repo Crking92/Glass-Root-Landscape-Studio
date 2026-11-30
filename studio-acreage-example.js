@@ -45,159 +45,5785 @@ const clusters=[
  ['tz-carex-texensis',[[14,93],[16,95],[15,98],[26,131],[27,135],[14,199],[17,202]]]
 ];for(const [id,pts] of clusters)for(let j=0;j<pts.length;j++)plant(id,...pts[j],.85+(j%4)*.08,(j*137.5)%360);
 return {version:1,width:200,depth:218,boundary:[[1,1],[199,1],[199,217],[1,217]],objects};}
-/* Anonymous, approximate existing-conditions scene. Front/street at bottom in local plan.
-   No georeference, source imagery, survey, personal details, or verified species inventory. */
-function buildStarter({uid,plantById,hardObject}){
- const width=150,depth=290,objects=[],add=o=>objects.push({id:uid(),...o});
- const surface=(points,material,extra={})=>add({type:'bed',points,material,...extra});
- // Wooded setting and irregular cleared ground, before drawing structures and access.
- surface([[0,0],[150,0],[150,174],[133,190],[108,158],[104,143],[47,143],[34,171],[0,193]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
- surface([[0,193],[24,183],[39,200],[36,222],[28,244],[28,266],[27,290],[0,290]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
- surface([[112,178],[133,190],[150,178],[150,290],[103,290],[99,267],[117,242],[108,220]],'grass',{groundHabitat:{coverage:'patchy'}});
- surface([[40,146],[102,145],[113,165],[110,187],[99,204],[77,220],[45,216],[33,195],[35,170]],'soil');
- // Photo-based front meadow, patchy cover rather than a manicured lawn.
- surface([[64,219],[84,205],[102,200],[118,203],[133,219],[146,245],[150,290],[51,290],[59,264],[65,239]],'grass',{groundHabitat:{coverage:'sparse'}});
- surface([[82,195],[101,193],[113,204],[111,219],[93,227],[80,218]],'grass',{groundHabitat:{coverage:'patchy'}});
- // Front bed interiors follow the existing stone outlines; these are surface proxies, not measured cover.
- surface([[114,217],[113,224],[109,233],[102,240],[94,240],[87,236],[83,230],[82,224],[86,216]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
- surface([[82,242],[79,247],[72,248],[66,246],[63,241],[64,236],[69,231],[75,231],[80,235]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
- // Keep the established furniture under the oak on an irregular, low-cover clearing.
- surface([[96,225],[105,224],[109,229],[106,235],[100,236],[96,232]],'soil');
- // Enclosed rear garden: approximate photo interpretation, not a survey.
- surface([[48,92],[104,92],[104,144],[98,148],[53,148],[46,144]],'grass',{groundHabitat:{coverage:'dense'}});
- // Worn and sparse patches within the low mixed ground cover.
- surface([[68,125],[73,124],[77,128],[75,132],[68,132]],'soil');
- surface([[72,138],[80,137],[84,140],[80,144],[72,143]],'grass',{groundHabitat:{coverage:'sparse'}});
- surface([[65,114],[71,113],[74,116],[72,120],[66,119]],'grass',{groundHabitat:{coverage:'patchy'}});
- surface([[81,128],[86,125],[91,127],[89,131],[84,133]],'leaflitter',{groundHabitat:{coverage:'sparse'}});
- surface([[101,94],[93,94],[89,100],[86,104],[84,110],[85,115],[88,119],[92,122],[97,122],[101,121]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
- surface([[47,104],[53,103],[59,106],[63,111],[65,116],[64,122],[60,125],[54,126],[47,127]],'leaflitter',{groundHabitat:{coverage:'patchy'}});
- surface([[48,133],[56,130],[62,133],[65,139],[59,144],[49,145]],'soil');
- surface([[53,143],[64,141],[66,146],[63,148],[53,148]],'gravel');
- surface([[102,156],[105.5,156],[105.5,146],[102,146]],'soil',{walkway:true});
- surface([[52,148],[98,148],[98,157.9],[52,157.9]],'gravel');
- surface([[90.6,87],[95.4,87],[95,90],[91,90]],'gravel',{walkway:true});
- surface([[91,90],[95,90],[96,96],[94,99],[91,98],[90.5,95]],'gravel',{walkway:true});
- surface([[84,94],[89,93],[90,96],[87,99],[83,98]],'grass',{groundHabitat:{coverage:'patchy'}});
- surface([[97,92],[102,92],[102,97],[99,99],[96.5,96]],'grass',{groundHabitat:{coverage:'patchy'}});
- // Rectangular single-story house; front faces the street in local coordinates.
- add({type:'house',x:49,y:158,w:52,h:32,height:18,architecture:{roof:'crossgable',ridge:'x',front:'south',finish:'verticalsiding',roofFinish:'charcoal',pitch:4,floorHeight:4,rearDoor:true,garage:false,porch:false,windows:true,rearFacade:'photoAsymmetric'}});
- // One editable polygon combines the driveway, curved transition and widened parking apron.
- surface([[35,290],[36,278],[39,264],[44,251],[48,238],[49,224],[47,211],[48,202],[54,197],[67,195],[77,199],[79,207],[75,217],[65,226],[62,241],[58,254],[53,268],[50,279],[49,290]],'gravel',{walkway:true,smooth:false});
- // Existing walking trails: house-side access and separate woodland routes; independently editable.
- // Approximate 3-ft width; no future trail routes or aerial imagery included.
- const trailRoutes=[[[76,201],[91,199],[100,197],[104,193],[104,186],[104,176],[104,165]],[[112,165],[119,160],[122,151],[122,140],[119,133],[114,125],[112,115],[113,104],[112,94],[108,85],[101,77],[96,68],[92,57]],[[104,165],[104,161],[103.5,158],[103.5,154],[103.5,148],[102,141],[99,135],[96,130],[93,126]],[[103.5,148],[103.5,135],[103.5,125],[103.5,117],[103.5,108],[103.5,100],[100,96],[96,94],[93,92],[93,90],[93,88]]];
- const trailPolygon=(pts,w)=>{const normals=pts.slice(1).map((p,i)=>{const dx=p[0]-pts[i][0],dy=p[1]-pts[i][1],d=Math.hypot(dx,dy);return [-dy/d,dx/d];}),left=[],right=[];
-  for(let i=0;i<pts.length;i++){const a=normals[Math.max(0,i-1)],b=normals[Math.min(normals.length-1,i)],nx=a[0]+b[0],ny=a[1]+b[1],n=Math.hypot(nx,ny),ux=nx/n,uy=ny/n,off=w/2/(ux*b[0]+uy*b[1]);left.push([pts[i][0]+ux*off,pts[i][1]+uy*off]);right.push([pts[i][0]-ux*off,pts[i][1]-uy*off]);}
-  return [...left,...right.reverse()];};
- const curve=pts=>{for(let pass=0;pass<2;pass++){const q=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];q.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]);}q.push(pts.at(-1));pts=q;}return pts;};
- for(const pts of trailRoutes)surface(trailPolygon(curve(pts),3),'soil',{walkway:true,smooth:false});
- // Independent editable deck platforms, flush with the provisional raised floor.
- const deck=(x,y,w,h,edges,finish='cedar')=>{const o={...hardObject('deck',x,y,w,0),h,height:4};o.deck=g.StudioDeck.normalize({deck:{shape:'rectangle',finish,edges}});objects.push(o);};
- // Rear: long rectangle, open house edge, wider centered stair facing the yard.
- deck(75,153,46,10,[{rail:'wood',stair:true,stairWidth:9,offset:.30,railHeight:3,tread:.92},{rail:'wood'},{rail:'none'},{rail:'wood'}],'treated');
- // Front: minimal screen-door landing, exit to west toward the driveway.
- deck(75,192,4.5,4,[{rail:'none'},{rail:'wood'},{rail:'wood'},{rail:'wood',stair:true,stairWidth:3,offset:.5}],'hardwood');
- // Existing low stone edges: generalized local plan, open runs stay open.
- // Heights are visual placeholders; no implied surveyed terrain or soil volume.
- const stoneRuns=[
-  {"height":0.65,"points":[[114,217],[113,224],[109,233],[102,240],[94,240],[87,236],[83,230],[82,224],[86,216]]},
-  {"height":0.65,"points":[[82,242],[79,247],[72,248],[66,246],[63,241],[64,236],[69,231],[75,231],[80,235],[82,242]]},
-  {"height":0.65,"houseSide":true,"points":[[101.65,180],[101.65,187],[101.65,192],[96,193],[91,193],[86,196],[82,196],[80,194]]},
-  {"height":1,"points":[[127,151],[126,143],[124,133],[119,127],[113,122],[110,114],[107,101],[103,90],[98,82],[97,74],[96,65]]},
-  {"height":1,"points":[[115,157],[116,153],[117,141],[115,130],[110,125],[106,120],[104,108],[101,97],[96,89],[90,80],[89,71]]},
-  {"height":0.65,"points":[[98,144],[95,141],[90,140],[86,141],[83,145]]},
-  {"height":0.7,"points":[[101,121],[97,122],[92,122],[88,119],[85,115],[84,110],[86,104],[89,100]]},
-  {"height":0.65,"points":[[47,104],[53,103],[59,106],[63,111],[65,116],[64,122],[60,125],[54,126],[47,127]]},
-  {"height":0.65,"points":[[48,133],[53,131],[59,131],[63,134],[65,139]]},
-  {"height":0.6,"points":[[48,148],[52,147],[58,147],[64,148]]},
-  {"height":0.45,"points":[[52,148],[52,157.5]]},
-  {"height":0.4,"points":[[98,148],[98,157.5]]}
- ];
- for(const run of stoneRuns)for(let i=1;i<run.points.length;i++){
-  const [ax,ay]=run.points[i-1],[bx,by]=run.points[i],len=Math.hypot(bx-ax,by-ay);
-  const o=hardObject(run.height>.7?'fieldstonewall':'fieldstoneborder',(ax+bx)/2,(ay+by)/2,len+.08,Math.atan2(by-ay,bx-ax)*180/Math.PI);
-  const visibleFront=ay>=180&&by>=180,visibleSide=ax>=110&&bx>=110&&ay>=133&&by>=133,refined=visibleFront||visibleSide||(ax>=45&&ax<=106&&bx>=45&&bx<=106&&ay>=92&&ay<=158&&by>=92&&by<=158);
-  const n=(Math.sin(ax*3.7+ay*1.9+bx)*.5+.5);
-  const narrowHouseEdge=run.houseSide&&i<=3;
-  objects.push({...o,h:narrowHouseEdge?.75:refined?1.15+n*.70:.85,height:refined?run.height*(.85+n*.45):run.height,stone:{material:'limestone',piece:narrowHouseEdge?1.4:refined?1.65+n*1.25:1.25,course:refined?.50+n*.24:.45,gap:.025}});
- }
- // Exposed limestone patches and larger partially embedded stones, approximate photo interpretation.
- const outcrops=[[75,119,4.6,3.2,.18,24],[72.8,117.8,1.7,1.2,.09,45],[78,127,4,2.7,.15,115],[79.8,126.1,1.3,.9,.08,80],[68,137,3.8,2.5,.2,47],[83,136,3,2,.15,12],[51,106,3.4,2.6,.28,70],[91,211,5.8,3.4,.22,27],[111,202,4.4,3,.25,54],[121,216,6.5,3.1,.3,115],[94,251,6,3.8,.18,20],[119,263,5.2,4,.24,68],[85,278,5.6,3.2,.2,8],[104,271,3.5,2.8,.35,38],[129,183,5.2,3.2,.32,95],[116,172,3.5,2.5,.21,24],[130,148,4.8,3.1,.38,120]];
- for(const [x,y,w,h,height,angle] of outcrops)objects.push({...hardObject('buriedslab',x,y,w,angle),h,height,stone:{material:'limestone',burial:(y<148&&x>45&&x<104)||y>=200?Math.round(35+30*(.5+.5*Math.sin(x*2.1+y))):50}});
- // Permanent deadwood and rocks, without temporary garden clutter.
- objects.push({...hardObject('habitatlog',89,141,5.5,28),h:1.4,height:1.3,log:{wildness:2,piece:5.5}});
- for(const [x,y,w,h,height,angle] of [[91,143,2.5,1.8,.9,20],[87,142,2.9,1.9,1,75],[51,105,2.2,1.5,.8,35],[49,109,2,1.4,.7,80]])objects.push({...hardObject('fieldstone',x,y,w,angle),h,height,stone:{material:'limestone'}});
- // Three chairs and a small table below the front oak; generic furniture proxies.
- for(const [kind,x,y,w,h,height,angle] of [['diningtable',103,228,3,3,2.5,0],['diningchair',100,228,1.9,2.1,3.1,90],['diningchair',105.7,228,1.9,2.1,3.1,-90],['loungechair',100,233,2.4,5.7,2.4,25]])objects.push({...hardObject(kind,x,y,w,angle),h,height,furniture:{finish:'steel',fabric:'sand'}});
- // Side-trail shed: generic editable proxy; location and ownership require confirmation.
- objects.push({...hardObject('shed',136,134,10,0),h:8,height:7});
- // Representative canopy proxies, not identified or individually surveyed trees.
- const oak=plantById('p8');
- if(!oak||oak.id!=='p8')throw Error('Missing canopy proxy');
- const canopies=[
- [13,271,20,22],[12,246,25,24],[15,219,28,26],[19,191,31,28],[14,164,26,25],
- [22,137,33,28],[13,109,26,25],[25,81,34,30],[15,50,25,23],[22,23,31,29],
- [43,117,30,27],[62,87,28,26],[47,77,29,27],[72,57,32,29],[49,34,26,25],[79,22,29,26],
- [103,29,30,29],[124,17,23,23],[137,45,28,25],[110,62,30,27],[136,84,27,24],
- [91,87,26,24],[114,110,33,30],[137,118,24,24],[109,125,25,25],
- [119,145,29,27],[137,160,25,23],[121,178,27,25],[137,201,26,24],
- [100,225,35,26],[125,249,31,29],[137,268,25,24],
- [17,150,17,19],[37,132,20,20],[98,109,42,25],[105,98,19,20]
- ];
- for(const [i,[x,y,w,height]] of canopies.entries())add({type:'plant',species:oak.id,x,y,w,h:w,height,angle:(x===98&&y===109)?65:(i*137.5)%360,...((x===98&&y===109)||(x===100&&y===225)?{treeForm:'leaningSpread'}:{})});
- // Photo-derived additional front and side vegetation structure; provisional species proxies only.
- const juniper=plantById('tz-juniperus-ashei');if(!juniper||juniper.id!=='tz-juniperus-ashei')throw Error('Missing juniper proxy');
- for(const [i,[x,y,w,height]] of [[73,240,12,12],[28,222,11,10],[32,235,9,9],[121,194,12,13],[132,173,12,15],[132,151,11,12],[139,209,12,13],[54,117,16,16]].entries())add({type:'plant',species:i===0?oak.id:juniper.id,x,y,w,h:w,height,angle:(i*137.5)%360,...(x===54&&y===117?{treeForm:'lowBranched'}:{})});
- // Existing welded metal panel enclosure; entries beside the house and near the upper-right corner of the rear enclosure.
- // Two approximate 4-ft entrances, both pictured as tubular mesh gates.
- const fenceRuns=[[[101,158],[101.5,158]],[[105.5,158],[106,158],[106,90],[95,90]],[[91,90],[45,90],[45,158],[49,158]]];
- for(const run of fenceRuns)for(let i=1;i<run.length;i++){
-  const [ax,ay]=run[i-1],[bx,by]=run[i],len=Math.hypot(bx-ax,by-ay);
-  objects.push({...hardObject('hogpanel',(ax+bx)/2,(ay+by)/2,len,Math.atan2(by-ay,bx-ax)*180/Math.PI),h:.3,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'mixed'}});
- }
- // House-side entry faces along the house corridor, not outward into the side yard; drawn closed.
- objects.push({...hardObject('hogpanel',103.5,158,4,0),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
- // Rear gate and separate box-like trellis on exterior side. Five feet wide, slightly over six feet tall.
- objects.push({...hardObject('hogpanel',93,90,4,0),h:.35,height:4,fence:{spacing:8,rails:8,wildness:0,postMaterial:'wood',gate:true}});
- objects.push({...hardObject('boxtrellis',93,88.5,5,0),h:3,height:6.25});
- // Visible above-ground utility proxies only; no underground routing or surveyed service layout.
- objects.push({...hardObject('acunit',50.6,153.7,2.8,0),h:2.8,height:2.9});
- objects.push({...hardObject('utilitylid',59.3,145,2.1,0),h:2.1,height:.12});
- objects.push({...hardObject('utilitycontrol',61.5,145,1.15,0),h:.7,height:3.0});
- // Retain selected planters and outdoor equipment, not temporary clutter.
- for(const [x,y,w,h,height,finish] of [[96.4,93.5,2.4,2.4,2.2,'terracotta'],[99.1,93.4,2.2,2.2,1.9,'charcoal'],[60.3,118.7,2.1,2.1,1.8,'steel'],[61.9,118.2,2.3,2.3,2.0,'limestone']])objects.push({...hardObject('gardenpot',x,y,w,0),h,height,furniture:{finish}});
- objects.push({...hardObject('firepit',67,141,2.5,0),h:2.5,height:1.2,furniture:{finish:'charcoal'}});
- // Representative flowering proxies only; no verified species inventory.
- for(const [species,x,y,w,height,angle] of [['tz-malvaviscus-arboreus-var-drummondii',104,150,3,3.4,40],['tz-malvaviscus-arboreus-var-drummondii',104,143,3.2,3.5,100],['tz-ageratina-havanensis',100,113,3.6,3,40],['tz-ageratina-havanensis',55,121,3.5,2.5,110]]){if(plantById(species)?.id!==species)throw Error('Missing flowering proxy '+species);add({type:'plant',species,x,y,w,h:w,height,angle});}
- // Representative understory structure, not a verified individual species inventory.
- for(const [x,y,w,h,height,angle] of [[98,115,4,3,2.2,20],[94,117,3.5,3,2.4,70],[53,120,3,2.5,2.8,12],[59,124,3,2.3,2.1,58]])objects.push({...hardObject('dormantstems',x,y,w,angle),h,height,ecoObject:{density:24,seedheads:true}});
- // Photo-derived visual masses only: no implied taxonomic identification or exact stem count.
- // Short discontinuous vine patches keep the two gate openings and utility access clear.
- for(const [x,y,w,h,height,angle,density] of [[104.9,145,4.5,.8,3.1,90,26],[105.0,136,5.8,.8,3.7,90,34],[104.9,112,4.1,.9,2.6,90,19],[83.0,91,5.5,.8,3.4,0,32],[47,117,5.2,.9,2.8,90,24]])objects.push({...hardObject('vinepatch',x,y,w,angle),h,height,ecoObject:{density}});
- // Arching green/tan bunches in the beds, distinct from the dry upright stems already modeled.
- for(const [x,y,w,h,height,angle,density] of [[88,114,2.5,2.2,1.8,18,30],[91,120,3.2,2.5,2.6,45,38],[55,111,2.8,2.4,2.2,65,34],[60,123,2.4,1.9,1.7,12,27],[51,135,2.2,1.8,1.9,30,28],[97.7,100,2.7,2.0,2.1,95,32]])objects.push({...hardObject('grassclump',x,y,w,angle),h,height,ecoObject:{density}});
- // Approximate review stations derived from the existing photo-walk layout, not calibrated cameras.
- const stations=[
-  ['back-entry','01 · House-side gate looking into backyard',104,163,103.5,148,5.5,0],
-  ['back-deck','02 · Deck looking across backyard',77,150,77,106,9.5,-.10],
-  ['back-fence','03 · Fence corridor toward rear gate',103,129,93,90,5.5,0],
-  ['back-exit','04 · Rear trellis looking toward house',93,85,75,153,5.5,0],
-  ['back-corner','05 · Opposite corner looking across yard',49,94,89,132,5.5,0],
-  ['back-utility','06 · Utility side looking toward deck',68,145,53,153,5.5,-.08],
-  ['back-oak','07 · Central clearing toward main oak',76,130,98,109,5.5,.06],
-  // Review the user-confirmed house-side route without inventing unobserved geometry.
-  ['side-from-gate','08 · Side trail toward front yard',104,161,104,188,5.5,-.06],
-  ['side-toward-gate','09 · Side trail looking back to gate',104,178,103.5,158,5.5,0],
-  ['side-front-corner','10 · Front corner toward house-side trail',104,192,104,165,5.5,-.04],
-  ['side-woodland-review','11 · Separate woodland trail — junction unverified',112,165,119,160,5.5,0],
-  ['front-landing','12 · Front landing looking toward road',75,192,63,275,9.5,-.08],
-  ['front-drive','13 · Driveway looking toward house',43,279,69,195,5.5,0],
-  ['front-oak','14 · Front oak and sitting area',92,220,103,230,5.5,0],
-  ['front-meadow','15 · Meadow looking toward house',106,268,78,192,5.5,0]
- ];
- const views=stations.map(([id,name,x,y,tx,ty,eye,pitch])=>({id,name,mode:'walk',camera:{az:0,el:.6,dist:95,target:[0,0,0],walk:{x,y,yaw:Math.atan2(tx-x,y-ty),pitch,height:eye,step:1.25}},lighting:{style:'day',az:150,alt:48,exposure:1,shadows:true,look:'natural',ao:true},month:-1,detail:'standard',prototypes:false}));
- // Generalized conceptual grade, not a surveyed elevation surface. Local back-left high, front-right low.
- return {version:1,width,depth,grade:{x:-.8,y:-2},planBearing:135,boundary:[[0,0],[width,0],[width,depth],[0,depth]],objects,views};
-}
+/* Anonymous illustrative acreage snapshot. Local coordinates only; no address, aerial or georeference. Soil represents proposed arborist chip paths. */
+const acreageSnapshot={
+  "version": 1,
+  "width": 150,
+  "depth": 290,
+  "grade": {
+    "x": -0.8,
+    "y": -2
+  },
+  "planBearing": 135,
+  "boundary": [
+    [
+      0,
+      0
+    ],
+    [
+      150,
+      0
+    ],
+    [
+      150,
+      290
+    ],
+    [
+      0,
+      290
+    ]
+  ],
+  "objects": [
+    {
+      "id": "acreage-1",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          150,
+          0
+        ],
+        [
+          150,
+          174
+        ],
+        [
+          133,
+          190
+        ],
+        [
+          108,
+          158
+        ],
+        [
+          104,
+          143
+        ],
+        [
+          47,
+          143
+        ],
+        [
+          34,
+          171
+        ],
+        [
+          0,
+          193
+        ]
+      ],
+      "material": "leaflitter",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-2",
+      "type": "bed",
+      "points": [
+        [
+          0,
+          193
+        ],
+        [
+          24,
+          183
+        ],
+        [
+          39,
+          200
+        ],
+        [
+          36,
+          222
+        ],
+        [
+          28,
+          244
+        ],
+        [
+          28,
+          266
+        ],
+        [
+          27,
+          290
+        ],
+        [
+          0,
+          290
+        ]
+      ],
+      "material": "leaflitter",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-3",
+      "type": "bed",
+      "points": [
+        [
+          112,
+          178
+        ],
+        [
+          133,
+          190
+        ],
+        [
+          150,
+          178
+        ],
+        [
+          150,
+          290
+        ],
+        [
+          103,
+          290
+        ],
+        [
+          99,
+          267
+        ],
+        [
+          117,
+          242
+        ],
+        [
+          108,
+          220
+        ]
+      ],
+      "material": "grass",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-4",
+      "type": "bed",
+      "points": [
+        [
+          64,
+          219
+        ],
+        [
+          84,
+          205
+        ],
+        [
+          102,
+          200
+        ],
+        [
+          118,
+          203
+        ],
+        [
+          133,
+          219
+        ],
+        [
+          146,
+          245
+        ],
+        [
+          150,
+          290
+        ],
+        [
+          51,
+          290
+        ],
+        [
+          59,
+          264
+        ],
+        [
+          65,
+          239
+        ]
+      ],
+      "material": "grass",
+      "groundHabitat": {
+        "coverage": "sparse"
+      }
+    },
+    {
+      "id": "acreage-5",
+      "type": "bed",
+      "points": [
+        [
+          82,
+          195
+        ],
+        [
+          101,
+          193
+        ],
+        [
+          113,
+          204
+        ],
+        [
+          111,
+          219
+        ],
+        [
+          93,
+          227
+        ],
+        [
+          80,
+          218
+        ]
+      ],
+      "material": "grass",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-6",
+      "type": "bed",
+      "points": [
+        [
+          114,
+          217
+        ],
+        [
+          113,
+          224
+        ],
+        [
+          109,
+          233
+        ],
+        [
+          102,
+          240
+        ],
+        [
+          94,
+          240
+        ],
+        [
+          87,
+          236
+        ],
+        [
+          83,
+          230
+        ],
+        [
+          82,
+          224
+        ],
+        [
+          86,
+          216
+        ]
+      ],
+      "material": "leaflitter",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-7",
+      "type": "bed",
+      "points": [
+        [
+          82,
+          242
+        ],
+        [
+          79,
+          247
+        ],
+        [
+          72,
+          248
+        ],
+        [
+          66,
+          246
+        ],
+        [
+          63,
+          241
+        ],
+        [
+          64,
+          236
+        ],
+        [
+          69,
+          231
+        ],
+        [
+          75,
+          231
+        ],
+        [
+          80,
+          235
+        ]
+      ],
+      "material": "leaflitter",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-8",
+      "type": "bed",
+      "points": [
+        [
+          96,
+          225
+        ],
+        [
+          105,
+          224
+        ],
+        [
+          109,
+          229
+        ],
+        [
+          106,
+          235
+        ],
+        [
+          100,
+          236
+        ],
+        [
+          96,
+          232
+        ]
+      ],
+      "material": "soil"
+    },
+    {
+      "id": "acreage-9",
+      "type": "bed",
+      "points": [
+        [
+          48,
+          92
+        ],
+        [
+          104,
+          92
+        ],
+        [
+          104,
+          144
+        ],
+        [
+          98,
+          148
+        ],
+        [
+          53,
+          148
+        ],
+        [
+          46,
+          144
+        ]
+      ],
+      "material": "grass",
+      "groundHabitat": {
+        "coverage": "dense"
+      }
+    },
+    {
+      "id": "acreage-10",
+      "type": "bed",
+      "points": [
+        [
+          68,
+          125
+        ],
+        [
+          73,
+          124
+        ],
+        [
+          77,
+          128
+        ],
+        [
+          75,
+          132
+        ],
+        [
+          68,
+          132
+        ]
+      ],
+      "material": "soil"
+    },
+    {
+      "id": "acreage-11",
+      "type": "bed",
+      "points": [
+        [
+          65,
+          114
+        ],
+        [
+          71,
+          113
+        ],
+        [
+          74,
+          116
+        ],
+        [
+          72,
+          120
+        ],
+        [
+          66,
+          119
+        ]
+      ],
+      "material": "grass",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-12",
+      "type": "bed",
+      "points": [
+        [
+          81,
+          128
+        ],
+        [
+          86,
+          125
+        ],
+        [
+          91,
+          127
+        ],
+        [
+          89,
+          131
+        ],
+        [
+          84,
+          133
+        ]
+      ],
+      "material": "leaflitter",
+      "groundHabitat": {
+        "coverage": "sparse"
+      }
+    },
+    {
+      "id": "acreage-13",
+      "type": "bed",
+      "points": [
+        [
+          101,
+          94
+        ],
+        [
+          93,
+          94
+        ],
+        [
+          89,
+          100
+        ],
+        [
+          86,
+          104
+        ],
+        [
+          84,
+          110
+        ],
+        [
+          85,
+          115
+        ],
+        [
+          88,
+          119
+        ],
+        [
+          92,
+          122
+        ],
+        [
+          97,
+          122
+        ],
+        [
+          101,
+          121
+        ]
+      ],
+      "material": "leaflitter",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-14",
+      "type": "bed",
+      "points": [
+        [
+          47,
+          104
+        ],
+        [
+          53,
+          103
+        ],
+        [
+          59,
+          106
+        ],
+        [
+          63,
+          111
+        ],
+        [
+          65,
+          116
+        ],
+        [
+          64,
+          122
+        ],
+        [
+          60,
+          125
+        ],
+        [
+          54,
+          126
+        ],
+        [
+          47,
+          127
+        ]
+      ],
+      "material": "leaflitter",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-15",
+      "type": "bed",
+      "points": [
+        [
+          57,
+          139
+        ],
+        [
+          67,
+          139
+        ],
+        [
+          67,
+          145
+        ],
+        [
+          67,
+          148
+        ],
+        [
+          57,
+          148
+        ]
+      ],
+      "material": "gravel"
+    },
+    {
+      "id": "acreage-16",
+      "type": "bed",
+      "points": [
+        [
+          102,
+          156
+        ],
+        [
+          105.5,
+          156
+        ],
+        [
+          105.5,
+          146
+        ],
+        [
+          102,
+          146
+        ]
+      ],
+      "material": "soil",
+      "walkway": true
+    },
+    {
+      "id": "acreage-17",
+      "type": "bed",
+      "points": [
+        [
+          52,
+          148
+        ],
+        [
+          98,
+          148
+        ],
+        [
+          98,
+          157.9
+        ],
+        [
+          52,
+          157.9
+        ]
+      ],
+      "material": "gravel"
+    },
+    {
+      "id": "acreage-18",
+      "type": "bed",
+      "points": [
+        [
+          90.6,
+          87
+        ],
+        [
+          95.4,
+          87
+        ],
+        [
+          95,
+          90
+        ],
+        [
+          91,
+          90
+        ]
+      ],
+      "material": "gravel",
+      "walkway": true
+    },
+    {
+      "id": "acreage-19",
+      "type": "bed",
+      "points": [
+        [
+          91,
+          90
+        ],
+        [
+          95,
+          90
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          94,
+          99
+        ],
+        [
+          91,
+          98
+        ],
+        [
+          90.5,
+          95
+        ]
+      ],
+      "material": "gravel",
+      "walkway": true
+    },
+    {
+      "id": "acreage-20",
+      "type": "bed",
+      "points": [
+        [
+          84,
+          94
+        ],
+        [
+          89,
+          93
+        ],
+        [
+          90,
+          96
+        ],
+        [
+          87,
+          99
+        ],
+        [
+          83,
+          98
+        ]
+      ],
+      "material": "grass",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-21",
+      "type": "bed",
+      "points": [
+        [
+          97,
+          92
+        ],
+        [
+          102,
+          92
+        ],
+        [
+          102,
+          97
+        ],
+        [
+          99,
+          99
+        ],
+        [
+          96.5,
+          96
+        ]
+      ],
+      "material": "grass",
+      "groundHabitat": {
+        "coverage": "patchy"
+      }
+    },
+    {
+      "id": "acreage-22",
+      "type": "house",
+      "x": 49,
+      "y": 158,
+      "w": 52,
+      "h": 32,
+      "height": 18,
+      "architecture": {
+        "roof": "crossgable",
+        "ridge": "x",
+        "front": "south",
+        "finish": "verticalsiding",
+        "roofFinish": "charcoal",
+        "pitch": 4,
+        "floorHeight": 4,
+        "rearDoor": true,
+        "garage": false,
+        "porch": false,
+        "windows": true,
+        "rearFacade": "photoAsymmetric"
+      }
+    },
+    {
+      "id": "acreage-23",
+      "type": "bed",
+      "points": [
+        [
+          35,
+          290
+        ],
+        [
+          36,
+          278
+        ],
+        [
+          39,
+          264
+        ],
+        [
+          44,
+          251
+        ],
+        [
+          48,
+          238
+        ],
+        [
+          49,
+          224
+        ],
+        [
+          47,
+          211
+        ],
+        [
+          48,
+          202
+        ],
+        [
+          54,
+          197
+        ],
+        [
+          67,
+          195
+        ],
+        [
+          77,
+          199
+        ],
+        [
+          79,
+          207
+        ],
+        [
+          75,
+          217
+        ],
+        [
+          65,
+          226
+        ],
+        [
+          62,
+          241
+        ],
+        [
+          58,
+          254
+        ],
+        [
+          53,
+          268
+        ],
+        [
+          50,
+          279
+        ],
+        [
+          49,
+          290
+        ]
+      ],
+      "material": "gravel",
+      "walkway": true,
+      "smooth": false
+    },
+    {
+      "id": "acreage-24",
+      "type": "bed",
+      "points": [
+        [
+          76.19824558013653,
+          202.48684185102394
+        ],
+        [
+          77.13574558013653,
+          202.36184185102394
+        ],
+        [
+          79.01074558013653,
+          202.11184185102394
+        ],
+        [
+          81.82324558013653,
+          201.73684185102394
+        ],
+        [
+          85.58404531432585,
+          201.23540188646538
+        ],
+        [
+          88.98322977528888,
+          200.73181900335973
+        ],
+        [
+          92.01366841116455,
+          200.22674589738045
+        ],
+        [
+          94.67810216631577,
+          199.7192347059231
+        ],
+        [
+          97.01880766279442,
+          199.19907792892784
+        ],
+        [
+          99.10902282002071,
+          198.52481497498385
+        ],
+        [
+          100.92225688585053,
+          197.68793771383164
+        ],
+        [
+          102.45563411748294,
+          196.6656862260767
+        ],
+        [
+          103.67892335123581,
+          195.44239699232384
+        ],
+        [
+          104.60448871549086,
+          193.97691849892
+        ],
+        [
+          105.20856548838836,
+          192.31570737345186
+        ],
+        [
+          105.5,
+          190.49424167587912
+        ],
+        [
+          105.5,
+          188.625
+        ],
+        [
+          105.5,
+          186.6875
+        ],
+        [
+          105.5,
+          184.5625
+        ],
+        [
+          105.5,
+          182.25
+        ],
+        [
+          105.5,
+          179.75
+        ],
+        [
+          105.5,
+          177.1875
+        ],
+        [
+          105.5,
+          174.5625
+        ],
+        [
+          105.5,
+          171.875
+        ],
+        [
+          105.5,
+          169.125
+        ],
+        [
+          105.5,
+          167.0625
+        ],
+        [
+          105.5,
+          165.6875
+        ],
+        [
+          105.5,
+          165
+        ],
+        [
+          102.5,
+          165
+        ],
+        [
+          102.5,
+          165.6875
+        ],
+        [
+          102.5,
+          167.0625
+        ],
+        [
+          102.5,
+          169.125
+        ],
+        [
+          102.5,
+          171.875
+        ],
+        [
+          102.5,
+          174.5625
+        ],
+        [
+          102.5,
+          177.1875
+        ],
+        [
+          102.5,
+          179.75
+        ],
+        [
+          102.5,
+          182.25
+        ],
+        [
+          102.5,
+          184.5625
+        ],
+        [
+          102.5,
+          186.6875
+        ],
+        [
+          102.5,
+          188.625
+        ],
+        [
+          102.5,
+          190.25575832412088
+        ],
+        [
+          102.29143451161164,
+          191.55929262654814
+        ],
+        [
+          101.89551128450914,
+          192.64808150108
+        ],
+        [
+          101.32107664876419,
+          193.55760300767616
+        ],
+        [
+          100.54436588251706,
+          194.3343137739233
+        ],
+        [
+          99.45274311414947,
+          195.06206228616836
+        ],
+        [
+          98.01597717997929,
+          195.72518502501615
+        ],
+        [
+          96.23119233720558,
+          196.30092207107216
+        ],
+        [
+          94.07189783368423,
+          196.7807652940769
+        ],
+        [
+          91.48633158883545,
+          197.27325410261955
+        ],
+        [
+          88.51677022471112,
+          197.76818099664027
+        ],
+        [
+          85.16595468567415,
+          198.26459811353462
+        ],
+        [
+          81.42675441986347,
+          198.76315814897606
+        ],
+        [
+          78.61425441986347,
+          199.13815814897606
+        ],
+        [
+          76.73925441986347,
+          199.38815814897606
+        ],
+        [
+          75.80175441986347,
+          199.51315814897606
+        ]
+      ],
+      "material": "soil",
+      "walkway": true,
+      "smooth": false
+    },
+    {
+      "id": "acreage-25",
+      "type": "bed",
+      "points": [
+        [
+          105.5,
+          165
+        ],
+        [
+          105.5,
+          164.75
+        ],
+        [
+          105.5,
+          164.25
+        ],
+        [
+          105.5,
+          163.5
+        ],
+        [
+          105.5,
+          162.47500694058908
+        ],
+        [
+          105.46696811174897,
+          161.48405029305835
+        ],
+        [
+          105.40010955183593,
+          160.54803045427556
+        ],
+        [
+          105.29829069982065,
+          159.6656004034766
+        ],
+        [
+          105.17329069982065,
+          158.9156004034766
+        ],
+        [
+          105.08760955183593,
+          158.17303045427556
+        ],
+        [
+          105.02946811174897,
+          157.35905029305835
+        ],
+        [
+          105,
+          156.47500694058908
+        ],
+        [
+          105,
+          155.5
+        ],
+        [
+          105,
+          154.375
+        ],
+        [
+          105,
+          153.125
+        ],
+        [
+          105,
+          151.75
+        ],
+        [
+          105,
+          150.2050404272636
+        ],
+        [
+          104.90108840555425,
+          148.55651385316776
+        ],
+        [
+          104.70454069982065,
+          146.8531004034766
+        ],
+        [
+          104.41142494785686,
+          145.09440589169387
+        ],
+        [
+          104.01979502246002,
+          143.26679957317526
+        ],
+        [
+          103.52651767070853,
+          141.49100110686987
+        ],
+        [
+          102.93292821259179,
+          139.77618711675484
+        ],
+        [
+          102.23879248581177,
+          138.12348300537386
+        ],
+        [
+          101.46085828177767,
+          136.56761459730566
+        ],
+        [
+          100.69847305479354,
+          135.10637624558606
+        ],
+        [
+          99.93473239108152,
+          133.7061850287807
+        ],
+        [
+          99.16944849827168,
+          132.36693821636348
+        ],
+        [
+          98.40240378770545,
+          131.08853036541979
+        ],
+        [
+          97.63334610219044,
+          129.87085569668767
+        ],
+        [
+          96.86198340914869,
+          128.71381165712504
+        ],
+        [
+          96.08797807002722,
+          127.61730409336963
+        ],
+        [
+          95.325,
+          126.6
+        ],
+        [
+          94.7625,
+          125.85
+        ],
+        [
+          94.3875,
+          125.35
+        ],
+        [
+          94.2,
+          125.1
+        ],
+        [
+          91.8,
+          126.9
+        ],
+        [
+          91.9875,
+          127.15
+        ],
+        [
+          92.3625,
+          127.65
+        ],
+        [
+          92.925,
+          128.4
+        ],
+        [
+          93.66202192997278,
+          129.38269590663037
+        ],
+        [
+          94.38801659085131,
+          130.41118834287496
+        ],
+        [
+          95.11665389780956,
+          131.50414430331233
+        ],
+        [
+          95.84759621229455,
+          132.66146963458021
+        ],
+        [
+          96.58055150172832,
+          133.88306178363652
+        ],
+        [
+          97.31526760891848,
+          135.1688149712193
+        ],
+        [
+          98.05152694520646,
+          136.51862375441394
+        ],
+        [
+          98.78914171822233,
+          137.93238540269434
+        ],
+        [
+          99.51120751418823,
+          139.37651699462614
+        ],
+        [
+          100.12957178740821,
+          140.84881288324516
+        ],
+        [
+          100.66098232929147,
+          142.38399889313013
+        ],
+        [
+          101.10520497753998,
+          143.98320042682474
+        ],
+        [
+          101.46357505214314,
+          145.65559410830613
+        ],
+        [
+          101.73295930017935,
+          147.2718995965234
+        ],
+        [
+          101.91141159444575,
+          148.81848614683224
+        ],
+        [
+          102,
+          150.2949595727364
+        ],
+        [
+          102,
+          151.75
+        ],
+        [
+          102,
+          153.125
+        ],
+        [
+          102,
+          154.375
+        ],
+        [
+          102,
+          155.5
+        ],
+        [
+          102,
+          156.52499305941092
+        ],
+        [
+          102.03303188825103,
+          157.51594970694165
+        ],
+        [
+          102.09989044816407,
+          158.45196954572444
+        ],
+        [
+          102.20170930017935,
+          159.3343995965234
+        ],
+        [
+          102.32670930017935,
+          160.0843995965234
+        ],
+        [
+          102.41239044816407,
+          160.82696954572444
+        ],
+        [
+          102.47053188825103,
+          161.64094970694165
+        ],
+        [
+          102.5,
+          162.52499305941092
+        ],
+        [
+          102.5,
+          163.5
+        ],
+        [
+          102.5,
+          164.25
+        ],
+        [
+          102.5,
+          164.75
+        ],
+        [
+          102.5,
+          165
+        ]
+      ],
+      "material": "soil",
+      "walkway": true,
+      "smooth": false
+    },
+    {
+      "id": "acreage-26",
+      "type": "hard",
+      "kind": "deck",
+      "x": 75,
+      "y": 153,
+      "w": 46,
+      "h": 10,
+      "height": 4,
+      "angle": 0,
+      "deck": {
+        "shape": "rectangle",
+        "outline": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "finish": "treated",
+        "pattern": "straight",
+        "borderWidth": 0,
+        "accentFinish": "hardwood",
+        "breaker": false,
+        "boardLength": 4,
+        "boardWidth": 0.46,
+        "gap": 0.025,
+        "thickness": 0.12,
+        "supports": true,
+        "postSpacing": 6,
+        "edges": [
+          {
+            "rail": "wood",
+            "railHeight": 3,
+            "stair": true,
+            "stairWidth": 16,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          },
+          {
+            "rail": "wood",
+            "railHeight": 3,
+            "stair": false,
+            "stairWidth": 4,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          },
+          {
+            "rail": "none",
+            "railHeight": 3,
+            "stair": false,
+            "stairWidth": 4,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          },
+          {
+            "rail": "wood",
+            "railHeight": 3,
+            "stair": false,
+            "stairWidth": 4,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "acreage-27",
+      "type": "hard",
+      "kind": "deck",
+      "x": 75,
+      "y": 192,
+      "w": 4.5,
+      "h": 4,
+      "height": 4,
+      "angle": 0,
+      "deck": {
+        "shape": "rectangle",
+        "outline": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "finish": "hardwood",
+        "pattern": "straight",
+        "borderWidth": 0,
+        "accentFinish": "hardwood",
+        "breaker": false,
+        "boardLength": 4,
+        "boardWidth": 0.46,
+        "gap": 0.025,
+        "thickness": 0.12,
+        "supports": true,
+        "postSpacing": 6,
+        "edges": [
+          {
+            "rail": "none",
+            "railHeight": 3,
+            "stair": false,
+            "stairWidth": 4,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          },
+          {
+            "rail": "wood",
+            "railHeight": 3,
+            "stair": false,
+            "stairWidth": 4,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          },
+          {
+            "rail": "wood",
+            "railHeight": 3,
+            "stair": false,
+            "stairWidth": 4,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          },
+          {
+            "rail": "wood",
+            "railHeight": 3,
+            "stair": true,
+            "stairWidth": 3,
+            "offset": 0.5,
+            "tread": 0.92,
+            "tier": false,
+            "tierDepth": 8,
+            "tierWidth": 8,
+            "tierDrop": 1.5,
+            "tierRail": false,
+            "feature": "none",
+            "featureLength": 6,
+            "featureDepth": 1.8,
+            "featureHeight": 1.5,
+            "featureOffset": 0.5,
+            "featureFinish": "match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "acreage-28",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 113.5,
+      "y": 220.5,
+      "w": 7.151067811865476,
+      "h": 1.1514223708538909,
+      "height": 0.5530943478210901,
+      "angle": 98.130102354156,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.6525399479533767,
+        "course": 0.5004876700070483,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-29",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 111,
+      "y": 228.5,
+      "w": 9.928857801796104,
+      "h": 1.2495538715297032,
+      "height": 0.5940992963177688,
+      "angle": 113.96248897457818,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.8277747705887557,
+        "course": 0.5341327559530411,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-30",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 105.5,
+      "y": 236.5,
+      "w": 9.979494936611665,
+      "h": 1.258628640473516,
+      "height": 0.5978912533407192,
+      "angle": 135,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.8439797151312787,
+        "course": 0.5372441053052055,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-31",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 98,
+      "y": 240,
+      "w": 8.08,
+      "h": 1.2937520543747374,
+      "height": 0.6125678227208725,
+      "angle": 180,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.9067000970977457,
+        "course": 0.5492864186427672,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-32",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 90.5,
+      "y": 238,
+      "w": 8.14225774829855,
+      "h": 1.1543862422625208,
+      "height": 0.5543328226596963,
+      "angle": -150.25511870305778,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.6578325754687875,
+        "course": 0.5015038544900072,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-33",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 85,
+      "y": 233,
+      "w": 7.291102550927979,
+      "h": 1.1721404773980884,
+      "height": 0.5617515566270583,
+      "angle": -123.69006752597979,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.6895365667823006,
+        "course": 0.5075910208222018,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-34",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 82.5,
+      "y": 227,
+      "w": 6.1627625302982185,
+      "h": 1.5484476986363631,
+      "height": 0.7189942169301946,
+      "angle": -99.46232220802563,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.361513747564934,
+        "course": 0.6366106395324673,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-35",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 84,
+      "y": 220,
+      "w": 9.02427190999916,
+      "h": 1.1603075668909104,
+      "height": 0.5568070904508448,
+      "angle": -63.43494882292201,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.6684063694480544,
+        "course": 0.5035340229340265,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-36",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 80.5,
+      "y": 244.5,
+      "w": 5.9109518948453,
+      "h": 1.5876655634391375,
+      "height": 0.7353816818656398,
+      "angle": 120.96375653207352,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.43154564899846,
+        "course": 0.6500567646077043,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-37",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 75.5,
+      "y": 247.5,
+      "w": 7.151067811865476,
+      "h": 1.1916541242070253,
+      "height": 0.5699054733293643,
+      "angle": 171.86989764584402,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.7243823646554026,
+        "course": 0.5142814140138373,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-38",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 69,
+      "y": 247,
+      "w": 6.404555320336759,
+      "h": 1.2888207729417904,
+      "height": 0.6105072515506768,
+      "angle": -161.56505117707798,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.8978942373960543,
+        "course": 0.5475956935800425,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-39",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 64.5,
+      "y": 243.5,
+      "w": 5.9109518948453,
+      "h": 1.8432021841721036,
+      "height": 0.8421594841004862,
+      "angle": -120.96375653207352,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.887861043164471,
+        "course": 0.7376693202875785,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-40",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 63.5,
+      "y": 238.5,
+      "w": 5.1790195135927855,
+      "h": 1.7978273178898567,
+      "height": 0.8231992721182616,
+      "angle": -78.69006752597979,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.806834496231887,
+        "course": 0.7221122232765224,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-41",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 66.5,
+      "y": 233.5,
+      "w": 7.151067811865476,
+      "h": 1.5756161460105327,
+      "height": 0.7303467467258299,
+      "angle": -45,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.4100288321616654,
+        "course": 0.6459255357750399,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-42",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 72,
+      "y": 231,
+      "w": 6.08,
+      "h": 1.6647808608524666,
+      "height": 0.7676048597133522,
+      "angle": 0,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.5692515372365476,
+        "course": 0.6764962951494171,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-43",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 77.5,
+      "y": 233,
+      "w": 6.483124237432849,
+      "h": 1.1500068628806468,
+      "height": 0.5525028677036989,
+      "angle": 38.65980825409009,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.6500122551440124,
+        "course": 0.5000023529876504,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-44",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 81,
+      "y": 238.5,
+      "w": 7.360109889280519,
+      "h": 1.8450682167997305,
+      "height": 0.8429392191627446,
+      "angle": 74.05460409907715,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.8911932442852333,
+        "course": 0.7383091029027647,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-45",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 101.65,
+      "y": 183.5,
+      "w": 7.08,
+      "h": 0.75,
+      "height": 0.7279032212713286,
+      "angle": 90,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.4,
+        "course": 0.6439205918123722,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-46",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 101.65,
+      "y": 189.5,
+      "w": 5.08,
+      "h": 0.75,
+      "height": 0.6244442270269505,
+      "angle": 90,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.4,
+        "course": 0.5590311606374978,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-47",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 98.825,
+      "y": 192.5,
+      "w": 5.8178131722808875,
+      "h": 0.75,
+      "height": 0.8371351069451155,
+      "angle": 169.96309754603652,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.4,
+        "course": 0.7335467544165051,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-48",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 93.5,
+      "y": 193,
+      "w": 5.08,
+      "h": 1.7442740614496217,
+      "height": 0.8008216613914492,
+      "angle": 180,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.711203681160039,
+        "course": 0.7037511067827275,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-49",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 88.5,
+      "y": 194.5,
+      "w": 5.9109518948453,
+      "h": 1.2346994043746464,
+      "height": 0.5878922511136916,
+      "angle": 149.03624346792648,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.8012489363832973,
+        "course": 0.5290397957855931,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-50",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 84,
+      "y": 196,
+      "w": 4.08,
+      "h": 1.4195970448920914,
+      "height": 0.6651530509013382,
+      "angle": 180,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.131423294450163,
+        "course": 0.5924332725344313,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-51",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 81,
+      "y": 195,
+      "w": 2.9084271247461904,
+      "h": 1.839380435190955,
+      "height": 0.8405625389905063,
+      "angle": -135,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.88103649141242,
+        "course": 0.7363590063511847,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-52",
+      "type": "hard",
+      "kind": "fieldstonewall",
+      "x": 126.5,
+      "y": 147,
+      "w": 8.14225774829855,
+      "h": 1.4956375935153305,
+      "height": 1.0721955958312839,
+      "angle": -97.12501634890181,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.267209988420233,
+        "course": 0.6185043177766848,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-53",
+      "type": "hard",
+      "kind": "fieldstonewall",
+      "x": 115.5,
+      "y": 155,
+      "w": 4.203105625617661,
+      "h": 1.2064798241839962,
+      "height": 0.8863084584039976,
+      "angle": -75.96375653207353,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.7508568288999933,
+        "course": 0.5193645111487988,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-54",
+      "type": "hard",
+      "kind": "fieldstonewall",
+      "x": 116.5,
+      "y": 147,
+      "w": 12.121594578792294,
+      "h": 1.8306077446550362,
+      "height": 1.2875335501353806,
+      "angle": -85.23635830927383,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.865370972598279,
+        "course": 0.7333512267388695,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-55",
+      "type": "hard",
+      "kind": "fieldstonewall",
+      "x": 116,
+      "y": 135.5,
+      "w": 11.260339887498947,
+      "h": 0.85,
+      "height": 1,
+      "angle": -100.30484646876603,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.25,
+        "course": 0.45,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-56",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 99,
+      "y": 121.5,
+      "w": 4.203105625617661,
+      "h": 1.4913075065368682,
+      "height": 0.7485883779415907,
+      "angle": 165.96375653207352,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.259477690244408,
+        "course": 0.6170197165269262,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-57",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 94.5,
+      "y": 122,
+      "w": 5.08,
+      "h": 1.2104233824528197,
+      "height": 0.6221905221037688,
+      "angle": 180,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.7578988972371778,
+        "course": 0.5207165882695381,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-58",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 90,
+      "y": 120.5,
+      "w": 5.08,
+      "h": 1.657117748753976,
+      "height": 0.8232029869392892,
+      "angle": -143.13010235415598,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.555567408489243,
+        "course": 0.6738689424299347,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-59",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 86.5,
+      "y": 117,
+      "w": 5.08,
+      "h": 1.8024260483530483,
+      "height": 0.8885917217588717,
+      "angle": -126.86989764584402,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.8150465149161583,
+        "course": 0.7236889308639024,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-60",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 84.5,
+      "y": 112.5,
+      "w": 5.1790195135927855,
+      "h": 1.831905446919359,
+      "height": 0.9018574511137115,
+      "angle": -101.30993247402021,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.8676882980702842,
+        "course": 0.7337961532294945,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-61",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 85,
+      "y": 107,
+      "w": 6.404555320336759,
+      "h": 1.676145517049406,
+      "height": 0.8317654826722327,
+      "angle": -71.56505117707799,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.5895455661596536,
+        "course": 0.6803927487026535,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-62",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 87.5,
+      "y": 102,
+      "w": 5.08,
+      "h": 1.8496702133135081,
+      "height": 0.9098515959910786,
+      "angle": -53.13010235415598,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.899411095202693,
+        "course": 0.739886930278917,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-63",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 50,
+      "y": 103.5,
+      "w": 6.1627625302982185,
+      "h": 1.3685569732850265,
+      "height": 0.6438255924083861,
+      "angle": -9.462322208025617,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.0402803094375472,
+        "course": 0.574933819412009,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-64",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 56,
+      "y": 104.5,
+      "w": 6.7882039324993695,
+      "h": 1.1500601888828799,
+      "height": 0.552525150354632,
+      "angle": 26.56505117707799,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.6501074801479998,
+        "course": 0.500020636188416,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-65",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 61,
+      "y": 108.5,
+      "w": 6.483124237432849,
+      "h": 1.1872453129504612,
+      "height": 0.5680632200542999,
+      "angle": 51.34019174590991,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.716509487411538,
+        "course": 0.5127698215830153,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-66",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 64,
+      "y": 113.5,
+      "w": 5.465164807134505,
+      "h": 1.5216826483079946,
+      "height": 0.7078102494715549,
+      "angle": 68.19859051364818,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.313719014835705,
+        "course": 0.6274340508484554,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-67",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 64.5,
+      "y": 119,
+      "w": 6.1627625302982185,
+      "h": 1.4120437370969963,
+      "height": 0.6619968472869592,
+      "angle": 99.46232220802563,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.117935244816065,
+        "course": 0.5898435670046844,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-68",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 62,
+      "y": 123.5,
+      "w": 5.08,
+      "h": 1.7540871906500373,
+      "height": 0.8049221475216228,
+      "angle": 143.13010235415598,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.728727126160781,
+        "course": 0.70711560822287,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-69",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 57,
+      "y": 125.5,
+      "w": 6.1627625302982185,
+      "h": 1.1539510120638448,
+      "height": 0.5541509586123923,
+      "angle": 170.5376777919744,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.6570553786854372,
+        "course": 0.5013546327076039,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-70",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 50.5,
+      "y": 126.5,
+      "w": 7.151067811865476,
+      "h": 1.737768600682498,
+      "height": 0.7981033081423297,
+      "angle": 171.86989764584402,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.6995867869330326,
+        "course": 0.7015206630911421,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-71",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 53.5,
+      "y": 136,
+      "w": 5.465164807134505,
+      "h": 1.3305851106641513,
+      "height": 0.6279587783846633,
+      "angle": -21.80140948635181,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.9724734119002705,
+        "course": 0.5619148950848519,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-72",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 59,
+      "y": 135,
+      "w": 6.08,
+      "h": 1.8411293872622767,
+      "height": 0.8412933511060228,
+      "angle": 0,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.8841596201112085,
+        "course": 0.7369586470613521,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-73",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 66,
+      "y": 136.5,
+      "w": 4.203105625617661,
+      "h": 1.8352656388891733,
+      "height": 0.7743167464286812,
+      "angle": -14.036243467926477,
+      "stone": {
+        "material": "limestone",
+        "piece": 2.8736886408735236,
+        "course": 0.7349482190477166,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-74",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 47,
+      "y": 144.75,
+      "w": 9.58,
+      "h": 1.2144870609843395,
+      "height": 0.4011551854990411,
+      "angle": 90,
+      "stone": {
+        "material": "limestone",
+        "piece": 1.7651554660434634,
+        "course": 0.522109849480345,
+        "gap": 0.025
+      }
+    },
+    {
+      "id": "acreage-75",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 75,
+      "y": 119,
+      "w": 4.6,
+      "h": 3.2,
+      "height": 0.18,
+      "angle": 24,
+      "stone": {
+        "material": "limestone",
+        "burial": 51
+      }
+    },
+    {
+      "id": "acreage-76",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 72.8,
+      "y": 117.8,
+      "w": 1.7,
+      "h": 1.2,
+      "height": 0.09,
+      "angle": 45,
+      "stone": {
+        "material": "limestone",
+        "burial": 57
+      }
+    },
+    {
+      "id": "acreage-77",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 78,
+      "y": 127,
+      "w": 4,
+      "h": 2.7,
+      "height": 0.15,
+      "angle": 115,
+      "stone": {
+        "material": "limestone",
+        "burial": 65
+      }
+    },
+    {
+      "id": "acreage-78",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 79.8,
+      "y": 126.1,
+      "w": 1.3,
+      "h": 0.9,
+      "height": 0.08,
+      "angle": 80,
+      "stone": {
+        "material": "limestone",
+        "burial": 35
+      }
+    },
+    {
+      "id": "acreage-79",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 63,
+      "y": 137,
+      "w": 3.8,
+      "h": 2.5,
+      "height": 0.2,
+      "angle": 47,
+      "stone": {
+        "material": "limestone",
+        "burial": 47
+      }
+    },
+    {
+      "id": "acreage-80",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 51,
+      "y": 106,
+      "w": 3.4,
+      "h": 2.6,
+      "height": 0.28,
+      "angle": 70,
+      "stone": {
+        "material": "limestone",
+        "burial": 42
+      }
+    },
+    {
+      "id": "acreage-81",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 91,
+      "y": 211,
+      "w": 5.8,
+      "h": 3.4,
+      "height": 0.22,
+      "angle": 27,
+      "stone": {
+        "material": "limestone",
+        "burial": 50
+      }
+    },
+    {
+      "id": "acreage-82",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 111,
+      "y": 202,
+      "w": 4.4,
+      "h": 3,
+      "height": 0.25,
+      "angle": 54,
+      "stone": {
+        "material": "limestone",
+        "burial": 65
+      }
+    },
+    {
+      "id": "acreage-83",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 121,
+      "y": 216,
+      "w": 6.5,
+      "h": 3.1,
+      "height": 0.3,
+      "angle": 115,
+      "stone": {
+        "material": "limestone",
+        "burial": 36
+      }
+    },
+    {
+      "id": "acreage-84",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 94,
+      "y": 251,
+      "w": 6,
+      "h": 3.8,
+      "height": 0.18,
+      "angle": 20,
+      "stone": {
+        "material": "limestone",
+        "burial": 61
+      }
+    },
+    {
+      "id": "acreage-85",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 119,
+      "y": 263,
+      "w": 5.2,
+      "h": 4,
+      "height": 0.24,
+      "angle": 68,
+      "stone": {
+        "material": "limestone",
+        "burial": 39
+      }
+    },
+    {
+      "id": "acreage-86",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 85,
+      "y": 278,
+      "w": 5.6,
+      "h": 3.2,
+      "height": 0.2,
+      "angle": 8,
+      "stone": {
+        "material": "limestone",
+        "burial": 38
+      }
+    },
+    {
+      "id": "acreage-87",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 104,
+      "y": 271,
+      "w": 3.5,
+      "h": 2.8,
+      "height": 0.35,
+      "angle": 38,
+      "stone": {
+        "material": "limestone",
+        "burial": 40
+      }
+    },
+    {
+      "id": "acreage-88",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 129,
+      "y": 183,
+      "w": 5.2,
+      "h": 3.2,
+      "height": 0.32,
+      "angle": 95,
+      "stone": {
+        "material": "limestone",
+        "burial": 50
+      }
+    },
+    {
+      "id": "acreage-89",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 116,
+      "y": 172,
+      "w": 3.5,
+      "h": 2.5,
+      "height": 0.21,
+      "angle": 24,
+      "stone": {
+        "material": "limestone",
+        "burial": 50
+      }
+    },
+    {
+      "id": "acreage-90",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 130,
+      "y": 148,
+      "w": 4.8,
+      "h": 3.1,
+      "height": 0.38,
+      "angle": 120,
+      "stone": {
+        "material": "limestone",
+        "burial": 50
+      }
+    },
+    {
+      "id": "acreage-91",
+      "type": "hard",
+      "kind": "fieldstone",
+      "x": 68,
+      "y": 135,
+      "w": 2.9,
+      "h": 1.9,
+      "height": 1,
+      "angle": 75,
+      "stone": {
+        "material": "limestone"
+      }
+    },
+    {
+      "id": "acreage-92",
+      "type": "hard",
+      "kind": "fieldstone",
+      "x": 51,
+      "y": 105,
+      "w": 2.2,
+      "h": 1.5,
+      "height": 0.8,
+      "angle": 35,
+      "stone": {
+        "material": "limestone"
+      }
+    },
+    {
+      "id": "acreage-93",
+      "type": "hard",
+      "kind": "fieldstone",
+      "x": 49,
+      "y": 109,
+      "w": 2,
+      "h": 1.4,
+      "height": 0.7,
+      "angle": 80,
+      "stone": {
+        "material": "limestone"
+      }
+    },
+    {
+      "id": "acreage-94",
+      "type": "hard",
+      "kind": "diningtable",
+      "x": 103,
+      "y": 228,
+      "w": 3,
+      "h": 3,
+      "height": 2.5,
+      "angle": 0,
+      "furniture": {
+        "finish": "steel",
+        "fabric": "sand"
+      }
+    },
+    {
+      "id": "acreage-95",
+      "type": "hard",
+      "kind": "diningchair",
+      "x": 100,
+      "y": 228,
+      "w": 1.9,
+      "h": 2.1,
+      "height": 3.1,
+      "angle": 90,
+      "furniture": {
+        "finish": "steel",
+        "fabric": "sand"
+      }
+    },
+    {
+      "id": "acreage-96",
+      "type": "hard",
+      "kind": "diningchair",
+      "x": 105.7,
+      "y": 228,
+      "w": 1.9,
+      "h": 2.1,
+      "height": 3.1,
+      "angle": -90,
+      "furniture": {
+        "finish": "steel",
+        "fabric": "sand"
+      }
+    },
+    {
+      "id": "acreage-97",
+      "type": "hard",
+      "kind": "loungechair",
+      "x": 100,
+      "y": 233,
+      "w": 2.4,
+      "h": 5.7,
+      "height": 2.4,
+      "angle": 25,
+      "furniture": {
+        "finish": "steel",
+        "fabric": "sand"
+      }
+    },
+    {
+      "id": "acreage-98",
+      "type": "hard",
+      "kind": "shed",
+      "x": 136,
+      "y": 134,
+      "w": 10,
+      "h": 8,
+      "height": 7,
+      "angle": 0
+    },
+    {
+      "id": "acreage-99",
+      "type": "plant",
+      "species": "p8",
+      "x": 13,
+      "y": 271,
+      "w": 20,
+      "h": 20,
+      "height": 22,
+      "angle": 0
+    },
+    {
+      "id": "acreage-100",
+      "type": "plant",
+      "species": "p8",
+      "x": 12,
+      "y": 246,
+      "w": 25,
+      "h": 25,
+      "height": 24,
+      "angle": 137.5
+    },
+    {
+      "id": "acreage-101",
+      "type": "plant",
+      "species": "p8",
+      "x": 15,
+      "y": 219,
+      "w": 28,
+      "h": 28,
+      "height": 26,
+      "angle": 275
+    },
+    {
+      "id": "acreage-102",
+      "type": "plant",
+      "species": "p8",
+      "x": 19,
+      "y": 191,
+      "w": 31,
+      "h": 31,
+      "height": 28,
+      "angle": 52.5
+    },
+    {
+      "id": "acreage-103",
+      "type": "plant",
+      "species": "p8",
+      "x": 14,
+      "y": 164,
+      "w": 26,
+      "h": 26,
+      "height": 25,
+      "angle": 190
+    },
+    {
+      "id": "acreage-104",
+      "type": "plant",
+      "species": "p8",
+      "x": 22,
+      "y": 137,
+      "w": 33,
+      "h": 33,
+      "height": 28,
+      "angle": 327.5
+    },
+    {
+      "id": "acreage-105",
+      "type": "plant",
+      "species": "p8",
+      "x": 13,
+      "y": 109,
+      "w": 26,
+      "h": 26,
+      "height": 25,
+      "angle": 105
+    },
+    {
+      "id": "acreage-106",
+      "type": "plant",
+      "species": "p8",
+      "x": 25,
+      "y": 81,
+      "w": 34,
+      "h": 34,
+      "height": 30,
+      "angle": 242.5
+    },
+    {
+      "id": "acreage-107",
+      "type": "plant",
+      "species": "p8",
+      "x": 15,
+      "y": 50,
+      "w": 25,
+      "h": 25,
+      "height": 23,
+      "angle": 20
+    },
+    {
+      "id": "acreage-108",
+      "type": "plant",
+      "species": "p8",
+      "x": 22,
+      "y": 23,
+      "w": 31,
+      "h": 31,
+      "height": 29,
+      "angle": 157.5
+    },
+    {
+      "id": "acreage-109",
+      "type": "plant",
+      "species": "p8",
+      "x": 43,
+      "y": 117,
+      "w": 30,
+      "h": 30,
+      "height": 27,
+      "angle": 295
+    },
+    {
+      "id": "acreage-110",
+      "type": "plant",
+      "species": "p8",
+      "x": 62,
+      "y": 87,
+      "w": 28,
+      "h": 28,
+      "height": 26,
+      "angle": 72.5
+    },
+    {
+      "id": "acreage-111",
+      "type": "plant",
+      "species": "p8",
+      "x": 47,
+      "y": 77,
+      "w": 29,
+      "h": 29,
+      "height": 27,
+      "angle": 210
+    },
+    {
+      "id": "acreage-112",
+      "type": "plant",
+      "species": "p8",
+      "x": 72,
+      "y": 57,
+      "w": 32,
+      "h": 32,
+      "height": 29,
+      "angle": 347.5
+    },
+    {
+      "id": "acreage-113",
+      "type": "plant",
+      "species": "p8",
+      "x": 49,
+      "y": 34,
+      "w": 26,
+      "h": 26,
+      "height": 25,
+      "angle": 125
+    },
+    {
+      "id": "acreage-114",
+      "type": "plant",
+      "species": "p8",
+      "x": 79,
+      "y": 22,
+      "w": 29,
+      "h": 29,
+      "height": 26,
+      "angle": 262.5
+    },
+    {
+      "id": "acreage-115",
+      "type": "plant",
+      "species": "p8",
+      "x": 103,
+      "y": 29,
+      "w": 30,
+      "h": 30,
+      "height": 29,
+      "angle": 40
+    },
+    {
+      "id": "acreage-116",
+      "type": "plant",
+      "species": "p8",
+      "x": 124,
+      "y": 17,
+      "w": 23,
+      "h": 23,
+      "height": 23,
+      "angle": 177.5
+    },
+    {
+      "id": "acreage-117",
+      "type": "plant",
+      "species": "p8",
+      "x": 137,
+      "y": 45,
+      "w": 28,
+      "h": 28,
+      "height": 25,
+      "angle": 315
+    },
+    {
+      "id": "acreage-118",
+      "type": "plant",
+      "species": "p8",
+      "x": 110,
+      "y": 62,
+      "w": 30,
+      "h": 30,
+      "height": 27,
+      "angle": 92.5
+    },
+    {
+      "id": "acreage-119",
+      "type": "plant",
+      "species": "p8",
+      "x": 136,
+      "y": 84,
+      "w": 27,
+      "h": 27,
+      "height": 24,
+      "angle": 230
+    },
+    {
+      "id": "acreage-120",
+      "type": "plant",
+      "species": "p8",
+      "x": 91,
+      "y": 87,
+      "w": 26,
+      "h": 26,
+      "height": 24,
+      "angle": 7.5
+    },
+    {
+      "id": "acreage-121",
+      "type": "plant",
+      "species": "p8",
+      "x": 114,
+      "y": 110,
+      "w": 33,
+      "h": 33,
+      "height": 30,
+      "angle": 145
+    },
+    {
+      "id": "acreage-122",
+      "type": "plant",
+      "species": "p8",
+      "x": 137,
+      "y": 118,
+      "w": 24,
+      "h": 24,
+      "height": 24,
+      "angle": 282.5
+    },
+    {
+      "id": "acreage-123",
+      "type": "plant",
+      "species": "p8",
+      "x": 109,
+      "y": 125,
+      "w": 25,
+      "h": 25,
+      "height": 25,
+      "angle": 60
+    },
+    {
+      "id": "acreage-124",
+      "type": "plant",
+      "species": "p8",
+      "x": 119,
+      "y": 145,
+      "w": 29,
+      "h": 29,
+      "height": 27,
+      "angle": 197.5
+    },
+    {
+      "id": "acreage-125",
+      "type": "plant",
+      "species": "p8",
+      "x": 137,
+      "y": 160,
+      "w": 25,
+      "h": 25,
+      "height": 23,
+      "angle": 335
+    },
+    {
+      "id": "acreage-126",
+      "type": "plant",
+      "species": "p8",
+      "x": 121,
+      "y": 178,
+      "w": 27,
+      "h": 27,
+      "height": 25,
+      "angle": 112.5
+    },
+    {
+      "id": "acreage-127",
+      "type": "plant",
+      "species": "p8",
+      "x": 137,
+      "y": 201,
+      "w": 26,
+      "h": 26,
+      "height": 24,
+      "angle": 250
+    },
+    {
+      "id": "acreage-128",
+      "type": "plant",
+      "species": "p8",
+      "x": 100,
+      "y": 225,
+      "w": 35,
+      "h": 35,
+      "height": 26,
+      "angle": 27.5,
+      "treeForm": "leaningSpread"
+    },
+    {
+      "id": "acreage-129",
+      "type": "plant",
+      "species": "p8",
+      "x": 125,
+      "y": 249,
+      "w": 31,
+      "h": 31,
+      "height": 29,
+      "angle": 165
+    },
+    {
+      "id": "acreage-130",
+      "type": "plant",
+      "species": "p8",
+      "x": 137,
+      "y": 268,
+      "w": 25,
+      "h": 25,
+      "height": 24,
+      "angle": 302.5
+    },
+    {
+      "id": "acreage-131",
+      "type": "plant",
+      "species": "p8",
+      "x": 17,
+      "y": 150,
+      "w": 17,
+      "h": 17,
+      "height": 19,
+      "angle": 80
+    },
+    {
+      "id": "acreage-132",
+      "type": "plant",
+      "species": "p8",
+      "x": 37,
+      "y": 132,
+      "w": 20,
+      "h": 20,
+      "height": 20,
+      "angle": 217.5
+    },
+    {
+      "id": "acreage-133",
+      "type": "plant",
+      "species": "p8",
+      "x": 98,
+      "y": 109,
+      "w": 42,
+      "h": 42,
+      "height": 25,
+      "angle": 65,
+      "treeForm": "leaningSpread"
+    },
+    {
+      "id": "acreage-134",
+      "type": "plant",
+      "species": "p8",
+      "x": 105,
+      "y": 98,
+      "w": 19,
+      "h": 19,
+      "height": 20,
+      "angle": 132.5
+    },
+    {
+      "id": "acreage-135",
+      "type": "plant",
+      "species": "tz-juniperus-ashei",
+      "x": 28,
+      "y": 222,
+      "w": 11,
+      "h": 11,
+      "height": 10,
+      "angle": 137.5
+    },
+    {
+      "id": "acreage-136",
+      "type": "plant",
+      "species": "tz-juniperus-ashei",
+      "x": 32,
+      "y": 235,
+      "w": 9,
+      "h": 9,
+      "height": 9,
+      "angle": 275
+    },
+    {
+      "id": "acreage-137",
+      "type": "plant",
+      "species": "tz-juniperus-ashei",
+      "x": 121,
+      "y": 194,
+      "w": 12,
+      "h": 12,
+      "height": 13,
+      "angle": 52.5
+    },
+    {
+      "id": "acreage-138",
+      "type": "plant",
+      "species": "tz-juniperus-ashei",
+      "x": 132,
+      "y": 173,
+      "w": 12,
+      "h": 12,
+      "height": 15,
+      "angle": 190
+    },
+    {
+      "id": "acreage-139",
+      "type": "plant",
+      "species": "tz-juniperus-ashei",
+      "x": 132,
+      "y": 151,
+      "w": 11,
+      "h": 11,
+      "height": 12,
+      "angle": 327.5
+    },
+    {
+      "id": "acreage-140",
+      "type": "plant",
+      "species": "tz-juniperus-ashei",
+      "x": 139,
+      "y": 209,
+      "w": 12,
+      "h": 12,
+      "height": 13,
+      "angle": 105
+    },
+    {
+      "id": "acreage-141",
+      "type": "plant",
+      "species": "tz-juniperus-ashei",
+      "x": 54,
+      "y": 117,
+      "w": 16,
+      "h": 16,
+      "height": 16,
+      "angle": 242.5,
+      "treeForm": "lowBranched"
+    },
+    {
+      "id": "acreage-142",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 101.25,
+      "y": 158,
+      "w": 0.5,
+      "h": 0.3,
+      "height": 4,
+      "angle": 0,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "mixed"
+      }
+    },
+    {
+      "id": "acreage-143",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 105.75,
+      "y": 158,
+      "w": 0.5,
+      "h": 0.3,
+      "height": 4,
+      "angle": 0,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "mixed"
+      }
+    },
+    {
+      "id": "acreage-144",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 106,
+      "y": 124,
+      "w": 68,
+      "h": 0.3,
+      "height": 4,
+      "angle": -90,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "mixed"
+      }
+    },
+    {
+      "id": "acreage-145",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 100.5,
+      "y": 90,
+      "w": 11,
+      "h": 0.3,
+      "height": 4,
+      "angle": 180,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "mixed"
+      }
+    },
+    {
+      "id": "acreage-146",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 68,
+      "y": 90,
+      "w": 46,
+      "h": 0.3,
+      "height": 4,
+      "angle": 180,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "mixed"
+      }
+    },
+    {
+      "id": "acreage-147",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 45,
+      "y": 124,
+      "w": 68,
+      "h": 0.3,
+      "height": 4,
+      "angle": 90,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "mixed"
+      }
+    },
+    {
+      "id": "acreage-148",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 47,
+      "y": 158,
+      "w": 4,
+      "h": 0.3,
+      "height": 4,
+      "angle": 0,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "mixed"
+      }
+    },
+    {
+      "id": "acreage-149",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 103.5,
+      "y": 158,
+      "w": 4,
+      "h": 0.35,
+      "height": 4,
+      "angle": 0,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "wood",
+        "gate": true
+      }
+    },
+    {
+      "id": "acreage-150",
+      "type": "hard",
+      "kind": "hogpanel",
+      "x": 93,
+      "y": 90,
+      "w": 4,
+      "h": 0.35,
+      "height": 4,
+      "angle": 0,
+      "fence": {
+        "spacing": 8,
+        "rails": 8,
+        "wildness": 0,
+        "postMaterial": "wood",
+        "gate": true
+      }
+    },
+    {
+      "id": "acreage-151",
+      "type": "hard",
+      "kind": "boxtrellis",
+      "x": 93,
+      "y": 88.5,
+      "w": 5,
+      "h": 3,
+      "height": 6.25,
+      "angle": 0
+    },
+    {
+      "id": "acreage-152",
+      "type": "hard",
+      "kind": "acunit",
+      "x": 48.6,
+      "y": 155.7,
+      "w": 2.8,
+      "h": 2.8,
+      "height": 2.9,
+      "angle": 0
+    },
+    {
+      "id": "acreage-153",
+      "type": "hard",
+      "kind": "utilitylid",
+      "x": 59.3,
+      "y": 145,
+      "w": 2.1,
+      "h": 2.1,
+      "height": 0.12,
+      "angle": 0
+    },
+    {
+      "id": "acreage-154",
+      "type": "hard",
+      "kind": "utilitycontrol",
+      "x": 61.5,
+      "y": 145,
+      "w": 1.15,
+      "h": 0.7,
+      "height": 3,
+      "angle": 0
+    },
+    {
+      "id": "acreage-155",
+      "type": "hard",
+      "kind": "gardenpot",
+      "x": 96.4,
+      "y": 93.5,
+      "w": 2.4,
+      "h": 2.4,
+      "height": 2.2,
+      "angle": 0,
+      "furniture": {
+        "finish": "terracotta"
+      }
+    },
+    {
+      "id": "acreage-156",
+      "type": "hard",
+      "kind": "gardenpot",
+      "x": 99.1,
+      "y": 93.4,
+      "w": 2.2,
+      "h": 2.2,
+      "height": 1.9,
+      "angle": 0,
+      "furniture": {
+        "finish": "charcoal"
+      }
+    },
+    {
+      "id": "acreage-157",
+      "type": "hard",
+      "kind": "gardenpot",
+      "x": 60.3,
+      "y": 118.7,
+      "w": 2.1,
+      "h": 2.1,
+      "height": 1.8,
+      "angle": 0,
+      "furniture": {
+        "finish": "steel"
+      }
+    },
+    {
+      "id": "acreage-158",
+      "type": "hard",
+      "kind": "gardenpot",
+      "x": 61.9,
+      "y": 118.2,
+      "w": 2.3,
+      "h": 2.3,
+      "height": 2,
+      "angle": 0,
+      "furniture": {
+        "finish": "limestone"
+      }
+    },
+    {
+      "id": "acreage-159",
+      "type": "plant",
+      "species": "tz-malvaviscus-arboreus-var-drummondii",
+      "x": 104,
+      "y": 150,
+      "w": 3,
+      "h": 3,
+      "height": 3.4,
+      "angle": 40
+    },
+    {
+      "id": "acreage-160",
+      "type": "plant",
+      "species": "tz-malvaviscus-arboreus-var-drummondii",
+      "x": 104,
+      "y": 143,
+      "w": 3.2,
+      "h": 3.2,
+      "height": 3.5,
+      "angle": 100
+    },
+    {
+      "id": "acreage-161",
+      "type": "plant",
+      "species": "tz-ageratina-havanensis",
+      "x": 100,
+      "y": 113,
+      "w": 3.6,
+      "h": 3.6,
+      "height": 3,
+      "angle": 40
+    },
+    {
+      "id": "acreage-162",
+      "type": "plant",
+      "species": "tz-ageratina-havanensis",
+      "x": 55,
+      "y": 121,
+      "w": 3.5,
+      "h": 3.5,
+      "height": 2.5,
+      "angle": 110
+    },
+    {
+      "id": "acreage-163",
+      "type": "hard",
+      "kind": "dormantstems",
+      "x": 98,
+      "y": 115,
+      "w": 4,
+      "h": 3,
+      "height": 2.2,
+      "angle": 20,
+      "ecoObject": {
+        "density": 24,
+        "seedheads": true
+      }
+    },
+    {
+      "id": "acreage-164",
+      "type": "hard",
+      "kind": "dormantstems",
+      "x": 94,
+      "y": 117,
+      "w": 3.5,
+      "h": 3,
+      "height": 2.4,
+      "angle": 70,
+      "ecoObject": {
+        "density": 24,
+        "seedheads": true
+      }
+    },
+    {
+      "id": "acreage-165",
+      "type": "hard",
+      "kind": "dormantstems",
+      "x": 53,
+      "y": 120,
+      "w": 3,
+      "h": 2.5,
+      "height": 2.8,
+      "angle": 12,
+      "ecoObject": {
+        "density": 24,
+        "seedheads": true
+      }
+    },
+    {
+      "id": "acreage-166",
+      "type": "hard",
+      "kind": "dormantstems",
+      "x": 59,
+      "y": 124,
+      "w": 3,
+      "h": 2.3,
+      "height": 2.1,
+      "angle": 58,
+      "ecoObject": {
+        "density": 24,
+        "seedheads": true
+      }
+    },
+    {
+      "id": "acreage-167",
+      "type": "hard",
+      "kind": "vinepatch",
+      "x": 104.9,
+      "y": 145,
+      "w": 4.5,
+      "h": 0.8,
+      "height": 3.1,
+      "angle": 90,
+      "ecoObject": {
+        "density": 26
+      }
+    },
+    {
+      "id": "acreage-168",
+      "type": "hard",
+      "kind": "vinepatch",
+      "x": 104.9,
+      "y": 112,
+      "w": 4.1,
+      "h": 0.9,
+      "height": 2.6,
+      "angle": 90,
+      "ecoObject": {
+        "density": 19
+      }
+    },
+    {
+      "id": "acreage-169",
+      "type": "hard",
+      "kind": "vinepatch",
+      "x": 83,
+      "y": 91,
+      "w": 5.5,
+      "h": 0.8,
+      "height": 3.4,
+      "angle": 0,
+      "ecoObject": {
+        "density": 32
+      }
+    },
+    {
+      "id": "acreage-170",
+      "type": "hard",
+      "kind": "vinepatch",
+      "x": 47,
+      "y": 117,
+      "w": 5.2,
+      "h": 0.9,
+      "height": 2.8,
+      "angle": 90,
+      "ecoObject": {
+        "density": 24
+      }
+    },
+    {
+      "id": "acreage-171",
+      "type": "hard",
+      "kind": "grassclump",
+      "x": 88,
+      "y": 114,
+      "w": 2.5,
+      "h": 2.2,
+      "height": 1.8,
+      "angle": 18,
+      "ecoObject": {
+        "density": 30
+      }
+    },
+    {
+      "id": "acreage-172",
+      "type": "hard",
+      "kind": "grassclump",
+      "x": 91,
+      "y": 120,
+      "w": 3.2,
+      "h": 2.5,
+      "height": 2.6,
+      "angle": 45,
+      "ecoObject": {
+        "density": 38
+      }
+    },
+    {
+      "id": "acreage-173",
+      "type": "hard",
+      "kind": "grassclump",
+      "x": 55,
+      "y": 111,
+      "w": 2.8,
+      "h": 2.4,
+      "height": 2.2,
+      "angle": 65,
+      "ecoObject": {
+        "density": 34
+      }
+    },
+    {
+      "id": "acreage-174",
+      "type": "hard",
+      "kind": "grassclump",
+      "x": 60,
+      "y": 123,
+      "w": 2.4,
+      "h": 1.9,
+      "height": 1.7,
+      "angle": 12,
+      "ecoObject": {
+        "density": 27
+      }
+    },
+    {
+      "id": "acreage-175",
+      "type": "hard",
+      "kind": "grassclump",
+      "x": 51,
+      "y": 135,
+      "w": 2.2,
+      "h": 1.8,
+      "height": 1.9,
+      "angle": 30,
+      "ecoObject": {
+        "density": 28
+      }
+    },
+    {
+      "id": "acreage-176",
+      "type": "hard",
+      "kind": "grassclump",
+      "x": 97.7,
+      "y": 100,
+      "w": 2.7,
+      "h": 2,
+      "height": 2.1,
+      "angle": 95,
+      "ecoObject": {
+        "density": 32
+      }
+    },
+    {
+      "id": "acreage-177",
+      "type": "plant",
+      "species": "tz-ilex-vomitoria",
+      "x": 72,
+      "y": 239,
+      "w": 13,
+      "h": 10,
+      "height": 18.5,
+      "angle": 0
+    },
+    {
+      "id": "acreage-178",
+      "type": "plant",
+      "species": "tz-quercus-muehlenbergii",
+      "x": 90,
+      "y": 257,
+      "w": 6,
+      "h": 45,
+      "height": 8,
+      "angle": 0,
+      "treeForm": "leaningSpread"
+    },
+    {
+      "id": "acreage-179",
+      "type": "plant",
+      "species": "tz-aesculus-pavia",
+      "x": 67,
+      "y": 240,
+      "w": 4,
+      "h": 12.5,
+      "height": 6,
+      "angle": 0
+    },
+    {
+      "id": "acreage-180",
+      "type": "plant",
+      "species": "tz-aesculus-pavia",
+      "x": 21,
+      "y": 212,
+      "w": 12.5,
+      "h": 12.5,
+      "height": 16,
+      "angle": 0
+    },
+    {
+      "id": "acreage-181",
+      "type": "plant",
+      "species": "tz-aesculus-pavia",
+      "x": 26,
+      "y": 223,
+      "w": 12.5,
+      "h": 12.5,
+      "height": 16,
+      "angle": 0
+    },
+    {
+      "id": "acreage-182",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 71,
+      "y": 135,
+      "w": 4.6,
+      "h": 3.2,
+      "height": 0.18,
+      "angle": 24,
+      "stone": {
+        "material": "limestone",
+        "burial": 51
+      }
+    },
+    {
+      "id": "acreage-183",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 78,
+      "y": 135,
+      "w": 5,
+      "h": 3.5,
+      "height": 0.9,
+      "angle": 0
+    },
+    {
+      "id": "acreage-184",
+      "type": "hard",
+      "kind": "firepit",
+      "x": 75,
+      "y": 138,
+      "w": 4.5,
+      "h": 4.5,
+      "height": 1.7,
+      "angle": 0
+    },
+    {
+      "id": "acreage-185",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 47.5,
+      "y": 135.5,
+      "w": 9.055385138137417,
+      "h": 1,
+      "height": 0.65,
+      "angle": -83.6598082540901
+    },
+    {
+      "id": "acreage-186",
+      "type": "plant",
+      "species": "tz-conoclinium-coelestinum",
+      "x": 106,
+      "y": 156,
+      "w": 2.5,
+      "h": 2.5,
+      "height": 2,
+      "angle": 0
+    },
+    {
+      "id": "acreage-187",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 89.5,
+      "y": 141,
+      "w": 13,
+      "h": 1,
+      "height": 0.65,
+      "angle": 0
+    },
+    {
+      "id": "acreage-188",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 98,
+      "y": 145,
+      "w": 5,
+      "h": 3.5,
+      "height": 0.9,
+      "angle": 90
+    },
+    {
+      "id": "acreage-189",
+      "type": "hard",
+      "kind": "buriedslab",
+      "x": 97,
+      "y": 142,
+      "w": 5,
+      "h": 3.5,
+      "height": 0.9,
+      "angle": 0
+    },
+    {
+      "id": "acreage-190",
+      "type": "hard",
+      "kind": "limestoneborder",
+      "x": 67,
+      "y": 140.5,
+      "w": 3,
+      "h": 0.65,
+      "height": 0.42,
+      "angle": -90
+    },
+    {
+      "id": "acreage-191",
+      "type": "hard",
+      "kind": "limestoneborder",
+      "x": 62,
+      "y": 139,
+      "w": 10,
+      "h": 0.65,
+      "height": 0.42,
+      "angle": 180
+    },
+    {
+      "id": "acreage-192",
+      "type": "hard",
+      "kind": "limestoneborder",
+      "x": 57,
+      "y": 144,
+      "w": 8,
+      "h": 0.65,
+      "height": 0.42,
+      "angle": 90
+    },
+    {
+      "id": "acreage-193",
+      "type": "bed",
+      "points": [
+        [
+          106.14692468872666,
+          170.6384638410381
+        ],
+        [
+          106.77192468872666,
+          170.2009638410381
+        ],
+        [
+          108.02192468872666,
+          169.3259638410381
+        ],
+        [
+          109.89692468872666,
+          168.0134638410381
+        ],
+        [
+          112.47906684973707,
+          166.2059643283308
+        ],
+        [
+          114.88451994587602,
+          164.13460193998893
+        ],
+        [
+          117.03000542833934,
+          161.85502361487164
+        ],
+        [
+          118.90967999711906,
+          159.37116793469843
+        ],
+        [
+          120.51491623606772,
+          156.69577420311734
+        ],
+        [
+          121.78991048702282,
+          154.01157578005396
+        ],
+        [
+          122.73836838192493,
+          151.30169608033367
+        ],
+        [
+          123.35295522360352,
+          148.57019900620656
+        ],
+        [
+          123.61976043762657,
+          145.9021468659761
+        ],
+        [
+          123.75,
+          143.4275951808809
+        ],
+        [
+          123.75,
+          141.0662272681472
+        ],
+        [
+          123.61769524836174,
+          138.81704649029686
+        ],
+        [
+          123.35632862998156,
+          136.72611354325542
+        ],
+        [
+          123.03629044307307,
+          134.61386150965933
+        ],
+        [
+          122.65311796085372,
+          132.442550777083
+        ],
+        [
+          122.20698913978536,
+          130.21190667174125
+        ],
+        [
+          121.7167009903365,
+          128.0056099992214
+        ],
+        [
+          121.36051916794077,
+          125.69042815364911
+        ],
+        [
+          121.12078328404098,
+          123.17320137270139
+        ],
+        [
+          121,
+          120.45557748177917
+        ],
+        [
+          121,
+          117.54442251822083
+        ],
+        [
+          121.12078328404098,
+          114.82679862729861
+        ],
+        [
+          121.36051916794077,
+          112.30957184635089
+        ],
+        [
+          121.7167009903365,
+          109.9943900007786
+        ],
+        [
+          122.1982160909815,
+          107.8275720478761
+        ],
+        [
+          122.6883362001195,
+          105.8058265976819
+        ],
+        [
+          123.1753958079084,
+          103.97935306847351
+        ],
+        [
+          123.6580229328736,
+          102.35048652171594
+        ],
+        [
+          124.16595216579755,
+          100.82669882294412
+        ],
+        [
+          124.63222753359169,
+          99.09481888542301
+        ],
+        [
+          125.02773326380915,
+          97.24912547774152
+        ],
+        [
+          125.35449521800032,
+          95.28855375259445
+        ],
+        [
+          125.625,
+          93.1245154965971
+        ],
+        [
+          125.625,
+          90.98286437626905
+        ],
+        [
+          125.33270676516352,
+          88.93681173241374
+        ],
+        [
+          124.73787943949452,
+          87.00362292398945
+        ],
+        [
+          123.91385438199983,
+          85.35557280900008
+        ],
+        [
+          123.35135438199983,
+          84.23057280900008
+        ],
+        [
+          122.97635438199983,
+          83.48057280900008
+        ],
+        [
+          122.78885438199983,
+          83.10557280900008
+        ],
+        [
+          119.21114561800017,
+          84.89442719099992
+        ],
+        [
+          119.39864561800017,
+          85.26942719099992
+        ],
+        [
+          119.77364561800017,
+          86.01942719099992
+        ],
+        [
+          120.33614561800017,
+          87.14442719099992
+        ],
+        [
+          121.01212056050548,
+          88.49637707601055
+        ],
+        [
+          121.41729323483648,
+          89.81318826758626
+        ],
+        [
+          121.625,
+          91.26713562373095
+        ],
+        [
+          121.625,
+          92.8754845034029
+        ],
+        [
+          121.39550478199968,
+          94.71144624740555
+        ],
+        [
+          121.09726673619085,
+          96.50087452225848
+        ],
+        [
+          120.74277246640831,
+          98.15518111457699
+        ],
+        [
+          120.33404783420245,
+          99.67330117705588
+        ],
+        [
+          119.8419770671264,
+          101.14951347828406
+        ],
+        [
+          119.3246041920916,
+          102.89564693152649
+        ],
+        [
+          118.8116637998805,
+          104.8191734023181
+        ],
+        [
+          118.3017839090185,
+          106.9224279521239
+        ],
+        [
+          117.7832990096635,
+          109.2556099992214
+        ],
+        [
+          117.38948083205923,
+          111.81542815364911
+        ],
+        [
+          117.12921671595902,
+          114.54820137270139
+        ],
+        [
+          117,
+          117.45557748177917
+        ],
+        [
+          117,
+          120.54442251822083
+        ],
+        [
+          117.12921671595902,
+          123.45179862729861
+        ],
+        [
+          117.38948083205923,
+          126.18457184635089
+        ],
+        [
+          117.7832990096635,
+          128.7443900007786
+        ],
+        [
+          118.29301086021464,
+          131.03809332825875
+        ],
+        [
+          118.72188203914628,
+          133.182449222917
+        ],
+        [
+          119.08870955692693,
+          135.26113849034067
+        ],
+        [
+          119.39367137001844,
+          137.27388645674458
+        ],
+        [
+          119.63230475163826,
+          139.18295350970314
+        ],
+        [
+          119.75,
+          141.1837727318528
+        ],
+        [
+          119.75,
+          143.3224048191191
+        ],
+        [
+          119.63023956237343,
+          145.5978531340239
+        ],
+        [
+          119.39704477639648,
+          147.92980099379344
+        ],
+        [
+          118.88663161807507,
+          150.19830391966633
+        ],
+        [
+          118.08508951297718,
+          152.48842421994604
+        ],
+        [
+          116.98508376393228,
+          154.80422579688266
+        ],
+        [
+          115.59032000288094,
+          157.12883206530157
+        ],
+        [
+          113.96999457166066,
+          159.26997638512836
+        ],
+        [
+          112.11548005412398,
+          161.24039806001107
+        ],
+        [
+          110.02093315026293,
+          163.0440356716692
+        ],
+        [
+          107.60307531127334,
+          164.7365361589619
+        ],
+        [
+          105.72807531127334,
+          166.0490361589619
+        ],
+        [
+          104.47807531127334,
+          166.9240361589619
+        ],
+        [
+          103.85307531127334,
+          167.3615361589619
+        ]
+      ],
+      "material": "soil",
+      "walkway": true,
+      "smooth": false
+    },
+    {
+      "id": "acreage-194",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 123.53125,
+      "y": 128.40625,
+      "w": 9.235207767018563,
+      "h": 1,
+      "height": 0.65,
+      "angle": -95.82634202955579,
+      "wallGroup": "acreage-194",
+      "wallPath": {
+        "points": [
+          [
+            124,
+            133
+          ],
+          [
+            123,
+            125
+          ],
+          [
+            123,
+            116
+          ],
+          [
+            125,
+            104
+          ],
+          [
+            127,
+            96
+          ],
+          [
+            129,
+            90
+          ],
+          [
+            125,
+            82
+          ]
+        ],
+        "curved": true
+      }
+    },
+    {
+      "id": "acreage-195",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 123.03125,
+      "y": 121.59375,
+      "w": 4.437940119019183,
+      "h": 1,
+      "height": 0.65,
+      "angle": -90.80692945510239,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-196",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 123.1875,
+      "y": 116.84375,
+      "w": 5.076369889005331,
+      "h": 1,
+      "height": 0.65,
+      "angle": -85.76360520094116,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-197",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 124.3125,
+      "y": 108.78125,
+      "w": 11.220273225282886,
+      "h": 1,
+      "height": 0.65,
+      "angle": -80.38027220030115,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-198",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 126,
+      "y": 100.1875,
+      "w": 6.30599912781472,
+      "h": 1,
+      "height": 0.65,
+      "angle": -76.23921488820876,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-199",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 127.5,
+      "y": 94.6875,
+      "w": 5.100551440775792,
+      "h": 1,
+      "height": 0.65,
+      "angle": -72.89727103094764,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-200",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 128.3125,
+      "y": 91.4375,
+      "w": 1.6298006013006623,
+      "h": 1,
+      "height": 0.65,
+      "angle": -85.60129464500447,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-201",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 128.25,
+      "y": 89.75,
+      "w": 1.7677669529663689,
+      "h": 1,
+      "height": 0.65,
+      "angle": -98.130102354156,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-202",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 127.8125,
+      "y": 87.9375,
+      "w": 1.9764235376052373,
+      "h": 1,
+      "height": 0.65,
+      "angle": -108.43494882292202,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-203",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 126.25,
+      "y": 84.5,
+      "w": 5.5901699437494745,
+      "h": 1,
+      "height": 0.65,
+      "angle": -116.56505117707799,
+      "wallGroup": "acreage-194"
+    },
+    {
+      "id": "acreage-204",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 115,
+      "y": 123.5,
+      "w": 13,
+      "h": 1,
+      "height": 0.65,
+      "angle": -90,
+      "wallGroup": "acreage-204",
+      "wallPath": {
+        "points": [
+          [
+            115,
+            130
+          ],
+          [
+            115,
+            122
+          ],
+          [
+            115,
+            114
+          ],
+          [
+            117,
+            102
+          ],
+          [
+            120,
+            93
+          ],
+          [
+            120,
+            87
+          ],
+          [
+            116,
+            84
+          ],
+          [
+            112,
+            84
+          ],
+          [
+            107,
+            85
+          ],
+          [
+            106,
+            89
+          ]
+        ],
+        "curved": true
+      }
+    },
+    {
+      "id": "acreage-205",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 115.1875,
+      "y": 114.625,
+      "w": 4.7647796381364795,
+      "h": 1,
+      "height": 0.65,
+      "angle": -85.48601154199875,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-206",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 116.09375,
+      "y": 107.96875,
+      "w": 8.682327596906259,
+      "h": 1,
+      "height": 0.65,
+      "angle": -80.46987216740006,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-207",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 118.3125,
+      "y": 98.0625,
+      "w": 11.643131022195018,
+      "h": 1,
+      "height": 0.65,
+      "angle": -75.06858282186244,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-208",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 119.90625,
+      "y": 90.84375,
+      "w": 3.1930099436112003,
+      "h": 1,
+      "height": 0.65,
+      "angle": -86.63353933657021,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-209",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 119.875,
+      "y": 88.59375,
+      "w": 1.336097395401997,
+      "h": 1,
+      "height": 0.65,
+      "angle": -100.7842978675626,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-210",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 119.5,
+      "y": 87.375,
+      "w": 1.231107225224513,
+      "h": 1,
+      "height": 0.65,
+      "angle": -113.96248897457818,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-211",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 118.875,
+      "y": 86.34375,
+      "w": 1.200585794518659,
+      "h": 1,
+      "height": 0.65,
+      "angle": -128.6598082540901,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-212",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 117.5,
+      "y": 85.21875,
+      "w": 2.39220740112558,
+      "h": 1,
+      "height": 0.65,
+      "angle": -146.72511201516508,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-213",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 115.5,
+      "y": 84.28125,
+      "w": 2.0775962673243327,
+      "h": 1,
+      "height": 0.65,
+      "angle": -164.29136217098426,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-214",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 113.46875,
+      "y": 84.03125,
+      "w": 2.063446752402397,
+      "h": 1,
+      "height": 0.65,
+      "angle": 178.2642954110716,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-215",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 110.65625,
+      "y": 84.34375,
+      "w": 3.6066345115633776,
+      "h": 1,
+      "height": 0.65,
+      "angle": 171.02737338510363,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-216",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 108.375,
+      "y": 84.84375,
+      "w": 1.0915155747858112,
+      "h": 1,
+      "height": 0.65,
+      "angle": 156.3706222693432,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-217",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 107.5,
+      "y": 85.375,
+      "w": 0.976281209488332,
+      "h": 1,
+      "height": 0.65,
+      "angle": 140.19442890773482,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-218",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 106.875,
+      "y": 86.09375,
+      "w": 0.9540210951546093,
+      "h": 1,
+      "height": 0.65,
+      "angle": 121.60750224624891,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-219",
+      "type": "hard",
+      "kind": "fieldstoneborder",
+      "x": 106.3125,
+      "y": 87.75,
+      "w": 2.576941016011038,
+      "h": 1,
+      "height": 0.65,
+      "angle": 104.0362434679265,
+      "wallGroup": "acreage-204"
+    },
+    {
+      "id": "acreage-220",
+      "type": "bed",
+      "points": [
+        [
+          91.05971499970934,
+          90.51492874992734
+        ],
+        [
+          90.99721499970934,
+          90.76492874992734
+        ],
+        [
+          90.87221499970934,
+          91.26492874992734
+        ],
+        [
+          90.68471499970934,
+          92.01492874992734
+        ],
+        [
+          90.51531813700166,
+          92.69251620075806
+        ],
+        [
+          90.12346415159583,
+          93.29810872365799
+        ],
+        [
+          89.2442659589626,
+          94.17730691629122
+        ],
+        [
+          87.86255057864399,
+          95.22741060533336
+        ],
+        [
+          85.85305385101425,
+          96.48334606010194
+        ],
+        [
+          83.98633218963353,
+          97.93524068562029
+        ],
+        [
+          82.41781042273081,
+          99.503762452523
+        ],
+        [
+          81.1636443044825,
+          101.20057543603542
+        ],
+        [
+          80.29894229573016,
+          102.92997945354011
+        ],
+        [
+          79.61257273702238,
+          104.64590335030955
+        ],
+        [
+          79.06495263765987,
+          106.42566867323771
+        ],
+        [
+          78.65596353342477,
+          108.26611964229562
+        ],
+        [
+          78.37989377770651,
+          110.19860793232345
+        ],
+        [
+          78.31020306202424,
+          112.21963868710941
+        ],
+        [
+          78.44814341110684,
+          114.28874392334852
+        ],
+        [
+          78.78907112579512,
+          116.40249575441578
+        ],
+        [
+          79.34552022584616,
+          118.62829215461996
+        ],
+        [
+          80.21300981700215,
+          120.72472533324692
+        ],
+        [
+          81.3828752635941,
+          122.62575668395885
+        ],
+        [
+          82.84620977203132,
+          124.30859136866165
+        ],
+        [
+          84.55170575004264,
+          125.72983801700443
+        ],
+        [
+          86.24420276314278,
+          126.85816935907118
+        ],
+        [
+          87.98270277567478,
+          127.72741936533718
+        ],
+        [
+          89.76641441992292,
+          128.32198991341988
+        ],
+        [
+          91.42120202538929,
+          128.59778784766428
+        ],
+        [
+          92.54620202538929,
+          128.78528784766428
+        ],
+        [
+          93.29620202538929,
+          128.91028784766428
+        ],
+        [
+          93.67120202538929,
+          128.97278784766428
+        ],
+        [
+          94.32879797461071,
+          125.02721215233571
+        ],
+        [
+          93.95379797461071,
+          124.96471215233571
+        ],
+        [
+          93.20379797461071,
+          124.83971215233571
+        ],
+        [
+          92.07879797461071,
+          124.65221215233571
+        ],
+        [
+          90.73358558007708,
+          124.4280100865801
+        ],
+        [
+          89.51729722432522,
+          124.02258063466282
+        ],
+        [
+          88.25579723685722,
+          123.39183064092882
+        ],
+        [
+          86.94829424995736,
+          122.52016198299557
+        ],
+        [
+          85.65379022796868,
+          121.44140863133835
+        ],
+        [
+          84.6171247364059,
+          120.24924331604115
+        ],
+        [
+          83.78699018299785,
+          118.90027466675308
+        ],
+        [
+          83.15447977415384,
+          117.37170784538004
+        ],
+        [
+          82.71092887420488,
+          115.59750424558422
+        ],
+        [
+          82.42685658889316,
+          113.83625607665148
+        ],
+        [
+          82.31479693797576,
+          112.15536131289059
+        ],
+        [
+          82.37010622229349,
+          110.55139206767655
+        ],
+        [
+          82.59403646657523,
+          108.98388035770438
+        ],
+        [
+          82.93504736234013,
+          107.44933132676229
+        ],
+        [
+          83.38742726297762,
+          105.97909664969045
+        ],
+        [
+          83.95105770426984,
+          104.57002054645989
+        ],
+        [
+          84.5863556955175,
+          103.29942456396458
+        ],
+        [
+          85.45718957726919,
+          102.121237547477
+        ],
+        [
+          86.63866781036647,
+          100.93975931437971
+        ],
+        [
+          88.14694614898575,
+          99.76665393989806
+        ],
+        [
+          90.13744942135601,
+          98.52258939466664
+        ],
+        [
+          91.8807340410374,
+          97.19769308370878
+        ],
+        [
+          93.25153584840417,
+          95.82689127634201
+        ],
+        [
+          94.23468186299834,
+          94.30748379924194
+        ],
+        [
+          94.56528500029066,
+          92.98507125007266
+        ],
+        [
+          94.75278500029066,
+          92.23507125007266
+        ],
+        [
+          94.87778500029066,
+          91.73507125007266
+        ],
+        [
+          94.94028500029066,
+          91.48507125007266
+        ]
+      ],
+      "material": "soil",
+      "walkway": true,
+      "smooth": false
+    },
+    {
+      "id": "acreage-221",
+      "type": "bed",
+      "points": [
+        [
+          80.10940039245045,
+          140.6641005886757
+        ],
+        [
+          80.67190039245045,
+          140.2891005886757
+        ],
+        [
+          81.79690039245045,
+          139.5391005886757
+        ],
+        [
+          83.48440039245045,
+          138.4141005886757
+        ],
+        [
+          85.7516133842673,
+          136.9026252607978
+        ],
+        [
+          87.85082466797779,
+          135.43953860851474
+        ],
+        [
+          89.76804554174208,
+          134.0335766344209
+        ],
+        [
+          91.50448105147441,
+          132.68301568240688
+        ],
+        [
+          93.03036879932895,
+          131.41144255919474
+        ],
+        [
+          94.15536879932895,
+          130.47394255919474
+        ],
+        [
+          94.90536879932895,
+          129.84894255919474
+        ],
+        [
+          95.28036879932895,
+          129.53644255919474
+        ],
+        [
+          92.71963120067105,
+          126.46355744080525
+        ],
+        [
+          92.34463120067105,
+          126.77605744080525
+        ],
+        [
+          91.59463120067105,
+          127.40105744080525
+        ],
+        [
+          90.46963120067105,
+          128.33855744080526
+        ],
+        [
+          88.99551894852559,
+          129.56698431759312
+        ],
+        [
+          87.35695445825792,
+          130.8414233655791
+        ],
+        [
+          85.52417533202221,
+          132.18546139148526
+        ],
+        [
+          83.4983866157327,
+          133.5973747392022
+        ],
+        [
+          81.26559960754955,
+          135.0858994113243
+        ],
+        [
+          79.57809960754955,
+          136.2108994113243
+        ],
+        [
+          78.45309960754955,
+          136.9608994113243
+        ],
+        [
+          77.89059960754955,
+          137.3358994113243
+        ]
+      ],
+      "material": "soil",
+      "walkway": true,
+      "smooth": false
+    },
+    {
+      "id": "acreage-222",
+      "type": "bed",
+      "points": [
+        [
+          50.536442559194754,
+          137.28036879932895
+        ],
+        [
+          50.848942559194754,
+          136.90536879932895
+        ],
+        [
+          51.473942559194754,
+          136.15536879932895
+        ],
+        [
+          52.411442559194754,
+          135.03036879932895
+        ],
+        [
+          53.53792282987691,
+          133.67859247451037
+        ],
+        [
+          54.957794291491915,
+          132.5216601724537
+        ],
+        [
+          56.84968368903579,
+          131.40878405625142
+        ],
+        [
+          59.2197376917731,
+          130.36827254285456
+        ],
+        [
+          61.97653918154225,
+          129.4493387129315
+        ],
+        [
+          64.35834198956287,
+          129.07041553892822
+        ],
+        [
+          66.40258944797043,
+          129.1726279118486
+        ],
+        [
+          68.16350354003177,
+          129.71068499553402
+        ],
+        [
+          69.84574383307094,
+          130.7620851786835
+        ],
+        [
+          71.12141799841277,
+          131.77199389291243
+        ],
+        [
+          71.81332508768409,
+          132.55038936834268
+        ],
+        [
+          72,
+          132.947073557014
+        ],
+        [
+          72,
+          133.5
+        ],
+        [
+          72,
+          134.25
+        ],
+        [
+          72,
+          134.75
+        ],
+        [
+          72,
+          135
+        ],
+        [
+          76,
+          135
+        ],
+        [
+          76,
+          134.75
+        ],
+        [
+          76,
+          134.25
+        ],
+        [
+          76,
+          133.5
+        ],
+        [
+          76,
+          132.052926442986
+        ],
+        [
+          75.18667491231591,
+          130.32461063165732
+        ],
+        [
+          73.87858200158723,
+          128.85300610708757
+        ],
+        [
+          72.15425616692906,
+          127.48791482131651
+        ],
+        [
+          69.83649645996823,
+          126.03931500446599
+        ],
+        [
+          67.09741055202957,
+          125.2023720881514
+        ],
+        [
+          64.14165801043713,
+          125.05458446107178
+        ],
+        [
+          61.02346081845775,
+          125.5506612870685
+        ],
+        [
+          57.7802623082269,
+          126.63172745714544
+        ],
+        [
+          55.02531631096421,
+          127.84121594374858
+        ],
+        [
+          52.667205708508085,
+          129.2283398275463
+        ],
+        [
+          50.71207717012309,
+          130.82140752548963
+        ],
+        [
+          49.338557440805246,
+          132.46963120067105
+        ],
+        [
+          48.401057440805246,
+          133.59463120067105
+        ],
+        [
+          47.776057440805246,
+          134.34463120067105
+        ],
+        [
+          47.463557440805246,
+          134.71963120067105
+        ]
+      ],
+      "material": "soil",
+      "walkway": true,
+      "smooth": false
+    }
+  ],
+  "views": [
+    {
+      "id": "back-entry",
+      "name": "01 · House-side gate looking into backyard",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 104,
+          "y": 163,
+          "yaw": -0.033320995878247196,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "back-deck",
+      "name": "02 · Deck looking across backyard",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 77,
+          "y": 150,
+          "yaw": 0,
+          "pitch": -0.1,
+          "height": 9.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "back-fence",
+      "name": "03 · Fence corridor toward rear gate",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 103,
+          "y": 129,
+          "yaw": -0.2510026866430346,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "back-exit",
+      "name": "04 · Rear trellis looking toward house",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 93,
+          "y": 85,
+          "yaw": -2.8828217616260954,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "back-corner",
+      "name": "05 · Opposite corner looking across yard",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 49,
+          "y": 94,
+          "yaw": 2.3305590816706676,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "back-utility",
+      "name": "06 · Utility side looking toward deck",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 68,
+          "y": 145,
+          "yaw": -2.060753653048625,
+          "pitch": -0.08,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "back-oak",
+      "name": "07 · Central clearing toward main oak",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 76,
+          "y": 130,
+          "yaw": 0.8086497862079112,
+          "pitch": 0.06,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "side-from-gate",
+      "name": "08 · Side trail toward front yard",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 104,
+          "y": 161,
+          "yaw": 3.141592653589793,
+          "pitch": -0.06,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "side-toward-gate",
+      "name": "09 · Side trail looking back to gate",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 104,
+          "y": 178,
+          "yaw": -0.02499479361892016,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "side-front-corner",
+      "name": "10 · Front corner toward house-side trail",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 104,
+          "y": 192,
+          "yaw": 0,
+          "pitch": -0.04,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "side-woodland-review",
+      "name": "11 · Separate woodland trail — junction unverified",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 112,
+          "y": 165,
+          "yaw": 0.9505468408120752,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "front-landing",
+      "name": "12 · Front landing looking toward road",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 75,
+          "y": 192,
+          "yaw": -2.998009259943325,
+          "pitch": -0.08,
+          "height": 9.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "front-drive",
+      "name": "13 · Driveway looking toward house",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 43,
+          "y": 279,
+          "yaw": 0.300171170830112,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "front-oak",
+      "name": "14 · Front oak and sitting area",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 92,
+          "y": 220,
+          "yaw": 2.3086113869153615,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    },
+    {
+      "id": "front-meadow",
+      "name": "15 · Meadow looking toward house",
+      "mode": "walk",
+      "camera": {
+        "az": 0,
+        "el": 0.6,
+        "dist": 95,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "walk": {
+          "x": 106,
+          "y": 268,
+          "yaw": -0.35299038782691045,
+          "pitch": 0,
+          "height": 5.5,
+          "step": 1.25
+        }
+      },
+      "lighting": {
+        "style": "day",
+        "az": 150,
+        "alt": 48,
+        "exposure": 1,
+        "shadows": true,
+        "look": "natural",
+        "ao": true
+      },
+      "month": -1,
+      "detail": "standard",
+      "prototypes": false
+    }
+  ]
+};
+function buildStarter({uid}){const m=JSON.parse(JSON.stringify(acreageSnapshot));const ids=new Map(m.objects.map(o=>[o.id,uid()]));for(const o of m.objects){o.id=ids.get(o.id);if(o.wallGroup)o.wallGroup=ids.get(o.wallGroup);}return m;}
 g.StudioAcreageExample={build:buildStarter,buildGarden:build};})(globalThis);
