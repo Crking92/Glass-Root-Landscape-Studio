@@ -45,7 +45,7 @@ const clusters=[
  ['tz-carex-texensis',[[14,93],[16,95],[15,98],[26,131],[27,135],[14,199],[17,202]]]
 ];for(const [id,pts] of clusters)for(let j=0;j<pts.length;j++)plant(id,...pts[j],.85+(j%4)*.08,(j*137.5)%360);
 return {version:1,width:200,depth:218,boundary:[[1,1],[199,1],[199,217],[1,217]],objects};}
-/* Anonymous illustrative acreage snapshot. Local coordinates only; no address, aerial or georeference. Soil represents proposed arborist chip paths. */
+/* Anonymous illustrative acreage snapshot. Local coordinates only; no address, aerial or georeference. Natural arborist chips are the specified woodland trail surface. */
 const acreageSnapshot={
   "version": 1,
   "width": 150,
@@ -676,7 +676,7 @@ const acreageSnapshot={
           146
         ]
       ],
-      "material": "soil",
+      "material": "arboristchips",
       "walkway": true
     },
     {
@@ -1155,7 +1155,7 @@ const acreageSnapshot={
           199.51315814897606
         ]
       ],
-      "material": "soil",
+      "material": "arboristchips",
       "walkway": true,
       "smooth": false
     },
@@ -1452,7 +1452,7 @@ const acreageSnapshot={
           165
         ]
       ],
-      "material": "soil",
+      "material": "arboristchips",
       "walkway": true,
       "smooth": false
     },
@@ -4363,7 +4363,7 @@ const acreageSnapshot={
           167.3615361589619
         ]
       ],
-      "material": "soil",
+      "material": "arboristchips",
       "walkway": true,
       "smooth": false
     },
@@ -5018,7 +5018,7 @@ const acreageSnapshot={
           91.48507125007266
         ]
       ],
-      "material": "soil",
+      "material": "arboristchips",
       "walkway": true,
       "smooth": false
     },
@@ -5123,7 +5123,7 @@ const acreageSnapshot={
           137.3358994113243
         ]
       ],
-      "material": "soil",
+      "material": "arboristchips",
       "walkway": true,
       "smooth": false
     },
@@ -5292,7 +5292,7 @@ const acreageSnapshot={
           134.71963120067105
         ]
       ],
-      "material": "soil",
+      "material": "arboristchips",
       "walkway": true,
       "smooth": false
     }
