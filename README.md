@@ -785,3 +785,7 @@ Using the previously photo-derived model (original front photos unavailable for 
 
 ### Ground surface selection and movement
 The Inspect panel now offers a direct ground-surface picker (material, area and bounding-box center), and independent X/Y center fields for polygon surfaces. Translation preserves corners and does not move overlapping equipment/plants. Existing projects remain compatible; no example data modified. Inline classic-script syntax and local polygon translation checked; browser regression added, not yet run.
+
+
+### Natural rock placement variation
+New manual boulder/stepping-stone placements use one of 16 stored mesh variants, avoid the immediately prior variant of the same kind, and randomize rotation; existing seeded fieldstone, rockpile and outcrop shapes also receive random orientation. Dimensions remain unchanged. Hardscape checkbox disables placement randomization; selected boulder/stepping-stone shape can be rerolled without moving or resizing. Existing imported/example objects keep their stored settings and legacy shape fallback. 2D boulder outline is illustrative. Classic-script syntax, variant bounds, no-repeat and all 16 mesh dispatch keys checked locally; added browser persistence regression, live browser pending.

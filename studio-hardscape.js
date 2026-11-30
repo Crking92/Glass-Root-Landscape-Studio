@@ -75,7 +75,7 @@ export function hardParts(o,detail=true){
  if(cap){const n=Math.min(100,Math.max(1,Math.ceil(o.w/(a.piece*1.35))));for(let k=0;k<n;k++)part(shape(),pick(palette),(k+.5)/n-.5,1-capH/2,0,.992/n,capH,1);}
  return out;
  }
- if(kind==='boulder'||kind==='stepping'){part(rock(),pick(stone),0,.5,0,1,1,1);return out;}
+ if(kind==='boulder'||kind==='stepping'){part(Number.isInteger(o.rockVariant)&&o.rockVariant>=0&&o.rockVariant<16?'rock'+o.rockVariant:rock(),pick(stone),0,.5,0,1,1,1);return out;}
  if(!detail&&kind!=='birdbath'){b(kind==='wall'?stone[0]:wood[0],0,.5,0,1,1,1);return out;}
  if(kind==='bench'){for(const x of [-.36,.36]){for(const z of [-.31,.31])b(metal,x,.23,z,.055,.46,.09);b(metal,x,.44,0,.055,.075,.85);b(metal,x,.71,-.35,.045,.50,.09);}for(let i=0;i<5;i++)b(pick(wood),0,.49,-.34+i*.15,1,.065,.135);for(let i=0;i<4;i++)b(pick(wood),0,.65+i*.10,-.37,1,.085,.08);}
  else if(kind==='table'){for(const x of [-.37,.37]){for(const z of [-.16,.16])b(dark,x,.45,z,.075,.90,.09);b(dark,x,.44,0,.085,.10,1);}for(let i=0;i<6;i++)b(pick(wood),0,.96,-.22+i*.088,1,.08,.082);for(const z of [-.40,.40])for(let i=0;i<2;i++)b(pick(wood),0,.49,z+(i-.5)*.10,1,.08,.095);}
