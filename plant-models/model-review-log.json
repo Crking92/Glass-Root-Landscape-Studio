@@ -23,7 +23,13 @@
     "p2",
     "tz-asclepias-viridis"
   ],
-  "publishedPending": [],
+  "publishedPending": [
+    "tz-ilex-vomitoria",
+    "tz-abutilon-fruticosum",
+    "tz-acleisanthes-obtusa",
+    "tz-adiantum-pedatum",
+    "tz-aloysia-gratissima"
+  ],
   "needsRevision": [],
   "note": "Owner approved green milkweed on 2026-11-29. No production promotion.",
   "approvedForms": {
