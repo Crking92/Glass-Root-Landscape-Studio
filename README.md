@@ -2,7 +2,7 @@
 
 ## Landscape drainage (v0.14.52)
 - Nine independent components: catch basin, round drain, pop-up emitter, daylight outlet, downspout, channel grate, underground solid and French drain segments, cleanout. Terrain & drainage section offers Drainage shortcut; existing dry creek bed available from Water features. Select pipe to draw upstream/downstream endpoints; technical 2D style switches on automatically. Manual flow arrows, diameter, pipe material, depth and fall. Underground lines hidden from illustrated/presentation plans, 3D and 3D picking; technical printed plan shows them. Surface fixtures have original 3D parts. Totals include counts and lengths plus pipe material/diameter breakdown (not additive). Proposal and CSV retain existing category totals. Showcase includes a concept drainage run. JSON and client data preserve settings.
-- 83 computational, mocked drawing, catalog and syntax checks passed; browser/mobile QA pending. Concept only, no pipe network snapping, hydraulic sizing, grade-derived fall, excavation or permitted discharge checks. Pipe diameter/depth inputs are annotations, not 3D underground geometry. Existing dry creek uses separate water feature section. Client pin update follows.
+- 83 computational, mocked drawing, catalog and syntax checks passed; browser/mobile QA pending. Concept only, no pipe network snapping, hydraulic sizing, grade-derived fall, excavation or permitted discharge checks. Pipe diameter/depth inputs are annotations, not 3D underground geometry. Existing dry creek uses separate water feature section. Client viewer pinned to drainage release; exported HTML browser test pending.
 
 
 ## Standalone landscape steps and ramps (v0.14.51)
