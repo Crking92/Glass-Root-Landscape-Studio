@@ -21,6 +21,27 @@ function build({uid,plantById,hardObject}){
   pad(driveX+driveW,front+12,walkX-driveX-driveW,4,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
   return {garage,entry,driveX,driveW,walkX,walkW};
  };
+ // Reuse the approved builder utility layout and porch cover across comparison homes.
+ const rearCover=(X,Y)=>{
+   const cover=hard('pavilion',X(40),Y(54),12,10,9.5);
+   cover.pavilion=g.StudioPavilion.normalize({...cover,pavilion:{roof:'shed',frame:'white',roofFinish:'charcoal',roofMaterial:'smooth',floor:'none',pitch:.12,overhang:.25,columns:2,postSize:.35,beamSize:.35,base:'none',truss:'open',braces:false}});
+ };
+ const serviceSide=(X,Y,pad,l)=>{
+   // Garage-side service corridor, outside the rear privacy enclosure.
+   pad(7.5,70,4,4,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
+   hard('acunit',X(9.5),Y(72),2.8,2.8,2.9);
+   hard('utilitycontrol',X(13),Y(82),1.15,.7,3,90);
+   hard('hosebib',X(66.5),Y(73),.65,.65,1.8,90);
+   // Bins sit along the side wall, screened from the street. A four-foot
+   // paved aisle passes around the screen and foundation bed to the driveway.
+   const driveLeft=l.homeX+l.w*.26-10,utilityPaving={walkway:true,paving:paving('scoredconcrete',4)};
+   pad(5,84,8.5,9,'concrete',utilityPaving);
+   pad(1,84,4,26,'concrete',utilityPaving);
+   pad(1,110,driveLeft-1,4,'concrete',utilityPaving);
+   hard('trashcart',X(11),Y(86.5),2.2,2.6,3.7,90);
+   hard('recyclingcart',X(11),Y(90.5),2.2,2.6,3.7,90);
+   hard('woodfence',X(9.75),Y(96),8.5,.35,4.5,0);
+ };
  // Six full-size 80 × 136 ft lots, back-to-back between two streets.
  // Main property is the middle lot of the south-facing row.
  const plotW=80,plotD=136,southY=162,northY=26;
@@ -55,26 +76,43 @@ function build({uid,plantById,hardObject}){
   house(X(l.homeX),RY(l.homeY,l.h),l.w,l.h,l.north?15+i%3:17,{finish:l.finish,roof:l.roof,roofFinish:l.roofFinish,front:l.north?'north':'south',porch:l.north?i%2===0:true,pitch:l.north?5:6});
   frontAccess(pad,l.homeX,l.w,front);
   if(l.conventional){
-   // Same house and driveway, formal ornamental layout with generic installed turf.
+   // A conventional ornamental upgrade of the same production-builder property.
+   // Keep practical infrastructure and lawn, concentrate planting near house and rear fence.
    const border=g.StudioEdging.defaults('paverborder');
    const dark=(x,y,w,h)=>pad(x,y,w,h,'darkmulch',{edging:{...border}});
-   dark(2,104,13,16);dark(62,104,16,14);
-   for(const y of [106,109,112,115,118])plant('orn-boxwood',X(9),Y(y),.82);
-   for(const y of [105.5,108,110.5,113,115.5,118])plant('orn-rosemary',X(4.5),Y(y),.45);
-   plant('orn-loropetalum',X(65),Y(107),.65);
-   for(const y of [107,114])plant('orn-loropetalum',X(74),Y(y),.62);
-   for(const x of [8,72]){pad(x-3,128-3,6,6,'darkmulch');plant('orn-crape',X(x),Y(128),.8);}
-   dark(3,3,74,8);dark(3,13,7,42);dark(70,13,7,42);
+   const darkShape=points=>bed(points.map(([x,y])=>[X(x),Y(y)]),'darkmulch',{edging:{...border}});
+   serviceSide(X,Y,pad,l);
+   darkShape([[6,98],[14,98],[14,103],[16,103],[16,109],[6,109]]);
+   for(const [x,y] of [[11,100],[11,105],[14,106.5]])plant('orn-boxwood',X(x),Y(y),.6);
+   for(const y of [101,106])plant('orn-rosemary',X(7.5),Y(y),.5);
+   darkShape([[66,94],[71,94],[71,118],[60,118],[60,103],[66,103]]);
+   plant('orn-loropetalum',X(68.5),Y(97),.40);
+   plant('orn-loropetalum',X(64),Y(106),.60);
+   plant('orn-loropetalum',X(68),Y(113),.60);
+   for(const [x,y] of [[61.8,111],[64.5,114]])plant('orn-boxwood',X(x),Y(y),.65);
+   for(const x of [61,63,65,67])plant('orn-mondo',X(x),Y(117),1);
+   const ring=(x,y,r)=>bed(Array.from({length:16},(_,j)=>[X(x+r*Math.cos(j*Math.PI/8)),Y(y+r*Math.sin(j*Math.PI/8))]),'darkmulch',{edging:{...border}});
+   for(const x of [9,69]){ring(x,126,3.5);plant('orn-crape',X(x),Y(126),.65);}
+   // Layered rear perimeter beds; an open central lawn and a clear gate approach remain.
+   dark(3,3,74,8);dark(3,13,9,42);dark(68,13,9,30);
    for(const x of [9,19,29,39,49,59,69])plant(x%20===9?'orn-loropetalum':'orn-boxwood',X(x),Y(7),x%20===9?.78:1.1);
-   for(const y of [17,24,31,38,45,52])plant('orn-rosemary',X(6.5),Y(y),.8);
-   for(const y of [17,24,31,38,45,52])plant('orn-boxwood',X(73.5),Y(y),1);
-   for(const x of [16,64]){pad(x-3,18-3,6,6,'darkmulch');plant('orn-crape',X(x),Y(18),.85);}
-   // Mondo edging on the north-facing rear foundation, in partial shade.
-   dark(14,56,13,3);dark(55,56,11,3);
-   for(const x of [15,17,19,21,23,25,56,58,60,62,64])plant('orn-mondo',X(x),Y(57.5),1);
+   for(const y of [17,24,31,38,45,52])plant('orn-rosemary',X(7),Y(y),.8);
+   for(const y of [15,20,25,30,35,40])plant('orn-boxwood',X(73),Y(y),1);
+   for(const x of [22,58]){ring(x,23,4);plant('orn-crape',X(x),Y(23),.8);}
+   // Shade-tolerant foundation edging beside the patio, not across rear door.
+   dark(14,55,13,4);dark(57,55,9,4);
+   for(const x of [15,17,19,21,23,25,58,59.7,61.4,63.1,64.8])plant('orn-mondo',X(x),Y(57),1);
    pad(29,45,27,14,'concrete',{walkway:true,paving:{...paving('largeslab',3),material:'gray'}});
-   hard('table',X(42),Y(52),6,5,3);hard('patioumbrella',X(42),Y(52),8,8,8);
-   hard('grill',X(53),Y(55),4,2,3.5);
+   rearCover(X,Y);
+   hard('table',X(40),Y(53),6,5,3);
+   hard('grill',X(52),Y(48),4,2,3.5);
+   hard('gardenpot',X(30.5),Y(57),1.8,1.8,2);
+   hard('gardenpot',X(54.5),Y(57),1.8,1.8,2);
+   // Simple stepping-stone access from the open rear gate to the patio.
+   for(const y of [72,77,82,87,92])hard('stepping',X(75),Y(y),2.5,2,.16);
+   for(const y of [48,53,58,63])hard('stepping',X(75),Y(y),2.5,2,.16);
+   for(const x of [59,64,69,74])hard('stepping',X(x),Y(48),2.5,2,.16);
+
   }else if(!l.north){
    // Production-builder starter: small foundation beds and newly installed trees, not a designer garden.
    // Both L-shaped beds hug the building and stay clear of the garage and entry porch.
@@ -89,22 +127,8 @@ function build({uid,plantById,hardObject}){
    }
    // Basic covered rear porch, centered on the renderer's rear door.
    pad(34,49,12,10,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
-   const cover=hard('pavilion',X(40),Y(54),12,10,9.5);
-   cover.pavilion=g.StudioPavilion.normalize({...cover,pavilion:{roof:'shed',frame:'white',roofFinish:'charcoal',roofMaterial:'smooth',floor:'none',pitch:.12,overhang:.25,columns:2,postSize:.35,beamSize:.35,base:'none',truss:'open',braces:false}});
-   // Garage-side service corridor, outside the rear privacy enclosure.
-   pad(7.5,70,4,4,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
-   hard('acunit',X(9.5),Y(72),2.8,2.8,2.9);
-   hard('utilitycontrol',X(13),Y(82),1.15,.7,3,90);
-   hard('hosebib',X(66.5),Y(73),.65,.65,1.8,90);
-   // Bins sit along the side wall, screened from the street. A four-foot
-   // paved aisle passes around the screen and foundation bed to the driveway.
-   const driveLeft=l.homeX+l.w*.26-10,utilityPaving={walkway:true,paving:paving('scoredconcrete',4)};
-   pad(5,84,8.5,9,'concrete',utilityPaving);
-   pad(1,84,4,26,'concrete',utilityPaving);
-   pad(1,110,driveLeft-1,4,'concrete',utilityPaving);
-   hard('trashcart',X(11),Y(86.5),2.2,2.6,3.7,90);
-   hard('recyclingcart',X(11),Y(90.5),2.2,2.6,3.7,90);
-   hard('woodfence',X(9.75),Y(96),8.5,.35,4.5,0);
+   rearCover(X,Y);
+   serviceSide(X,Y,pad,l);
   }else{
    pad(3,front+1,11,14,'hardwoodmulch');
    for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(8),Y(front+3+j*4),.85);
@@ -119,7 +143,7 @@ function build({uid,plantById,hardObject}){
   }
   if(i===3)hard('shed',X(67),Y(11),8,6,8);
   // Fence returns connect each house to the shared side fences, not across its front.
-  if(!l.north&&!l.conventional){
+  if(!l.north){
    // Rear enclosure begins six feet forward of the back wall, not at the front.
    fence([X(0),Y(65)],[X(l.homeX),Y(65)]);
    fence([X(66),Y(65)],[X(73),Y(65)]);fence([X(77),Y(65)],[X(80),Y(65)]);
@@ -131,7 +155,7 @@ function build({uid,plantById,hardObject}){
  }
  // Rear lines and side lines are shared once, never doubled.
  fence([0,southY],[80,southY]);fence([160,southY],[240,southY]);
- fence([0,southY],[0,southY+65]);fence([240,southY],[240,southY+102]);
+ fence([0,southY],[0,southY+65]);fence([240,southY],[240,southY+65]);
  for(const x of [0,80,160,240])fence([x,southY],[x,southY-102]);
  const centralStart=objects.length;
  // Central lot and 2,288-sq-ft home.
@@ -192,7 +216,7 @@ function build({uid,plantById,hardObject}){
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
- {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental beds, 48 non-native plants, patio and turf.'},
+ {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental beds, 48 non-native plants, paver patio, lawn and screened utilities.'},
  {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths and outdoor living.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
@@ -212,8 +236,8 @@ function buildVariant(deps,id='comparison'){
  }).map(o=>o.points?{...o,points:o.points.map(([x,y])=>[x-x0,y-y0])}:{...o,x:o.x-x0,y:o.y-y0});
  // The shared right-side fence in the neighborhood belongs to the adjacent
  // ecology lot as well. For the independent builder, shorten it to the rear return.
- if(id==='builder')objects=objects.flatMap(o=>{
-  if(o.kind!=='woodfence'||Math.abs(o.x-w)>eps||Math.abs(o.angle-90)>eps)return [o];
+ if(id==='builder'||id==='traditional')objects=objects.flatMap(o=>{
+  if(o.kind!=='woodfence'||Math.abs(o.x-(id==='builder'?w:0))>eps||Math.abs(o.angle-90)>eps)return [o];
   const lo=o.y-o.w/2,hi=Math.min(o.y+o.w/2,65);
   return hi-lo>eps?[{...o,y:(lo+hi)/2,w:hi-lo}]:[];
  });
