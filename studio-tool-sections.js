@@ -2,7 +2,7 @@
 (function(g){'use strict';
 const sections=[['plants','Plants',true],['beds','Beds & mulch',true],['patios','Concrete & patios',true],['stone','Rock, walls & edging',true],['wood','Wood & structures',true],['water','Water features',false],['furniture','Outdoor furniture',false],['lights','Landscape lighting',false],['terrain','Terrain & drainage',true],['irrigation','Irrigation',true],['eco','Ecological habitat',false],['utility','Garden & utility',true],['growing','Growing & Nursery',true]];
 const groups=[
- ['Outdoor furniture','furniture','adirondack loungechair outdoorsofa outdoorarmchair diningchair diningtable coffeetable patioumbrella firepit fireplace grill gardenpot bench table'],
+ ['Outdoor furniture','furniture','adirondack loungechair outdoorsofa outdoorarmchair diningchair diningtable coffeetable patioumbrella firepit fireplace grill gardenpot tropicalpot bench table'],
  ['Landscape lighting','lights','pathlight uplight welllight downlight steplight bollardlight wallwasher decklight lanternlight'],
  ['Wood & structures','wood','deck crossing pergola pavilion gazebo shadesail rusticlogborder woodfence splitrail cedarposts ranchwire hogpanel wovenbranch shed trellis planter wirearch boxtrellis'],
  ['Stone & walls','stone','segmentalwall smoothwall tumbledwall largeblockwall buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
