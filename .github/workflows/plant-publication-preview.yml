@@ -1,0 +1,37 @@
+name: Plant publication preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/plant-publication-preview.yml'
+      - 'plant-models/publish-drafts.mjs'
+      - 'plant-models/reconcile-progress.mjs'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preview publication
+        run: node --experimental-default-type=module plant-models/publish-drafts.mjs
+      - name: Reconcile progress in temporary checkout
+        run: node --experimental-default-type=module plant-models/reconcile-progress.mjs
+      - name: Exercise publication and verify registry
+        run: |
+          node --experimental-default-type=module plant-models/publish-drafts.mjs --apply
+          node --experimental-default-type=module --input-type=module -e "import {plantModels,buildPlantModel} from './plant-models/registry.js'; const ids=new Set(); for(const p of plantModels){if(ids.has(p.id))throw Error('Duplicate '+p.id);ids.add(p.id);if(p.generator.startsWith('auto_')){const m=buildPlantModel(p.id,{detail:'low'});if(!m.positions?.length)throw Error('Empty '+p.id)}} console.log('Registry verified:',ids.size)"
+          git diff --stat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-preview
+          path: |
+            plant-publication-report.json
+            plant-models/progress/*.json
+            plant-models/registry.js
+            plant-models/model-review-log.json
