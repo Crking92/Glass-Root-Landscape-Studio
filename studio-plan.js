@@ -15,7 +15,7 @@ function blossom(c,x,y,r,color,petals){for(let k=0;k<petals;k++){const t=k*TAU/p
 function flowerHead(c,x,y,r,color,style,random){if(style==='spike'){const angle=random()*TAU;for(let j=0;j<5;j++){const u=(j-2)*r*.42,sz=r*(.40-.045*Math.abs(j-1));dot(c,x+Math.cos(angle)*u,y+Math.sin(angle)*u,sz,sz*.72,tint(color,j%2?.18:-.09),angle);}}else if(style==='cluster'){for(let j=0;j<6;j++){const t=j*TAU/6;dot(c,x+Math.cos(t)*r*.48,y+Math.sin(t)*r*.48,r*.34,r*.29,tint(color,j%2?.16:-.06),t);}dot(c,x,y,r*.29,r*.29,tint(color,.24));}else blossom(c,x,y,r,color,style==='daisy'?8:5);}
 function lobes(c,x,y,r,random,color,outline){const pts=Array.from({length:17},(_,i)=>{const t=i*TAU/17,v=r*(.85+.15*random());return [x+Math.cos(t)*v,y+Math.sin(t)*v];});c.beginPath();for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length],prev=pts[(i+pts.length-1)%pts.length];if(!i)c.moveTo((prev[0]+p[0])/2,(prev[1]+p[1])/2);c.quadraticCurveTo(...p,(p[0]+q[0])/2,(p[1]+q[1])/2);}c.closePath();fill(c,color,outline,.8);}
 function shadeFill(c,x,y,r,green,shade){const g=c.createLinearGradient(x-r*.65,y-r*.9,x+r*.65,y+r*.85);g.addColorStop(0,tint(green,Math.min(.6,shade+.15)));g.addColorStop(.53,tint(green,shade));g.addColorStop(1,tint(green,Math.max(-.7,shade-.17)));return g;}
-function palette(style,kind,ap){if(kind==='grass')return ap.foliage==='#b1a07a'?'#b39b70':style==='muhly'?'#759366':style==='upright-grass'?'#81936b':'#81945b';if(kind==='succulent')return style==='pads'?'#739a83':'#719684';if(kind==='tree')return style==='conifer'?'#3e6047':style==='airy'?'#84955b':style==='upright-tree'?'#658a59':'#4e7547';if(kind==='ground')return '#77965a';if(kind==='fern')return '#729c50';if(kind==='shrub')return '#5b804e';return style==='daisy'?'#779052':'#668a4f';}
+function palette(style,kind,ap){if(style==='burgundy')return '#783e5c';if(style==='clipped')return '#527748';if(kind==='grass')return ap.foliage==='#b1a07a'?'#b39b70':style==='muhly'?'#759366':style==='upright-grass'?'#81936b':'#81945b';if(kind==='succulent')return style==='pads'?'#739a83':'#719684';if(kind==='tree')return style==='conifer'?'#3e6047':style==='airy'?'#84955b':style==='upright-tree'?'#658a59':'#4e7547';if(kind==='ground')return '#77965a';if(kind==='fern')return '#729c50';if(kind==='shrub')return '#5b804e';return style==='daisy'?'#779052':'#668a4f';}
 function sprite(style,kind,ap,variant,mode){
  const key=[style,kind,ap.leafless,ap.bloom,ap.bloom?ap.colors.join(','):'',ap.foliage,variant,mode].join('|');
  if(sprites.has(key)){const value=sprites.get(key);sprites.delete(key);sprites.set(key,value);return value;}
@@ -23,6 +23,7 @@ function sprite(style,kind,ap,variant,mode){
  c.translate(SIZE/2,SIZE/2);c.save();c.beginPath();c.arc(0,0,r,0,TAU);c.clip();
  const n=(a,b)=>a+(b-a)*random(),rad=(t,d)=>[Math.cos(t)*d,Math.sin(t)*d];
  if(ap.leafless){for(let i=0;i<10;i++){const t=i*GOLD+n(-.25,.25),p=rad(t,r*n(.55,.96)),m=rad(t+.1,r*.38);line(c,[[0,0],m,p],'#78654e',2.4);for(const k of [-1,1])line(c,[m,rad(t+k*.30,r*n(.66,.91))],'#917b5a',1.3);}dot(c,0,0,4,4,'#68523f');}
+ else if(style==='clipped'){const q=r*.87;dot(c,0,0,q,q,shadeFill(c,0,0,q,green,-.10));for(let i=0;i<(hi?150:90);i++){const t=i*GOLD,[x,y]=rad(t,Math.sqrt((i+.5)/(hi?150:90))*q*.88);dot(c,x,y,n(2.3,4.9),n(1.5,3.0),tint(green,n(-.18,.23)-(x+y)/r*.08),t);}}
  else if(kind==='tree'||kind==='shrub'){
   const airy=style==='airy',conifer=style==='conifer',upright=style==='upright-tree';
   // Leave gaps in airy crowns; dense woody canopies overlap natural, shaded foliage clusters.
@@ -36,7 +37,7 @@ function sprite(style,kind,ap,variant,mode){
   }
   if(conifer)for(let i=0;i<(hi?26:16);i++){const t=i*GOLD,[x,y]=rad(t,r*n(.1,.84));leaf(c,x,y,t,r*n(.10,.22),r*.032,tint(green,n(-.10,.26)));}
 
-  if(kind==='shrub'&&ap.bloom)for(let i=0;i<12;i++){const t=i*GOLD,[x,y]=rad(t,r*n(.25,.8));blossom(c,x,y,r*.055,ap.colors[i%ap.colors.length],5);}
+  if((kind==='shrub'||style==='flowering-tree')&&ap.bloom)for(let i=0;i<(style==='flowering-tree'?20:12);i++){const t=i*GOLD,[x,y]=rad(t,r*n(.25,.8));if(style==='flowering-tree')flowerHead(c,x,y,r*.105,ap.colors[i%ap.colors.length],'cluster',random);else blossom(c,x,y,r*.055,ap.colors[i%ap.colors.length],5);}
  }else if(kind==='grass'){
   const upright=style==='upright-grass',strap=style==='strap-grass',muhly=style==='muhly',arch=style==='arching-grass';
   dot(c,0,0,r*(upright?.44:.50),r*(upright?.44:.50),shadeFill(c,0,0,r,green,-.22));
