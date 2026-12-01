@@ -1,0 +1,49 @@
+name: Plant mesh validation
+on:
+  push:
+    paths:
+      - 'plant-models/drafts/**'
+      - 'plant-models/mesh-toolkit.mjs'
+      - 'plant-models/validate-*.mjs'
+      - '.github/workflows/plant-mesh-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate changed drafts
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            mapfile -t changed < <(git diff --name-only --diff-filter=ACMR "$BEFORE" HEAD)
+            drafts=()
+            full=0
+            for file in "${changed[@]}"; do
+              case "$file" in
+                plant-models/drafts/*.js) drafts+=("$file");;
+                plant-models/mesh-toolkit.mjs|plant-models/validate-*.mjs|.github/workflows/plant-mesh-validation.yml) full=1;;
+              esac
+            done
+            if [[ "$full" == 0 && ${#drafts[@]} -gt 0 ]]; then
+              node --experimental-default-type=module plant-models/validate-drafts.mjs "${drafts[@]}"
+            else
+              node --experimental-default-type=module plant-models/validate-drafts.mjs
+            fi
+          else
+            node --experimental-default-type=module plant-models/validate-drafts.mjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plant-validation
+          path: plant-validation.json
