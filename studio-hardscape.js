@@ -175,6 +175,33 @@ export function wallLayerEdits(previous,next){
  const A=new Map(before.map(o=>[o.id,o])),B=new Map(after.map(o=>[o.id,o]));
  return {added:after.filter(o=>!A.has(o.id)).length,removed:before.filter(o=>!B.has(o.id)).length,changed:after.filter(o=>A.has(o.id)&&JSON.stringify(A.get(o.id))!==JSON.stringify(o)).length};
 }
+// Connected structures and ordinary deck furniture share the replaceable hardscape layer.
+const structureLayerKinds=new Set(['deck','crossing','pergola','gazebo','pavilion','shadesail']);
+const structureLayerObject=o=>o?.type==='hard'&& !o.wallGroup&&!o.wallPath&& (structureLayerKinds.has(o.kind)||globalThis.StudioFurniture?.mountable(o)&&!globalThis.StudioLandscapeLights?.kinds.includes(o.kind));
+export function structureLayerEdits(previous,next){
+ const header=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null]);
+ if(header(previous)!==header(next))return null;
+ const a=previous.objects.filter(o=>o.type!=='plant'),b=next.objects.filter(o=>o.type!=='plant'),A=new Map(a.map(o=>[o.id,o])),B=new Map(b.map(o=>[o.id,o]));
+ if(A.size!==a.length||B.size!==b.length)return null;
+ const before=a.filter(structureLayerObject),after=b.filter(structureLayerObject);
+ if(JSON.stringify(before)===JSON.stringify(after)||JSON.stringify(a.filter(o=>!structureLayerObject(o)))!==JSON.stringify(b.filter(o=>!structureLayerObject(o))))return null;
+ const G=globalThis,assembly=G.StudioAssembly,furniture=G.StudioFurniture,validators=[G.StudioDeck,G.StudioCrossing,G.StudioPergola,G.StudioGazebo,G.StudioPavilion,G.StudioSail,assembly,furniture];
+ if(validators.some(v=>!v?.valid)||!furniture.mountValid)return null;
+ function validSnapshot(objects,eligible){
+  const m={objects};
+  for(const o of eligible){
+   if(![o.x,o.y,o.w,o.h,o.height,o.angle??0].every(Number.isFinite)||Math.min(o.w,o.h,o.height)<=0||validators.some(v=>!v.valid(o))||!furniture.mountValid(o))return false;
+   if(o.deckMount){const d=furniture.findDeck(m,o);if(!d||!furniture.fits(d,o,o.deckMount))return false;}
+   if(o.assembly?.mount&&!assembly.mount(m,o))return false;
+   for(const k of ['start','end'])if(o.assembly?.[k]&&!assembly.anchor(m,o.assembly[k]))return false;
+  }
+  return true;
+ }
+ if(!validSnapshot(a,before)||!validSnapshot(b,after))return null;
+ // Light emitters are built outside this layer. Even unchanged fixture records may depend on deck height.
+ for(const o of b)if(o.type==='hard'&&G.StudioLandscapeLights?.kinds.includes(o.kind)&&o.deckMount&&JSON.stringify(A.get(o.deckMount.deck))!==JSON.stringify(B.get(o.deckMount.deck)))return null;
+ return {added:after.filter(o=>!A.has(o.id)).length,removed:before.filter(o=>!B.has(o.id)).length,changed:after.filter(o=>A.has(o.id)&&JSON.stringify(A.get(o.id))!==JSON.stringify(o)).length};
+}
 // Own the layer's allocations; shared primitives and structure textures remain session-owned.
 export function makeHardscapeLayer(T,{model,bedPoints,geo,mat,releaseGeometry,releaseMaterial,...options}){
  const group=new T.Group(),ownedGeometry=new Set(),ownedMaterial=new Set();

@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — independent connected structure editing
+
+Decks, bridges/boardwalks, pergolas, gazebos, pavilions and shade sails, plus ordinary deck-mountable furniture, can refresh the shared hardscape layer independently. Full terrain-aware layout, support/rail/stair geometry, assembly mounts and crossing endpoints are regenerated from the authoritative reconciled model; non-structure objects must remain unchanged and references and catalog settings must validate in both snapshots. Deleting a deck can refresh the layer after editor reconciliation detaches its dependents. Light emitters are outside the hardscape layer: changes involving mounted lighting or its supporting deck fall back to full-scene rebuild. Tests cover catalog edits and linked deck movement, elevation, deletion, undo and dependency rejection. Real browser QA pending. No schema, example or asset changes.
+
 ## Performance — independent wall and fence editing
 
 Nineteen fence, natural border and retaining-wall catalog types now qualify for hardscape-layer refresh, including complete curved wall runs, control-point regeneration, section-count changes, material replacement, duplicate, delete and undo/redo. The full hardscape group is regenerated against the unchanged terrain, preserving section order, procedural seeds, foundations, stepped construction, cap/bond settings and shared detail budgets. Unchanged non-wall objects are compared in order; entire visible wall-run membership and fence/retaining settings are validated before accepting the fast path. Attached objects, orphaned or inconsistent wall groups, changed non-wall objects and changed terrain continue using the full-scene path. Added browser planner tests across all 19 types and linked wall operations. Current QA pending; previous natural stone release passed 50 Chromium scenarios and 32 project recovery checks (run 46739115526). No schema or asset changes.

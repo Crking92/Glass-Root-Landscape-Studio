@@ -73,9 +73,23 @@ async function run(name,fn){
 }
 try{
 
+await run('independent-connected-structure-layer',async p=>{
+ const result=await p.evaluate(async()=>{
+  const H=await import('./studio-hardscape.js?v=1478-structure-edits'),G=globalThis,F=G.StudioFurniture,A=G.StudioAssembly;
+  const deck={id:'deck',type:'hard',kind:'deck',x:35,y:35,w:18,h:16,height:3,angle:0},chair={id:'chair',type:'hard',kind:'adirondack',x:35,y:35,w:2.8,h:3.2,height:3.2,angle:0},pergola={id:'pergola',type:'hard',kind:'pergola',x:35,y:35,w:12,h:12,height:9,angle:0,assembly:{mount:{deck:'deck',x:0,z:0,angle:0}}},crossing={id:'bridge',type:'hard',kind:'crossing',x:55,y:35,w:22,h:5,height:3,angle:0,assembly:{start:{deck:'deck',side:1,t:.5}}},house={id:'house',type:'house',x:1,y:1,w:10,h:10,height:10};
+  const attached=F.attach(chair,deck),m={width:100,depth:100,objects:[house,deck,chair,pergola,crossing]};A.reconcile(m);F.reconcile(m);
+  const edit=fn=>{const n=JSON.parse(JSON.stringify(m));fn(n);A.reconcile(n);F.reconcile(n);return n;},moved=edit(n=>{n.objects[1].x+=10;n.objects[1].y+=5;n.objects[1].angle=25;}),raised=edit(n=>{n.objects[1].height=5;}),deleted=edit(n=>{n.objects=n.objects.filter(o=>o.id!=='deck');});
+  const safe=[moved,raised,deleted].every(n=>!!H.structureLayerEdits(m,n)&&!!H.structureLayerEdits(n,m)),chairMoved=moved.objects[2].x!==chair.x&&F.base(raised,raised.objects[2],()=>0)===5,pergolaMoved=moved.objects[3].x!==pergola.x&&A.mount(moved,moved.objects[3])?.deck.id==='deck',crossingLinked=!!A.anchor(moved,moved.objects[4].assembly.start);
+  const light={id:'light',type:'hard',kind:'pathlight',x:35,y:35,w:.8,h:.8,height:2,angle:0,deckMount:{deck:'deck',x:0,z:0,angle:0}},withLight={...m,objects:[...m.objects,light]},raisedLight={...raised,objects:[...raised.objects,light]},orphan={...m,objects:m.objects.filter(o=>o.id!=='deck')},changedHouse={...moved,objects:moved.objects.map(o=>o.id==='house'?{...o,x:2}:o)};
+  const fallback=[H.structureLayerEdits(withLight,raisedLight),H.structureLayerEdits(m,orphan),H.structureLayerEdits(m,changedHouse),H.structureLayerEdits(m,{...moved,grade:{x:3,y:0}})].every(v=>v===null);
+  const catalog=['deck','crossing','pergola','gazebo','pavilion','shadesail'].every(kind=>{const o={...deck,id:kind,kind},a={...m,objects:[house,o]},b={...m,objects:[house,{...o,x:65,angle:33,height:4}]};return H.structureLayerEdits(a,b)?.changed===1&&H.structureLayerEdits(a,{...m,objects:[house]})?.removed===1;});
+  return {attached,safe,chairMoved,pergolaMoved,crossingLinked,fallback,catalog};
+ });for(const [key,pass] of Object.entries(result))assert(pass,key);return result;
+});
+
 await run('independent-wall-and-fence-layer',async p=>{
  const result=await p.evaluate(async()=>{
-  const H=await import('./studio-hardscape.js?v=1477-wall-edits'),R=globalThis.StudioWallRuns;
+  const H=await import('./studio-hardscape.js?v=1478-structure-edits'),R=globalThis.StudioWallRuns;
   const root={id:'run',type:'hard',kind:'fieldstoneborder',x:20,y:20,w:8,h:1,height:1,angle:0},sections=[{x:20,y:20,length:8,angle:0},{x:28,y:20,length:8,angle:0}],make=(points,ss,old=[])=>R.build(root,points,true,ss,()=> 'new-'+ss.length,old),run=make([[16,20],[32,20]],sections),fence={id:'f',type:'hard',kind:'hogpanel',x:40,y:40,w:12,h:.5,height:4,angle:0},other={id:'h',type:'house',x:1,y:1,w:5,h:5,height:5},m={width:100,depth:100,objects:[other,fence,...run]};
   const moved=JSON.parse(JSON.stringify(m));R.translate(moved,moved.objects[2],4,6);
   const resized={...m,objects:m.objects.map(o=>o.wallGroup?{...o,height:2}:o)},added={...m,objects:[...m.objects,{...fence,id:'f2',x:70}]},removed={...m,objects:[other,fence]},styled={...m,objects:m.objects.map(o=>o.id==='f'?{...o,fence:{gate:true,postMaterial:'metal'}}:o)},longer={...m,objects:[other,fence,...make([[16,20],[32,20],[40,26]],[...sections,{x:36,y:23,length:10,angle:37}],run)]};
@@ -90,7 +104,7 @@ await run('independent-wall-and-fence-layer',async p=>{
 
 await run('natural-stone-independent-editing',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1477-wall-edits'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1478-structure-edits'),S=await import('./studio-structure-materials.js?v=2');
   const kinds=['boulder','stepping','limestoneblock','sandstoneblock','limestoneslab','sandstoneslab','fieldstone','buriedslab','rockoutcrop','rockpile'],objects=kinds.map((kind,i)=>({id:'rock-'+i,type:'hard',kind,x:10+i*6,y:20,w:4,h:3,height:2,angle:31,...(i<2?{rockVariant:13}:{stone:i<6?{finish:'rough'}:{material:'limestone'}})})),m={width:100,depth:100,objects},world=(x,y,z=0)=>new T.Vector3(x,.02*x-.01*y+.001*x*y+z,y);
   const kitFor=model=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),layer=H.makeHardscapeLayer(T,{model,bedPoints:o=>o.points,geo,mat,releaseGeometry:g=>{geos.delete(g);g.dispose();},releaseMaterial:m=>{mats.delete(m);m.dispose();},world,box,cylinder,shadowOn:true,structureModule:S});scene.add(layer.group);return {layer,dispose(){layer.dispose();for(const g of geos)g.dispose();for(const v of mats)v.dispose();}};};
   const moved={...m,objects:objects.map((o,i)=>i<6?{...o,x:o.x+2,y:32,angle:111,w:6,h:4,height:3}:o)},plan=H.hardscapeTransforms(m,moved),a=kitFor(m),b=kitFor(moved);
@@ -106,7 +120,7 @@ await run('natural-stone-independent-editing',async p=>{
 
 await run('hardscape-layer-membership',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1477-wall-edits'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1478-structure-edits'),S=await import('./studio-structure-materials.js?v=2');
   const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},m={width:100,depth:100,objects:[bench]},added={...m,objects:[bench,bin]};
   const plan=H.hardscapeMembership(m,added),reverse=H.hardscapeMembership(added,m),fallback=H.hardscapeMembership(m,{...m,objects:[{...bench,x:12},bin]})===null&&H.hardscapeMembership(m,{...m,objects:[bench,{...bin,kind:'deck'}]})===null&&H.hardscapeMembership(m,{...added,width:200})===null;
   const scene=new T.Scene(),geoSet=new Set(),matSet=new Set(),geo=g=>{geoSet.add(g);return g;},mat=(color,extra)=>{const a=new T.MeshStandardMaterial({color,...extra});matSet.add(a);return a;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),retained=new T.Mesh(box,mat('#ffffff'));scene.add(retained);
@@ -120,7 +134,7 @@ await run('hardscape-layer-membership',async p=>{
 
 await run('hardscape-in-place-transforms',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1477-wall-edits'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1478-structure-edits'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
   const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},model={width:100,depth:100,objects:[bench,bin]},moved={...bench,x:42,y:36},rotated={...moved,angle:128},scaled={...rotated,w:10,h:4,height:6},next={...model,objects:[moved,bin]};
   const world=(x,y,z=0)=>new T.Vector3(x,.04*x-.02*y+z,y);
   const kitFor=(m,batchOpaque)=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),kit=H.makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadowOn:true,model:m,structureModule:S,batchOpaque});m.objects.forEach(o=>kit.add(o,true));kit.finish();return {scene,kit,dispose(){scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geos)g.dispose();for(const m of mats)m.dispose();}};};
