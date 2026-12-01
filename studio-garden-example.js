@@ -151,5 +151,38 @@ function build({uid,plantById,hardObject}){
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
-g.StudioGardenExample={build};
+// Derive individual starters from the same authoritative comparison geometry.
+// Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
+const variants=Object.freeze([
+ {id:'builder',name:'Builder starter',description:'Simple lawn, four plants, driveway and privacy fence.'},
+ {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental beds, 48 non-native plants, patio and turf.'},
+ {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths and outdoor living.'},
+ {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
+].map(Object.freeze));
+function buildVariant(deps,id='comparison'){
+ const offsets={builder:0,ecology:80,traditional:160};
+ if(id==='comparison')return build(deps);
+ if(!Object.hasOwn(offsets,id))throw Error('Unknown garden example: '+id);
+ const m=build(deps),x0=offsets[id],y0=162,w=80,d=136,street=26,eps=1e-6;
+ const inRange=(v,a,b)=>v>=a-eps&&v<=b+eps;
+ const objects=m.objects.filter(o=>{
+  if(o.type==='bed'){
+   // Only this lot's surfaces and driveway apron; recreate the shared public street below.
+   return o.points.every(([x,y])=>inRange(x,x0,x0+w)&&inRange(y,y0,y0+d+6))&&o.points.some(([,y])=>y<y0+d-eps);
+  }
+  if(o.type==='house')return inRange(o.x,x0,x0+w)&&inRange(o.x+o.w,x0,x0+w)&&inRange(o.y,y0,y0+d)&&inRange(o.y+o.h,y0,y0+d);
+  return inRange(o.x,x0,x0+w)&&inRange(o.y,y0,y0+d);
+ }).map(o=>o.points?{...o,points:o.points.map(([x,y])=>[x-x0,y-y0])}:{...o,x:o.x-x0,y:o.y-y0});
+ const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+ const surface=(x,y,w,h,material,extra={})=>objects.push({id:deps.uid(),type:'bed',points:rect(x,y,w,h),material,...extra});
+ const h=objects.find(o=>o.type==='house'),driveLeft=h.x+h.w*.26-10,driveRight=driveLeft+20;
+ // Public frontage is visual context outside the quarter-acre boundary.
+ surface(0,d+6,w,20,'blackgravel',{walkway:true});
+ for(const [a,b] of [[0,driveLeft],[driveRight,w]]){
+  surface(a,d,b-a,5,'concrete',{walkway:true,paving:{...g.StudioPaving.defaults('scoredconcrete'),piece:5}});
+  surface(a,d+5,b-a,1,'shortgrass');
+ }
+ return {version:1,width:w,depth:d+street,boundary:rect(0,0,w,d),objects};
+}
+g.StudioGardenExample=Object.freeze({build,buildVariant,variants});
 })(globalThis);
