@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.67
 
+## Isolated pond preview visibility (December 1, 2026)
+
+The dedicated Water Feature Studio preview now omits surrounding scenery trees, which could block a small pond at the initial camera angle. The landscape's background preference and all saved pond settings remain intact. Added a real-browser check for a rendered unobstructed preview and cancel preserving the project. Syntax validation passed; deployed visual retest is recorded in the audit report.
+
 ## Live browser QA repairs (December 1, 2026)
 
 A hands-on audit reproduced canvas height growth after phone/tablet/desktop viewport changes. The grid editor now allows its main flex column to shrink within the workspace. Object position, size and rotation inputs now expose accessible names matching their visible captions. Added real-browser regression cases for viewport transitions, geometry preservation and editing/undo through named numeric fields. JavaScript syntax checks passed locally; deployed browser retesting and the expanded CI suite are recorded separately in the audit report. Existing examples, schema, licensing and plant models are unchanged.
