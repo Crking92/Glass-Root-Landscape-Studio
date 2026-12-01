@@ -216,6 +216,25 @@ function build({uid,plantById,hardObject}){
   if(o.points)o.points=o.points.map(([x,y])=>[x+32,y+116]);
   else{o.x+=32;o.y+=116;}
  }
+ // Append traditional finishing details after all original placements so their seeded
+ // orientations, and every other example's original object geometry, stay unchanged.
+ {
+   const X=x=>160+x,Y=y=>162+y;
+   for(const x of [14,24,34,44,54,64])plant('tz-gaillardia-pulchella',X(x),Y(4.5),.8);
+   for(const y of [14.5,27.5,41.5])plant('tz-calylophus-berlandieri',X(10.5),Y(y),.8);
+   const light=(kind,x,y,angle=0,extra={})=>{
+    const s=g.StudioLandscapeLights.catalog[kind];
+    return hard(kind,X(x),Y(y),s.w,s.h,s.height,angle,{landscapeLight:{...g.StudioLandscapeLights.defaults(kind),finish:'bronze',temperature:2700,power:1,...extra}});
+   };
+   for(const y of [50,59,70,83,100])light('pathlight',72.4,y);
+   for(const y of [106,116])light('pathlight',54.2,y);
+   light('uplight',37,23,0,{tilt:40,range:8,beam:45});
+   light('uplight',43,23,180,{tilt:40,range:8,beam:45});
+   for(const x of [22,58])light('uplight',x,26.2,270,{tilt:65,range:12,beam:45});
+   // Small seating pad on the fountain axis; the main lawn remains open.
+   surface(X(37),Y(14),6,3,'concrete',{walkway:true,paving:{...paving('largeslab',2),material:'buff'}});
+   hard('bench',X(40),Y(15.5),5,2,3);
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -223,7 +242,7 @@ function build({uid,plantById,hardObject}){
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
- {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 64 plants, cast-stone fountain, planted tropical-style containers and patio.'},
+ {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
  {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths and outdoor living.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
