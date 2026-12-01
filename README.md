@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — independent dry surface editing
+
+Dry-only scenes now retain terrain, plants, buildings, camera and rendering context while ordinary beds/paths/patios refresh their surface meshes, feather masks, edging and ecological ground tufts. Fitted paving changes additionally refresh the hardscape layer; other surface changes retain it. Layer-owned geometry, cloned edge materials and masks are disposed, shared caches retained, and ground exclusions and shadows refreshed. Any pond, creek, rain basin or other feature surface uses the conservative full-scene fallback for surface edits to preserve shared drape/edge budgets. Terrain, boundary and non-surface changes also fall back. Added planner regression tests; browser QA and measured performance pending. No schema or example changes.
+
 ## Performance — independent connected structure editing
 
 Decks, bridges/boardwalks, pergolas, gazebos, pavilions and shade sails, plus ordinary deck-mountable furniture, can refresh the shared hardscape layer independently. Full terrain-aware layout, support/rail/stair geometry, assembly mounts and crossing endpoints are regenerated from the authoritative reconciled model; non-structure objects must remain unchanged and references and catalog settings must validate in both snapshots. Deleting a deck can refresh the layer after editor reconciliation detaches its dependents. Light emitters are outside the hardscape layer: changes involving mounted lighting or its supporting deck fall back to full-scene rebuild. Tests cover catalog edits and linked deck movement, elevation, deletion, undo and dependency rejection. Real browser QA pending. No schema, example or asset changes.

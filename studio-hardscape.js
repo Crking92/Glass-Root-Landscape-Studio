@@ -202,6 +202,21 @@ export function structureLayerEdits(previous,next){
  for(const o of b)if(o.type==='hard'&&G.StudioLandscapeLights?.kinds.includes(o.kind)&&o.deckMount&&JSON.stringify(A.get(o.deckMount.deck))!==JSON.stringify(B.get(o.deckMount.deck)))return null;
  return {added:after.filter(o=>!A.has(o.id)).length,removed:before.filter(o=>!B.has(o.id)).length,changed:after.filter(o=>A.has(o.id)&&JSON.stringify(A.get(o.id))!==JSON.stringify(o)).length};
 }
+// Dry surface edits must not change the terrain or share a drape budget with water features.
+const isSurface=o=>o?.type==='bed'||o?.type==='path';
+export function drySurfaceSite(m){return !m.objects.some(o=>isSurface(o)&&(o.feature||o.basinDepth||o.pondDesign||o.seasonalState));}
+export function drySurfaceEdits(previous,next){
+ const header=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null]);
+ if(header(previous)!==header(next)||!drySurfaceSite(previous)||!drySurfaceSite(next))return null;
+ const a=previous.objects.filter(o=>o.type!=='plant'),b=next.objects.filter(o=>o.type!=='plant');
+ if(new Set(a.map(o=>o.id)).size!==a.length||new Set(b.map(o=>o.id)).size!==b.length)return null;
+ const before=a.filter(isSurface),after=b.filter(isSurface);
+ if(JSON.stringify(before)===JSON.stringify(after)||JSON.stringify(a.filter(o=>!isSurface(o)))!==JSON.stringify(b.filter(o=>!isSurface(o))))return null;
+ const valid=o=>o.type==='bed'?Array.isArray(o.points)&&o.points.length>=3&&o.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)):[o.x,o.y,o.w,o.h].every(Number.isFinite)&&o.w>0&&o.h>0;
+ if(!after.every(valid))return null;
+ const paved=items=>items.filter(o=>o.paving);
+ return {pavingChanged:JSON.stringify(paved(before))!==JSON.stringify(paved(after))};
+}
 // Own the layer's allocations; shared primitives and structure textures remain session-owned.
 export function makeHardscapeLayer(T,{model,bedPoints,geo,mat,releaseGeometry,releaseMaterial,...options}){
  const group=new T.Group(),ownedGeometry=new Set(),ownedMaterial=new Set();
