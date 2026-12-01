@@ -264,6 +264,13 @@ for(const [id,n,exotics] of [['builder',8,5],['traditional',48,48],['ecology',53
   assert(m.objects.some(o=>o.type==='bed'&&o.material==='sod'));
   for(const kind of ['woodgate','pavilion','acunit','utilitycontrol','hosebib','trashcart','recyclingcart'])assert.equal(m.objects.filter(o=>o.kind===kind).length,1);
   assert.equal(m.objects.filter(o=>o.kind==='treestakes').length,3);
+  const binPad=m.objects.find(o=>o.type==='bed'&&o.material==='concrete'&&o.points[0][0]===10.5&&o.points[0][1]===109.5);
+  assert(binPad);const driveLeft=h.x+h.w*.26-10;
+  assert(Math.abs(binPad.points[2][0]-driveLeft)<1e-6);
+  const bins=m.objects.filter(o=>['trashcart','recyclingcart'].includes(o.kind));
+  assert(bins.every(o=>o.angle===-90&&o.x-o.h/2>=10.5&&o.x+o.h/2<=driveLeft-3&&o.y-o.w/2>=109.5&&o.y+o.w/2<=118.5));
+  assert(Math.abs(bins[0].y-bins[1].y)>(bins[0].w+bins[1].w)/2);
+
   const gate=m.objects.find(o=>o.kind==='woodgate');assert.equal(gate.w,4);
   assert(!m.objects.some(o=>o.kind==='woodfence'&&Math.abs(o.y-102)<.001&&o.angle===0&&o.x+o.w/2>73.00001&&o.x-o.w/2<76.99999));
   assert(m.objects.some(o=>o.type==='bed'&&o.material==='concrete'&&o.points[0][0]===34&&o.points[0][1]===49&&o.points[2][0]===46&&o.points[2][1]===59));
