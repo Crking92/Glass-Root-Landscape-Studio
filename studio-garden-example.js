@@ -490,6 +490,59 @@ function build({uid,plantById,hardObject}){
   }
   if([...pools.values()].some(a=>a.length))throw Error('Rain garden plant relocation incomplete');
  }
+ // Traditional finishing pass: established ornamental beds with formal, repeated drifts.
+ {
+  const X=x=>160+x,Y=y=>162+y;
+  const inside=(x,y,p)=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
+  const local=objects.filter(o=>o.points?o.points.every(([x,y])=>x>=160&&x<=240&&y>=162&&y<=298):o.x>=160&&o.x<=240&&o.y>=162&&o.y<=298);
+  const beds=local.filter(o=>o.type==='bed'&&o.material==='darkmulch'&&!o.walkway);
+  const plants=local.filter(o=>o.type==='plant'),walks=local.filter(o=>o.points&&o.walkway),houses=local.filter(o=>o.type==='house'),fixtures=local.filter(o=>o.type==='hard'&&o.kind!=='woodfence');
+  // Expand only perimeter beds and the four tree collars, maintaining the
+  // open lawn, existing formal edging, and all access routes.
+  for(const b of beds){
+   if(b.points.length===4&&b.points[0][0]===X(3)&&b.points[0][1]===Y(3))b.points=rect(X(3),Y(3),74,9.5);
+   if(b.points.length===4&&b.points[0][0]===X(3)&&b.points[0][1]===Y(13))b.points=rect(X(3),Y(13),10.5,42);
+   if(b.points.length===4&&b.points[0][0]===X(68)&&b.points[0][1]===Y(13))b.points=rect(X(66.5),Y(13),10.5,30);
+   if(b.points.length===16){
+    const cx=b.points.reduce((s,p)=>s+p[0],0)/16,cy=b.points.reduce((s,p)=>s+p[1],0)/16;
+    const radius=Math.hypot(b.points[0][0]-cx,b.points[0][1]-cy);
+    if(radius>3&&radius<4.1)b.points=Array.from({length:24},(_,j)=>[cx+5.5*Math.cos(j*Math.PI/12),cy+5.5*Math.sin(j*Math.PI/12)]);
+   }
+  }
+  const radius=o=>o.species==='orn-crape'?1.15:o.w/2;
+  const clear=(id,x,y,k,b)=>{
+   const s=plantById(id),r=s.w*k/2,p=[[x,y],...Array.from({length:12},(_,i)=>[x+r*Math.cos(i*Math.PI/6),y+r*Math.sin(i*Math.PI/6)])];
+   if(!p.every(([a,z])=>inside(a,z,b.points))||p.some(([a,z])=>walks.some(o=>inside(a,z,o.points))||houses.some(o=>a>o.x&&a<o.x+o.w&&z>o.y&&z<o.y+o.h)))return false;
+   if(fixtures.some(o=>Math.abs(x-o.x)<Math.max(o.w,o.h)/2+r+.12&&Math.abs(y-o.y)<Math.max(o.w,o.h)/2+r+.12))return false;
+   return plants.every(o=>Math.hypot(o.x-x,o.y-y)>=.85*(radius(o)+r));
+  };
+  const put=(id,x,y,k,b)=>{if(!clear(id,x,y,k,b))return false;plants.push(plant(id,x,y,k));return true;};
+  let seed=77169;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  // Reinforce the clipped evergreen backbone between the existing rear shrubs.
+  const rear=beds.find(b=>b.points[0][0]===X(3)&&b.points[0][1]===Y(3));
+  for(const x of [14,24,34,44,54,64])put('orn-boxwood',X(x),Y(6.4),.78,rear);
+  // Repeat low flower and foliage blocks, not a checkerboard of individual plants.
+  for(const b of beds){
+   const xs=b.points.map(p=>p[0]),ys=b.points.map(p=>p[1]),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys),cx=(minx+maxx)/2,cy=(miny+maxy)/2;
+   const treeRing=b.points.length===24,foundation=miny>=Y(55)&&maxy<=Y(59);
+   const side=miny>=Y(13)&&maxy<=Y(55)&&!treeRing;
+   const palette=foundation||treeRing?[['orn-mondo',1.05],['orn-mondo',.9],['tz-stemodia-lanata',.56]]:[['tz-melampodium-leucanthum',.74],['tz-salvia-farinacea',.78],['tz-calylophus-berlandieri',.9],['tz-stemodia-lanata',.62],['tz-gaillardia-pulchella',.9]];
+   const slots=[];
+   for(let y=miny+.65;y<maxy;y+=1.35)for(let x=minx+.65;x<maxx;x+=1.35)slots.push([x+(rnd()-.5)*.6,y+(rnd()-.5)*.6]);
+   // Group by long-axis bands with gently wavy boundaries; fill smaller gaps last.
+   for(const [x,y] of slots){
+    const phase=side?y+Math.sin(x*.7)*1.3:x+Math.sin(y*.65)*1.8;
+    const i=treeRing?Math.floor((Math.atan2(y-cy,x-cx)+Math.PI)*3/Math.PI)%palette.length:Math.abs(Math.floor(phase/5.2))%palette.length;
+    const [id,k]=palette[i];
+    put(id,x,y,k,b);
+   }
+   for(const [x,y] of slots){
+    const phase=side?y:x;
+    const [id,k]=foundation||treeRing?['orn-mondo',.9]:Math.floor(phase/6)%2?['tz-calylophus-berlandieri',.8]:['tz-stemodia-lanata',.52];
+    put(id,x+(rnd()-.5)*.35,y+(rnd()-.5)*.35,k,b);
+   }
+  }
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -497,9 +550,8 @@ function build({uid,plantById,hardObject}){
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
- {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 512 plants, natural drifts, wildlife habitat and rain gardens.'},
- {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
+ {id:'traditional',name:'Traditional landscaping',description:'Full ornamental beds, 598 plants, cast-stone fountain, planted containers, warm lighting and garden seating.'},
+ {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 512 plants, natural drifts, wildlife habitat and rain gardens.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
  const offsets={builder:0,ecology:80,traditional:160};
