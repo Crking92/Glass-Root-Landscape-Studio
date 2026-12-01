@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 1,
-  "nextIndex": 17,
+  "nextIndex": 18,
   "next": {
-    "id": "tz-cercis-canadensis-var-texensis",
-    "scientific": "Cercis canadensis var. texensis",
-    "common": "Texas Redbud",
-    "kind": "tree",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CECAT"
+    "id": "tz-chloracantha-spinosa",
+    "scientific": "Chloracantha spinosa",
+    "common": "Spiny Chloracantha",
+    "kind": "shrub",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CHSP11"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
