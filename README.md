@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.65
+# Glass Root Landscape Studio v0.14.66
+
+## Growing & Nursery — propagation (v0.14.66)
+
+Added plug trays (32–128 cells), nursery containers (nominal 4-inch and 1/3/5/15-gallon sizes), misting benches, 2–5-tier propagation racks, container growing pads and hardening-off pads. The 18-object category uses the existing selectable hardscape workflow and saved growing metadata. Contents can be empty, media, generic seedlings or generic young plants. Single-pot size changes reset dimensions to approximate trade sizes; stage changes reset height. Pad layout uses nominal pot diameter, gap and a configurable aisle after every two rows; racks and benches use nominal tray footprints. Inspector and hardscape quantity panel display conceptual capacity, not actual living plant counts. The high-detail preview samples up to 144 pots per pad, 12 trays per shelf and 12 cells per integrated tray; standalone trays show all cells at high detail. Low detail reduces these further. No automatic species mesh linkage, irrigation hydraulics, actual mist simulation, bench attachment or proposal capacity pricing. Existing examples and plant records unchanged.
+
+Validation: 610 option/geometry checks at two detail levels, 82 additional catalog, schema, layout and behavior checks; mocked 2D/classic drawings and JS syntax compilation. Live browser/Pages deployment and performance remain unverified.
 
 ## Growing & Nursery — second batch (v0.14.65)
 
