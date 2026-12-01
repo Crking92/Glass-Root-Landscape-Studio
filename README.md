@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.69
+# Glass Root Landscape Studio v0.14.70
+
+## Hardscape performance — structural batching (v0.14.70)
+
+Second hardscape optimization pass. Compatible opaque deck edge/rail components, supports and detailed pergola/pavilion/gazebo/shade-sail/crossing beams now share instanced meshes across neighboring structures in 64-ft spatial cells (at most 4,096 instances per mesh). Existing transform matrices, individual colors, texture finishes, material roughness, shadow flags, deck elevation/terrain contacts and connection logic are retained. Unique deck board surfaces and roof faces still render separately. Saved project data, picker, examples and plant records unchanged. The `?qaHardscape=legacy` comparison switch also bypasses structural batching. The actual/legacy batch counter includes these paths but is not total render calls or FPS.
+
+Validation: deterministic grouping calculation using current deck and pergola generators (12 decks and 12 pergolas, 372 structural components, 36 previous instance groups versus 3 new groups in this fixture); this is not measured WebGL speed. Syntax checks passed. Expanded the real Chromium comparison case to include rotated decks and detailed pergolas, checking unchanged component counts, transforms, effective palette colors, roughness, side mode, static geometry attributes and saved project. Browser QA and visual equivalence remain pending. Earlier batching QA was canceled by concurrent updates; a canceled run is not a passing test. No geometry simplification or new paid dependencies.
 
 ## Hardscape performance — first batching pass (v0.14.69)
 
