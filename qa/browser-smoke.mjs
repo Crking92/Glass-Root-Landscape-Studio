@@ -73,6 +73,18 @@ async function run(name,fn){
 }
 try{
 
+await run('adaptive-navigation-hold-and-restore',async p=>{
+ const result=await p.evaluate(async()=>{
+  const P=await import('./studio-performance.js?v=2-navigation');
+  const full=P.navigationPolicy({plants:15000,mode:'full',moving:true,baseRatio:1.5}),rest=P.navigationPolicy({plants:15000,moving:false,baseRatio:1.5}),exported=P.navigationPolicy({plants:15000,mode:'fast',moving:true,exporting:true,baseRatio:1.5});
+  const small=P.navigationPolicy({plants:100,moving:true}),large=P.navigationPolicy({plants:5000,moving:true}),extreme=P.navigationPolicy({plants:15000,moving:true}),mobile=P.navigationPolicy({plants:15000,moving:true,mobile:true});
+  return {restore:[full,rest,exported].every(v=>v.ratio===1.5&&!v.reduced&&v.groundDetail),tiers:!small.reduced&&large.ratio===.65&&extreme.ratio===.55&&mobile.ratio===.5&&!large.groundDetail&&extreme.settleMs===300,drag:P.navigationDrag({moved:true,edit:false})&&P.navigationDrag({moved:true,walk:true})&&P.navigationDrag({moved:true,edit:true,pan:true})&&!P.navigationDrag({moved:true,edit:true,candidate:'plant'})&&!P.navigationDrag({moved:true,edit:true,mode:'place'})&&!P.navigationDrag({moved:false,edit:false})};
+ });for(const [k,v] of Object.entries(result))assert(v,k);
+ await load(p,fixture('nav-hold',1500,220,198));await enter3(p,1500);await openDetails(p,'studioPerformancePanel');await button(p,'studioPerformance').selectOption('fast');await button(p,'studioMode').selectOption('orbit');
+ const cv=await p.locator('#studioHost canvas').elementHandle(),box=await p.locator('#studioHost canvas').boundingBox();assert(cv&&box);await p.mouse.move(box.x+box.width*.45,box.y+box.height*.45);await p.mouse.down();await p.mouse.move(box.x+box.width*.60,box.y+box.height*.52,{steps:4});
+ await waitText(p,'studioStatus',/fast navigation/);await p.waitForTimeout(650);assert.match(await button(p,'studioStatus').textContent(),/fast navigation/);await p.mouse.up();await until(p,()=>{const s=document.getElementById('studioStatus').textContent;return s.includes('1,500 plants ·')&&!s.includes('fast navigation');});assert(await cv.evaluate(e=>e===document.querySelector('#studioHost canvas')));return {...result,canvasRetained:true};
+});
+
 await run('independent-dry-surface-layer',async p=>{
  const result=await p.evaluate(async()=>{
  const H=await import('./studio-hardscape.js?v=1480-feature-budgets'),bed={id:'bed',type:'bed',points:[[10,10],[30,10],[30,20],[10,20]],material:'mulch'},path={id:'path',type:'path',x:40,y:20,w:6,h:20,material:'concrete'},house={id:'house',type:'house',x:1,y:1,w:5,h:5,height:5},m={width:100,depth:100,objects:[house,bed,path]},set=patch=>({...m,objects:[house,{...bed,...patch},path]});

@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — adaptive navigation hold and tiered pixel scaling
+
+Adaptive/fast navigation remains active while a real camera drag is held, including slow event delivery, and restores selected detail after release/settle. Temporary pixel-ratio caps scale with plant/triangle/hardscape load and CPU frame time; mobile coarse-pointer devices use lower caps. Ground micro-detail is temporarily hidden during heavier/mobile reduced navigation. Full-quality mode, stationary view and exports restore the original ratio/detail. Added pure policy and editor drag-hold/restore checks. Browser verification and repeat benchmarks pending; no measured speedup claim. No saved project changes.
+
 ## Performance — long-session resource benchmark
 
 Dedicated non-cancelling Chromium job, 500 and 5,000 plant fixtures, twelve identical-state cycles of ten real editor operations each (240 timed operations). Checks original canvas, exact property restoration, error-free rendering and cost-cache bound. Reports owned and renderer geometry/material/texture counts, scene nodes, cache entries and bytes, build/eviction counters, CDP post-GC heap and early/late editing medians. Instrumentation is injected only into the test-browser renderer response; production editor unchanged. Resource growth is reported for investigation, not automatically interpreted as a leak; history and caches legitimately retain memory. First six-scale benchmark passed all 12 scenarios (run 46744616242); long-session results pending. Software WebGL, not physical device GPU measurements.
