@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.67
 
+## Live browser QA repairs (December 1, 2026)
+
+A hands-on audit reproduced canvas height growth after phone/tablet/desktop viewport changes. The grid editor now allows its main flex column to shrink within the workspace. Object position, size and rotation inputs now expose accessible names matching their visible captions. Added real-browser regression cases for viewport transitions, geometry preservation and editing/undo through named numeric fields. JavaScript syntax checks passed locally; deployed browser retesting and the expanded CI suite are recorded separately in the audit report. Existing examples, schema, licensing and plant models are unchanged.
+
 ## Nursery layout builder and updated Acreage example (v0.14.67)
 
 Select an existing greenhouse, hoop house, nursery shade house or DIY shade structure, then Open Nursery Layout Builder in the object inspector. Choose ordinary nursery benches, mist benches, propagation racks, container pads or hardening-off pads; adjust equipment dimensions, central/working aisle, wall and end clearance, unit gap and relevant tray/pot/contents options. A local top-down preview calculates equipment, tray, cell and pot capacity. Apply adds individual editable objects in one undoable action without replacing existing objects. Uses host rotation, conservative eave-height clearance, centered aisle, property bounds, sampled lot boundary checks and oriented footprint overlap checks against existing plants/buildings/hardscape. It does not attach equipment to the host or solve floor slope, terrain, actual access, engineering, or climate. One equipment type per layout; no mixed zones or species-linked nursery foliage yet. Layout limit 120 objects. No automatic nursery placements in the Acreage example.
