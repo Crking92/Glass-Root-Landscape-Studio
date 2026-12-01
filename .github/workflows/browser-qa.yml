@@ -24,8 +24,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: studio-browser-qa-${{ github.ref }}
-  cancel-in-progress: true
+  # A deliberate manual benchmark must survive unrelated development pushes.
+  group: studio-browser-qa-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event_name }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 jobs:
   chromium:
     runs-on: ubuntu-24.04
