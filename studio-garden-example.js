@@ -78,7 +78,7 @@ function build({uid,plantById,hardObject}){
   }else if(!l.north){
    // Production-builder starter: small foundation beds and newly installed trees, not a designer garden.
    // Both L-shaped beds hug the building and stay clear of the garage and entry porch.
-   bed([[8,94],[14,94],[14,103],[16,103],[16,109],[8,109]].map(([x,y])=>[X(x),Y(y)]),'hardwoodmulch');
+   bed([[8,98],[14,98],[14,103],[16,103],[16,109],[8,109]].map(([x,y])=>[X(x),Y(y)]),'hardwoodmulch');
    bed([[66,94],[72,94],[72,109],[60,109],[60,103],[66,103]].map(([x,y])=>[X(x),Y(y)]),'hardwoodmulch');
    for(const [x,y] of [[11,99],[11,106],[63,106],[69,106],[69,99]])plant('orn-boxwood',X(x),Y(y),.5);
    // Small individual mulch collars, not detached ornamental flower beds.
@@ -91,18 +91,20 @@ function build({uid,plantById,hardObject}){
    pad(34,49,12,10,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
    const cover=hard('pavilion',X(40),Y(54),12,10,9.5);
    cover.pavilion=g.StudioPavilion.normalize({...cover,pavilion:{roof:'shed',frame:'white',roofFinish:'charcoal',roofMaterial:'smooth',floor:'none',pitch:.12,overhang:.25,columns:2,postSize:.35,beamSize:.35,base:'none',truss:'open',braces:false}});
-   // Garage-side service area: equipment behind the fence, bin pad just outside it.
+   // Garage-side service corridor, outside the rear privacy enclosure.
    pad(7.5,70,4,4,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
    hard('acunit',X(9.5),Y(72),2.8,2.8,2.9);
    hard('utilitycontrol',X(13),Y(82),1.15,.7,3,90);
    hard('hosebib',X(66.5),Y(73),.65,.65,1.8,90);
-   // Match the actual driveway's left edge without overlapping it. Carts are
-   // outside the privacy fence, beyond the foundation bed, with handles facing
-   // the driveway. The open gate on the opposite side remains unobstructed.
-   const driveLeft=l.homeX+l.w*.26-10,binPadLeft=10.5;
-   pad(binPadLeft,109.5,driveLeft-binPadLeft,9,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
-   hard('trashcart',X(12.5),Y(111.6),2.2,2.6,3.7,-90);
-   hard('recyclingcart',X(12.5),Y(115.6),2.2,2.6,3.7,-90);
+   // Bins sit along the side wall, screened from the street. A four-foot
+   // paved aisle passes around the screen and foundation bed to the driveway.
+   const driveLeft=l.homeX+l.w*.26-10,utilityPaving={walkway:true,paving:paving('scoredconcrete',4)};
+   pad(5,84,8.5,9,'concrete',utilityPaving);
+   pad(1,84,4,26,'concrete',utilityPaving);
+   pad(1,110,driveLeft-1,4,'concrete',utilityPaving);
+   hard('trashcart',X(11),Y(86.5),2.2,2.6,3.7,90);
+   hard('recyclingcart',X(11),Y(90.5),2.2,2.6,3.7,90);
+   hard('woodfence',X(9.75),Y(96),8.5,.35,4.5,0);
   }else{
    pad(3,front+1,11,14,'hardwoodmulch');
    for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(8),Y(front+3+j*4),.85);
@@ -117,15 +119,19 @@ function build({uid,plantById,hardObject}){
   }
   if(i===3)hard('shed',X(67),Y(11),8,6,8);
   // Fence returns connect each house to the shared side fences, not across its front.
-  fence([X(0),Y(102)],[X(l.homeX),Y(102)]);
   if(!l.north&&!l.conventional){
-   fence([X(66),Y(102)],[X(73),Y(102)]);fence([X(77),Y(102)],[X(80),Y(102)]);
-   hard('woodgate',X(75),Y(100.18),4,4,6);
-  }else fence([X(l.homeX+l.w),Y(102)],[X(80),Y(102)]);
+   // Rear enclosure begins six feet forward of the back wall, not at the front.
+   fence([X(0),Y(65)],[X(l.homeX),Y(65)]);
+   fence([X(66),Y(65)],[X(73),Y(65)]);fence([X(77),Y(65)],[X(80),Y(65)]);
+   hard('woodgate',X(75),Y(63.18),4,4,6);
+  }else{
+   fence([X(0),Y(102)],[X(l.homeX),Y(102)]);
+   fence([X(l.homeX+l.w),Y(102)],[X(80),Y(102)]);
+  }
  }
  // Rear lines and side lines are shared once, never doubled.
  fence([0,southY],[80,southY]);fence([160,southY],[240,southY]);
- for(const x of [0,240])fence([x,southY],[x,southY+102]);
+ fence([0,southY],[0,southY+65]);fence([240,southY],[240,southY+102]);
  for(const x of [0,80,160,240])fence([x,southY],[x,southY-102]);
  const centralStart=objects.length;
  // Central lot and 2,288-sq-ft home.
@@ -196,7 +202,7 @@ function buildVariant(deps,id='comparison'){
  if(!Object.hasOwn(offsets,id))throw Error('Unknown garden example: '+id);
  const m=build(deps),x0=offsets[id],y0=162,w=80,d=136,street=26,eps=1e-6;
  const inRange=(v,a,b)=>v>=a-eps&&v<=b+eps;
- const objects=m.objects.filter(o=>{
+ let objects=m.objects.filter(o=>{
   if(o.type==='bed'){
    // Only this lot's surfaces and driveway apron; recreate the shared public street below.
    return o.points.every(([x,y])=>inRange(x,x0,x0+w)&&inRange(y,y0,y0+d+6))&&o.points.some(([,y])=>y<y0+d-eps);
@@ -204,6 +210,13 @@ function buildVariant(deps,id='comparison'){
   if(o.type==='house')return inRange(o.x,x0,x0+w)&&inRange(o.x+o.w,x0,x0+w)&&inRange(o.y,y0,y0+d)&&inRange(o.y+o.h,y0,y0+d);
   return inRange(o.x,x0,x0+w)&&inRange(o.y,y0,y0+d);
  }).map(o=>o.points?{...o,points:o.points.map(([x,y])=>[x-x0,y-y0])}:{...o,x:o.x-x0,y:o.y-y0});
+ // The shared right-side fence in the neighborhood belongs to the adjacent
+ // ecology lot as well. For the independent builder, shorten it to the rear return.
+ if(id==='builder')objects=objects.flatMap(o=>{
+  if(o.kind!=='woodfence'||Math.abs(o.x-w)>eps||Math.abs(o.angle-90)>eps)return [o];
+  const lo=o.y-o.w/2,hi=Math.min(o.y+o.w/2,65);
+  return hi-lo>eps?[{...o,y:(lo+hi)/2,w:hi-lo}]:[];
+ });
  const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
  const surface=(x,y,w,h,material,extra={})=>objects.push({id:deps.uid(),type:'bed',points:rect(x,y,w,h),material,...extra});
  const h=objects.find(o=>o.type==='house'),driveLeft=h.x+h.w*.26-10,driveRight=driveLeft+20;
