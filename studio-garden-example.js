@@ -91,13 +91,18 @@ function build({uid,plantById,hardObject}){
    pad(34,49,12,10,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
    const cover=hard('pavilion',X(40),Y(54),12,10,9.5);
    cover.pavilion=g.StudioPavilion.normalize({...cover,pavilion:{roof:'shed',frame:'white',roofFinish:'charcoal',roofMaterial:'smooth',floor:'none',pitch:.12,overhang:.25,columns:2,postSize:.35,beamSize:.35,base:'none',truss:'open',braces:false}});
-   // Existing service equipment, located off the driveway and away from the gate approach.
+   // Garage-side service area: equipment behind the fence, bin pad just outside it.
    pad(7.5,70,4,4,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
    hard('acunit',X(9.5),Y(72),2.8,2.8,2.9);
    hard('utilitycontrol',X(13),Y(82),1.15,.7,3,90);
    hard('hosebib',X(66.5),Y(73),.65,.65,1.8,90);
-   hard('trashcart',X(69.5),Y(84),2.2,2.6,3.7,90);
-   hard('recyclingcart',X(69.5),Y(88),2.2,2.6,3.7,90);
+   // Match the actual driveway's left edge without overlapping it. Carts are
+   // outside the privacy fence, beyond the foundation bed, with handles facing
+   // the driveway. The open gate on the opposite side remains unobstructed.
+   const driveLeft=l.homeX+l.w*.26-10,binPadLeft=10.5;
+   pad(binPadLeft,109.5,driveLeft-binPadLeft,9,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
+   hard('trashcart',X(12.5),Y(111.6),2.2,2.6,3.7,-90);
+   hard('recyclingcart',X(12.5),Y(115.6),2.2,2.6,3.7,-90);
   }else{
    pad(3,front+1,11,14,'hardwoodmulch');
    for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(8),Y(front+3+j*4),.85);
