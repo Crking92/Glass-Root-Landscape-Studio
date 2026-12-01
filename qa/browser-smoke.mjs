@@ -233,8 +233,23 @@ await run('customizable-shade-structures',async(p,context)=>{
   const payload=JSON.parse(await q.locator('#payload').textContent());assert.deepEqual(payload.project.objects.map(o=>o.shade),m.objects.map(o=>o.shade));
   await screenshot(q,'shade-structures-client');return {status,clientStatus:await button(q,'status').textContent()};
 });
+for(const [id,n,exotics] of [['builder',4,0],['traditional',48,48],['ecology',53,0]])await run('garden-starter-'+id,async p=>{
+ await button(p,'demo').click();await button(p,'gardenExampleDialog').waitFor({state:'visible'});
+ assert.equal(await p.locator('[data-garden-example]').count(),4);
+ await p.locator('[data-garden-example="'+id+'"]').click();await count(p,n);const m=await project(p);
+ assert.equal(m.width,80);assert.equal(m.depth,162);assert.deepEqual(m.boundary,[[0,0],[80,0],[80,136],[0,136]]);
+ assert.equal(m.objects.filter(o=>o.type==='house').length,1);
+ assert.equal(m.objects.filter(o=>o.type==='plant'&&o.species.startsWith('orn-')).length,exotics);
+ assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,40);
+ const h=m.objects.find(o=>o.type==='house');assert.equal(h.x,14);assert.equal(h.y,59);assert.equal(h.w,52);assert.equal(h.h,44);
+ assert(m.objects.every(o=>o.points?o.points.every(([x,y])=>x>=-1e-6&&x<=80+1e-6&&y>=-1e-6&&y<=162+1e-6):o.x>=-1e-6&&o.x<=80+1e-6&&o.y>=-1e-6&&o.y<=136+1e-6));
+ await button(p,'demo').click();await button(p,'gardenExampleClose').click();assert.deepEqual(await project(p),m);
+ await p.reload();await count(p,n);assert.deepEqual(await project(p),m);
+ await screenshot(p,'garden-'+id+'-plan');
+ return {plants:n,exotics,lotSqFt:10880,objects:m.objects.length};
+});
 await run('subdivision-garden-example',async p=>{
- await button(p,'demo').click();await count(p,119);const m=await project(p);
+ await button(p,'demo').click();await p.locator('[data-garden-example="comparison"]').click();await count(p,119);const m=await project(p);
  assert.deepEqual(m.boundary,[[80,162],[160,162],[160,298],[80,298]]);
  assert.equal(m.width,240);assert.equal(m.depth,324);
  const homes=m.objects.filter(o=>o.type==='house'),lots=m.objects.filter(o=>['shortgrass','sod'].includes(o.material)&&o.points?.length===4&&o.points[2][0]-o.points[0][0]===80&&o.points[2][1]-o.points[0][1]===136);
