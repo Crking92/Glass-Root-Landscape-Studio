@@ -114,7 +114,7 @@ export function steppedSections(o,elevation){
 }
 // Only free-standing, local-space parts; lights, gates, attached furniture and structures are excluded.
 const movableKinds=new Set(['bench','birdbath','trashcart','recyclingcart','roundtrashcan','wheelbarrow','gardenwagon','hosereel','wateringcan','gardenbucket','deckbox','adirondack','loungechair','outdoorsofa','outdoorarmchair','diningchair','diningtable','coffeetable','patioumbrella','gardenpot','grill']);
-export function movableHardscape(o){return o?.type==='hard'&&movableKinds.has(o.kind)&&!o.deckMount&&!o.assemblyId;}
+export function movableHardscape(o){return o?.type==='hard'&&movableKinds.has(o.kind)&&!o.deckMount&&!o.assembly&&!o.wallGroup&&!o.wallPath;}
 export function hardscapeTranslations(previous,next){
  const header=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null]);
  if(header(previous)!==header(next))return null;
