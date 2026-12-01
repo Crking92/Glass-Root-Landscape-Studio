@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 1,
-  "nextIndex": 16,
+  "nextIndex": 17,
   "next": {
-    "id": "tz-carya-illinoinensis",
-    "scientific": "Carya illinoinensis",
-    "common": "Pecan",
+    "id": "tz-cercis-canadensis-var-texensis",
+    "scientific": "Cercis canadensis var. texensis",
+    "common": "Texas Redbud",
     "kind": "tree",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CAIL2"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CECAT"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
