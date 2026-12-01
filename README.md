@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — in-place hardscape rotation and compatible resizing
+
+Extends the freestanding-object move path to rotation, size and combined transforms. Original normalized parts are retained; the existing placement and finish logic is reused to recompute instance matrices, including ground elevation, foundation and rotation. Both detail-level generators must remain unchanged, and every instance must retain its original geometry/material batch key (including wood-grain direction). All parts are preflighted before any matrix is written. Incompatible changes, attachments, lights, additions, deletions and other edits still use the full rebuild. Added browser comparisons of move, rotate, resize and undo against fresh builds in legacy and batched modes, plus atomic fallback and bounding-volume checks. Browser results and performance measurements pending; no project schema or geometry detail changes.
+
 ## Performance — in-place freestanding hardscape moves
 
 Pure translations of existing, allowlisted freestanding furniture and yard objects now update their existing instance matrices and bounding volumes rather than disposing the 3D scene. Ground exclusions, contact shadows and the shadow map refresh; the camera, plants, terrain, materials and unrelated geometry remain intact. Attachments, lighting, structure edits, rotations, resizing, creation, deletion and other model changes retain full rebuilds. No schema change or visual detail reduction. The status reports in-place move counts. Added browser regression comparing instance matrices with a fresh build on sloped ground, shared mesh identity and conservative fallback checks. Actual browser results and measured speed are pending.
