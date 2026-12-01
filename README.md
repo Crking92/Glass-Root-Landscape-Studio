@@ -1,4 +1,12 @@
-# Glass Root Landscape Studio v0.14.67
+# Glass Root Landscape Studio v0.14.68
+
+## Project recovery and release traceability (v0.14.68)
+
+QA follow-up phase 1. Local autosave retains the existing plain JSON key and project format. Invalid saved data is protected rather than silently overwritten by the next edit; the editor warns when storage is unavailable or another tab changes the saved copy. Recovery / backup provides current JSON download, original stored-data download (even if invalid), safe retry and explicit reviewed replacement. Replacement rechecks the reviewed value. Unsaved autosave failures request a browser unload warning, subject to browser support. This does not add cloud backup or transactional multi-tab locking; near-simultaneous writes remain a localStorage limitation, and users should keep independent JSON backups. No automatic duplicate large storage allocation.
+
+Build & QA reads optional Pages-generated release-info.json (Jekyll source revision) and checks public browser-QA runs for that exact main-branch commit. No status is inferred from another revision; local/raw metadata and unavailable GitHub API results are reported as unknown. The source revision identifies the manifest's Pages build, not every cached asset in a browser tab. Existing deployment and workflow configuration are unchanged; this is traceability, not a deployment gate. No new paid dependencies.
+
+Validation: 32 deterministic recovery checks executed against simulated storage; added two Chromium end-to-end regression cases for damaged autosave, cross-tab changes and simulated quota failure, wired into existing browser QA. Inline script and browser-test syntax checked. New live behavior and CI completion remain to be verified. Official property examples, plant records and graphics unchanged.
 
 ## Aerial calibration compatibility (December 1, 2026)
 
