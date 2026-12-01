@@ -436,6 +436,60 @@ function build({uid,plantById,hardObject}){
   for(const [x,y,w,d,z,a,v] of [[56.6,128.8,2.2,1.45,.9,350,6],[62.1,128.9,2,1.5,.8,18,10],[55.8,127.8,1.1,.9,.45,29,2],[63,127.9,1.15,.95,.48,67,12]])hard('boulder',X(x),Y(y),w,d,z,a,{rockVariant:v});
   for(const [x,y] of [[56.9,124.1],[58.5,123.7],[60.1,124.1],[61.9,125.2],[57.4,126.1],[60.4,126.7]])plant('tz-carex-cherokeensis',X(x),Y(y),.8);
  }
+ // Rain garden refinement: legible dry bioretention pocket, not a permanent pond.
+ {
+  const X=x=>80+x,Y=y=>162+y,pts=p=>p.map(([x,y])=>[X(x),Y(y)]);
+  const rain=objects.find(o=>o.feature==='rain'&&o.points[0][0]===X(22)&&o.points[0][1]===Y(33));
+  if(!rain)throw Error('Missing ecology rain garden');
+  rain.points=pts([[21.7,34],[22.4,31.6],[24.5,29.6],[28,29.1],[31.6,29.7],[34.1,31.5],[35.5,34.1],[35.3,37],[33.6,39.6],[30.5,41],[27,41.2],[24,39.7],[22.3,37.5]]);
+  rain.basinDepth=.75;rain.smooth=false;
+  // A low shoulder on the far side, separated from the open overflow notch.
+  add({type:'terrain',kind:'berm',x:X(27),y:Y(28.4),w:9,h:2.6,height:.22});
+  const patch=(p,material)=>bed(pts(p),material);
+  // Inlet splash apron, narrow visible cobble run, and separate overflow apron.
+  patch([[26.6,41.6],[29.2,41.7],[30.2,39.8],[29.7,38.2],[28.5,37.3],[27.1,38.2],[26.2,39.8]],'riverrock');
+  patch([[32.2,31.1],[34,31.1],[35.4,32.5],[36.8,32.7],[37.2,33.7],[35.5,34.1],[34,33.4],[32.7,32.7]],'riverrock');
+  // Living bank cover knits the basin into the surrounding native lawn.
+  patch([[22.2,34.2],[22.9,31.8],[24.8,30],[27.4,29.7],[27.1,31.1],[24.9,32.4],[24.1,34.8],[24.5,37.4],[23.6,38.7],[22.5,36.8]],'frogfruit');
+  patch([[30.5,40.5],[32.9,39.3],[34.7,36.9],[34.8,34.5],[33.5,34.2],[32.7,36.6],[30.6,38.3]],'frogfruit');
+  patch([[27.4,30],[30.6,30.1],[32,31.1],[31.7,32.5],[29.5,32.7],[27.5,31.6]],'frogfruit');
+  const stones=[[26.05,40.2,1.65,1.15,.58,18,4],[30.25,40.05,1.8,1.25,.68,342,9],[27.2,37.8,1.1,.8,.37,56,2],[30,38.2,1.25,.85,.42,12,11],[33.3,31,1.55,1.1,.6,42,5],[35,33.7,1.25,.85,.43,12,8],[36.4,32.8,.8,.65,.3,70,1],[23.25,31.3,1.6,1.15,.52,315,14]];
+  const rocks=stones.map(([x,y,w,d,z,a,v])=>hard('boulder',X(x),Y(y),w,d,z,a,{rockVariant:v}));
+  const outlet=objects.find(o=>o.kind==='drainoutlet'&&Math.abs(o.x-X(28))<.01&&Math.abs(o.y-Y(40.5))<.01);
+  if(!outlet)throw Error('Missing rain garden inlet');outlet.angle=90;
+  // Keep all original rain garden plants, move them into tighter irregular drifts.
+  const oldPlants=objects.filter(o=>o.type==='plant'&&o.x>=X(22)&&o.x<=X(34)&&o.y>=Y(30)&&o.y<=Y(40));
+  if(oldPlants.length!==16)throw Error('Unexpected original rain planting count '+oldPlants.length);
+  const pools=new Map();for(const o of oldPlants){if(!pools.has(o.species))pools.set(o.species,[]);pools.get(o.species).push(o);}
+  const occupied=objects.filter(o=>o.type==='plant'&&!oldPlants.includes(o));
+  const inside=(x,y,p)=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
+  const blocked=[...rocks,outlet];
+  const clear=(x,y,r)=>inside(x,y,rain.points)&&blocked.every(o=>Math.abs(x-o.x)>=o.w/2+r*.8||Math.abs(y-o.y)>=o.h/2+r*.8)&&occupied.every(o=>Math.hypot(x-o.x,y-o.y)>=.72*(r+o.w/2));
+  const place=(id,x,y,k)=>{
+   const s=plantById(id),w=s.w*k,r=w/2,xx=X(x),yy=Y(y);
+   if(!clear(xx,yy,r))return false;
+   const o=pools.get(id)?.shift();
+   if(o)Object.assign(o,{x:xx,y:yy,w,h:w,height:s.h*k});else{const p=plant(id,xx,yy,k);occupied.push(p);return true;}
+   occupied.push(o);return true;
+  };
+  // Taller sea oats on the western shoulder, sedges in the lower central basin,
+  // mistflower on the brighter eastern shoulder, and frogfruit at the margins.
+  const zones=[
+   ['tz-chasmanthium-latifolium',.85,[[24.2,33],[24,35],[25.3,36.4],[24.8,38.1],[25.9,32]]],
+   ['tz-carex-cherokeensis',.85,[[27.1,33],[28.5,33.6],[29.8,34],[26.7,34.5],[28,35],[29.5,35.5],[26.9,36.3],[28.5,36.6],[30.3,36.8],[31.1,34.8],[31.9,36.1],[30.3,32.7],[27,31.7],[26,35.6],[28.1,32.1],[31.3,33.2],[28.7,37.6],[32,37.4]]],
+   ['tz-conoclinium-coelestinum',.74,[[33,35],[33.5,37.2],[32,38.7],[32,32.5]]],
+   ['p4',.62,[[25.3,30.6],[27,30.3],[29,30.1],[30.8,30.7],[22.8,34.6],[23,36.5],[25.5,39],[31.5,39.9],[33.8,38.2],[34.4,35.7],[34.5,34.3],[24.4,32.1],[26.2,31.5],[30.8,38.4],[25.9,37.9],[23.5,33.3]]]
+  ];
+  for(const [id,k,positions] of zones)for(const [x,y] of positions)place(id,x,y,k);
+  // Fill remaining available pockets without forcing collisions.
+  for(const [id,k,positions] of zones){
+   let seed=9281+id.length*713;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+   for(let i=0;i<120&&(pools.get(id)?.length||0)>0;i++){
+    const a=positions[Math.floor(rnd()*positions.length)];place(id,a[0]+(rnd()-.5)*2,a[1]+(rnd()-.5)*2,k);
+   }
+  }
+  if([...pools.values()].some(a=>a.length))throw Error('Rain garden plant relocation incomplete');
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -444,7 +498,7 @@ function build({uid,plantById,hardObject}){
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
  {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 496 plants, natural drifts, wildlife habitat and rain gardens.'},
+ {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 512 plants, natural drifts, wildlife habitat and rain gardens.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
