@@ -113,8 +113,12 @@ export function steppedSections(o,elevation){
  return sections;
 }
 // Only free-standing, local-space parts; lights, gates, attached furniture and structures are excluded.
-const movableKinds=new Set(['bench','birdbath','trashcart','recyclingcart','roundtrashcan','wheelbarrow','gardenwagon','hosereel','wateringcan','gardenbucket','deckbox','adirondack','loungechair','outdoorsofa','outdoorarmchair','diningchair','diningtable','coffeetable','patioumbrella','gardenpot','grill']);
-export function movableHardscape(o){return o?.type==='hard'&&movableKinds.has(o.kind)&&!o.deckMount&&!o.assembly&&!o.wallGroup&&!o.wallPath;}
+const movableKinds=new Set(['bench','birdbath','trashcart','recyclingcart','roundtrashcan','wheelbarrow','gardenwagon','hosereel','wateringcan','gardenbucket','deckbox','adirondack','loungechair','outdoorsofa','outdoorarmchair','diningchair','diningtable','coffeetable','patioumbrella','gardenpot','grill','boulder','stepping','limestoneblock','sandstoneblock','limestoneslab','sandstoneslab']);
+const stoneLayerKinds=new Set(['boulder','stepping','limestoneblock','sandstoneblock','limestoneslab','sandstoneslab','fieldstone','buriedslab','rockoutcrop','rockpile']);
+const detachedHardscape=o=>o?.type==='hard'&&!o.deckMount&&!o.assembly&&!o.wallGroup&&!o.wallPath;
+export function movableHardscape(o){return detachedHardscape(o)&&movableKinds.has(o.kind);}
+const stoneLayerObject=o=>detachedHardscape(o)&&stoneLayerKinds.has(o.kind);
+const layerObject=o=>movableHardscape(o)||stoneLayerObject(o);
 export function hardscapeTransforms(previous,next){
  const header=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null]);
  if(header(previous)!==header(next))return null;
@@ -136,9 +140,22 @@ export function hardscapeMembership(previous,next){
  const a=previous.objects.filter(o=>o.type!=='plant'),b=next.objects.filter(o=>o.type!=='plant'),A=new Map(a.map(o=>[o.id,o])),B=new Map(b.map(o=>[o.id,o]));
  if(A.size!==a.length||B.size!==b.length)return null;
  const removed=a.filter(o=>!B.has(o.id)),added=b.filter(o=>!A.has(o.id));
- if(!removed.length&&!added.length||[...removed,...added].some(o=>!movableHardscape(o)))return null;
+ if(!removed.length&&!added.length||[...removed,...added].some(o=>!layerObject(o)))return null;
  if(JSON.stringify(a.filter(o=>B.has(o.id)))!==JSON.stringify(b.filter(o=>A.has(o.id))))return null;
  return {added:added.length,removed:removed.length};
+}
+// Irregular stone geometry is draped onto terrain; regenerate its layer rather than translating baked vertices.
+export function stoneLayerEdits(previous,next){
+ const header=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null]);
+ if(header(previous)!==header(next))return null;
+ const a=previous.objects.filter(o=>o.type!=='plant'),b=next.objects.filter(o=>o.type!=='plant');
+ if(a.length!==b.length)return null;let changed=0;
+ for(let i=0;i<a.length;i++){const p=a[i],q=b[i];if(JSON.stringify(p)===JSON.stringify(q))continue;
+  if(!stoneLayerObject(p)||!stoneLayerObject(q)||p.id!==q.id||p.kind!==q.kind||![q.x,q.y,q.w,q.h,q.height,q.angle??0].every(Number.isFinite)||Math.min(q.w,q.h,q.height)<=0)return null;
+  const {x:px,y:py,w:pw,h:ph,height:pt,angle:pa,stone:ps,rockVariant:pv,...restP}=p,{x:qx,y:qy,w:qw,h:qh,height:qt,angle:qa,stone:qs,rockVariant:qv,...restQ}=q;
+  if(JSON.stringify(restP)!==JSON.stringify(restQ))return null;
+  changed++;
+ }return changed?{changed}:null;
 }
 // Own the layer's allocations; shared primitives and structure textures remain session-owned.
 export function makeHardscapeLayer(T,{model,bedPoints,geo,mat,releaseGeometry,releaseMaterial,...options}){

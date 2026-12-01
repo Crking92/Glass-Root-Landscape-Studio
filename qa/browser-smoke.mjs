@@ -73,9 +73,25 @@ async function run(name,fn){
 }
 try{
 
+await run('natural-stone-independent-editing',async p=>{
+ const result=await p.evaluate(async()=>{
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1476-stone-edits'),S=await import('./studio-structure-materials.js?v=2');
+  const kinds=['boulder','stepping','limestoneblock','sandstoneblock','limestoneslab','sandstoneslab','fieldstone','buriedslab','rockoutcrop','rockpile'],objects=kinds.map((kind,i)=>({id:'rock-'+i,type:'hard',kind,x:10+i*6,y:20,w:4,h:3,height:2,angle:31,...(i<2?{rockVariant:13}:{stone:i<6?{finish:'rough'}:{material:'limestone'}})})),m={width:100,depth:100,objects},world=(x,y,z=0)=>new T.Vector3(x,.02*x-.01*y+.001*x*y+z,y);
+  const kitFor=model=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),layer=H.makeHardscapeLayer(T,{model,bedPoints:o=>o.points,geo,mat,releaseGeometry:g=>{geos.delete(g);g.dispose();},releaseMaterial:m=>{mats.delete(m);m.dispose();},world,box,cylinder,shadowOn:true,structureModule:S});scene.add(layer.group);return {layer,dispose(){layer.dispose();for(const g of geos)g.dispose();for(const v of mats)v.dispose();}};};
+  const moved={...m,objects:objects.map((o,i)=>i<6?{...o,x:o.x+2,y:32,angle:111,w:6,h:4,height:3}:o)},plan=H.hardscapeTransforms(m,moved),a=kitFor(m),b=kitFor(moved);
+  const snapshots=layer=>layer.group.children.filter(o=>o.isInstancedMesh).map(o=>({matrices:Array.from(o.instanceMatrix.array),colors:Array.from(o.instanceColor?.array||[]),positions:Array.from(o.geometry.attributes.position.array)}));
+  const original=a.layer.group.children.slice(),accepted=!!plan&&plan.length===6&&a.layer.kit.transformObjects(plan),A=snapshots(a.layer),B=snapshots(b.layer),matrixEqual=A.length===B.length&&A.every((o,i)=>o.matrices.length===B[i].matrices.length&&o.matrices.every((v,j)=>Math.abs(v-B[i].matrices[j])<1e-5)&&JSON.stringify(o.colors)===JSON.stringify(B[i].colors)&&JSON.stringify(o.positions)===JSON.stringify(B[i].positions)),meshesRetained=original.every((o,i)=>a.layer.group.children[i]===o);
+  const changed={...moved,objects:moved.objects.map((o,i)=>i===0?{...o,rockVariant:3}:i>=6?{...o,x:o.x+3,y:40,stone:{...o.stone,material:'sandstone'}}:o)},layerPlan=H.stoneLayerEdits(moved,changed),d=kitFor(changed),e=kitFor(changed);
+  const deterministic=JSON.stringify(snapshots(d.layer))===JSON.stringify(snapshots(e.layer))&&d.layer.group.children.filter(o=>!o.isInstancedMesh).every((o,i)=>JSON.stringify(Array.from(o.geometry.attributes.position.array))===JSON.stringify(Array.from(e.layer.group.children.filter(o=>!o.isInstancedMesh)[i].geometry.attributes.position.array)));
+  const membership=kinds.every((kind,i)=>H.hardscapeMembership(m,{...m,objects:objects.filter((_,j)=>j!==i)})?.removed===1);
+  const fallback=H.stoneLayerEdits(moved,{...changed,width:101})===null&&H.stoneLayerEdits(moved,{...changed,objects:changed.objects.map((o,i)=>i===0?{...o,wallGroup:'run'}:o)})===null&&H.hardscapeTransforms(moved,changed)===null;
+  a.dispose();b.dispose();d.dispose();e.dispose();return {accepted,matrixEqual,meshesRetained,layerPlan:layerPlan?.changed===5,deterministic,membership,fallback};
+ });for(const [key,pass] of Object.entries(result))assert(pass,key);return result;
+});
+
 await run('hardscape-layer-membership',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1475-layer'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1476-stone-edits'),S=await import('./studio-structure-materials.js?v=2');
   const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},m={width:100,depth:100,objects:[bench]},added={...m,objects:[bench,bin]};
   const plan=H.hardscapeMembership(m,added),reverse=H.hardscapeMembership(added,m),fallback=H.hardscapeMembership(m,{...m,objects:[{...bench,x:12},bin]})===null&&H.hardscapeMembership(m,{...m,objects:[bench,{...bin,kind:'deck'}]})===null&&H.hardscapeMembership(m,{...added,width:200})===null;
   const scene=new T.Scene(),geoSet=new Set(),matSet=new Set(),geo=g=>{geoSet.add(g);return g;},mat=(color,extra)=>{const a=new T.MeshStandardMaterial({color,...extra});matSet.add(a);return a;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),retained=new T.Mesh(box,mat('#ffffff'));scene.add(retained);
@@ -89,7 +105,7 @@ await run('hardscape-layer-membership',async p=>{
 
 await run('hardscape-in-place-transforms',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1475-layer'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1476-stone-edits'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
   const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},model={width:100,depth:100,objects:[bench,bin]},moved={...bench,x:42,y:36},rotated={...moved,angle:128},scaled={...rotated,w:10,h:4,height:6},next={...model,objects:[moved,bin]};
   const world=(x,y,z=0)=>new T.Vector3(x,.04*x-.02*y+z,y);
   const kitFor=(m,batchOpaque)=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),kit=H.makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadowOn:true,model:m,structureModule:S,batchOpaque});m.objects.forEach(o=>kit.add(o,true));kit.finish();return {scene,kit,dispose(){scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geos)g.dispose();for(const m of mats)m.dispose();}};};
