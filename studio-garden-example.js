@@ -85,7 +85,19 @@ function build({uid,plantById,hardObject}){
    for(const [id,x,y,spread,height] of [['p8',8,124,6,10],['tz-ulmus-crassifolia',69,124,5.5,12],['tz-ulmus-crassifolia',24,25,5.5,12]]){
     bed(Array.from({length:12},(_,j)=>[X(x+2*Math.cos(j*Math.PI/6)),Y(y+2*Math.sin(j*Math.PI/6))]),'hardwoodmulch');
     const t=plant(id,X(x),Y(y));t.w=t.h=spread;t.height=height;
+    hard('treestakes',X(x),Y(y),3.4,.45,5,12);
    }
+   // Basic covered rear porch, centered on the renderer's rear door.
+   pad(34,49,12,10,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
+   const cover=hard('pavilion',X(40),Y(54),12,10,9.5);
+   cover.pavilion=g.StudioPavilion.normalize({...cover,pavilion:{roof:'shed',frame:'white',roofFinish:'charcoal',roofMaterial:'smooth',floor:'none',pitch:.12,overhang:.25,columns:2,postSize:.35,beamSize:.35,base:'none',truss:'open',braces:false}});
+   // Existing service equipment, located off the driveway and away from the gate approach.
+   pad(7.5,70,4,4,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
+   hard('acunit',X(9.5),Y(72),2.8,2.8,2.9);
+   hard('utilitycontrol',X(13),Y(82),1.15,.7,3,90);
+   hard('hosebib',X(66.5),Y(73),.65,.65,1.8,90);
+   hard('trashcart',X(69.5),Y(84),2.2,2.6,3.7,90);
+   hard('recyclingcart',X(69.5),Y(88),2.2,2.6,3.7,90);
   }else{
    pad(3,front+1,11,14,'hardwoodmulch');
    for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(8),Y(front+3+j*4),.85);
@@ -101,7 +113,10 @@ function build({uid,plantById,hardObject}){
   if(i===3)hard('shed',X(67),Y(11),8,6,8);
   // Fence returns connect each house to the shared side fences, not across its front.
   fence([X(0),Y(102)],[X(l.homeX),Y(102)]);
-  fence([X(l.homeX+l.w),Y(102)],[X(80),Y(102)]);
+  if(!l.north&&!l.conventional){
+   fence([X(66),Y(102)],[X(73),Y(102)]);fence([X(77),Y(102)],[X(80),Y(102)]);
+   hard('woodgate',X(75),Y(100.18),4,4,6);
+  }else fence([X(l.homeX+l.w),Y(102)],[X(80),Y(102)]);
  }
  // Rear lines and side lines are shared once, never doubled.
  fence([0,southY],[80,southY]);fence([160,southY],[240,southY]);
@@ -165,7 +180,7 @@ function build({uid,plantById,hardObject}){
 // Derive individual starters from the same authoritative comparison geometry.
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
- {id:'builder',name:'Builder starter',description:'New-build sod, five small evergreen shrubs, two front trees and one backyard tree.'},
+ {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
  {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental beds, 48 non-native plants, patio and turf.'},
  {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths and outdoor living.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
