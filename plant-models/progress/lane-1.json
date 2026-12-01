@@ -1,0 +1,14 @@
+{
+  "schema": "glass-root-lane-progress-v1",
+  "lane": 1,
+  "nextIndex": 16,
+  "next": {
+    "id": "tz-carya-illinoinensis",
+    "scientific": "Carya illinoinensis",
+    "common": "Pecan",
+    "kind": "tree",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CAIL2"
+  },
+  "total": 77,
+  "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
+}
