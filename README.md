@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.63
+# Glass Root Landscape Studio v0.14.64
+
+## Growing & Nursery — first batch (v0.14.64)
+
+Six new editable concept objects: greenhouse, hoop house/high tunnel, nursery shade house, nursery growing bench, potting bench, and corrugated metal raised bed. A new Growing & Nursery creation section and catalog shortcut group the objects. Structures use shared procedural frames and translucent covers, selectable frame finish, cover type, permitted roof shape, visual roof rise, frame spacing, front entry width, independently hidden roof covering and open/partial/closed side coverings, and illustrative shade cloth density. Frame geometry remains visible with covers hidden. Benches have frame material and lower shelf options; raised beds have metal finish and soil fill options. Dimensions and rotation use regular object fields. Optional growing metadata is validated and saved without changing existing project schema version. Interior objects are independently placed; not structurally attached, nor automatically arranged. No actual door animation, structural design, climate simulation, or engineered shade calculations. No changes to the acreage example.
+
+Validation: 12 default geometry/LOD checks, all individual option variants and invalid metadata checks, open-cover checks, mocked canvas drawing, catalog group checks, JS syntax compilation. Live browser rendering, translucent sorting, performance and Pages deployment are unverified.
 
 ## Everyday outdoor objects and acreage update (v0.14.63)
 
