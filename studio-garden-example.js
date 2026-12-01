@@ -273,6 +273,57 @@ function build({uid,plantById,hardObject}){
   const walk={walkway:true,paving:{...paving('largeslab',3),material:'buff'}};
   pad(73,45,4,58,'concrete',walk);pad(56,51,17,4,'concrete',walk);
  }
+ // Ecology planting pass: living ground plane and layered, closely spaced planting.
+ {
+  const X=x=>80+x,Y=y=>162+y;
+  // Replace the single generic lawn background with adjacent, non-overlapping native
+  // cover zones. Keep a nine-foot neat strip immediately behind the public sidewalk.
+  const lawn=objects.findIndex(o=>o.material==='shortgrass'&&o.points?.[0][0]===80&&o.points[0][1]===162&&o.points[2][0]===160&&o.points[2][1]===298);
+  if(lawn<0)throw Error('Missing ecology lawn');
+  const original=objects[lawn];
+  objects.splice(lawn,1,...[[0,0,23,65,'horseherb'],[23,0,39,65,'buffalograss'],[62,0,18,65,'frogfruit'],[0,65,80,62,'frogfruit'],[0,127,80,9,'shortgrass']].map(([x,y,w,h,material],i)=>({id:i===0?original.id:uid(),type:'bed',points:rect(X(x),Y(y),w,h),material})));
+  const inside=(x,y,p)=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
+  const local=objects.filter(o=>o.points?o.points.every(([x,y])=>x>=80&&x<=160&&y>=162&&y<=298):o.x>=80&&o.x<=160&&o.y>=162&&o.y<=298);
+  const beds=local.filter(o=>o.type==='bed'&&o.material==='hardwoodmulch'&&!o.walkway);
+  const walks=local.filter(o=>o.points&&o.walkway),hardscapes=local.filter(o=>o.type==='hard'&&o.kind!=='woodfence'),homes=local.filter(o=>o.type==='house');
+  const placed=local.filter(o=>o.type==='plant');
+  const treeIds=new Set(['p8','tz-diospyros-texana','tz-ungnadia-speciosa','tz-eysenhardtia-texana']);
+  const radius=o=>treeIds.has(o.species)?1.5:o.w*.5;
+  const clear=(x,y,r)=>{
+   const probes=[[x,y],...Array.from({length:12},(_,j)=>[x+r*Math.cos(j*Math.PI/6),y+r*Math.sin(j*Math.PI/6)])];
+   if(probes.some(([a,b])=>walks.some(o=>inside(a,b,o.points))||homes.some(o=>a>o.x&&a<o.x+o.w&&b>o.y&&b<o.y+o.h)))return false;
+   if(hardscapes.some(o=>Math.abs(x-o.x)<Math.max(o.w,o.h)/2+r&&Math.abs(y-o.y)<Math.max(o.w,o.h)/2+r))return false;
+   return placed.every(o=>Math.hypot(o.x-x,o.y-y)>=.82*(radius(o)+r));
+  };
+  const put=(id,x,y,k,b)=>{
+   const s=plantById(id),r=s.w*k/2;
+   if(![[0,0],[r,0],[-r,0],[0,r],[0,-r]].every(([dx,dy])=>inside(x+dx,y+dy,b.points))||!clear(x,y,r))return false;
+   placed.push(plant(id,x,y,k));return true;
+  };
+  // Taller anchors first; add shrubs only in the rear/side fence band.
+  for(const [x,y,id] of [[17,5,'tz-callicarpa-americana'],[46,5,'p9'],[58,5,'tz-leucophyllum-frutescens'],[70,5,'p9'],[4,20,'tz-callicarpa-americana'],[76,27,'p9'],[76,37,'tz-leucophyllum-frutescens']]){
+   const b=beds.find(o=>inside(X(x),Y(y),o.points));if(b)put(id,X(x),Y(y),.85,b);
+  }
+  // Fill middle bands with flowering perennials and bunchgrasses before the low edge.
+  for(const b of beds){
+   const xs=b.points.map(p=>p[0]),ys=b.points.map(p=>p[1]),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+   const rear=maxy<=Y(59);
+   const edgeDistance=(x,y)=>Math.min(x-X(0),X(80)-x,y-Y(0));
+   for(let y=miny+1.35;y<maxy;y+=2.55)for(let x=minx+1.35;x<maxx;x+=2.55){
+    if(rear&&edgeDistance(x,y)>11)continue;
+    if(!rear&&y>maxy-2.6)continue;
+    const n=Math.round(x*17+y*11),choices=['tz-salvia-farinacea','p6','p0','tz-melampodium-leucanthum'];
+    put(choices[((n%4)+4)%4],x,y,.78,b);
+   }
+   // Living groundcover under the planting matrix, with editable plugs at the low edge.
+   // Existing tree collars and walking surfaces retain their mulch/chip materials.
+   b.material=rear&&minx<X(22)?'horseherb':'frogfruit';
+   for(let y=miny+.85;y<maxy;y+=1.65)for(let x=minx+.85;x<maxx;x+=1.65){
+    const n=Math.round(x*13+y*7),id=rear&&x<X(22)?'tz-calyptocarpus-vialis':'p4';
+    put(id,x,y,id==='p4'?.64:.9,b);
+   }
+  }
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -281,7 +332,7 @@ function build({uid,plantById,hardObject}){
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
  {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths, screened service area and outdoor living.'},
+ {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 475 plants, living groundcovers, garden paths and outdoor living.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
