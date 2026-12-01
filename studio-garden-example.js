@@ -345,6 +345,26 @@ function build({uid,plantById,hardObject}){
    hard(kind,X(x),Y(y),w,d,height,0,extra);
   }
  }
+ // Ecology water pass: conceptual roof collection and planted infiltration garden.
+ {
+  const X=x=>80+x,Y=y=>162+y;
+  const poly=[[22,33],[24,30],[31,30],[34,33],[34,37],[31,40],[25,40],[22,37]];
+  add({type:'bed',feature:'rain',basinDepth:.5,points:poly.map(([x,y])=>[X(x),Y(y)]),smooth:false});
+  // Collection equipment sits off the patio, along the back wall.
+  surface(X(15),Y(54),7,4.5,'crushedlimestone');
+  for(const x of [17,20]){
+   hard('rainbarrel',X(x),Y(56),2.5,2.5,3.5);
+   hard('downspout',X(x),Y(58.7),.35,.45,9,0,{drainage:{...g.StudioDrainage.defaults('downspout'),finish:'gray'}});
+  }
+  // Conceptual buried overflow from the collection area to the rain garden.
+  const a=[20,55],b=[28,40.5],dx=b[0]-a[0],dy=b[1]-a[1];
+  hard('solidpipe',X((a[0]+b[0])/2),Y((a[1]+b[1])/2),Math.hypot(dx,dy),.34,.34,Math.atan2(dy,dx)*180/Math.PI,{drainage:{...g.StudioDrainage.defaults('solidpipe'),fall:1}});
+  hard('drainoutlet',X(28),Y(40.5),1,.85,.6,-90,{drainage:g.StudioDrainage.defaults('drainoutlet')});
+  // Smaller sedges and frogfruit in the basin, inland sea oats on its western margin.
+  for(const [x,y] of [[24.5,33],[24,35.5],[25,38]])plant('tz-chasmanthium-latifolium',X(x),Y(y),.85);
+  for(const [x,y] of [[27,32],[29.5,32],[26.5,34.5],[29,34.5],[31.5,34.5],[27,37],[29.5,37],[31.5,37]])plant('tz-carex-cherokeensis',X(x),Y(y),.9);
+  for(const [x,y] of [[26,31.2],[32,33],[32,35.8],[30,38.6],[26.8,38.6]])plant('p4',X(x),Y(y),.65);
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -353,7 +373,7 @@ function build({uid,plantById,hardObject}){
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
  {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 454 plants, living groundcovers, wildlife habitat and garden paths.'},
+ {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 470 plants, living groundcovers, wildlife habitat and rain garden.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
