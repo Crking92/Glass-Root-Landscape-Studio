@@ -1,4 +1,5 @@
 import './studio-fieldstone.js?v=4';
+import './studio-wall-runs.js?v=1';
 import './studio-paving.js?v=3';
 import './studio-fences.js?v=3';
 import './studio-habitat.js?v=1';
@@ -156,6 +157,23 @@ export function stoneLayerEdits(previous,next){
   if(JSON.stringify(restP)!==JSON.stringify(restQ))return null;
   changed++;
  }return changed?{changed}:null;
+}
+// Wall sections and fence geometry follow terrain. Rebuild the existing hardscape layer as a unit.
+const wallLayerKinds=new Set(['woodfence','splitrail','cedarposts','ranchwire','hogpanel','wovenbranch','wirearch','boxtrellis','rusticlogborder','limestoneborder','sandstoneborder','wall','sandstonewall','fieldstoneborder','fieldstonewall','segmentalwall','smoothwall','tumbledwall','largeblockwall']);
+const wallLayerObject=o=>o?.type==='hard'&&wallLayerKinds.has(o.kind)&&!o.deckMount&&!o.assembly&&[o.x,o.y,o.w,o.h,o.height,o.angle??0].every(Number.isFinite)&&Math.min(o.w,o.h,o.height)>0;
+export function wallLayerEdits(previous,next){
+ const header=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null]);
+ if(header(previous)!==header(next))return null;
+ const a=previous.objects.filter(o=>o.type!=='plant'),b=next.objects.filter(o=>o.type!=='plant');
+ if(new Set(a.map(o=>o.id)).size!==a.length||new Set(b.map(o=>o.id)).size!==b.length)return null;
+ const before=a.filter(wallLayerObject),after=b.filter(wallLayerObject);
+ if(JSON.stringify(before)===JSON.stringify(after))return null;
+ if(JSON.stringify(a.filter(o=>!wallLayerObject(o)))!==JSON.stringify(b.filter(o=>!wallLayerObject(o))))return null;
+ // Validate the whole visible wall-run membership, not merely the edited section.
+ if(!globalThis.StudioWallRuns?.valid({objects:a})||!globalThis.StudioWallRuns.valid({objects:b}))return null;
+ if(after.some(o=>!globalThis.StudioFences.valid(o)||!globalThis.StudioRetaining.valid(o)))return null;
+ const A=new Map(before.map(o=>[o.id,o])),B=new Map(after.map(o=>[o.id,o]));
+ return {added:after.filter(o=>!A.has(o.id)).length,removed:before.filter(o=>!B.has(o.id)).length,changed:after.filter(o=>A.has(o.id)&&JSON.stringify(A.get(o.id))!==JSON.stringify(o)).length};
 }
 // Own the layer's allocations; shared primitives and structure textures remain session-owned.
 export function makeHardscapeLayer(T,{model,bedPoints,geo,mat,releaseGeometry,releaseMaterial,...options}){

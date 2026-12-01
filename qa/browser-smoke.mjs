@@ -73,9 +73,24 @@ async function run(name,fn){
 }
 try{
 
+await run('independent-wall-and-fence-layer',async p=>{
+ const result=await p.evaluate(async()=>{
+  const H=await import('./studio-hardscape.js?v=1477-wall-edits'),R=globalThis.StudioWallRuns;
+  const root={id:'run',type:'hard',kind:'fieldstoneborder',x:20,y:20,w:8,h:1,height:1,angle:0},sections=[{x:20,y:20,length:8,angle:0},{x:28,y:20,length:8,angle:0}],make=(points,ss,old=[])=>R.build(root,points,true,ss,()=> 'new-'+ss.length,old),run=make([[16,20],[32,20]],sections),fence={id:'f',type:'hard',kind:'hogpanel',x:40,y:40,w:12,h:.5,height:4,angle:0},other={id:'h',type:'house',x:1,y:1,w:5,h:5,height:5},m={width:100,depth:100,objects:[other,fence,...run]};
+  const moved=JSON.parse(JSON.stringify(m));R.translate(moved,moved.objects[2],4,6);
+  const resized={...m,objects:m.objects.map(o=>o.wallGroup?{...o,height:2}:o)},added={...m,objects:[...m.objects,{...fence,id:'f2',x:70}]},removed={...m,objects:[other,fence]},styled={...m,objects:m.objects.map(o=>o.id==='f'?{...o,fence:{gate:true,postMaterial:'metal'}}:o)},longer={...m,objects:[other,fence,...make([[16,20],[32,20],[40,26]],[...sections,{x:36,y:23,length:10,angle:37}],run)]};
+  const valid=[moved,resized,added,removed,styled,longer].every(n=>!!H.wallLayerEdits(m,n)&&!!H.wallLayerEdits(n,m));
+  const orphan={...m,objects:m.objects.filter(o=>o.id!=='run')},wrong={...m,objects:m.objects.map(o=>o.id==='h'?{...o,x:3}:o)},broken={...m,objects:m.objects.map(o=>o.wallGroup&&o.id!=='run'?{...o,height:3}:o)},attached={...m,objects:m.objects.map(o=>o.id==='f'?{...o,deckMount:{deck:'d'}}:o)};
+  const fallback=[orphan,wrong,broken,attached,{...m,grade:{x:5,y:0}}].every(n=>H.wallLayerEdits(m,n)===null);
+  const kinds=['woodfence','splitrail','cedarposts','ranchwire','hogpanel','wovenbranch','wirearch','boxtrellis','rusticlogborder','limestoneborder','sandstoneborder','wall','sandstonewall','fieldstoneborder','fieldstonewall','segmentalwall','smoothwall','tumbledwall','largeblockwall'];
+  const catalog=kinds.every(kind=>{const o={...fence,id:kind,kind},a={...m,objects:[other,o]},b={...m,objects:[other,{...o,x:50,angle:45,height:3}]};return H.wallLayerEdits(a,b)?.changed===1&&H.wallLayerEdits(a,{...m,objects:[other]})?.removed===1;});
+  return {valid,fallback,catalog};
+ });for(const [key,pass] of Object.entries(result))assert(pass,key);return result;
+});
+
 await run('natural-stone-independent-editing',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1476-stone-edits'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1477-wall-edits'),S=await import('./studio-structure-materials.js?v=2');
   const kinds=['boulder','stepping','limestoneblock','sandstoneblock','limestoneslab','sandstoneslab','fieldstone','buriedslab','rockoutcrop','rockpile'],objects=kinds.map((kind,i)=>({id:'rock-'+i,type:'hard',kind,x:10+i*6,y:20,w:4,h:3,height:2,angle:31,...(i<2?{rockVariant:13}:{stone:i<6?{finish:'rough'}:{material:'limestone'}})})),m={width:100,depth:100,objects},world=(x,y,z=0)=>new T.Vector3(x,.02*x-.01*y+.001*x*y+z,y);
   const kitFor=model=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),layer=H.makeHardscapeLayer(T,{model,bedPoints:o=>o.points,geo,mat,releaseGeometry:g=>{geos.delete(g);g.dispose();},releaseMaterial:m=>{mats.delete(m);m.dispose();},world,box,cylinder,shadowOn:true,structureModule:S});scene.add(layer.group);return {layer,dispose(){layer.dispose();for(const g of geos)g.dispose();for(const v of mats)v.dispose();}};};
   const moved={...m,objects:objects.map((o,i)=>i<6?{...o,x:o.x+2,y:32,angle:111,w:6,h:4,height:3}:o)},plan=H.hardscapeTransforms(m,moved),a=kitFor(m),b=kitFor(moved);
@@ -91,7 +106,7 @@ await run('natural-stone-independent-editing',async p=>{
 
 await run('hardscape-layer-membership',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1476-stone-edits'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1477-wall-edits'),S=await import('./studio-structure-materials.js?v=2');
   const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},m={width:100,depth:100,objects:[bench]},added={...m,objects:[bench,bin]};
   const plan=H.hardscapeMembership(m,added),reverse=H.hardscapeMembership(added,m),fallback=H.hardscapeMembership(m,{...m,objects:[{...bench,x:12},bin]})===null&&H.hardscapeMembership(m,{...m,objects:[bench,{...bin,kind:'deck'}]})===null&&H.hardscapeMembership(m,{...added,width:200})===null;
   const scene=new T.Scene(),geoSet=new Set(),matSet=new Set(),geo=g=>{geoSet.add(g);return g;},mat=(color,extra)=>{const a=new T.MeshStandardMaterial({color,...extra});matSet.add(a);return a;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),retained=new T.Mesh(box,mat('#ffffff'));scene.add(retained);
@@ -105,7 +120,7 @@ await run('hardscape-layer-membership',async p=>{
 
 await run('hardscape-in-place-transforms',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1476-stone-edits'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1477-wall-edits'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
   const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},model={width:100,depth:100,objects:[bench,bin]},moved={...bench,x:42,y:36},rotated={...moved,angle:128},scaled={...rotated,w:10,h:4,height:6},next={...model,objects:[moved,bin]};
   const world=(x,y,z=0)=>new T.Vector3(x,.04*x-.02*y+z,y);
   const kitFor=(m,batchOpaque)=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),kit=H.makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadowOn:true,model:m,structureModule:S,batchOpaque});m.objects.forEach(o=>kit.add(o,true));kit.finish();return {scene,kit,dispose(){scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geos)g.dispose();for(const m of mats)m.dispose();}};};
