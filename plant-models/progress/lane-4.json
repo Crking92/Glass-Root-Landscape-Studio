@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 4,
-  "nextIndex": 18,
+  "nextIndex": 19,
   "next": {
-    "id": "tz-clematis-pitcheri",
-    "scientific": "Clematis pitcheri",
-    "common": "Purple Leatherflower",
-    "kind": "vine",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CLPI"
+    "id": "tz-commelina-erecta",
+    "scientific": "Commelina erecta",
+    "common": "Dayflower",
+    "kind": "forb",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COER"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
