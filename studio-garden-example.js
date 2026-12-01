@@ -17,8 +17,8 @@ function build({uid,plantById,hardObject}){
  const frontAccess=(pad,homeX,homeW,front)=>{
   const garage=homeX+homeW*.26,entry=homeX+homeW*.71,driveW=20,walkW=5,driveX=garage-driveW/2,walkX=entry-walkW/2;
   pad(driveX,front,driveW,142-front,'concrete',{walkway:true,paving:paving('scoredconcrete',6)});
-  pad(walkX,front,walkW,16,'concrete',{walkway:true});
-  pad(driveX+driveW,front+12,walkX-driveX-driveW,4,'concrete',{walkway:true});
+  pad(walkX,front,walkW,16,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
+  pad(driveX+driveW,front+12,walkX-driveX-driveW,4,'concrete',{walkway:true,paving:paving('scoredconcrete',4)});
   return {garage,entry,driveX,driveW,walkX,walkW};
  };
  // Six full-size 80 × 136 ft lots, back-to-back between two streets.
@@ -27,9 +27,7 @@ function build({uid,plantById,hardObject}){
  for(const y of [northY,southY])for(let x=0;x<width;x+=plotW)surface(x,y,plotW,plotD,y===southY&&x===160?'sod':'shortgrass');
  surface(0,0,width,20,'blackgravel',{walkway:true});
  surface(0,304,width,20,'blackgravel',{walkway:true});
- surface(0,20,width,5,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
- surface(0,298,width,5,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
- surface(0,25,width,1,'shortgrass');surface(0,303,width,1,'shortgrass');
+
  // Modest neighboring homes: similar setbacks and lot sizes, different plans and finishes.
  // Local coordinates always put the front at y=136; the north row is mirrored.
  const lots=[
@@ -39,6 +37,16 @@ function build({uid,plantById,hardObject}){
   {x:80,y:northY,north:true,w:54,h:44,homeX:13,homeY:59,finish:'brick',roof:'crossgable',roofFinish:'charcoal',patio:true,backTree:true},
   {x:160,y:northY,north:true,w:50,h:40,homeX:15,homeY:63,finish:'limestone',roof:'hip',roofFinish:'brown',patio:false,backTree:false}
  ];
+ // Break sidewalk and verge at the driveway aprons so no paving is doubled in 3D.
+ for(const north of [true,false]){
+  const row=lots.filter(l=>l.north===north);
+  if(!north)row.push({x:80,homeX:14,w:52});
+  const cuts=row.map(l=>l.x+l.homeX+l.w*.26-10).sort((a,b)=>a-b);
+  let left=0;for(const right of [...cuts,width]){
+   if(right>left){surface(left,north?20:298,right-left,5,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});surface(left,north?25:303,right-left,1,'shortgrass');}
+   left=right+20;
+  }
+ }
  for(const [i,l] of lots.entries()){
   const X=x=>l.x+x,Y=y=>l.y+(l.north?plotD-y:y),RY=(y,h)=>Math.min(Y(y),Y(y+h));
   const pad=(x,y,w,h,material,extra={})=>surface(X(x),RY(y,h),w,h,material,extra);
