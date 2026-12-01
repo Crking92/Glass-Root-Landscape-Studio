@@ -1,4 +1,12 @@
-# Glass Root Landscape Studio v0.14.68
+# Glass Root Landscape Studio v0.14.69
+
+## Hardscape performance — first batching pass (v0.14.69)
+
+QA roadmap phase 2. Opaque hardscape parts now share instanced meshes by geometry and finish, with per-instance linear-space color instead of separate material batches for each palette tint. Transparent parts retain their previous opacity/color buckets. Existing part transforms, stone variation, texture finish, vertex colors and detail limits are retained. Static fieldstone and paving geometry with the same material is grouped in 32-ft spatial cells, with batches split above 180,000 vertices (a single larger source is retained intact). Original position, normal, color and UV arrays are copied without simplification; individual objects remain independent in the saved design and picker.
+
+The 3D status includes actual/legacy hardscape mesh-batch counts for the affected renderer paths, not total render calls or FPS. Add ?qaHardscape=legacy to the Studio URL for an opt-in comparison with the previous batching algorithm. This does not change project data. No changes to plant meshes, example properties, unrelated structures, or the existing scene rebuild policy. Batching can enlarge culling bounds; performance and visual equivalence still require live comparison.
+
+Validation: current procedural part generators were exercised on a deterministic 113-object fixture (622 parts, including eight translucent parts): generic grouping keys decreased from 51 to 25, without changing part count. This is a grouping calculation, not measured WebGL performance. JS syntax checked. Added a real Chromium test comparing the same hardscape fixture in legacy and batched modes, including part counts, instance transforms/colors/opacity/shadow flags, static triangle attributes, 3D status and screenshots. CI and live visual review pending for this pass. Prior recovery QA run 46727836091 succeeded at 8d34625f.
 
 ## Project recovery and release traceability (v0.14.68)
 
