@@ -61,22 +61,40 @@ function modern(deps){
 function country(deps){
  const {objects,rect,bed,surface,pave,hard,house,plant,line,road,model}=setup(deps,150,290);
  surface(0,0,150,290,'buffalograss');
- surface(0,0,150,150,'grass',{groundHabitat:{coverage:'dense',mowing:'none'}});
+ // A shared sinuous edge separates the meadow and the lower, reduced-mow apron.
+ const meadowEdge=[[0,141],[16,146],[31,149],[48,139],[63,132],[78,137],[94,145],[111,151],[128,146],[150,139]];
+ const lawnEdge=[[0,164],[16,167],[31,169],[48,160],[63,156],[78,159],[94,161],[111,164],[128,169],[150,163]];
+ const meadowZone=[[0,0],[150,0],...meadowEdge.slice().reverse()];
+ const transition=[...meadowEdge,...lawnEdge.slice().reverse()];
+ bed(meadowZone,'grass',{groundHabitat:{coverage:'dense',mowing:'none'}});
+ bed(transition,'grass',{groundHabitat:{coverage:'patchy',mowing:'reduced'}});
  const woods=[[[2,2],[45,2],[54,26],[47,53],[31,72],[2,65]],[[108,8],[148,4],[148,82],[122,75],[109,51]],[[2,88],[27,80],[45,104],[39,137],[2,148]]];
  for(const p of woods)bed(p,'leaflitter',{groundHabitat:{coverage:'patchy'}});
  house(43,180,64,48,18,{roof:'crossgable',pitch:6,roofFinish:'metal'});
  const drive=43+64*.26-10,entry=43+64*.71;
  pave(drive,228,20,62,6);pave(entry-2.5,228,5,24);pave(drive+20,244,entry-2.5-drive-20,5);road(drive,20,false);
- pave(61,166,40,14);surface(107,174,6,54,'crushedlimestone',{walkway:true});surface(101,170,12,6,'crushedlimestone',{walkway:true});
+ // Limestone patio and separate clear central route to the meadow loop.
+ surface(59,166,44,14,'concrete',{walkway:true,paving:{...g.StudioPaving.defaults('fitted'),piece:2.3}});
+ surface(107,174,6,54,'crushedlimestone',{walkway:true});surface(103,170,10,6,'crushedlimestone',{walkway:true});
+ const shade=hard('pergola',91,173,19,12,10);
+ shade.pergola=g.StudioPergola.normalize({pergola:{frame:'cedar',cover:'wood',roof:'slats',posts:2,postSize:.55,overhang:.4,base:'limestone',braces:'both'}});
+ const furniture=(kind,x,y,w,d,z,angle=0)=>hard(kind,x,y,w,d,z,angle,{furniture:{finish:'cedar',fabric:'sand',lit:false}});
+ furniture('diningtable',91,173,6,3.5,2.5);
+ for(const x of [89,93]){furniture('diningchair',x,169.5,1.9,2.1,3.1,0);furniture('diningchair',x,176.5,1.9,2.1,3.1,180);}
+ furniture('adirondack',63,173,2.8,3.2,3.2,180);
+ furniture('adirondack',70,173,2.8,3.2,3.2,180);
+ furniture('coffeetable',66.5,173,3,2,1.3);
+ const pathlight=(x,y)=>{const q=g.StudioLandscapeLights.catalog.pathlight;hard('pathlight',x,y,q.w,q.h,q.height,0,{landscapeLight:{...g.StudioLandscapeLights.defaults('pathlight'),temperature:2200,finish:'bronze',power:1,range:5}});};
+ for(const [x,y] of [[entry-3.3,237],[entry-3.3,251],[60,165],[100,165]])pathlight(x,y);
  const edge={edging:g.StudioEdging.defaults('fieldlimestone')};
  const fronts=[[[14,236],[43,234],[47,240],[46,253],[33,261],[16,256]],[[96,232],[121,230],[135,240],[133,255],[119,264],[97,258]],[[24,271],[42,268],[46,274],[43,281],[23,282]],[[96,272],[126,269],[135,276],[130,283],[97,282]]];
- const surrounds=[[[14,167],[41,167],[41,178],[39,197],[23,205],[14,196]],[[116,163],[138,162],[144,182],[141,210],[117,215]],[[35,151],[57,151],[59,164],[44,166],[35,163]],[[102,150],[132,149],[139,158],[126,166],[103,165]]];
+ const surrounds=[[[14,167],[41,167],[41,178],[39,197],[23,205],[14,196]],[[116,163],[138,162],[144,182],[141,210],[117,215]],[[35,151],[57,151],[59,164],[44,166],[35,163]],[[102,150],[132,149],[139,158],[126,166],[103,165]],[[19,207],[37,203],[41,209],[41,230],[29,233],[17,226]],[[117,218],[132,215],[141,222],[140,229],[117,230]]];
  for(const p of [...fronts,...surrounds])bed(p,'hardwoodmulch',edge);
  const trail=[[78,166],[78,145],[72,123],[55,106],[54,81],[66,58],[79,39],[97,48],[105,77],[91,102],[89,129],[78,145]];
  for(let j=1;j<trail.length;j++){const a=trail[j-1],b=trail[j],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),u=dx/l*2.5,v=dy/l*2.5,nx=-dy/l*2.5,ny=dx/l*2.5;bed([[a[0]-u+nx,a[1]-v+ny],[b[0]+u+nx,b[1]+v+ny],[b[0]+u-nx,b[1]+v-ny],[a[0]-u-nx,a[1]-v-ny]],'arboristchips',{walkway:true});}
  surface(80,35,9,7,'arboristchips',{walkway:true});hard('bench',85.5,38,5,2,3);
  hard('hollowlog',21,49,7,2.5,1.5,18,{habitat:{decay:2,density:5}});hard('rockpile',125,97,5,4,1.4);
- hard('birdbath',49,159,2,2,3);hard('bench',88,171,5,2,3);hard('rainbarrel',57,177,2.5,2.5,3.5);hard('compostbin',128,145,4,4,3);
+ hard('birdbath',49,159,2,2,3);hard('rainbarrel',57,177,2.5,2.5,3.5);hard('compostbin',128,145,4,4,3);
  const trees=[['p8',19,19,.82],['p8',39,38,.65],['tz-quercus-buckleyi',15,55,.6],['tz-ungnadia-speciosa',36,65,.8],['p8',130,24,.9],['tz-quercus-laceyi',136,55,.6],['tz-diospyros-texana',119,70,.85],['p8',18,108,.83],['tz-quercus-buckleyi',28,129,.66],['tz-ungnadia-speciosa',12,138,.85],['p8',29,228,.65],['p8',128,229,.65],['tz-diospyros-texana',29,274,.7],['tz-diospyros-texana',119,277,.7],['tz-ungnadia-speciosa',25,180,.7],['tz-eysenhardtia-texana',131,185,1]];
  for(const [id,x,y,k] of trees)plant(id,x,y,k,(x*13+y*7)%360);
  const inside=(x,y,p)=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
@@ -92,10 +110,20 @@ function country(deps){
  for(const [i,p] of [...fronts,...surrounds].entries()){
   const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
   for(let j=0;j<45;j++){let x=a+rand()*(b-a),y=c+rand()*(d-c);if(y<c+(d-c)*.4)put(['tz-leucophyllum-frutescens','p9','tz-callicarpa-americana'][(i+j)%3],x,y,.8,p);}
-  for(let j=0;j<135;j++){let x=a+rand()*(b-a),y=c+rand()*(d-c),ids=['p6','p1','tz-salvia-farinacea','tz-melampodium-leucanthum','p4'];put(ids[Math.abs(Math.floor(x/5)+Math.floor(y/7)+i)%ids.length],x,y,.8,p);}
+  // Coherent sweeps rather than a repeating checkerboard; shade pockets beneath oaks.
+  const ids=['p6','p1','tz-salvia-farinacea','tz-melampodium-leucanthum','p4'];
+  const drifts=Array.from({length:5},(_,j)=>[a+(b-a)*(.12+.76*j/4),c+(d-c)*(.25+.5*((j+i)%2)),ids[(j+i)%ids.length]]);
+  for(let j=0;j<135;j++){const x=a+rand()*(b-a),y=c+rand()*(d-c);
+   const shady=trees.some(([id,tx,ty,k])=>id==='p8'&&Math.hypot(x-tx,y-ty)<deps.plantById(id).w*k*.37);
+   const best=drifts.reduce((m,v)=>Math.hypot(x-v[0],y-v[1])<Math.hypot(x-m[0],y-m[1])?v:m);
+   const id=shady?['tz-malvaviscus-arboreus-var-drummondii','tz-chasmanthium-latifolium','p4'][Math.floor(x/5)%3]:best[2];put(id,x,y,.8,p);}
+
  }
- const meadow=rect(3,3,144,144),groups=[[48,21],[66,17],[90,22],[96,64],[47,75],[73,94],[111,115],[53,136],[101,141],[72,72],[35,93],[122,125]],ids=['p0','p1','p2','tz-salvia-farinacea','tz-ratibida-columnifera','tz-gaillardia-pulchella'];
+ const meadow=meadowZone,groups=[[48,21],[66,17],[90,22],[96,64],[47,75],[73,94],[111,115],[53,136],[101,141],[72,72],[35,93],[122,125]],ids=['p0','p1','p2','tz-salvia-farinacea','tz-ratibida-columnifera','tz-gaillardia-pulchella'];
  for(const [i,[cx,cy]] of groups.entries())for(let j=0;j<30;j++){const a=rand()*Math.PI*2,r=Math.sqrt(rand())*9,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(woods.some(p=>inside(x,y,p)))continue;put(ids[i%ids.length],x,y,.75+rand()*.2,meadow);}
+ // Sparse irregular ribbons of shorter grasses and flowering perennials bridge the mow line.
+ const apronGroups=[[48,149,'p2'],[62,145,'tz-salvia-farinacea'],[91,153,'p2'],[111,158,'tz-ratibida-columnifera'],[138,154,'p0']];
+ for(const [cx,cy,id] of apronGroups)for(let j=0;j<22;j++){const ang=rand()*Math.PI*2,r=Math.sqrt(rand()),x=cx+Math.cos(ang)*r*7,y=cy+Math.sin(ang)*r*4;if(woods.some(p=>inside(x,y,p)))continue;put(id,x,y,.72+rand()*.13,transition);}
  for(const p of woods){const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);for(let j=0;j<60;j++){const x=Math.min(...xs)+rand()*(Math.max(...xs)-Math.min(...xs)),y=Math.min(...ys)+rand()*(Math.max(...ys)-Math.min(...ys));put(['tz-callicarpa-americana','tz-malvaviscus-arboreus-var-drummondii','tz-chasmanthium-latifolium'][Math.floor(j/20)],x,y,.8,p);}}
  line('ranchwire',[1,289],[drive-1,289],.65,4);line('ranchwire',[drive+21,289],[149,289],.65,4);
  return model();

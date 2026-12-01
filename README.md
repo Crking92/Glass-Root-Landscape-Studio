@@ -1087,3 +1087,8 @@ Replaced traditional fountain and picnic furniture with a rectangular spillway f
 ### Modern townhome roof correction
 
 User visual review approved courtyard, flagged the exaggerated mono-pitch roof. Changed only townhome house architecture to the existing flat-roof profile (zero pitch), preserving 24-ft house height, footprint, all 63 plants and 109 total objects. Country generator unchanged. Isolated generation and comparison confirmed only the roof fields changed; browser assertion updated, live appearance pending. Flat roof is a visual concept, not a construction drainage specification.
+
+
+### Country home: landscaped acreage to meadow
+
+Refined only the fictional 150 × 290 ft country starter: shared sinuous no-mow/reduced-mow boundary, sparse transition drifts, fuller oak-adjacent and foundation beds, fitted limestone patio with cedar pergola and dining/lounge furniture, and four low-power warm path lights near the house. Original arborist-chip loop and habitat features retained. Generated 805 plants across 20 taxa and 879 objects using the existing palette; modern starter compared byte-for-byte at the generated-model level. Isolated deterministic generation with actual palette dimensions, unique IDs and existing paving, pergola, furniture, lighting and ground schema validators passed; browser smoke expectations updated. Live appearance and performance pending; conceptual layout only, not a site-specific planting, lighting or construction specification.
