@@ -1082,3 +1082,8 @@ One header Examples button replaces the previous three separate entries. Three c
 ### Modern townhome courtyard refinement
 
 Replaced traditional fountain and picnic furniture with a rectangular spillway fountain, charcoal architectural planters, horizontal privacy screens, a steel louver pergola and coordinated lounge furniture. Added original reusable editable modernfountain, modernplanter and slatscreen catalog kinds using existing yard-part renderers and thumbnail paths. Open rear gate has a four-foot paved route to patio, with planting adjusted for clearance. Townhome {"plants":63,"objects":109,"taxa":5,"screens":12,"planters":2}; unchanged country generator, original acreage and subdivision examples. Isolated generation, unique ID, part geometry, pergola/furniture configuration, plant clearance checks passed. Static water depiction, no engineering or code compliance assessment; browser visual QA pending.
+
+
+### Modern townhome roof correction
+
+User visual review approved courtyard, flagged the exaggerated mono-pitch roof. Changed only townhome house architecture to the existing flat-roof profile (zero pitch), preserving 24-ft house height, footprint, all 63 plants and 109 total objects. Country generator unchanged. Isolated generation and comparison confirmed only the roof fields changed; browser assertion updated, live appearance pending. Flat roof is a visual concept, not a construction drainage specification.

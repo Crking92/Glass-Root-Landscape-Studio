@@ -19,7 +19,7 @@ function modern(deps){
  surface(0,0,36,96,'buffalograss');
  const edge={edging:g.StudioEdging.defaults('blacksteel')};
  const slab=(x,y,w,h)=>surface(x,y,w,h,'concrete',{walkway:true,paving:{...g.StudioPaving.defaults('largeslab'),material:'gray',piece:2.5}});
- house(4,30,28,44,24,{finish:'siding',roof:'shed',pitch:3,porch:false});
+ house(4,30,28,44,24,{finish:'siding',roof:'flat',pitch:0,porch:false});
  const drive=4+28*.26-5.5,entry=4+28*.71;
  pave(drive,74,11,22);pave(entry-2,74,4,22);pave(drive+11,80,entry-2-drive-11,4);road(drive,11);
  surface(1,76,4,17,'crushedlimestone',edge);surface(27,76,8,18,'crushedlimestone',edge);surface(17,85,4,9,'darkmulch',edge);
