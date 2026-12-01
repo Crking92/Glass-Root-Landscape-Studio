@@ -1,4 +1,10 @@
-# Glass Root Landscape Studio v0.14.64
+# Glass Root Landscape Studio v0.14.65
+
+## Growing & Nursery — second batch (v0.14.65)
+
+Six additional conceptual objects: cold frame with closed/30° vented/60° open lid, low tunnel with frost cloth and other coverings, DIY shade structure, outdoor sink with drainboard and shelf, one- to three-bay compost station, and IBC-style water tank with visual fill and cage options. All twelve growing objects share the existing editable dimensions and rotation, catalog, project metadata validation, 2D drawing and Three.js renderer. Lid travel is based on saved depth and angle and can exceed nominal object height; shade density, water levels and compost fill are illustrative. No plumbing, water capacity, structural certification or animated mechanisms. Existing examples and plant assets unchanged.
+
+Validation: 416 individual configuration/geometry checks across both detail levels, 36 additional schema and behavior checks, mocked 2D/classic drawing calls for all twelve objects, catalog grouping and script syntax checks. Live WebGL appearance, transparent sorting and Pages deployment are unverified.
 
 ## Growing & Nursery — first batch (v0.14.64)
 
