@@ -24,7 +24,7 @@ function build({uid,plantById,hardObject}){
  // Six full-size 80 × 136 ft lots, back-to-back between two streets.
  // Main property is the middle lot of the south-facing row.
  const plotW=80,plotD=136,southY=162,northY=26;
- for(const y of [northY,southY])for(let x=0;x<width;x+=plotW)surface(x,y,plotW,plotD,y===southY&&x===160?'sod':'shortgrass');
+ for(const y of [northY,southY])for(let x=0;x<width;x+=plotW)surface(x,y,plotW,plotD,y===southY&&(x===0||x===160)?'sod':'shortgrass');
  surface(0,0,width,20,'blackgravel',{walkway:true});
  surface(0,304,width,20,'blackgravel',{walkway:true});
 
@@ -75,6 +75,17 @@ function build({uid,plantById,hardObject}){
    pad(29,45,27,14,'concrete',{walkway:true,paving:{...paving('largeslab',3),material:'gray'}});
    hard('table',X(42),Y(52),6,5,3);hard('patioumbrella',X(42),Y(52),8,8,8);
    hard('grill',X(53),Y(55),4,2,3.5);
+  }else if(!l.north){
+   // Production-builder starter: small foundation beds and newly installed trees, not a designer garden.
+   // Both L-shaped beds hug the building and stay clear of the garage and entry porch.
+   bed([[8,94],[14,94],[14,103],[16,103],[16,109],[8,109]].map(([x,y])=>[X(x),Y(y)]),'hardwoodmulch');
+   bed([[66,94],[72,94],[72,109],[60,109],[60,103],[66,103]].map(([x,y])=>[X(x),Y(y)]),'hardwoodmulch');
+   for(const [x,y] of [[11,99],[11,106],[63,106],[69,106],[69,99]])plant('orn-boxwood',X(x),Y(y),.5);
+   // Small individual mulch collars, not detached ornamental flower beds.
+   for(const [id,x,y,spread,height] of [['p8',8,124,6,10],['tz-ulmus-crassifolia',69,124,5.5,12],['tz-ulmus-crassifolia',24,25,5.5,12]]){
+    bed(Array.from({length:12},(_,j)=>[X(x+2*Math.cos(j*Math.PI/6)),Y(y+2*Math.sin(j*Math.PI/6))]),'hardwoodmulch');
+    const t=plant(id,X(x),Y(y));t.w=t.h=spread;t.height=height;
+   }
   }else{
    pad(3,front+1,11,14,'hardwoodmulch');
    for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(8),Y(front+3+j*4),.85);
@@ -154,7 +165,7 @@ function build({uid,plantById,hardObject}){
 // Derive individual starters from the same authoritative comparison geometry.
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
- {id:'builder',name:'Builder starter',description:'Simple lawn, four plants, driveway and privacy fence.'},
+ {id:'builder',name:'Builder starter',description:'New-build sod, five small evergreen shrubs, two front trees and one backyard tree.'},
  {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental beds, 48 non-native plants, patio and turf.'},
  {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths and outdoor living.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
