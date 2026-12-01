@@ -1,0 +1,39 @@
+// MIT — local, deterministic Mesh Lab prototype publisher. No production promotion.
+import {readFile,writeFile,readdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import {validate} from './validate-mesh.mjs';
+const base=resolve('plant-models'),regPath=resolve(base,'registry.js'),logPath=resolve(base,'model-review-log.json');
+const original=await readFile(regPath,'utf8'),ledger=JSON.parse(await readFile(logPath,'utf8'));
+const {plantModels}=await import(pathToFileURL(regPath).href);
+const queue=JSON.parse(await readFile(resolve(base,'automation-queue.json'),'utf8'));
+const assigned=new Map(queue.lanes.flatMap(l=>l.species).map(s=>[s.id,s]));
+const ids=new Set(plantModels.map(x=>x.id)),names=new Set(plantModels.map(x=>x.scientific));
+const veto=new Set(ledger.needsRevision.map(x=>typeof x==='string'?x:x.id));
+const approved=new Set(ledger.ownerApproved),pending=new Set(ledger.publishedPending);
+let source=original;const report=[];
+for(const file of (await readdir(resolve(base,'drafts'))).sort()){
+ if(!/^[a-z0-9-]+\.js$/.test(file))continue;
+ const id=file.slice(0,-3);if(ids.has(id)||veto.has(id)||!assigned.has(id))continue;
+ try{
+ const path=resolve(base,'drafts',file),bytes=await readFile(path),{metadata:m,buildSpecies}=await import(pathToFileURL(path).href);
+ if(m?.ready!==true)continue;
+ if(m.id!==id||m.scientific!==assigned.get(id).scientific||names.has(m.scientific))throw Error('Assignment or taxonomic identity mismatch');
+ for(const k of ['common','primary','morphology','notes','triangleCounts','tests','stageLabels','framing'])if(m[k]==null)throw Error('Missing '+k);
+ const result=validate(buildSpecies);if(!result.passed){report.push({id,status:'failed',...result});continue;}
+ const hash=createHash('sha256').update(bytes).digest('hex').slice(0,12),generator='auto_'+id.replace(/-/g,'_');
+ const entry={id,scientific:m.scientific,common:m.common,generator,status:'prototype',integrated:false,primary:m.primary,morphology:m.morphology,notes:m.notes,stageLabels:m.stageLabels,framing:m.framing};
+ const end='\n]);\nconst ids=',dispatch='const raw=';
+ if(!source.includes(end)||!source.includes(dispatch))throw Error('Registry structure changed');
+ source="import {buildSpecies as "+generator+"} from './drafts/"+file+"?v="+hash+"';\n"+source;
+ source=source.replace(end,',\n Object.freeze('+JSON.stringify(entry)+')'+end);
+ source=source.replace(dispatch,dispatch+"model.generator==='"+generator+"'?"+generator+"(seed,stage,detail):");
+ ids.add(id);names.add(m.scientific);if(!approved.has(id))pending.add(id);
+ report.push({id,status:'eligible',cases:result.cases,warnings:result.warnings});
+ }catch(e){report.push({id,status:'failed',errors:[String(e)]});}
+}
+ledger.publishedPending=[...pending];
+await writeFile('plant-publication-report.json',JSON.stringify(report,null,2)+'\n');
+if(process.argv.includes('--apply')&&source!==original){await writeFile(regPath,source);await writeFile(logPath,JSON.stringify(ledger,null,2)+'\n');}
+console.log(JSON.stringify(report,null,2));
