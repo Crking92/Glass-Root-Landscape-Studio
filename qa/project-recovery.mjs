@@ -1,0 +1,16 @@
+import '../studio-recovery.js';
+export function recoveryChecks(G){
+ let count=0;const check=(a,label)=>{if(!a)throw Error(label);count++;};const a={version:1,objects:[{id:'a'}]},b={version:1,objects:[{id:'b'}]},raw=JSON.stringify(a),rawB=JSON.stringify(b),valid=m=>m?.version===1&&Array.isArray(m.objects);
+ function setup(value=null){let stored=value,failRead=false,failWrite=false,writes=0;const storage={getItem(){if(failRead)throw Error('denied');return stored;},setItem(k,v){if(failWrite)throw Error('quota');stored=v;writes++;}};return {controller:G.create(()=>storage,valid),raw:()=>stored,writes:()=>writes,external:v=>stored=v,readFail:v=>failRead=v,writeFail:v=>failWrite=v};}
+ let t=setup();check(t.controller.load().model===null,'empty startup');check(t.controller.save(a).state==='saved'&&t.raw()===raw,'first save');
+ t=setup(raw);check(t.controller.load().model.objects[0].id==='a','legacy plain JSON');check(t.controller.save(b).state==='saved'&&t.raw()===rawB,'normal update');check(!t.controller.snapshot().dirty,'successful save clean');
+ for(const bad of ['{broken','null','{"version":99}']){t=setup(bad);check(t.controller.load().state==='protected','invalid startup');check(t.controller.save(a).state==='protected'&&t.raw()===bad&&t.writes()===0,'invalid preserved');const reviewed=t.controller.inspect();check(reviewed.raw===bad&&reviewed.model===null,'raw backup');check(t.controller.replace(a,reviewed).state==='saved'&&t.raw()===raw,'explicit replacement');}
+ t=setup(raw);t.controller.load();t.writeFail(true);check(t.controller.save(b).state==='unavailable','quota failure');check(t.raw()===raw&&t.controller.snapshot().dirty,'last saved data preserved');t.writeFail(false);check(t.controller.save(b).state==='saved'&&t.raw()===rawB&&!t.controller.snapshot().dirty,'retry');
+ t=setup(raw);t.readFail(true);check(t.controller.load().state==='unavailable','read denied');t.readFail(false);check(t.controller.save(b).state==='protected'&&t.raw()===raw,'unreviewed storage preserved');check(t.controller.replace(b,t.controller.inspect()).state==='saved','explicit recovery after read restored');
+ t=setup(raw);t.controller.load();t.external(rawB);check(t.controller.external().state==='protected','external change');check(t.controller.save(a).state==='protected'&&t.raw()===rawB,'no external overwrite');let review=t.controller.inspect();t.external('other data');check(t.controller.replace(a,review).state==='protected'&&t.raw()==='other data','stale review rejected');review=t.controller.inspect();check(t.controller.replace(a,review).state==='saved'&&t.raw()===raw,'reviewed replace');
+ t=setup(raw);t.controller.load();t.external(null);check(t.controller.save(b).state==='protected'&&t.raw()===null,'external removal');check(t.controller.replace(b,t.controller.inspect()).state==='saved','explicit restore');
+ t=setup(raw);t.controller.load();t.readFail(true);check(t.controller.save(b).state==='unavailable'&&t.writes()===0,'failed read does not write');check(!t.controller.inspect().ok,'failed inspection');check(t.controller.replace(b,{ok:false,raw:null}).state==='protected','unreviewed replace blocked');
+ return count;
+}
+
+console.log('Project recovery: '+recoveryChecks(globalThis.StudioRecovery)+' checks passed');
