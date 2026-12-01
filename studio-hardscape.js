@@ -17,7 +17,7 @@ import './studio-access.js?v=1';
 import './studio-drainage.js?v=1';
 import './studio-irrigation.js?v=1';
 import './studio-landscape-lights.js?v=1';
-import './studio-yard-objects.js?v=3';
+import './studio-yard-objects.js?v=4';
 import './studio-growing.js?v=3';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
@@ -128,6 +128,18 @@ export function makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadow
  else if(shape==='bowl'||shape==='pedestal'){const points=shape==='bowl'?[[0,0],[.28,0],[.34,.23],[.43,.57],[.5,.84],[.5,1],[.43,1],[.39,.74],[.29,.5],[0,.5]]:[[0,0],[.5,0],[.5,.12],[.29,.19],[.23,.43],[.32,.69],[.45,.85],[.45,1],[0,1]];g=new T.LatheGeometry(points.map(([x,y])=>new T.Vector2(x,y-.5)),24);}
  else if(shape==='octroof'){g=new T.CylinderGeometry(0,.5/Math.cos(Math.PI/8),1,8,1,false,Math.PI/8);}
  else if(shape==='umbrella-cone'){g=new T.ConeGeometry(.5,1,24);}
+ else if(shape==='tropical-leaf'){
+  // Broad tapered blade with arched center and a folded midrib.
+  const vertices=[],steps=12,at=(t,u)=>{
+   const spread=.5*Math.pow(Math.sin(Math.PI*t),.85),rise=-.5+Math.sin(t*Math.PI*.70)*.98;
+   return [u*spread,rise-.11*Math.abs(u)*Math.sin(Math.PI*t),t-.5];
+  };
+  for(let i=0;i<steps;i++)for(let j=0;j<4;j++){
+   const t=i/steps,t2=(i+1)/steps,u=j/2-1,u2=(j+1)/2-1,A=at(t,u),B=at(t2,u),C=at(t2,u2),D=at(t,u2);
+   vertices.push(...A,...B,...C,...A,...C,...D);
+  }
+  g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));g.computeVertexNormals();
+ }
  else if(shape==='pot-shell'){g=new T.LatheGeometry([[.28,-.5],[.33,-.46],[.44,.34],[.5,.38],[.5,.5],[.42,.5],[.40,.36],[.24,-.36],[0,-.36],[0,-.5]].map(([x,y])=>new T.Vector2(x,y)),24);}
  else if(shape==='octdeck'){g=new T.CylinderGeometry(.5/Math.cos(Math.PI/8),.5/Math.cos(Math.PI/8),1,8,1,false,Math.PI/8);}
  else if(shape==='hiproof'){const A=[-.5,-.5,-.5],B=[.5,-.5,-.5],C=[.5,-.5,.5],D=[-.5,-.5,.5],E=[-.23,.5,0],F=[.23,.5,0];g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([A,B,F,A,F,E,D,E,F,D,F,C,A,D,E,B,F,C,A,D,C,A,C,B].flat(),3));g.computeVertexNormals();}
