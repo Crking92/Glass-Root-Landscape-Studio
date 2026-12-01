@@ -242,6 +242,16 @@ await run('subdivision-garden-example',async p=>{
  for(const l of lots)assert.equal(homes.filter(h=>h.x>=l.points[0][0]&&h.y>=l.points[0][1]&&h.x+h.w<=l.points[2][0]&&h.y+h.h<=l.points[2][1]).length,1);
  const front=homes.filter(h=>h.y>=162);assert.equal(front.length,3);
  for(const h of front){assert.equal(h.w,52);assert.equal(h.h,44);assert.equal(h.y,221);assert.deepEqual(h.architecture,front[0].architecture);}
+ // Match the actual Three.js building facade: left garage, right entry.
+ const bounds=o=>[Math.min(...o.points.map(p=>p[0])),Math.min(...o.points.map(p=>p[1])),Math.max(...o.points.map(p=>p[0])),Math.max(...o.points.map(p=>p[1]))];
+ const overlap=(a,b)=>Math.min(a[2],b[2])-Math.max(a[0],b[0])>1e-6&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>1e-6;
+ for(const h of homes){
+  const north=h.architecture.front==='north',f=north?h.y:h.y+h.h,gx=h.x+h.w*.26,ex=h.x+h.w*.71,end=north?20:304,sg=north?-1:1;
+  const routes=[[gx-10,Math.min(f,end),gx+10,Math.max(f,end)],[ex-2.5,Math.min(f,f+sg*16),ex+2.5,Math.max(f,f+sg*16)],[gx+10,Math.min(f+sg*12,f+sg*16),ex-2.5,Math.max(f+sg*12,f+sg*16)]];
+  for(const route of routes){assert(m.objects.some(o=>o.type==='bed'&&o.material==='concrete'&&o.walkway&&bounds(o).every((v,i)=>Math.abs(v-route[i])<1e-6)));
+   assert(!m.objects.some(o=>o.type==='bed'&&!o.walkway&&!['shortgrass','sod'].includes(o.material)&&overlap(route,bounds(o))));
+   assert(!m.objects.some(o=>o.type==='plant'&&o.x>route[0]&&o.x<route[2]&&o.y>route[1]&&o.y<route[3]));}
+ }
  const exotic=m.objects.filter(o=>o.type==='plant'&&o.x>=160&&o.y>=162);
  assert.equal(exotic.length,48);assert(exotic.every(o=>o.species.startsWith('orn-')));assert.equal(new Set(exotic.map(o=>o.species)).size,5);
  assert.equal(m.objects.filter(o=>o.type==='plant'&&o.species.startsWith('orn-')).length,48);
