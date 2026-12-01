@@ -727,7 +727,7 @@ $('studioViewReplace').onclick=()=>saveView(true);
 $('studioViewRecall').onclick=()=>recallView(chosenView(),transitionDuration());
 function openViewRename(old){
  const dialog=document.createElement('dialog');dialog.className='gis';dialog.setAttribute('aria-label','Rename viewpoint');
- dialog.innerHTML='<form method="dialog"><h2>Rename viewpoint</h2><label>Viewpoint name<input type="text" aria-label="Viewpoint name" maxlength="80" required></label><p class="hint">Choose a name up to 80 characters.</p><div class="row"><button type="button" data-cancel>Cancel</button><button type="submit">Rename view</button></div></form>';
+ dialog.innerHTML='<form method="dialog"><h2>Rename viewpoint</h2><label>Viewpoint name<input type="text" aria-label="Viewpoint name" maxlength="80" required></label><p>Choose a name up to 80 characters.</p><div class="row"><button type="button" data-cancel>Cancel</button><button type="submit">Rename view</button></div></form>';
  const input=dialog.querySelector('input');input.value=old.name;input.oninput=()=>input.setCustomValidity('');
  dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
  dialog.querySelector('form').onsubmit=e=>{e.preventDefault();const name=input.value.trim();if(!name||name.length>80){input.setCustomValidity('Enter a name with 1 to 80 characters.');input.reportValidity();return;}if(savedViews().some(v=>v.id===old.id)){action(()=>{model.views=savedViews().map(v=>v.id===old.id?{...v,name}:v);});refreshSavedViews(old.id);}dialog.close();};
