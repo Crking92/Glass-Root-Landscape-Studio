@@ -1,0 +1,55 @@
+name: Studio long-session benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      counts:
+        description: 'Comma-separated plant counts'
+        default: '500,5000'
+        type: string
+      cycles:
+        description: 'Identical-state edit cycles (3–40)'
+        default: '12'
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'qa/long-session-benchmark.mjs'
+      - '.github/workflows/long-session-benchmark.yml'
+permissions:
+  contents: read
+concurrency:
+  group: studio-long-session-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  session:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run session benchmark
+        env:
+          SESSION_COUNTS: ${{ inputs.counts || '500,5000' }}
+          SESSION_CYCLES: ${{ inputs.cycles || '12' }}
+        run: |
+          node --check qa/long-session-benchmark.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/studio-session-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node qa/long-session-benchmark.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-long-session-results
+          path: session-results/
+          retention-days: 30
+          if-no-files-found: warn

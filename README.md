@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — long-session resource benchmark
+
+Dedicated non-cancelling Chromium job, 500 and 5,000 plant fixtures, twelve identical-state cycles of ten real editor operations each (240 timed operations). Checks original canvas, exact property restoration, error-free rendering and cost-cache bound. Reports owned and renderer geometry/material/texture counts, scene nodes, cache entries and bytes, build/eviction counters, CDP post-GC heap and early/late editing medians. Instrumentation is injected only into the test-browser renderer response; production editor unchanged. Resource growth is reported for investigation, not automatically interpreted as a leak; history and caches legitimately retain memory. First six-scale benchmark passed all 12 scenarios (run 46744616242); long-session results pending. Software WebGL, not physical device GPU measurements.
+
 ## Performance — repeatable six-scale editor benchmark
 
 Separate non-cancelling Actions workflow, pinned Playwright/Chromium, deterministic synthetic 100 / 500 / 1,500 / 5,000 / 10,000 / 15,000 plant fixtures. Compares normal incremental editor against the same revision with updateModel forced to return false in a benchmark-only intercepted module (not a historical release). Measures first rendered status, plant height and bench rotation edit latency, canvas retention, navigation render-status intervals, triangles, draw calls and plant mesh array memory; raw repetitions and median/p95 emitted in JSON and CSV. Headless SwiftShader results are software-rendered and not device FPS or total GPU/JS memory. Run locally with a static server and pinned Playwright, then `node qa/performance-benchmark.mjs`; optional BENCH_COUNTS and BENCH_REPS. Benchmark execution and measured speedups pending. No production editor changes.
