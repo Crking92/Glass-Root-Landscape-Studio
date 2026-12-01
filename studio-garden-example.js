@@ -99,6 +99,10 @@ function build({uid,plantById,hardObject}){
    for(const y of [17,24,31,38,45,52])plant('orn-rosemary',X(7),Y(y),.8);
    for(const y of [15,20,25,30,35,40])plant('orn-boxwood',X(73),Y(y),1);
    for(const x of [22,58]){ring(x,23,4);plant('orn-crape',X(x),Y(23),.8);}
+   // Formal focal point on the covered porch axis, framed by clipped boxwoods.
+   bed(Array.from({length:32},(_,j)=>[X(40+4*Math.cos(j*Math.PI/16)),Y(23+4*Math.sin(j*Math.PI/16))]),'concrete',{walkway:true,paving:{...paving('largeslab',2),material:'buff'},edging:{...border}});
+   hard('caststonefountain',X(40),Y(23),4,4,4.5);
+   for(const x of [34,46]){ring(x,23,1.5);plant('orn-boxwood',X(x),Y(23),.60);}
    // Shade-tolerant foundation edging beside the patio, not across rear door.
    dark(14,55,13,4);dark(57,55,9,4);
    for(const x of [15,17,19,21,23,25,58,59.7,61.4,63.1,64.8])plant('orn-mondo',X(x),Y(57),1);
@@ -216,7 +220,7 @@ function build({uid,plantById,hardObject}){
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
- {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental beds, 48 non-native plants, paver patio, lawn and screened utilities.'},
+ {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental beds, 50 non-native plants, cast-stone fountain, patio and screened utilities.'},
  {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths and outdoor living.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
