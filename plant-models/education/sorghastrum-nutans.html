@@ -104,7 +104,7 @@ for(let i=0;i<25;i++){const a=i*2.399,p=v(.00245*Math.cos(a),-.034+(i%3-1)*.0002
 function bladeView(g){
 const bl=part(g,'blade'),mid=part(g,'midrib');const length=.26,width=.010,points=[],widths=[];
 for(let i=0;i<=48;i++){const t=i/48;points.push(v(.009*Math.sin(t*2),length*t,.025*Math.sin(t*Math.PI)-.020*t*t));widths.push(width*(.52+.48*Math.sin(Math.PI*t*.8))*(1-Math.pow(t,5))+.000002)}
-ribbon(bl,points,widths,mats.green,.12);
+const pos=[],idx=[],cols=9;for(let i=0;i<points.length;i++)for(let j=0;j<cols;j++){const a=j/(cols-1)*2-1,p=points[i];pos.push(p.x+a*widths[i]*.5,p.y,p.z+widths[i]*.12*(1-Math.abs(a)));if(i<points.length-1&&j<cols-1){const k=i*cols+j;idx.push(k,k+cols,k+1,k+1,k+cols,k+cols+1)}}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();bl.add(new T.Mesh(geo,mats.green));
 for(let k=-4;k<=4;k++){const a=k/5;const ps=points.map((p,i)=>p.clone().add(v(a*widths[i]*.5,0,widths[i]*.12*(1-Math.abs(a))+.000035)));tube(k===0?mid:bl,ps,k===0?.000065:.000023,k===0?mats.light:dryGreen,32)}
 }
 function collar(g,opened=false){
