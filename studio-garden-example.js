@@ -45,7 +45,7 @@ function build({uid,plantById,hardObject}){
    const dark=(x,y,w,h)=>pad(x,y,w,h,'darkmulch',{edging:{...border}});
    dark(14,103,19,10);dark(40,103,6,7);dark(68,103,10,12);
    for(const x of [16.5,20,23.5,27,30.5])plant('orn-boxwood',X(x),Y(105.5),.82);
-   for(const x of [16,19,22,25,28,31])plant('orn-mondo',X(x),Y(111),1);
+   for(const x of [16,19,22,25,28,31])plant('orn-rosemary',X(x),Y(111),.45);
    plant('orn-loropetalum',X(43),Y(106.5),.65);
    for(const y of [106,111])plant('orn-loropetalum',X(73),Y(y),.62);
    for(const x of [17,72]){pad(x-3,123-3,6,6,'darkmulch');plant('orn-crape',X(x),Y(123),.8);}
