@@ -1,6 +1,6 @@
 /* MIT original. Preferences change creation menus only, not project data. */
 (function(g){'use strict';
-const sections=[['plants','Plants',true],['beds','Beds & mulch',true],['patios','Concrete & patios',true],['stone','Rock, walls & edging',true],['wood','Wood & structures',true],['water','Water features',false],['furniture','Outdoor furniture',false],['lights','Landscape lighting',false],['terrain','Terrain & drainage',true],['irrigation','Irrigation',true],['eco','Ecological habitat',false],['utility','Garden & utility',true]];
+const sections=[['plants','Plants',true],['beds','Beds & mulch',true],['patios','Concrete & patios',true],['stone','Rock, walls & edging',true],['wood','Wood & structures',true],['water','Water features',false],['furniture','Outdoor furniture',false],['lights','Landscape lighting',false],['terrain','Terrain & drainage',true],['irrigation','Irrigation',true],['eco','Ecological habitat',false],['utility','Garden & utility',true],['growing','Growing & Nursery',true]];
 const groups=[
  ['Outdoor furniture','furniture','adirondack loungechair outdoorsofa outdoorarmchair diningchair diningtable coffeetable patioumbrella firepit fireplace grill gardenpot bench table'],
  ['Landscape lighting','lights','pathlight uplight welllight downlight steplight bollardlight wallwasher decklight lanternlight'],
@@ -12,6 +12,7 @@ const groups=[
  ['Irrigation components','irrigation','irspray irrotor irbubbler iremitter irdrip irmain irlateral irvalve irbackflow ircontroller irfilter'],
  ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
+ ['Growing & Nursery','growing','greenhouse hoophouse shadehouse nurserybench pottingbench metalraisedbed'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol trashcart recyclingcart roundtrashcan wheelbarrow gardenwagon hosereel wateringcan gardenbucket deckbox']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
 const surfaceSection=k=>g.StudioGroundCatalog?.info(k)?.section||(k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds');
 const hardSection=k=>groups.find(v=>v[2].includes(k))?.[1]||'utility';
