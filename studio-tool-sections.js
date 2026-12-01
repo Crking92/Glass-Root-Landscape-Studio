@@ -12,7 +12,7 @@ const groups=[
  ['Irrigation components','irrigation','irspray irrotor irbubbler iremitter irdrip irmain irlateral irvalve irbackflow ircontroller irfilter'],
  ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
- ['Growing & Nursery','growing','greenhouse hoophouse shadehouse nurserybench pottingbench metalraisedbed'],
+ ['Growing & Nursery','growing','greenhouse hoophouse shadehouse nurserybench pottingbench metalraisedbed coldframe lowtunnel diyshade outdoorsink compoststation ibctank'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol trashcart recyclingcart roundtrashcan wheelbarrow gardenwagon hosereel wateringcan gardenbucket deckbox']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
 const surfaceSection=k=>g.StudioGroundCatalog?.info(k)?.section||(k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds');
 const hardSection=k=>groups.find(v=>v[2].includes(k))?.[1]||'utility';
