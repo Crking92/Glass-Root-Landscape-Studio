@@ -1,4 +1,5 @@
 // Browser QA for the real editor and exported client HTML. No application test hooks.
+import './project-recovery.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -71,6 +72,22 @@ async function run(name,fn){
   finally{item.elapsedMs=Math.round(performance.now()-started);await context.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));console.log((item.passed?'PASS ':'FAIL ')+name+' '+item.elapsedMs+' ms'+(item.failure?'\n'+item.failure:''));}
 }
 try{
+
+await run('protected-autosave-recovery',async p=>{
+ const damaged='{"version":1,"objects":[';
+ await p.evaluate(raw=>localStorage.setItem('glassroot-studio-v1',raw),damaged);await p.reload();await waitText(p,'saved',/protected/i);
+ const m={version:1,width:100,depth:100,objects:[{id:'recovery-bench',type:'hard',kind:'bench',x:50,y:50,w:5,h:2,height:3,angle:0}]};
+ await button(p,'file').setInputFiles({name:'recovery-test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await waitText(p,'fileStatus',/Opened recovery-test/);assert.equal(await p.evaluate(()=>localStorage.getItem('glassroot-studio-v1')),damaged);
+ await button(p,'recoveryOpen').click();await button(p,'projectRecovery').waitFor({state:'visible'});assert(await button(p,'recoveryReplace').isDisabled());const stored=await download(p,'#recoveryDownloadStored','protected-autosave.json');assert.equal(await readFile(stored,'utf8'),damaged);
+ await button(p,'recoveryConfirm').check();await button(p,'recoveryReplace').click();await waitText(p,'saved',/Saved locally/);assert.deepEqual((await project(p)).objects,m.objects);await button(p,'recoveryClose').click();await p.reload();assert.deepEqual((await project(p)).objects,m.objects);return {damagedBytesPreserved:true,explicitReplacement:true,reload:true};
+});
+
+await run('autosave-cross-tab-and-quota',async(p,context)=>{
+ const a={version:1,width:100,depth:100,objects:[]};await load(p,a);
+ const other=await context.newPage();await start(other);const b={...a,width:110};await load(other,b);await waitText(p,'saved',/protected/i);await button(p,'recoveryOpen').click();await button(p,'recoveryRetry').click();assert.equal((await project(p)).width,110);await button(p,'recoveryConfirm').check();await button(p,'recoveryReplace').click();await waitText(p,'saved',/Saved locally/);assert.equal((await project(p)).width,100);await button(p,'recoveryClose').click();await other.close();
+ await p.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='glassroot-studio-v1')throw new DOMException('QA quota simulation','QuotaExceededError');return original.call(this,k,v);};window.__qaRestoreStorage=()=>{Storage.prototype.setItem=original;};});
+ const c={...a,width:120};await button(p,'file').setInputFiles({name:'quota-test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(c))});await waitText(p,'saved',/unavailable/i);assert.equal((await project(p)).width,100);await p.evaluate(()=>window.__qaRestoreStorage());await button(p,'recoveryOpen').click();await button(p,'recoveryRetry').click();await waitText(p,'saved',/Saved locally/);assert.equal((await project(p)).width,120);await button(p,'recoveryClose').click();return {crossTabProtected:true,quotaPreserved:true,retry:true};
+});
 
 await run('saved-view-rename-html-dialog',async p=>{
  await loadClassicGarden(p);await enter3(p,15);await p.locator('#studioViewsPanel > summary').click();
