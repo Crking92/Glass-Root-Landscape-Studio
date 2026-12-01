@@ -21,6 +21,9 @@ async function waitText(p,id,re){await until(p,({id,source,flags})=>new RegExp(s
 async function start(p){await p.goto(base,{waitUntil:'domcontentloaded'});await button(p,'cv').waitFor({state:'visible'});await until(p,()=>document.getElementById('cv').width>100&&document.querySelectorAll('[data-plant-id]').length>100);}
 async function clickWorld(p,x,y,width=100,depth=100){const box=await button(p,'cv').boundingBox();assert(box);const s=Math.max(.05,Math.min((box.width-60)/width,(box.height-60)/depth));await p.mouse.click(box.x+box.width/2+(x-width/2)*s,box.y+box.height/2+(y-depth/2)*s);}
 async function load(p,m){await button(p,'file').setInputFiles({name:'qa.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(m))});await until(p,m=>{const saved=JSON.parse(localStorage.getItem('glassroot-studio-v1'));return saved?.width===m.width&&saved?.depth===m.depth&&saved?.objects.length===m.objects.length&&saved?.objects[0]?.id===m.objects[0]?.id;},m);}
+
+// Preserve the historical small editor regression fixture independently of the showcase.
+async function loadClassicGarden(p){await load(p,{"version":1,"width":100,"depth":100,"objects":[{"id":"classic-bench","type":"hard","kind":"bench","x":42,"y":76,"w":5,"h":2,"height":3,"angle":0},{"id":"classic-boulder","type":"hard","kind":"boulder","x":35,"y":69,"w":3,"h":2.5,"height":2,"angle":0},{"id":"classic-birdbath","type":"hard","kind":"birdbath","x":70,"y":62,"w":2,"h":2,"height":3,"angle":0},{"id":"classic-fence","type":"hard","kind":"woodfence","x":50,"y":5,"w":70,"h":0.35,"height":6,"angle":0},{"id":"classic-house","type":"house","x":25,"y":13,"w":50,"h":28,"height":12},{"id":"classic-path","type":"path","x":47,"y":41,"w":6,"h":59,"height":0},{"id":"classic-bed-a","type":"bed","points":[[12,46],[40,44],[43,67],[25,79],[10,70]]},{"id":"classic-bed-b","type":"bed","points":[[58,45],[88,43],[93,67],[77,82],[57,68]]},{"id":"classic-plant-0","type":"plant","species":"p1","x":16,"y":50,"w":3,"h":3,"height":4,"angle":0},{"id":"classic-plant-1","type":"plant","species":"p1","x":33,"y":51,"w":3,"h":3,"height":4,"angle":0},{"id":"classic-plant-2","type":"plant","species":"p0","x":20,"y":59,"w":1.5,"h":1.5,"height":3,"angle":0},{"id":"classic-plant-3","type":"plant","species":"p0","x":27,"y":64,"w":1.5,"h":1.5,"height":3,"angle":0},{"id":"classic-plant-4","type":"plant","species":"p2","x":35,"y":64,"w":1.5,"h":1.5,"height":2,"angle":0},{"id":"classic-plant-5","type":"plant","species":"p3","x":15,"y":67,"w":1.5,"h":1.5,"height":2,"angle":0},{"id":"classic-plant-6","type":"plant","species":"p4","x":19,"y":72,"w":2.5,"h":2.5,"height":0.75,"angle":0},{"id":"classic-plant-7","type":"plant","species":"p5","x":69,"y":52,"w":3,"h":3,"height":3,"angle":0},{"id":"classic-plant-8","type":"plant","species":"p6","x":81,"y":52,"w":3,"h":3,"height":3,"angle":0},{"id":"classic-plant-9","type":"plant","species":"p1","x":64,"y":63,"w":3,"h":3,"height":4,"angle":0},{"id":"classic-plant-10","type":"plant","species":"p2","x":79,"y":66,"w":1.5,"h":1.5,"height":2,"angle":0},{"id":"classic-plant-11","type":"plant","species":"p9","x":86,"y":61,"w":4,"h":4,"height":5.5,"angle":0},{"id":"classic-plant-12","type":"plant","species":"p3","x":74,"y":74,"w":1.5,"h":1.5,"height":2,"angle":0},{"id":"classic-plant-13","type":"plant","species":"p7","x":15,"y":88,"w":10,"h":10,"height":15,"angle":0},{"id":"classic-plant-14","type":"plant","species":"p8","x":85,"y":87,"w":30,"h":30,"height":30,"angle":0}]});}
 async function download(p,selector,name){const event=p.waitForEvent('download',{timeout:120000});await p.locator(selector).click();const d=await event;const dest=resolve(dir,name);await d.saveAs(dest);assert.equal(await d.failure(),null);return dest;}
 async function png(p,selector,name){const path=await download(p,selector,name);const b=await readFile(path);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert(b.readUInt32BE(16)>100&&b.readUInt32BE(20)>100);return {width:b.readUInt32BE(16),height:b.readUInt32BE(20),bytes:b.length};}
 async function ready3(p,n,status='studioStatus',host='studioHost'){
@@ -71,7 +74,7 @@ await run('editable-curved-wall-assembly',async p=>{
  await load(p,{version:1,width:100,depth:100,objects:[{id:'old',type:'hard',kind:'fieldstoneborder',x:80,y:80,w:4,h:.5,height:.4,angle:0}]});await button(p,'tab-hard').click();await button(p,'hardscapeType').selectOption('fieldstoneborder');await button(p,'placeHardscape').click();await button(p,'stoneDrawMode').selectOption('curve');await clickWorld(p,15,25);await clickWorld(p,35,25);await clickWorld(p,50,45);await button(p,'finish').click();const first=await project(p),root=first.objects.find(o=>o.wallPath);assert(root);assert.equal(root.wallPath.points.length,3);assert(first.objects.filter(o=>o.wallGroup===root.id).length>2);await button(p,'wall-run-height').fill('1.2');await button(p,'wall-run-height').press('Tab');assert((await project(p)).objects.filter(o=>o.wallGroup===root.id).every(o=>o.height===1.2));await button(p,'wall-edit-points').click();await button(p,'addVertex').click();await clickWorld(p,25,25);assert.equal((await project(p)).objects.find(o=>o.id===root.id).wallPath.points.length,4);await p.reload();const saved=await project(p);assert.equal(saved.objects.find(o=>o.id===root.id).wallPath.points.length,4);assert.deepEqual(saved.objects.find(o=>o.id==='old'),first.objects.find(o=>o.id==='old'));return {wallSections:saved.objects.filter(o=>o.wallGroup===root.id).length};
 });
 await run('editor-roundtrip',async p=>{
-  await button(p,'demo').click();await count(p,15);
+  await loadClassicGarden(p);await count(p,15);
   await p.locator('[data-tool="plant"]').click();await button(p,'catalogCurrent').click();await clickWorld(p,50,50);await count(p,16);
   await p.locator('[data-tool="select"]').click();await clickWorld(p,50,50);
   const field=p.locator('#selection .field').filter({hasText:'Rotation (degrees)'}).locator('input');
@@ -184,8 +187,20 @@ await run('customizable-shade-structures',async(p,context)=>{
   const payload=JSON.parse(await q.locator('#payload').textContent());assert.deepEqual(payload.project.objects.map(o=>o.shade),m.objects.map(o=>o.shade));
   await screenshot(q,'shade-structures-client');return {status,clientStatus:await button(q,'status').textContent()};
 });
+await run('subdivision-garden-example',async p=>{
+ await button(p,'demo').click();await count(p,57);const m=await project(p);
+ assert.deepEqual(m.boundary,[[48,46],[128,46],[128,182],[48,182]]);
+ assert.equal(m.objects.filter(o=>o.type==='house').length,5);
+ assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,58);
+ assert(m.objects.some(o=>o.material==='arboristchips'&&o.walkway));
+ assert.equal(await button(p,'planStyle').inputValue(),'presentation');
+ await screenshot(p,'garden-subdivision-plan');await png(p,'#export','garden-subdivision-plan.png');
+ await p.reload();await count(p,57);assert.deepEqual(await project(p),m);
+ const info=await enter3(p,57);await screenshot(p,'garden-subdivision-3d');
+ return {plants:57,lotSqFt:10880,houses:5,...info};
+});
 await run('illustrated-plan-styles',async p=>{
-  await button(p,'demo').click();await count(p,15);const original=await project(p);
+  await loadClassicGarden(p);await count(p,15);const original=await project(p);
   assert(await p.evaluate(()=>!!window.PlanGraphics));
   const images=[];
   for(const mode of ['technical','illustrated','presentation']){
@@ -218,7 +233,7 @@ await run('illustrated-plan-styles',async p=>{
   return {styles:3,originalPlants:15,largePlants:5000,pngBytes:images.map(b=>b.length)};
 });
 await run('plan-grid-and-annotations',async p=>{
- await button(p,'demo').click();await count(p,15);const original=await project(p);
+ await loadClassicGarden(p);await count(p,15);const original=await project(p);
  assert.match(await button(p,'gridSize').innerText(),/5 × 5 ft · 25 sq ft/);
  await openDetails(p,'siteProperty');await button(p,'grid').uncheck();assert.equal(await button(p,'gridSize').innerText(),'Grid: off');await button(p,'grid').check();
  const before=await button(p,'cv').evaluate(c=>c.toDataURL());
@@ -232,7 +247,7 @@ await run('plan-grid-and-annotations',async p=>{
  return {plants:15,species:rows.length,gridFeet:5};
 });
 await run('grid-spacing-and-saved-drafting',async p=>{
- await button(p,'demo').click();await count(p,15);const original=await project(p);
+ await loadClassicGarden(p);await count(p,15);const original=await project(p);
  await button(p,'gridToggle').click();assert.equal(await button(p,'gridToggle').getAttribute('aria-pressed'),'false');assert.equal(await button(p,'gridSize').innerText(),'Grid: off');
  await button(p,'gridToggle').click();await button(p,'gridSpacing').selectOption('10');assert.match(await button(p,'gridSize').innerText(),/10 × 10 ft · 100 sq ft/);
  await button(p,'gridSpacing').selectOption('2');assert.match(await button(p,'gridSize').innerText(),/2 × 2 ft · 4 sq ft/);
@@ -249,7 +264,7 @@ await run('grid-spacing-and-saved-drafting',async p=>{
  return {savedNotes:3,gridSpacing:2};
 });
 await run('presentation-sheets',async p=>{
- await button(p,'demo').click();await count(p,15);
+ await loadClassicGarden(p);await count(p,15);
  const m=await project(p);m.draftNotes=[{id:'dimension-qa',kind:'dimension',a:[20,20],b:[40,20]},{id:'note-qa',kind:'note',a:[40,40],text:'QA Rain garden'}];await load(p,m);
  await button(p,'reportOpen').click();await button(p,'reportTitle').fill('QA native garden');await button(p,'reportBrand').fill('QA design studio');await button(p,'reportPlanStyle').selectOption('presentation');await button(p,'reportPaper').selectOption('tabloid');await button(p,'reportSheetGrid').check();
  const image=p.locator('#reportSheet .sheet-plan-image');await image.waitFor();const first=await image.getAttribute('src');assert(first.startsWith('data:image/png;base64,'));assert.equal(await button(p,'reportSheet').getAttribute('data-paper'),'tabloid');assert.match(await button(p,'reportSheet').innerText(),/Total plants: 15/);
