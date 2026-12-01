@@ -90,7 +90,7 @@ function build({uid,plantById,hardObject}){
    plant('orn-loropetalum',X(64),Y(106),.60);
    plant('orn-loropetalum',X(68),Y(113),.60);
    for(const [x,y] of [[61.8,111],[64.5,114]])plant('orn-boxwood',X(x),Y(y),.65);
-   for(const x of [61,63,65,67])plant('orn-mondo',X(x),Y(117),1);
+   for(const x of [61,63,65,67])plant('orn-rosemary',X(x),Y(117),.38);
    const ring=(x,y,r)=>bed(Array.from({length:16},(_,j)=>[X(x+r*Math.cos(j*Math.PI/8)),Y(y+r*Math.sin(j*Math.PI/8))]),'darkmulch',{edging:{...border}});
    for(const x of [9,69]){ring(x,126,3.5);plant('orn-crape',X(x),Y(126),.65);}
    // Layered rear perimeter beds; an open central lawn and a clear gate approach remain.
@@ -108,10 +108,10 @@ function build({uid,plantById,hardObject}){
    hard('grill',X(52),Y(48),4,2,3.5);
    hard('gardenpot',X(30.5),Y(57),1.8,1.8,2);
    hard('gardenpot',X(54.5),Y(57),1.8,1.8,2);
-   // Simple stepping-stone access from the open rear gate to the patio.
-   for(const y of [72,77,82,87,92])hard('stepping',X(75),Y(y),2.5,2,.16);
-   for(const y of [48,53,58,63])hard('stepping',X(75),Y(y),2.5,2,.16);
-   for(const x of [59,64,69,74])hard('stepping',X(x),Y(48),2.5,2,.16);
+   // Continuous four-foot paved side walk, through the gate to the patio.
+   const sidePaving={walkway:true,paving:{...paving('largeslab',3),material:'gray'}};
+   pad(73,45,4,58,'concrete',sidePaving);
+   pad(56,45,17,4,'concrete',sidePaving);
 
   }else if(!l.north){
    // Production-builder starter: small foundation beds and newly installed trees, not a designer garden.
