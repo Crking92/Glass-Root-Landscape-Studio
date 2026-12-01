@@ -1,0 +1,14 @@
+{
+  "schema": "glass-root-lane-progress-v1",
+  "lane": 2,
+  "nextIndex": 15,
+  "next": {
+    "id": "tz-carex-emoryi",
+    "scientific": "Carex emoryi",
+    "common": "Emory's Sedge",
+    "kind": "forb",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CAEM2"
+  },
+  "total": 77,
+  "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
+}
