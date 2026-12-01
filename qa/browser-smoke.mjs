@@ -188,16 +188,19 @@ await run('customizable-shade-structures',async(p,context)=>{
   await screenshot(q,'shade-structures-client');return {status,clientStatus:await button(q,'status').textContent()};
 });
 await run('subdivision-garden-example',async p=>{
- await button(p,'demo').click();await count(p,57);const m=await project(p);
- assert.deepEqual(m.boundary,[[48,46],[128,46],[128,182],[48,182]]);
- assert.equal(m.objects.filter(o=>o.type==='house').length,5);
- assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,58);
+ await button(p,'demo').click();await count(p,76);const m=await project(p);
+ assert.deepEqual(m.boundary,[[80,162],[160,162],[160,298],[80,298]]);
+ assert.equal(m.width,240);assert.equal(m.depth,324);
+ const homes=m.objects.filter(o=>o.type==='house'),lots=m.objects.filter(o=>o.material==='shortgrass'&&o.points?.length===4&&o.points[2][0]-o.points[0][0]===80&&o.points[2][1]-o.points[0][1]===136);
+ assert.equal(homes.length,6);assert.equal(lots.length,6);
+ for(const l of lots)assert.equal(homes.filter(h=>h.x>=l.points[0][0]&&h.y>=l.points[0][1]&&h.x+h.w<=l.points[2][0]&&h.y+h.h<=l.points[2][1]).length,1);
+ assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,160);
  assert(m.objects.some(o=>o.material==='arboristchips'&&o.walkway));
  assert.equal(await button(p,'planStyle').inputValue(),'presentation');
  await screenshot(p,'garden-subdivision-plan');await png(p,'#export','garden-subdivision-plan.png');
- await p.reload();await count(p,57);assert.deepEqual(await project(p),m);
- const info=await enter3(p,57);await screenshot(p,'garden-subdivision-3d');
- return {plants:57,lotSqFt:10880,houses:5,...info};
+ await p.reload();await count(p,76);assert.deepEqual(await project(p),m);
+ const info=await enter3(p,76);await screenshot(p,'garden-subdivision-3d');
+ return {plants:76,lotSqFt:10880,houses:6,lots:6,...info};
 });
 await run('illustrated-plan-styles',async p=>{
   await loadClassicGarden(p);await count(p,15);const original=await project(p);
