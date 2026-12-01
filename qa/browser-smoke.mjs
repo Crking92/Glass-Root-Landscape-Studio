@@ -81,7 +81,7 @@ await run('aerial-calibration-html-dialog',async p=>{
  const d=p.getByRole('dialog',{name:'Calibrate aerial image'});await d.waitFor({state:'visible'});
  await d.getByRole('spinbutton',{name:'Known distance (ft)',exact:true}).fill('30');await d.getByRole('button',{name:'Apply scale',exact:true}).click();
  let m=await project(p);assert(Math.abs(m.aerial.w-50)<.01&&Math.abs(m.aerial.h-50)<.01);assert(Math.abs(m.aerial.x-10)<.01&&Math.abs(m.aerial.y-10)<.01);
- const original=m.aerial;await p.locator('[data-tool="calibrate"]').click();await clickWorld(p,15,15);await clickWorld(p,30,15);await d.waitFor({state:'visible'});await d.getByRole('button',{name:'Cancel',exact:true}).click();assert.deepEqual((await project(p)).aerial,original);
+ const original=m.aerial;await openDetails(p,'toolsEdit');await p.locator('[data-tool="calibrate"]').click();await clickWorld(p,15,15);await clickWorld(p,30,15);await d.waitFor({state:'visible'});await d.getByRole('button',{name:'Cancel',exact:true}).click();assert.deepEqual((await project(p)).aerial,original);
  await p.reload();assert.deepEqual((await project(p)).aerial,original);await screenshot(p,'aerial-calibration-dialog-result');return {width:m.aerial.w,height:m.aerial.h,anchored:true,cancelPreservedImage:true};
 });
 
