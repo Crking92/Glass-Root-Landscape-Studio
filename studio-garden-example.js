@@ -12,6 +12,15 @@ function build({uid,plantById,hardObject}){
  const fence=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI,n=Math.ceil(len/8);for(let i=0;i<n;i++){const t=(i+.5)/n;hard('woodfence',a[0]+dx*t,a[1]+dy*t,len/n,.35,6,angle);}};
  const paving=(kind,piece)=>({...g.StudioPaving.defaults(kind),piece});
  const edge=()=>g.StudioEdging.defaults('fieldlimestone');
+ // The building renderer positions garage at -0.24 × facade span and entry at +0.21.
+ // Keep the drive centered on the garage, with a separate walk to the porch.
+ const frontAccess=(pad,homeX,homeW,front)=>{
+  const garage=homeX+homeW*.26,entry=homeX+homeW*.71,driveW=20,walkW=5,driveX=garage-driveW/2,walkX=entry-walkW/2;
+  pad(driveX,front,driveW,142-front,'concrete',{walkway:true,paving:paving('scoredconcrete',6)});
+  pad(walkX,front,walkW,16,'concrete',{walkway:true});
+  pad(driveX+driveW,front+12,walkX-driveX-driveW,4,'concrete',{walkway:true});
+  return {garage,entry,driveX,driveW,walkX,walkW};
+ };
  // Six full-size 80 × 136 ft lots, back-to-back between two streets.
  // Main property is the middle lot of the south-facing row.
  const plotW=80,plotD=136,southY=162,northY=26;
@@ -24,31 +33,29 @@ function build({uid,plantById,hardObject}){
  // Modest neighboring homes: similar setbacks and lot sizes, different plans and finishes.
  // Local coordinates always put the front at y=136; the north row is mirrored.
  const lots=[
-  {x:0,y:southY,north:false,w:52,h:44,homeX:14,homeY:59,finish:'limestone',roof:'crossgable',roofFinish:'charcoal',garageSide:'right',patio:false,backTree:false},
-  {x:160,y:southY,north:false,w:52,h:44,homeX:14,homeY:59,finish:'limestone',roof:'crossgable',roofFinish:'charcoal',garageSide:'right',patio:false,backTree:false,conventional:true},
-  {x:0,y:northY,north:true,w:46,h:42,homeX:17,homeY:61,finish:'siding',roof:'gable',roofFinish:'brown',garageSide:'right',patio:false,backTree:true},
-  {x:80,y:northY,north:true,w:54,h:44,homeX:13,homeY:59,finish:'brick',roof:'crossgable',roofFinish:'charcoal',garageSide:'right',patio:true,backTree:true},
-  {x:160,y:northY,north:true,w:50,h:40,homeX:15,homeY:63,finish:'limestone',roof:'hip',roofFinish:'brown',garageSide:'left',patio:false,backTree:false}
+  {x:0,y:southY,north:false,w:52,h:44,homeX:14,homeY:59,finish:'limestone',roof:'crossgable',roofFinish:'charcoal',patio:false,backTree:false},
+  {x:160,y:southY,north:false,w:52,h:44,homeX:14,homeY:59,finish:'limestone',roof:'crossgable',roofFinish:'charcoal',patio:false,backTree:false,conventional:true},
+  {x:0,y:northY,north:true,w:46,h:42,homeX:17,homeY:61,finish:'siding',roof:'gable',roofFinish:'brown',patio:false,backTree:true},
+  {x:80,y:northY,north:true,w:54,h:44,homeX:13,homeY:59,finish:'brick',roof:'crossgable',roofFinish:'charcoal',patio:true,backTree:true},
+  {x:160,y:northY,north:true,w:50,h:40,homeX:15,homeY:63,finish:'limestone',roof:'hip',roofFinish:'brown',patio:false,backTree:false}
  ];
  for(const [i,l] of lots.entries()){
   const X=x=>l.x+x,Y=y=>l.y+(l.north?plotD-y:y),RY=(y,h)=>Math.min(Y(y),Y(y+h));
   const pad=(x,y,w,h,material,extra={})=>surface(X(x),RY(y,h),w,h,material,extra);
-  const front=l.homeY+l.h,driveX=l.garageSide==='left'?l.homeX:l.homeX+l.w-18;
-  const gardenX=l.garageSide==='left'?l.homeX+24:l.homeX;
-  const treeX=l.garageSide==='left'?62:18;
+  const front=l.homeY+l.h;
+  const treeX=72;
   house(X(l.homeX),RY(l.homeY,l.h),l.w,l.h,l.north?15+i%3:17,{finish:l.finish,roof:l.roof,roofFinish:l.roofFinish,front:l.north?'north':'south',porch:l.north?i%2===0:true,pitch:l.north?5:6});
-  if(!l.north){pad(46,103,20,39,'concrete',{walkway:true,paving:paving('scoredconcrete',6)});pad(34,103,6,12,'concrete',{walkway:true});pad(40,111,6,4,'concrete',{walkway:true});}else pad(driveX,front,18,plotD+6-front,'concrete',{walkway:true,paving:paving('scoredconcrete',6)});
-  if(l.north)pad(l.garageSide==='left'?driveX+18:driveX-7,front,7,4,'concrete',{walkway:true});
+  frontAccess(pad,l.homeX,l.w,front);
   if(l.conventional){
    // Same house and driveway, formal ornamental layout with generic installed turf.
    const border=g.StudioEdging.defaults('paverborder');
    const dark=(x,y,w,h)=>pad(x,y,w,h,'darkmulch',{edging:{...border}});
-   dark(14,103,19,10);dark(40,103,6,7);dark(68,103,10,12);
-   for(const x of [16.5,20,23.5,27,30.5])plant('orn-boxwood',X(x),Y(105.5),.82);
-   for(const x of [16,19,22,25,28,31])plant('orn-rosemary',X(x),Y(111),.45);
-   plant('orn-loropetalum',X(43),Y(106.5),.65);
-   for(const y of [106,111])plant('orn-loropetalum',X(73),Y(y),.62);
-   for(const x of [17,72]){pad(x-3,123-3,6,6,'darkmulch');plant('orn-crape',X(x),Y(123),.8);}
+   dark(2,104,13,16);dark(62,104,16,14);
+   for(const y of [106,109,112,115,118])plant('orn-boxwood',X(9),Y(y),.82);
+   for(const y of [105.5,108,110.5,113,115.5,118])plant('orn-rosemary',X(4.5),Y(y),.45);
+   plant('orn-loropetalum',X(65),Y(107),.65);
+   for(const y of [107,114])plant('orn-loropetalum',X(74),Y(y),.62);
+   for(const x of [8,72]){pad(x-3,128-3,6,6,'darkmulch');plant('orn-crape',X(x),Y(128),.8);}
    dark(3,3,74,8);dark(3,13,7,42);dark(70,13,7,42);
    for(const x of [9,19,29,39,49,59,69])plant(x%20===9?'orn-loropetalum':'orn-boxwood',X(x),Y(7),x%20===9?.78:1.1);
    for(const y of [17,24,31,38,45,52])plant('orn-rosemary',X(6.5),Y(y),.8);
@@ -61,9 +68,9 @@ function build({uid,plantById,hardObject}){
    hard('table',X(42),Y(52),6,5,3);hard('patioumbrella',X(42),Y(52),8,8,8);
    hard('grill',X(53),Y(55),4,2,3.5);
   }else{
-   pad(gardenX,front,19,6,'hardwoodmulch');
-   for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(gardenX+3+j*6),Y(front+2.8),.85);
-   const treeY=122;
+   pad(3,front+1,11,14,'hardwoodmulch');
+   for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(8),Y(front+3+j*4),.85);
+   const treeY=126;
    pad(treeX-3,treeY-3,6,6,'arboristchips');
    plant(i%2?'tz-diospyros-texana':'p8',X(treeX),Y(treeY),i%2?.65:.52);
    if(l.backTree)plant('tz-ungnadia-speciosa',X(22),Y(26),.85);
@@ -84,9 +91,7 @@ function build({uid,plantById,hardObject}){
  const centralStart=objects.length;
  // Central lot and 2,288-sq-ft home.
  house(62,105,52,44,17,{roof:'crossgable',finish:'limestone',roofFinish:'charcoal',pitch:6});
- surface(94,149,20,39,'concrete',{walkway:true,paving:paving('scoredconcrete',6)});
- surface(82,149,6,12,'concrete',{walkway:true});
- surface(88,157,6,4,'concrete',{walkway:true});
+ frontAccess((x,y,w,h,material,extra)=>surface(x+48,y+46,w,h,material,extra),14,52,103);
  // Backyard patio, lawn, perimeter planting and gently bending arborist-chip walk.
  surface(77,91,27,14,'concrete',{walkway:true,paving:{...paving('largeslab',3),material:'buff'}});
  bed([[49,47],[127,47],[127,65],[119,70],[112,67],[103,63],[92,61],[79,63],[69,71],[61,84],[60,101],[49,105]],'hardwoodmulch',{smooth:false,edging:edge()});
@@ -94,11 +99,10 @@ function build({uid,plantById,hardObject}){
  bed([[103,91],[108,84],[113,76],[116,67],[116,59],[121,59],[121,68],[118,79],[112,89],[104,96]],'arboristchips',{walkway:true,smooth:true});
  surface(50,106,10,39,'horseherb');
  // Front foundation beds and one ornamental planting pocket.
- bed([[62,149],[81,149],[81,160],[74,161],[67,159],[61,156]],'hardwoodmulch',{smooth:true,edging:edge()});
- bed([[88,149],[94,149],[94,156],[88,156]],'hardwoodmulch',{edging:edge()});
- bed([[115,149],[127,149],[127,157],[122,160],[115,157]],'hardwoodmulch',{smooth:true,edging:edge()});
+ bed([[50,150],[63,150],[63,164],[59,166],[52,165],[50,160]],'hardwoodmulch',{smooth:true,edging:edge()});
+ bed([[110,150],[126,150],[126,163],[122,165],[112,164],[110,160]],'hardwoodmulch',{smooth:true,edging:edge()});
  const circle=(x,y,r)=>Array.from({length:16},(_,i)=>[x+r*Math.cos(i*Math.PI/8),y+r*Math.sin(i*Math.PI/8)]);
- bed(circle(65,169,4),'arboristchips');bed(circle(120,170,3.5),'arboristchips');
+ bed(circle(56,174,4),'arboristchips');bed(circle(120,174,3.5),'arboristchips');
  // Privacy fences on rear and sides, returned to the home; no fence across front lawn.
  fence([48,46],[128,46]);fence([48,46],[48,148]);fence([128,46],[128,148]);fence([48,148],[62,148]);fence([114,148],[128,148]);
  // Simple furniture, raised planter and a walk-through arbor.
@@ -112,10 +116,10 @@ function build({uid,plantById,hardObject}){
  hard('bench',102,58,5,2,3);
  hard('birdbath',69,72,2,2,3);
  hard('boulder',58,64,3,2.4,1.7,22);
- hard('boulder',74,157,2.8,2,1.4,45);
+ hard('boulder',56.5,158,2.8,2,1.4,45);
  hard('boulder',125,73,2.5,2,1.4,61);
  // Trees shown at a modest establishment size; editable mature sizes remain in the palette.
- plant('p8',65,169,.70);plant('tz-diospyros-texana',120,170,.65);
+ plant('p8',56,174,.70);plant('tz-diospyros-texana',120,174,.65);
  plant('tz-ungnadia-speciosa',62,60,.85);plant('tz-eysenhardtia-texana',108,57,1);
  // Rear foundation groupings and native wildflowers.
  for(const [id,x,y] of [
@@ -127,9 +131,9 @@ function build({uid,plantById,hardObject}){
  ['p0',53,82],['p0',55,85],['p0',53,88],['p0',55,92],['p0',53,96],
  ['tz-callicarpa-americana',54,101],['tz-melampodium-leucanthum',61,76],['tz-melampodium-leucanthum',59,79],
  ['tz-melampodium-leucanthum',124,76],['p9',124,103],['p6',120,102],['p1',124,67],
- ['p6',65,152],['p6',69,152],['p1',74,152],['p1',78,153],['tz-salvia-farinacea',64,156],['tz-salvia-farinacea',67,157],
- ['tz-melampodium-leucanthum',70,157],['tz-melampodium-leucanthum',78,157],['tz-melampodium-leucanthum',91,153],
- ['tz-leucophyllum-frutescens',120,152],['p6',124,153],['p0',117,156],['p0',121,157],['p0',125,156]
+ ['p6',53,153],['p6',59,153],['p1',53,157],['p1',60,158],['tz-salvia-farinacea',53,161],['tz-salvia-farinacea',60,162],
+ ['tz-melampodium-leucanthum',56,163],['tz-melampodium-leucanthum',62,160],['tz-melampodium-leucanthum',112.5,160],
+ ['tz-leucophyllum-frutescens',121,153],['p6',115,154],['p0',116,159],['p0',121,160],['p0',124,159]
  ])plant(id,x,y);
  // Preserve the original central garden exactly in local feet; translate it into the larger block.
  for(const o of objects.slice(centralStart)){
