@@ -24,19 +24,19 @@
     "tz-asclepias-viridis",
     "tz-amsonia-ciliata",
     "tz-argemone-sanguinea",
-    "tz-asclepias-oenotheroides"
+    "tz-asclepias-oenotheroides",
+    "tz-bouteloua-rigidiseta",
+    "tz-calyptocarpus-vialis"
   ],
   "publishedPending": [
     "tz-ilex-vomitoria",
     "tz-abutilon-fruticosum",
     "tz-acleisanthes-obtusa",
     "tz-adiantum-pedatum",
-    "tz-aloysia-gratissima",
-    "tz-bouteloua-rigidiseta",
-    "tz-calyptocarpus-vialis"
+    "tz-aloysia-gratissima"
   ],
   "needsRevision": [],
-  "note": "Owner approved Blue Amsonia, Red Pricklypoppy and Zizotes Milkweed on 2026-12-01. No production promotion.",
+  "note": "Owner approved Texas grama and horseherb on 2026-12-01. No production promotion.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
