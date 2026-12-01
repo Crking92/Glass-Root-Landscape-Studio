@@ -129,7 +129,7 @@ optionalModule('./studio-motion.js?v=1',"Environmental motion unavailable"),
 optionalModule('./studio-performance.js?v=1',"Adaptive graphics unavailable"),
 optionalModule('./studio-water.js?v=7',"Advanced water unavailable"),
 optionalModule('./studio-background.js?v=5',"Background unavailable"),
-optionalModule('./studio-ground-detail.js?v=3',"Ground details unavailable"),
+optionalModule('./studio-ground-detail.js?v=4-contact-cache',"Ground details unavailable"),
 optionalModule('./plant-models/registry.js',"Shared plant models unavailable; using existing meshes."),
 optionalModule('./studio-edging.js?v=7','Edging module unavailable')
 ]);

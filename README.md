@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance follow-up — contact geometry reuse and dedicated QA
+
+The contact-shadow mesh is retained when a plant edit does not change the sampled ground footprints (position, spread, orientation, order and sampling). This avoids needless geometry disposal and reallocation on height/species-only edits with unchanged footprints; movement, spread changes, rotation and removal still invalidate the cache. Terrain, surface, building and hardscape edits continue using the conservative full-scene rebuild path because ground exclusions, deck mounts, lighting and other dependencies are coupled. No saved-project changes or detail reduction. Added a real Chromium regression for mesh identity reuse and footprint invalidation; runtime result and measured speed remain pending. Manual browser QA runs now use their own concurrency group per run, so routine pushes cannot cancel them. Automated push QA still cancels superseded push runs. No claim of real-device performance improvement.
+
 ## Hardscape performance — structural batching (v0.14.70)
 
 Second hardscape optimization pass. Compatible opaque deck edge/rail components, supports and detailed pergola/pavilion/gazebo/shade-sail/crossing beams now share instanced meshes across neighboring structures in 64-ft spatial cells (at most 4,096 instances per mesh). Existing transform matrices, individual colors, texture finishes, material roughness, shadow flags, deck elevation/terrain contacts and connection logic are retained. Unique deck board surfaces and roof faces still render separately. Saved project data, picker, examples and plant records unchanged. The `?qaHardscape=legacy` comparison switch also bypasses structural batching. The actual/legacy batch counter includes these paths but is not total render calls or FPS.

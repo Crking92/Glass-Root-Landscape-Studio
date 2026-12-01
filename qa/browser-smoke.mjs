@@ -73,6 +73,24 @@ async function run(name,fn){
 }
 try{
 
+await run('ground-contact-cache',async p=>{
+ const result=await p.evaluate(async()=>{
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),G=await import('./studio-ground-detail.js?v=4-contact-cache');
+  const scene=new T.Scene(),geometries=new Set(),materials=new Set(),textures=new Set();let releases=0;
+  const plant={type:'plant',id:'p',species:'p1',x:20,y:20,w:4,h:4,height:5,angle:0},model={width:100,depth:100,objects:[plant]};
+  const kit=G.makeGroundDetail(T,{geo:g=>{geometries.add(g);return g;},releaseGeometry:g=>{releases++;geometries.delete(g);g.dispose();},mat:(color,extra)=>{const m=new T.MeshStandardMaterial({color,...extra});materials.add(m);return m;},materials,textures,scene,world:(x,y,z=0)=>new T.Vector3(x,z,y),model,helpers:{bedPoints:o=>o.points}});
+  const contact=()=>scene.children.find(o=>o.renderOrder===110);
+  const first=contact();kit.refreshContacts([{...plant,height:9,species:'p2'}]);const metadataReuse=contact()===first&&releases===0;
+  const moved={...plant,x:25};kit.refreshContacts([moved]);const second=contact(),moveRebuild=second!==first&&releases===1;
+  const before=Array.from(second.geometry.attributes.position.array);
+  const resized={...moved,w:6};kit.refreshContacts([resized]);const third=contact(),sizeRebuild=third!==second&&releases===2&&JSON.stringify(before)!==JSON.stringify(Array.from(third.geometry.attributes.position.array));
+  kit.refreshContacts([{...resized,angle:45}]);const fourth=contact(),angleRebuild=fourth!==third&&releases===3;
+  kit.refreshContacts([]);const removalRebuild=contact()!==fourth&&releases===4&&kit.contactCount===0;
+  for(const m of scene.children)if(m.isInstancedMesh)m.dispose();for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();
+  return {metadataReuse,moveRebuild,sizeRebuild,angleRebuild,removalRebuild};
+ });for(const [key,pass] of Object.entries(result))assert(pass,key);return result;
+});
+
 await run('hardscape-batching-equivalence',async p=>{
  const objects=[];for(let i=0;i<32;i++)objects.push({id:'stone-'+i,type:'hard',kind:'fieldstoneborder',x:12+(i%8)*7,y:15+Math.floor(i/8)*6,w:5,h:.8,height:.55,angle:i%2?5:0});
  for(let i=0;i<16;i++)objects.push({id:'boulder-'+i,type:'hard',kind:'boulder',x:12+i%8*7,y:46+Math.floor(i/8)*6,w:2.5,h:2,height:1.5,angle:i*13,rockVariant:i%4});
