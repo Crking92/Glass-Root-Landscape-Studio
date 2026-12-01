@@ -1,4 +1,12 @@
-# Glass Root Landscape Studio v0.14.62
+# Glass Root Landscape Studio v0.14.63
+
+## Everyday outdoor objects and acreage update (v0.14.63)
+
+Added nine independently placeable generic utility props: wheeled trash can, recycling bin, round trash can, wheelbarrow, garden wagon, hose reel, watering can, bucket and outdoor storage box. Garden & utility includes them in the object picker and catalog. Original shared parts drive 2D drawings, catalog illustrations and Three.js geometry; regular width, depth, height and rotation editing apply. No brands, functional mechanisms, or new color controls. No unconfirmed prop placements were added to the acreage.
+
+Merged the latest 232-object anonymous acreage upload with seven chip paths, four horseherb surfaces, three short grass surfaces and the existing 24 illustrative tall-grass patches. Result: 256 objects, 80 fieldstone border sections, three valid linked wall assemblies and 15 saved views. Original upload unchanged.
+
+Validation: 18 part-generation checks, mocked 2D and classic drawing for all nine objects, script syntax checks, acreage build and wall validation. Live browser rendering and Pages deployment remain unverified.
 
 ## Woodland groundcover (v0.14.62)
 
