@@ -9,7 +9,10 @@ const rows=[
 ['hosereel','Garden hose reel',1.9,1.5,2.0,'#536d42'],
 ['wateringcan','Watering can',.9,1.7,1.05,'#658878'],
 ['gardenbucket','Utility bucket',1,1,1.2,'#a77b48'],
-['deckbox','Outdoor storage box',4.5,2,2.1,'#786b54']
+['deckbox','Outdoor storage box',4.5,2,2.1,'#786b54'],
+['woodgate','Wood privacy gate (open)',4,4,6,'#b3956c'],
+['treestakes','Young tree support stakes',3.4,.45,5,'#99805d'],
+['hosebib','Outdoor water spigot / riser',.65,.65,1.8,'#89908b']
 ];
 const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e'}])),kinds=Object.keys(catalog);
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
@@ -22,6 +25,22 @@ else if(k==='hosereel'){for(const x of [-.39,.39]){b(metal,x,.39,0,.08,.70,.65);
 else if(k==='wateringcan'){cy(c,0,.35,.02,.79,.65,.52);cy(dark,0,.68,.02,.42,.03,.28);b(c,0,.73,.36,.14,.06,.22);b(c,0,.88,.32,.14,.25,.08);b(c,0,.96,.15,.14,.06,.31);b(c,0,.54,-.32,.15,.09,.36);b(c,0,.65,-.47,.18,.14,.06);}
 else if(k==='gardenbucket'){cy(c,0,.40,0,.82,.78,.82);cy(c,0,.81,0,.96,.07,.96);cy(dark,0,.85,0,.80,.018,.80);for(const x of [-.43,.43])b(metal,x,.90,0,.04,.19,.04);b(metal,0,.985,0,.86,.03,.035);}
 else if(k==='deckbox'){b(c,0,.47,0,.96,.90,.94);b(dark,0,.89,0,.98,.035,.96);b(c,0,.95,0,1,.09,1);if(detail)for(let i=0;i<8;i++)b('#5e5445',-.41+i*.117,.49,-.475,.012,.68,.012);b(dark,0,.80,-.49,.19,.06,.035);}
+else if(k==='woodgate'){
+ // Four-foot nominal opening, leaf swung 90 degrees inward. Local +Z is the fence line.
+ for(const x of [-.455,.455])b('#94744d',x,.49,.455,.085,.98,.085);
+ for(let j=0;j<8;j++)b(c,-.455,.5,.39-j*.109,.055,1,.105);
+ for(const y of [.24,.72])b('#886a47',-.41,y,-.025,.04,.09,.88);
+ for(const y of [.26,.74])b(dark,-.455,y,.38,.09,.045,.07);
+ b(dark,-.40,.55,-.435,.045,.05,.08);
+}
+else if(k==='treestakes'){
+ for(const x of [-.46,.46]){b(c,x,.48,0,.035,.96,.44);b('#665b40',x,.94,0,.04,.06,.49);}
+ b('#55584a',0,.70,0,.92,.035,.16);b('#55584a',0,.76,0,.92,.035,.16);
+}
+else if(k==='hosebib'){
+ cy(metal,0,.43,0,.15,.86,.15);b(metal,0,.83,-.18,.20,.10,.52);b(metal,0,.76,-.39,.20,.16,.18);
+ b('#455f66',0,.93,-.04,.57,.06,.13);b('#455f66',0,.93,-.04,.13,.06,.45);
+}
 return out;}
 function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(a.shape==='cylinder'?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
 g.StudioYardObjects={catalog,kinds,parts,draw};})(globalThis);
