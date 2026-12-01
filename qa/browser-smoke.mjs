@@ -73,6 +73,25 @@ async function run(name,fn){
 }
 try{
 
+await run('hardscape-batching-equivalence',async p=>{
+ const objects=[];for(let i=0;i<32;i++)objects.push({id:'stone-'+i,type:'hard',kind:'fieldstoneborder',x:12+(i%8)*7,y:15+Math.floor(i/8)*6,w:5,h:.8,height:.55,angle:i%2?5:0});
+ for(let i=0;i<16;i++)objects.push({id:'boulder-'+i,type:'hard',kind:'boulder',x:12+i%8*7,y:46+Math.floor(i/8)*6,w:2.5,h:2,height:1.5,angle:i*13,rockVariant:i%4});
+ for(let i=0;i<6;i++)objects.push({id:'bench-'+i,type:'hard',kind:'bench',x:12+i*8,y:68,w:5,h:2,height:3,angle:i*11});
+ objects.push({id:'greenhouse',type:'hard',kind:'greenhouse',x:72,y:42,w:12,h:20,height:10,angle:15});
+ const m={version:1,width:100,depth:100,grade:{x:0,y:0},objects};await load(p,m);
+ const stats=await p.evaluate(async model=>{
+   const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1470-batching'),S=await import('./studio-structure-materials.js?v=2');
+   function collect(enabled){const scene=new T.Scene(),geometries=new Set(),materials=new Set(),geo=g=>{geometries.add(g);return g;},mat=(color,extra)=>{const m=new T.MeshStandardMaterial({color,...extra});materials.add(m);return m;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,16)),kit=H.makeHardscapeRenderer(T,{mat,geo,world:(x,y,z=0)=>new T.Vector3(x,z,y),box,cylinder,scene,shadowOn:true,structureModule:S,model,batchOpaque:enabled});
+   for(const o of model.objects)kit.add(o,true);const count=kit.finish(),batches=kit.batching,instances=[],triangles=[],matrix=new T.Matrix4(),tint=new T.Color(),round=v=>Math.round(v*1e6)/1e6;
+   for(const mesh of scene.children){if(mesh.isInstancedMesh){for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,matrix);tint.copy(mesh.material.color);if(mesh.instanceColor){const c=new T.Color();mesh.getColorAt(i,c);tint.multiply(c);}instances.push(JSON.stringify([mesh.geometry.attributes.position.count,mesh.geometry.index?.count||0,...matrix.elements.map(round),...tint.toArray().map(round),mesh.material.opacity,mesh.castShadow,mesh.receiveShadow]));}}else{const g=mesh.geometry,a=g.attributes;for(let i=0;i<a.position.count;i+=3){const data=[];for(const k of ['position','normal','color','uv']){const b=a[k];data.push(...b.array.slice(i*b.itemSize,(i+3)*b.itemSize));}triangles.push(JSON.stringify(data));}}}
+   for(const g of geometries)g.dispose();for(const material of materials)material.dispose();return {count,batches,instances:instances.sort(),triangles:triangles.sort()};}
+   const a=collect(false),b=collect(true);return {legacy:a.batches,optimized:b.batches,parts:[a.count,b.count],instancesEqual:JSON.stringify(a.instances)===JSON.stringify(b.instances),trianglesEqual:JSON.stringify(a.triangles)===JSON.stringify(b.triangles),instances:a.instances.length,triangles:a.triangles.length};
+ },m);
+ assert.equal(stats.parts[0],stats.parts[1]);assert(stats.instancesEqual,'Instance transform/tint/opacity/shadow equivalence');assert(stats.trianglesEqual,'Exact static triangle attribute equivalence');assert(stats.optimized.actual<stats.legacy.actual);assert(stats.optimized.fieldBatches<stats.legacy.fieldBatches);
+ const optimized=await enter3(p,0);await screenshot(p,'hardscape-batched');await button(p,'studioClose').click();const url=new URL(base);url.searchParams.set('qaHardscape','legacy');await p.goto(url.href);await button(p,'cv').waitFor({state:'visible'});const legacy=await enter3(p,0);await screenshot(p,'hardscape-legacy');assert.deepEqual((await project(p)).objects,m.objects);
+ return {...stats,legacyRender:legacy,optimizedRender:optimized};
+});
+
 await run('protected-autosave-recovery',async p=>{
  const damaged='{"version":1,"objects":[';
  await p.evaluate(raw=>localStorage.setItem('glassroot-studio-v1',raw),damaged);await p.reload();await waitText(p,'saved',/protected/i);
