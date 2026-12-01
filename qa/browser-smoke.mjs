@@ -362,7 +362,7 @@ await run('customizable-shade-structures',async(p,context)=>{
   const payload=JSON.parse(await q.locator('#payload').textContent());assert.deepEqual(payload.project.objects.map(o=>o.shade),m.objects.map(o=>o.shade));
   await screenshot(q,'shade-structures-client');return {status,clientStatus:await button(q,'status').textContent()};
 });
-for(const [id,n,exotics] of [['builder',8,5],['traditional',73,50],['ecology',475,0]])await run('garden-starter-'+id,async p=>{
+for(const [id,n,exotics] of [['builder',8,5],['traditional',73,50],['ecology',454,0]])await run('garden-starter-'+id,async p=>{
  await button(p,'demo').click();await button(p,'gardenExampleDialog').waitFor({state:'visible'});
  assert.equal(await p.locator('[data-garden-example]').count(),4);
  await p.locator('[data-garden-example="'+id+'"]').click();await count(p,n);const m=await project(p);
@@ -418,9 +418,10 @@ for(const [id,n,exotics] of [['builder',8,5],['traditional',73,50],['ecology',47
  }
  if(id==='ecology'){
   for(const kind of ['woodgate','acunit','utilitycontrol','hosebib','trashcart','recyclingcart'])assert.equal(m.objects.filter(o=>o.kind===kind).length,1);
-  assert.equal(m.objects.length,558);
+  assert.equal(m.objects.length,543);
   assert.equal(m.objects.filter(o=>o.material==='horseherb').length,4);
   assert.equal(m.objects.filter(o=>o.kind==='planter').length,2);
+  for(const kind of ['hollowlog','rockpile','wildlifebasin','nestbox','deadhedge','dormantstems'])assert.equal(m.objects.filter(o=>o.kind===kind).length,1);
   assert(m.objects.some(o=>o.material==='frogfruit'));assert(m.objects.some(o=>o.material==='buffalograss'));
   assert(m.objects.filter(o=>o.species==='p4').length>10);assert(m.objects.filter(o=>o.species==='tz-calyptocarpus-vialis').length>10);
   assert(m.objects.filter(o=>o.material==='shortgrass'&&o.points[0][1]<136).every(o=>o.points.every(([,y])=>y>=127)));
@@ -435,7 +436,7 @@ for(const [id,n,exotics] of [['builder',8,5],['traditional',73,50],['ecology',47
  return {plants:n,exotics,lotSqFt:10880,objects:m.objects.length};
 });
 await run('subdivision-garden-example',async p=>{
- await button(p,'demo').click();await p.locator('[data-garden-example="comparison"]').click();await count(p,570);const m=await project(p);
+ await button(p,'demo').click();await p.locator('[data-garden-example="comparison"]').click();await count(p,549);const m=await project(p);
  assert.deepEqual(m.boundary,[[80,162],[160,162],[160,298],[80,298]]);
  assert.equal(m.width,240);assert.equal(m.depth,324);
  const homes=m.objects.filter(o=>o.type==='house'),lots=m.objects.filter(o=>['shortgrass','sod'].includes(o.material)&&o.points?.length===4&&o.points[2][0]-o.points[0][0]===80&&o.points[2][1]-o.points[0][1]===136);
@@ -462,9 +463,9 @@ await run('subdivision-garden-example',async p=>{
  assert.equal(await p.locator('[data-plant-id^="orn-"]').count(),0);
  await button(p,'tab-plants').click();await button(p,'showNonNative').check();assert.equal(await p.locator('[data-plant-id^="orn-"]').count(),5);await button(p,'showNonNative').uncheck();
  await screenshot(p,'garden-subdivision-plan');await png(p,'#export','garden-subdivision-plan.png');
- await p.reload();await count(p,570);assert.deepEqual(await project(p),m);
- const info=await enter3(p,570);await screenshot(p,'garden-subdivision-3d');
- return {plants:570,nonNative:55,lotSqFt:10880,houses:6,lots:6,...info};
+ await p.reload();await count(p,549);assert.deepEqual(await project(p),m);
+ const info=await enter3(p,549);await screenshot(p,'garden-subdivision-3d');
+ return {plants:549,nonNative:55,lotSqFt:10880,houses:6,lots:6,...info};
 });
 await run('illustrated-plan-styles',async p=>{
   await loadClassicGarden(p);await count(p,15);const original=await project(p);

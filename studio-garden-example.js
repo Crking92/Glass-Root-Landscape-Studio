@@ -324,6 +324,27 @@ function build({uid,plantById,hardObject}){
    }
   }
  }
+ // Ecology habitat pass: integrate modest habitat features in the existing rear beds.
+ {
+  const X=x=>80+x,Y=y=>162+y;
+  const features=[
+   ['hollowlog',14.5,16.5,5,1.8,1.25,{habitat:{decay:1,density:3}}],
+   ['rockpile',66,13,3.7,3,1.1,{}],
+   ['wildlifebasin',16,27.5,3,2.5,.45,{ecoObject:{water:'filled',stone:'limestone'}}],
+   ['nestbox',66.5,2,1.1,1.2,6,{}],
+   ['deadhedge',31,2,6,1.6,2,{ecoObject:{density:12}}],
+   ['dormantstems',52,14.5,2.4,2.1,2.5,{ecoObject:{density:22,seedheads:true}}]
+  ];
+  // Clear only intersecting low and mid-height plants; living cover stays continuous.
+  const replaceable=new Set(['p4','tz-calyptocarpus-vialis','p0','p6','tz-salvia-farinacea','tz-melampodium-leucanthum']);
+  for(const [kind,x,y,w,d,height,extra] of features){
+   for(let i=objects.length-1;i>=0;i--){
+    const o=objects[i];
+    if(o.type==='plant'&&replaceable.has(o.species)&&Math.abs(o.x-X(x))<w/2+o.w/2+.15&&Math.abs(o.y-Y(y))<d/2+o.h/2+.15)objects.splice(i,1);
+   }
+   hard(kind,X(x),Y(y),w,d,height,0,extra);
+  }
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -332,7 +353,7 @@ function build({uid,plantById,hardObject}){
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
  {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 475 plants, living groundcovers, garden paths and outdoor living.'},
+ {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 454 plants, living groundcovers, wildlife habitat and garden paths.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
