@@ -35,5 +35,5 @@ for(const file of (await readdir(resolve(base,'drafts'))).sort()){
 }
 ledger.publishedPending=[...pending];
 await writeFile('plant-publication-report.json',JSON.stringify(report,null,2)+'\n');
-if(process.argv.includes('--apply')&&source!==original){await writeFile(regPath,source);await writeFile(logPath,JSON.stringify(ledger,null,2)+'\n');}
+if(process.argv.includes('--apply')&&source!==original){const htmlPath=resolve('species-mesh-lab/index.html');const html=await readFile(htmlPath,'utf8');const version=createHash('sha256').update(source).digest('hex').slice(0,12);if(!/registry\.js\?v=[^"']+/.test(html))throw Error('Mesh Lab registry cache key missing');const updated=html.replace(/registry\.js\?v=[^"']+/,'registry.js?v='+version);await writeFile(regPath,source);await writeFile(logPath,JSON.stringify(ledger,null,2)+'\n');await writeFile(htmlPath,updated);}
 console.log(JSON.stringify(report,null,2));
