@@ -13,7 +13,8 @@ const rows=[
 ['woodgate','Wood privacy gate (open)',4,4,6,'#b3956c'],
 ['treestakes','Young tree support stakes',3.4,.45,5,'#99805d'],
 ['hosebib','Outdoor water spigot / riser',.65,.65,1.8,'#89908b'],
-['caststonefountain','Formal two-tier cast-stone fountain',4,4,4.5,'#c3b59a']
+['caststonefountain','Formal two-tier cast-stone fountain',4,4,4.5,'#c3b59a'],
+['tropicalpot','Tropical foliage in decorative pot (generic)',3.4,3.4,4.5,'#b77b5e']
 ];
 const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e'}])),kinds=Object.keys(catalog);
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
@@ -42,6 +43,17 @@ else if(k==='hosebib'){
  cy(metal,0,.43,0,.15,.86,.15);b(metal,0,.83,-.18,.20,.10,.52);b(metal,0,.76,-.39,.20,.16,.18);
  b('#455f66',0,.93,-.04,.57,.06,.13);b('#455f66',0,.93,-.04,.13,.06,.45);
 }
+else if(k==='tropicalpot'){
+ // Original broad-leaf foliage, integrated into its container.
+ p('pot-shell',c,0,.20,0,.64,.40,.64);
+ cy('#65513b',0,.365,0,.49,.018,.49);
+ const colors=['#416d40','#527b45','#68924f','#7da35c','#335e3d'];
+ for(let i=0;i<(detail?12:8);i++){
+  const a=i*2.3999632297,outer=i<8,r=outer?.20:.115,y=outer?.67:.78;
+  p('tropical-leaf',colors[i%colors.length],Math.cos(a)*r,y,Math.sin(a)*r,outer?.27:.22,outer?.56:.43,outer?.55:.37,Math.PI/2-a);
+ }
+ cy('#466d3e',0,.47,0,.035,.23,.035);
+}
 else if(k==='caststonefountain'){
  // Original generic classical fountain: plinth, turned pedestal, two hollow bowls,
  // finial, and a lightweight static water representation. All sizes normalized.
@@ -67,5 +79,5 @@ else if(k==='caststonefountain'){
  p('cylinder','#b2cdd0',0,.982,0,.016,.036,.016);out.at(-1).opacity=.78;
 }
 return out;}
-function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
+function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
 g.StudioYardObjects={catalog,kinds,parts,draw};})(globalThis);
