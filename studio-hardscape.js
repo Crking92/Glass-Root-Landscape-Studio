@@ -17,6 +17,7 @@ import './studio-access.js?v=1';
 import './studio-drainage.js?v=1';
 import './studio-irrigation.js?v=1';
 import './studio-landscape-lights.js?v=1';
+import './studio-yard-objects.js?v=1';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
 const shadeCoverColors={sand:'#d5c4a0',charcoal:'#4e5656',terracotta:'#a56d50',green:'#617b65',silver:'#aeb8b5'};
@@ -42,6 +43,7 @@ export function jaggedGeometry(T,variant){const F=globalThis.StudioFieldstone;re
 export function stoneStyle(o){const a=o.stone||{},num=(v,d,lo,hi)=>Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d;return {finish:a.finish==='sawn'?'sawn':'rough',course:num(a.course,.5,.15,2),piece:num(a.piece,1.3,.25,8),cap:a.cap!==false,layout:a.layout==='irregular'?'irregular':'coursed'};}
 export function rusticLogGeometry(T,variant,wildness){return globalThis.StudioRustic.geometry(T,variant,wildness);}
 export function hardParts(o,detail=true){
+ if(globalThis.StudioYardObjects.kinds.includes(o.kind))return globalThis.StudioYardObjects.parts(o,detail);
  if(globalThis.StudioLandscapeLights.kinds.includes(o.kind))return globalThis.StudioLandscapeLights.parts(o,detail);
  if(globalThis.StudioIrrigation.kinds.includes(o.kind))return globalThis.StudioIrrigation.parts(o,detail);
  if(globalThis.StudioDrainage.kinds.includes(o.kind))return globalThis.StudioDrainage.parts(o,detail);
@@ -111,7 +113,8 @@ export function steppedSections(o,elevation){
 export function makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadowOn,structureTexture,structureModule,model}){
  const meshes=new Map(),geos=new Map([['box',box],['cylinder',cylinder]]),mats=new Map(),buckets=new Map();
  function geometry(shape){if(geos.has(shape))return geos.get(shape);let g;
- if(shape.startsWith('rustic-')){const [,wild,v]=shape.split('-');g=rusticLogGeometry(T,+v,+wild);}
+ if(shape==='yardwheel'){g=new T.CylinderGeometry(.5,.5,1,16);g.rotateZ(Math.PI/2);}
+ else if(shape.startsWith('rustic-')){const [,wild,v]=shape.split('-');g=rusticLogGeometry(T,+v,+wild);}
  else if(shape.startsWith('stone-')){const [,finish,variant]=shape.split('-');g=naturalStoneGeometry(T,Number(variant),finish);}
  else if(shape==='access-ramp'){g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(globalThis.StudioAccess.wedgeVertices(),3));g.setIndex(globalThis.StudioAccess.wedgeIndices);g=g.toNonIndexed();g.computeVertexNormals();}
  else if(shape==='wall-split'||shape==='wall-tumbled'){const q=shape==='wall-split'?.055:.11,s=new T.Shape();[[-.5+q,-.5],[.5-q,-.5],[.5,-.5+q],[.5,.5-q],[.5-q,.5],[-.5+q,.5],[-.5,.5-q],[-.5,-.5+q]].forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false,steps:1});g.translate(0,0,-.5);g.rotateX(Math.PI/2);}
