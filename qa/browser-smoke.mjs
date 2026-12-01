@@ -73,9 +73,23 @@ async function run(name,fn){
 }
 try{
 
+await run('hardscape-layer-membership',async p=>{
+ const result=await p.evaluate(async()=>{
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1475-layer'),S=await import('./studio-structure-materials.js?v=2');
+  const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},m={width:100,depth:100,objects:[bench]},added={...m,objects:[bench,bin]};
+  const plan=H.hardscapeMembership(m,added),reverse=H.hardscapeMembership(added,m),fallback=H.hardscapeMembership(m,{...m,objects:[{...bench,x:12},bin]})===null&&H.hardscapeMembership(m,{...m,objects:[bench,{...bin,kind:'deck'}]})===null&&H.hardscapeMembership(m,{...added,width:200})===null;
+  const scene=new T.Scene(),geoSet=new Set(),matSet=new Set(),geo=g=>{geoSet.add(g);return g;},mat=(color,extra)=>{const a=new T.MeshStandardMaterial({color,...extra});matSet.add(a);return a;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),retained=new T.Mesh(box,mat('#ffffff'));scene.add(retained);
+  const build=model=>H.makeHardscapeLayer(T,{model,bedPoints:o=>o.points,geo,mat,releaseGeometry:g=>{geoSet.delete(g);g.dispose();},releaseMaterial:m=>{matSet.delete(m);m.dispose();},world:(x,y,z=0)=>new T.Vector3(x,.01*x+z,y),box,cylinder,shadowOn:true,structureModule:S});
+  let layer=build(m);scene.add(layer.group);const baseParts=layer.parts,baseGeo=geoSet.size,baseMat=matSet.size;let countOk=true,retainedOk=true,resourcesOk=true;
+  for(let i=0;i<4;i++){const a=build(added);layer.dispose();scene.add(a.group);countOk&&=a.count===2&&a.parts>baseParts;layer=build(m);a.dispose();scene.add(layer.group);countOk&&=layer.count===1&&layer.parts===baseParts;retainedOk&&=scene.children.includes(retained)&&geoSet.has(box)&&geoSet.has(cylinder);resourcesOk&&=geoSet.size===baseGeo&&matSet.size===baseMat;}
+  layer.dispose();const releaseOk=geoSet.size===2&&matSet.size===1&&scene.children.length===1;for(const g of geoSet)g.dispose();for(const v of matSet)v.dispose();
+  return {plan:plan?.added===1&&plan.removed===0,reverse:reverse?.removed===1&&reverse.added===0,fallback,countOk,retainedOk,resourcesOk,releaseOk};
+ });for(const [key,pass] of Object.entries(result))assert(pass,key);return result;
+});
+
 await run('hardscape-in-place-transforms',async p=>{
  const result=await p.evaluate(async()=>{
-  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1474-transforms'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1475-layer'),G=await import('./studio-ground-detail.js?v=5-exclusions'),S=await import('./studio-structure-materials.js?v=2');
   const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},model={width:100,depth:100,objects:[bench,bin]},moved={...bench,x:42,y:36},rotated={...moved,angle:128},scaled={...rotated,w:10,h:4,height:6},next={...model,objects:[moved,bin]};
   const world=(x,y,z=0)=>new T.Vector3(x,.04*x-.02*y+z,y);
   const kitFor=(m,batchOpaque)=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),kit=H.makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadowOn:true,model:m,structureModule:S,batchOpaque});m.objects.forEach(o=>kit.add(o,true));kit.finish();return {scene,kit,dispose(){scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geos)g.dispose();for(const m of mats)m.dispose();}};};

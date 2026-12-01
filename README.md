@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — independent hardscape membership updates
+
+The hardscape and fitted-paving renderer now owns a replaceable scene group and its geometry/material allocations. Adding or removing allowlisted freestanding objects (including undo/redo) refreshes this group, with the original camera, canvas, plant meshes, terrain, surface meshes and water retained. The whole hardscape group is regenerated, not just a single object; this preserves existing ordering and global detail limits. Shared session primitives and texture caches are retained, and replaced instance buffers, owned materials and geometries are disposed. The fast path requires unchanged retained non-plant objects, property dimensions, grade and boundary; changes to attached objects, structure membership or coupled features fall back to a full rebuild. Added browser checks for repeated add/remove, counts, resource ownership and planner rejection. Real browser QA and timing remain pending. No saved-project or asset changes.
+
 ## Performance — in-place hardscape rotation and compatible resizing
 
 Extends the freestanding-object move path to rotation, size and combined transforms. Original normalized parts are retained; the existing placement and finish logic is reused to recompute instance matrices, including ground elevation, foundation and rotation. Both detail-level generators must remain unchanged, and every instance must retain its original geometry/material batch key (including wood-grain direction). All parts are preflighted before any matrix is written. Incompatible changes, attachments, lights, additions, deletions and other edits still use the full rebuild. Added browser comparisons of move, rotate, resize and undo against fresh builds in legacy and batched modes, plus atomic fallback and bounding-volume checks. Browser results and performance measurements pending; no project schema or geometry detail changes.

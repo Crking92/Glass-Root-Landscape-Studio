@@ -129,6 +129,29 @@ export function hardscapeTransforms(previous,next){
   moves.push(q);
  }return moves;
 }
+// Allow creation/removal only when retained non-plant objects are unchanged and in the same order.
+export function hardscapeMembership(previous,next){
+ const header=m=>JSON.stringify([m.width,m.depth,m.grade||null,m.boundary||null]);
+ if(header(previous)!==header(next))return null;
+ const a=previous.objects.filter(o=>o.type!=='plant'),b=next.objects.filter(o=>o.type!=='plant'),A=new Map(a.map(o=>[o.id,o])),B=new Map(b.map(o=>[o.id,o]));
+ if(A.size!==a.length||B.size!==b.length)return null;
+ const removed=a.filter(o=>!B.has(o.id)),added=b.filter(o=>!A.has(o.id));
+ if(!removed.length&&!added.length||[...removed,...added].some(o=>!movableHardscape(o)))return null;
+ if(JSON.stringify(a.filter(o=>B.has(o.id)))!==JSON.stringify(b.filter(o=>A.has(o.id))))return null;
+ return {added:added.length,removed:removed.length};
+}
+// Own the layer's allocations; shared primitives and structure textures remain session-owned.
+export function makeHardscapeLayer(T,{model,bedPoints,geo,mat,releaseGeometry,releaseMaterial,...options}){
+ const group=new T.Group(),ownedGeometry=new Set(),ownedMaterial=new Set();
+ const dispose=()=>{group.removeFromParent();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of ownedGeometry)releaseGeometry(g);for(const m of ownedMaterial)releaseMaterial(m);ownedGeometry.clear();ownedMaterial.clear();group.clear();};
+ try{
+  const kit=makeHardscapeRenderer(T,{...options,model,scene:group,geo:g=>{ownedGeometry.add(g);return geo(g);},mat:(color,extra)=>{const m=mat(color,extra);ownedMaterial.add(m);return m;}});
+  const count=model.objects.filter(o=>o.type==='hard').length;
+  for(const o of model.objects)if(o.type==='hard'&&!['solidpipe','frenchdrain','irdrip','irmain','irlateral'].includes(o.kind))kit.add(o,count<=1500);
+  for(const o of model.objects)if(o.paving&&['bed','path'].includes(o.type))kit.addPaving(o,o.type==='bed'?bedPoints(o):[[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w,o.y+o.h],[o.x,o.y+o.h]]);
+  const parts=kit.finish();return {group,kit,count,parts,dispose};
+ }catch(e){dispose();throw e;}
+}
 export function makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadowOn,structureTexture,structureModule,model,batchOpaque=true}){
  const movableRefs=new Map(),meshes=new Map(),geos=new Map([['box',box],['cylinder',cylinder]]),mats=new Map(),buckets=new Map(),legacyKeys=new Set(),fieldBuckets=new Map();let fieldOriginal=0,fieldBatches=0;const fieldMaterialIds=new Map();
  function fieldMesh(g,m){fieldOriginal++;if(!batchOpaque){const mesh=new T.Mesh(geo(g),m);mesh.castShadow=shadowOn;mesh.receiveShadow=true;scene.add(mesh);fieldBatches++;return;}if(!fieldMaterialIds.has(m))fieldMaterialIds.set(m,fieldMaterialIds.size);const c=g.boundingSphere.center,key=fieldMaterialIds.get(m)+'|'+Math.floor(c.x/32)+'|'+Math.floor(c.z/32);if(!fieldBuckets.has(key))fieldBuckets.set(key,[]);const list=fieldBuckets.get(key);let b=list.at(-1);const n=g.attributes.position.count;if(!b||b.n+n>180000){b={m,geometries:[],n:0};list.push(b);}b.geometries.push(g);b.n+=n;}
