@@ -1,7 +1,7 @@
 /* MIT — original, fictional quarter-acre subdivision example. All coordinates in feet. */
 (function(g){'use strict';
 function build({uid,plantById,hardObject}){
- const width=176,depth=208,objects=[],boundary=[[48,46],[128,46],[128,182],[48,182]];
+ const width=240,depth=324,objects=[],boundary=[[80,162],[160,162],[160,298],[80,298]];
  const add=o=>{const v={id:uid(),...o};objects.push(v);return v;};
  const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
  const bed=(points,material,extra={})=>add({type:'bed',points,material,...extra});
@@ -12,16 +12,53 @@ function build({uid,plantById,hardObject}){
  const fence=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI,n=Math.ceil(len/8);for(let i=0;i<n;i++){const t=(i+.5)/n;hard('woodfence',a[0]+dx*t,a[1]+dy*t,len/n,.35,6,angle);}};
  const paving=(kind,piece)=>({...g.StudioPaving.defaults(kind),piece});
  const edge=()=>g.StudioEdging.defaults('fieldlimestone');
- // Neighborhood context uses ordinary editable objects, not an image or a different renderer.
- surface(0,0,width,188,'shortgrass');
- surface(0,188,width,20,'blackgravel',{walkway:true}); // Existing dark aggregate is a street visual proxy.
- surface(0,182,width,5,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
- surface(0,187,width,1,'shortgrass');
- for(const [x,y,w,h,finish,roofFinish] of [[4,109,36,43,'brick','brown'],[136,112,36,40,'stucco','charcoal'],[56,4,43,29,'brick','brown'],[110,5,38,29,'siding','charcoal']])house(x,y,w,h,15,{finish,roofFinish,front:y<40?'north':'south',porch:false});
- surface(20,152,16,36,'concrete',{walkway:true});
- surface(142,152,17,36,'concrete',{walkway:true});
- for(const x of [8,40,138,168])surface(x,151,4,8,'hardwoodmulch');
- fence([0,46],[48,46]);fence([128,46],[176,46]);fence([103,0],[103,46]);
+ // Six full-size 80 × 136 ft lots, back-to-back between two streets.
+ // Main property is the middle lot of the south-facing row.
+ const plotW=80,plotD=136,southY=162,northY=26;
+ for(const y of [northY,southY])for(let x=0;x<width;x+=plotW)surface(x,y,plotW,plotD,'shortgrass');
+ surface(0,0,width,20,'blackgravel',{walkway:true});
+ surface(0,304,width,20,'blackgravel',{walkway:true});
+ surface(0,20,width,5,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
+ surface(0,298,width,5,'concrete',{walkway:true,paving:paving('scoredconcrete',5)});
+ surface(0,25,width,1,'shortgrass');surface(0,303,width,1,'shortgrass');
+ // Modest neighboring homes: similar setbacks and lot sizes, different plans and finishes.
+ // Local coordinates always put the front at y=136; the north row is mirrored.
+ const lots=[
+  {x:0,y:southY,north:false,w:48,h:43,homeX:16,homeY:60,finish:'brick',roof:'hip',roofFinish:'brown',garageSide:'left',patio:true,backTree:true},
+  {x:160,y:southY,north:false,w:52,h:42,homeX:14,homeY:61,finish:'stucco',roof:'gable',roofFinish:'charcoal',garageSide:'right',patio:true,backTree:false},
+  {x:0,y:northY,north:true,w:46,h:42,homeX:17,homeY:61,finish:'siding',roof:'gable',roofFinish:'brown',garageSide:'right',patio:false,backTree:true},
+  {x:80,y:northY,north:true,w:54,h:44,homeX:13,homeY:59,finish:'brick',roof:'crossgable',roofFinish:'charcoal',garageSide:'right',patio:true,backTree:true},
+  {x:160,y:northY,north:true,w:50,h:40,homeX:15,homeY:63,finish:'limestone',roof:'hip',roofFinish:'brown',garageSide:'left',patio:false,backTree:false}
+ ];
+ for(const [i,l] of lots.entries()){
+  const X=x=>l.x+x,Y=y=>l.y+(l.north?plotD-y:y),RY=(y,h)=>Math.min(Y(y),Y(y+h));
+  const pad=(x,y,w,h,material,extra={})=>surface(X(x),RY(y,h),w,h,material,extra);
+  const front=l.homeY+l.h,driveX=l.garageSide==='left'?l.homeX:l.homeX+l.w-18;
+  const gardenX=l.garageSide==='left'?l.homeX+24:l.homeX;
+  const treeX=l.garageSide==='left'?62:18;
+  house(X(l.homeX),RY(l.homeY,l.h),l.w,l.h,15+i%3,{finish:l.finish,roof:l.roof,roofFinish:l.roofFinish,front:l.north?'north':'south',porch:i%2===0});
+  pad(driveX,front,18,plotD+6-front,'concrete',{walkway:true,paving:paving('scoredconcrete',6)});
+  pad(l.garageSide==='left'?driveX+18:driveX-7,front,7,4,'concrete',{walkway:true});
+  pad(gardenX,front,19,6,'hardwoodmulch');
+  for(let j=0;j<3;j++)plant(j===1?'p1':'p6',X(gardenX+3+j*6),Y(front+2.8),.85);
+  const treeY=122;
+  pad(treeX-3,treeY-3,6,6,'arboristchips');
+  plant(i%2?'tz-diospyros-texana':'p8',X(treeX),Y(treeY),i%2?.65:.52);
+  if(l.backTree)plant('tz-ungnadia-speciosa',X(22),Y(26),.85);
+  if(l.patio){
+   pad(l.homeX+10,l.homeY-10,20,10,'concrete',{walkway:true});
+   hard('table',X(l.homeX+20),Y(l.homeY-5),6,5,3,l.north?180:0);
+  }
+  if(i===1||i===3)hard('shed',X(67),Y(11),8,6,8);
+  // Fence returns connect each house to the shared side fences, not across its front.
+  fence([X(0),Y(102)],[X(l.homeX),Y(102)]);
+  fence([X(l.homeX+l.w),Y(102)],[X(80),Y(102)]);
+ }
+ // Rear lines and side lines are shared once, never doubled.
+ fence([0,southY],[80,southY]);fence([160,southY],[240,southY]);
+ for(const x of [0,240])fence([x,southY],[x,southY+102]);
+ for(const x of [0,80,160,240])fence([x,southY],[x,southY-102]);
+ const centralStart=objects.length;
  // Central lot and 2,288-sq-ft home.
  house(62,105,52,44,17,{roof:'crossgable',finish:'limestone',roofFinish:'charcoal',pitch:6});
  surface(94,149,20,39,'concrete',{walkway:true,paving:paving('scoredconcrete',6)});
@@ -71,8 +108,11 @@ function build({uid,plantById,hardObject}){
  ['tz-melampodium-leucanthum',70,157],['tz-melampodium-leucanthum',78,157],['tz-melampodium-leucanthum',91,153],
  ['tz-leucophyllum-frutescens',120,152],['p6',124,153],['p0',117,156],['p0',121,157],['p0',125,156]
  ])plant(id,x,y);
- // A few context trees, deliberately sparse so the home remains the focus.
- plant('p8',13,169,.58);plant('tz-diospyros-texana',163,169,.8);plant('tz-ungnadia-speciosa',42,37,.75);plant('tz-diospyros-texana',149,39,.8);
+ // Preserve the original central garden exactly in local feet; translate it into the larger block.
+ for(const o of objects.slice(centralStart)){
+  if(o.points)o.points=o.points.map(([x,y])=>[x+32,y+116]);
+  else{o.x+=32;o.y+=116;}
+ }
  return {version:1,width,depth,boundary,objects};
 }
 g.StudioGardenExample={build};
