@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — mixed terrain/water dependency handling
+
+Ordinary dry surfaces can now refresh independently in scenes with unchanged ponds, creeks and rain basins. Water/feature meshes remain session-owned; their original drape and edge-budget checkpoints are replayed in original object order. If an earlier dry edit changes feature edge ordering, exhausts the drape budget or may alter an existing fallback, the renderer conservatively rebuilds the entire scene. Attached edging and ecological tufts regenerate with the dry layer; fitted paving refreshes the hardscape layer only as needed. Actual terrain elevation, basin geometry, water configuration and other non-dry changes still rebuild the complete scene because their dependencies include plants, buildings and all draped geometry. Added planner/budget and mixed-pond editor regressions. Previous dry surface deployment succeeded; browser QA pending for new changes. No schema changes or measured speed claim.
+
 ## Performance — independent dry surface editing
 
 Dry-only scenes now retain terrain, plants, buildings, camera and rendering context while ordinary beds/paths/patios refresh their surface meshes, feather masks, edging and ecological ground tufts. Fitted paving changes additionally refresh the hardscape layer; other surface changes retain it. Layer-owned geometry, cloned edge materials and masks are disposed, shared caches retained, and ground exclusions and shadows refreshed. Any pond, creek, rain basin or other feature surface uses the conservative full-scene fallback for surface edits to preserve shared drape/edge budgets. Terrain, boundary and non-surface changes also fall back. Added planner regression tests; browser QA and measured performance pending. No schema or example changes.
