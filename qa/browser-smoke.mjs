@@ -73,7 +73,7 @@ async function run(name,fn){
 try{
 
 await run('saved-view-rename-html-dialog',async p=>{
- await loadClassicGarden(p);await enter3(p,15);await button(p,'studioViewsPanel').locator('summary').click();
+ await loadClassicGarden(p);await enter3(p,15);await p.locator('#studioViewsPanel > summary').click();
  await p.getByRole('textbox',{name:'Name this view',exact:true}).fill('QA original');await button(p,'studioViewSave').click();
  const original=(await project(p)).views;assert.equal(original.length,1);
  await button(p,'studioViewRename').click();const d=p.getByRole('dialog',{name:'Rename viewpoint',exact:true});await d.waitFor({state:'visible'});
