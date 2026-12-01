@@ -235,6 +235,44 @@ function build({uid,plantById,hardObject}){
    surface(X(37),Y(14),6,3,'concrete',{walkway:true,paving:{...paving('largeslab',2),material:'buff'}});
    hard('bench',X(40),Y(15.5),5,2,3);
  }
+ // Ecology starter pass: match the other homes' practical service and gate layout.
+ // Apply after the original placements so other examples retain their seeded appearance.
+ {
+  const X=x=>80+x,Y=y=>162+y,pad=(x,y,w,h,material,extra={})=>surface(X(x),Y(y),w,h,material,extra);
+  const same=(o,x,y)=>Math.abs(o.x-X(x))<1e-6&&Math.abs(o.y-Y(y))<1e-6;
+  const oldCentral=objects.slice(centralStart);
+  const move=(type,x,y,nx,ny)=>{const o=oldCentral.find(o=>o.type===type&&same(o,x,y));if(!o)throw Error('Missing ecology placement '+x+','+y);o.x=X(nx);o.y=Y(ny);};
+  // Shift the fence returns to the same backyard line as the other lots.
+  for(let i=objects.length-1;i>=centralStart;i--){
+   const o=objects[i];if(o.kind!=='woodfence')continue;
+   if(Math.abs(o.y-Y(102))<1e-6&&o.angle===0&&o.x>X(0)&&o.x<X(80)){objects.splice(i,1);continue;}
+   if(o.angle===90&&(Math.abs(o.x-X(0))<1e-6||Math.abs(o.x-X(80))<1e-6)&&o.y>=Y(0)&&o.y<=Y(102)){
+    const lo=o.y-o.w/2,hi=Math.min(o.y+o.w/2,Y(65));
+    if(hi-lo<=1e-6)objects.splice(i,1);else if(o.y+o.w/2>Y(65)){o.y=(lo+hi)/2;o.w=hi-lo;}
+   }
+  }
+  fence([X(0),Y(65)],[X(14),Y(65)]);
+  fence([X(66),Y(65)],[X(73),Y(65)]);fence([X(77),Y(65)],[X(80),Y(65)]);
+  hard('woodgate',X(75),Y(63.18),4,4,6);
+  serviceSide(X,Y,pad,{homeX:14,w:52});
+  // Retain the horseherb as two pockets outside the paved service corridor.
+  const horse=oldCentral.find(o=>o.material==='horseherb');
+  horse.points=rect(X(2),Y(60),10,9);
+  pad(5,76,6.5,7,'horseherb');
+  const left=oldCentral.find(o=>o.type==='bed'&&o.material==='hardwoodmulch'&&o.points[0][0]===X(2)&&o.points[0][1]===Y(104));
+  left.points=[[6,98],[14,98],[14,103],[16,103],[16,109],[6,109]].map(([x,y])=>[X(x),Y(y)]);
+  left.smooth=false;
+  pad(5,116,10,7,'hardwoodmulch',{edging:edge()});
+  for(const [x,y,nx,ny] of [[5,107,8,100],[11,107,12,106.5],[5,111,8,105],[12,112,11,102],[5,115,6.5,118],[12,116,12,117.5],[8,117,9.5,120],[14,114,13.5,120]])move('plant',x,y,nx,ny);
+  // A four-foot side route meets the existing patio; retain both raised beds.
+  const right=oldCentral.find(o=>o.type==='bed'&&o.material==='hardwoodmulch'&&o.points[0][0]===X(64)&&o.points[0][1]===Y(23));
+  right.points=[[64,23],[79,23],[79,44],[72.5,44],[72.5,51],[67,51],[69,41]].map(([x,y])=>[X(x),Y(y)]);right.smooth=false;
+  pad(64,55,8.5,4,'hardwoodmulch',{edging:edge()});
+  move('plant',76,57,70.5,57);move('plant',72,56,66.5,57);
+  move('hard',75,40,68.5,33);move('hard',75,49,68.5,42);
+  const walk={walkway:true,paving:{...paving('largeslab',3),material:'buff'}};
+  pad(73,45,4,58,'concrete',walk);pad(56,51,17,4,'concrete',walk);
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -243,7 +281,7 @@ function build({uid,plantById,hardObject}){
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
  {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths and outdoor living.'},
+ {id:'ecology',name:'Ecology-focused',description:'Regional native planting, 53 plants, garden paths, screened service area and outdoor living.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
