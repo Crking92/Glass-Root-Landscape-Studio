@@ -72,6 +72,19 @@ async function run(name,fn){
 }
 try{
 
+await run('saved-view-rename-html-dialog',async p=>{
+ await loadClassicGarden(p);await enter3(p,15);await button(p,'studioViewsPanel').locator('summary').click();
+ await p.getByRole('textbox',{name:'Name this view',exact:true}).fill('QA original');await button(p,'studioViewSave').click();
+ const original=(await project(p)).views;assert.equal(original.length,1);
+ await button(p,'studioViewRename').click();const d=p.getByRole('dialog',{name:'Rename viewpoint',exact:true});await d.waitFor({state:'visible'});
+ await d.getByRole('textbox',{name:'Viewpoint name',exact:true}).fill('QA renamed');await d.getByRole('button',{name:'Rename view',exact:true}).click();
+ const renamed=(await project(p)).views;assert.equal(renamed[0].name,'QA renamed');assert.equal(renamed[0].id,original[0].id);assert.deepEqual(renamed[0].camera,original[0].camera);
+ await button(p,'undo').click();assert.deepEqual((await project(p)).views,original);await button(p,'redo').click();assert.deepEqual((await project(p)).views,renamed);
+ await button(p,'studioViewRename').click();await d.getByRole('textbox',{name:'Viewpoint name',exact:true}).fill('discard');await d.getByRole('button',{name:'Cancel',exact:true}).click();assert.deepEqual((await project(p)).views,renamed);
+ await button(p,'studioViewRename').click();await d.getByRole('textbox',{name:'Viewpoint name',exact:true}).press('Escape');assert.deepEqual((await project(p)).views,renamed);
+ await p.reload();assert.deepEqual((await project(p)).views,renamed);await screenshot(p,'saved-view-rename-result');return {identityAndCameraPreserved:true,undoRedo:true,cancelEscape:true};
+});
+
 await run('aerial-calibration-html-dialog',async p=>{
  await load(p,{version:1,width:100,depth:100,objects:[]});
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><rect width="1000" height="1000" fill="#aabb88"/><path d="M200 200H800" stroke="#333" stroke-width="8"/></svg>';
