@@ -262,6 +262,11 @@ for(const [id,n,exotics] of [['builder',8,5],['traditional',48,48],['ecology',53
   assert.equal(m.objects.filter(o=>o.type==='plant'&&o.species==='orn-boxwood').length,5);
   assert.equal(m.objects.filter(o=>o.type==='bed'&&o.material==='hardwoodmulch').length,5);
   assert(m.objects.some(o=>o.type==='bed'&&o.material==='sod'));
+  for(const kind of ['woodgate','pavilion','acunit','utilitycontrol','hosebib','trashcart','recyclingcart'])assert.equal(m.objects.filter(o=>o.kind===kind).length,1);
+  assert.equal(m.objects.filter(o=>o.kind==='treestakes').length,3);
+  const gate=m.objects.find(o=>o.kind==='woodgate');assert.equal(gate.w,4);
+  assert(!m.objects.some(o=>o.kind==='woodfence'&&Math.abs(o.y-102)<.001&&o.angle===0&&o.x+o.w/2>73.00001&&o.x-o.w/2<76.99999));
+  assert(m.objects.some(o=>o.type==='bed'&&o.material==='concrete'&&o.points[0][0]===34&&o.points[0][1]===49&&o.points[2][0]===46&&o.points[2][1]===59));
  }
  assert(m.objects.every(o=>o.points?o.points.every(([x,y])=>x>=-1e-6&&x<=80+1e-6&&y>=-1e-6&&y<=162+1e-6):o.x>=-1e-6&&o.x<=80+1e-6&&o.y>=-1e-6&&o.y<=136+1e-6));
  await button(p,'demo').click();await button(p,'gardenExampleClose').click();assert.deepEqual(await project(p),m);
