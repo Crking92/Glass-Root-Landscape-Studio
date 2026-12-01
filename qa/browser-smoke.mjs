@@ -253,7 +253,7 @@ for(const [id,n,exotics] of [['builder',8,5],['traditional',48,48],['ecology',53
  assert.equal(m.width,80);assert.equal(m.depth,162);assert.deepEqual(m.boundary,[[0,0],[80,0],[80,136],[0,136]]);
  assert.equal(m.objects.filter(o=>o.type==='house').length,1);
  assert.equal(m.objects.filter(o=>o.type==='plant'&&o.species.startsWith('orn-')).length,exotics);
- assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,40);
+ assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,id==='builder'?33:40);
  const h=m.objects.find(o=>o.type==='house');assert.equal(h.x,14);assert.equal(h.y,59);assert.equal(h.w,52);assert.equal(h.h,44);
  if(id==='builder'){
   const trees=m.objects.filter(o=>o.type==='plant'&&['p8','tz-ulmus-crassifolia'].includes(o.species));
@@ -264,15 +264,16 @@ for(const [id,n,exotics] of [['builder',8,5],['traditional',48,48],['ecology',53
   assert(m.objects.some(o=>o.type==='bed'&&o.material==='sod'));
   for(const kind of ['woodgate','pavilion','acunit','utilitycontrol','hosebib','trashcart','recyclingcart'])assert.equal(m.objects.filter(o=>o.kind===kind).length,1);
   assert.equal(m.objects.filter(o=>o.kind==='treestakes').length,3);
-  const binPad=m.objects.find(o=>o.type==='bed'&&o.material==='concrete'&&o.points[0][0]===10.5&&o.points[0][1]===109.5);
-  assert(binPad);const driveLeft=h.x+h.w*.26-10;
-  assert(Math.abs(binPad.points[2][0]-driveLeft)<1e-6);
+  const concrete=(x,y,w,h)=>m.objects.some(o=>o.type==='bed'&&o.material==='concrete'&&Math.abs(o.points[0][0]-x)<1e-6&&Math.abs(o.points[0][1]-y)<1e-6&&Math.abs(o.points[2][0]-x-w)<1e-6&&Math.abs(o.points[2][1]-y-h)<1e-6);
+  const driveLeft=h.x+h.w*.26-10;
+  assert(concrete(5,84,8.5,9));assert(concrete(1,84,4,26));assert(concrete(1,110,driveLeft-1,4));
   const bins=m.objects.filter(o=>['trashcart','recyclingcart'].includes(o.kind));
-  assert(bins.every(o=>o.angle===-90&&o.x-o.h/2>=10.5&&o.x+o.h/2<=driveLeft-3&&o.y-o.w/2>=109.5&&o.y+o.w/2<=118.5));
+  assert(bins.every(o=>o.angle===90&&o.x-o.h/2>=5&&o.x+o.h/2<=13.5&&o.y-o.w/2>=84&&o.y+o.w/2<=93));
   assert(Math.abs(bins[0].y-bins[1].y)>(bins[0].w+bins[1].w)/2);
-
-  const gate=m.objects.find(o=>o.kind==='woodgate');assert.equal(gate.w,4);
-  assert(!m.objects.some(o=>o.kind==='woodfence'&&Math.abs(o.y-102)<.001&&o.angle===0&&o.x+o.w/2>73.00001&&o.x-o.w/2<76.99999));
+  const screen=m.objects.find(o=>o.kind==='woodfence'&&o.height===4.5);assert(screen&&screen.y===96&&screen.x-screen.w/2>=5.5&&screen.x+screen.w/2===14);
+  const gate=m.objects.find(o=>o.kind==='woodgate');assert.equal(gate.w,4);assert(Math.abs(gate.y-63.18)<1e-6);
+  assert(!m.objects.some(o=>o.kind==='woodfence'&&Math.abs(o.y-65)<.001&&o.angle===0&&o.x+o.w/2>73.00001&&o.x-o.w/2<76.99999));
+  assert(m.objects.filter(o=>o.kind==='woodfence'&&Math.abs(o.angle-90)<1e-6&&[0,80].includes(o.x)).every(o=>o.y+o.w/2<=65+1e-6));
   assert(m.objects.some(o=>o.type==='bed'&&o.material==='concrete'&&o.points[0][0]===34&&o.points[0][1]===49&&o.points[2][0]===46&&o.points[2][1]===59));
  }
  assert(m.objects.every(o=>o.points?o.points.every(([x,y])=>x>=-1e-6&&x<=80+1e-6&&y>=-1e-6&&y<=162+1e-6):o.x>=-1e-6&&o.x<=80+1e-6&&o.y>=-1e-6&&o.y<=136+1e-6));
@@ -303,7 +304,7 @@ await run('subdivision-garden-example',async p=>{
  const exotic=m.objects.filter(o=>o.type==='plant'&&o.x>=160&&o.y>=162);
  assert.equal(exotic.length,48);assert(exotic.every(o=>o.species.startsWith('orn-')));assert.equal(new Set(exotic.map(o=>o.species)).size,5);
  assert.equal(m.objects.filter(o=>o.type==='plant'&&o.species.startsWith('orn-')).length,53);
- assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,160);
+ assert.equal(m.objects.filter(o=>o.type==='hard'&&o.kind==='woodfence').length,157);
  assert(m.objects.some(o=>o.material==='arboristchips'&&o.walkway));
  assert.equal(m.draftNotes.length,3);assert.equal(await button(p,'planStyle').inputValue(),'presentation');
  assert.equal(await p.locator('[data-plant-id^="orn-"]').count(),0);
