@@ -517,29 +517,50 @@ function build({uid,plantById,hardObject}){
    return plants.every(o=>Math.hypot(o.x-x,o.y-y)>=.85*(radius(o)+r));
   };
   const put=(id,x,y,k,b)=>{if(!clear(id,x,y,k,b))return false;plants.push(plant(id,x,y,k));return true;};
-  let seed=77169;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-  // Reinforce the clipped evergreen backbone between the existing rear shrubs.
+  // Exact centerlines and fixed spacing, no random offsets or wavy species boundaries.
   const rear=beds.find(b=>b.points[0][0]===X(3)&&b.points[0][1]===Y(3));
-  for(const x of [14,24,34,44,54,64])put('orn-boxwood',X(x),Y(6.4),.78,rear);
-  // Repeat low flower and foliage blocks, not a checkerboard of individual plants.
+  for(const x of [14,24,34,44,54,64])put('orn-boxwood',X(x),Y(7),.78,rear);
+  const row=(b,id,k,x,y,dx,dy,n)=>{for(let j=0;j<n;j++)put(id,X(x+j*dx),Y(y+j*dy),k,b);};
   for(const b of beds){
-   const xs=b.points.map(p=>p[0]),ys=b.points.map(p=>p[1]),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys),cx=(minx+maxx)/2,cy=(miny+maxy)/2;
-   const treeRing=b.points.length===24,foundation=miny>=Y(55)&&maxy<=Y(59);
-   const side=miny>=Y(13)&&maxy<=Y(55)&&!treeRing;
-   const palette=foundation||treeRing?[['orn-mondo',1.05],['orn-mondo',.9],['tz-stemodia-lanata',.56]]:[['tz-melampodium-leucanthum',.74],['tz-salvia-farinacea',.78],['tz-calylophus-berlandieri',.9],['tz-stemodia-lanata',.62],['tz-gaillardia-pulchella',.9]];
-   const slots=[];
-   for(let y=miny+.65;y<maxy;y+=1.35)for(let x=minx+.65;x<maxx;x+=1.35)slots.push([x+(rnd()-.5)*.6,y+(rnd()-.5)*.6]);
-   // Group by long-axis bands with gently wavy boundaries; fill smaller gaps last.
-   for(const [x,y] of slots){
-    const phase=side?y+Math.sin(x*.7)*1.3:x+Math.sin(y*.65)*1.8;
-    const i=treeRing?Math.floor((Math.atan2(y-cy,x-cx)+Math.PI)*3/Math.PI)%palette.length:Math.abs(Math.floor(phase/5.2))%palette.length;
-    const [id,k]=palette[i];
-    put(id,x,y,k,b);
+   const xs=b.points.map(p=>p[0]-160),ys=b.points.map(p=>p[1]-162),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys),cx=(minx+maxx)/2,cy=(miny+maxy)/2;
+   if(b.points.length===24){
+    // Identical concentric mondo / silver foliage rings under each crape myrtle.
+    // Keep opposing pairs intact; omit a pair if a light fixture blocks either.
+    for(const [id,k,r,n] of [['orn-mondo',.95,2.35,12],['tz-stemodia-lanata',.52,3.75,16],['orn-mondo',.95,4.75,28]]){
+     for(let j=0;j<n/2;j++){
+      const t=j*2*Math.PI/n,a=[X(cx+r*Math.cos(t)),Y(cy+r*Math.sin(t))],d=[X(cx-r*Math.cos(t)),Y(cy-r*Math.sin(t))];
+      if(clear(id,...a,k,b)&&clear(id,...d,k,b)){put(id,...a,k,b);put(id,...d,k,b);}
+     }
+    }
+    continue;
    }
-   for(const [x,y] of slots){
-    const phase=side?y:x;
-    const [id,k]=foundation||treeRing?['orn-mondo',.9]:Math.floor(phase/6)%2?['tz-calylophus-berlandieri',.8]:['tz-stemodia-lanata',.52];
-    put(id,x+(rnd()-.5)*.35,y+(rnd()-.5)*.35,k,b);
+   if(b.points.length===16)continue; // Small existing clipped-boxwood circles.
+   if(b===rear){
+    row(b,'tz-gaillardia-pulchella',.8,4.5,4.5,1.5,0,48);
+    row(b,'tz-calylophus-berlandieri',.85,4.5,9.5,1.5,0,48);
+    row(b,'tz-stemodia-lanata',.6,4.5,11.4,1.8,0,40);
+    // Repeated blue-sage groups, on a single centerline between the shrubs.
+    for(const x of [5.3,15.3,25.3,35.3,45.3,55.3,65.3])put('tz-salvia-farinacea',X(x),Y(7),.72,b);
+    continue;
+   }
+   if(miny===13&&maxy<=55){
+    const left=minx===3,back=left?4.6:75.4,inner=left?10.5:70,edgeX=left?12.1:67.8;
+    row(b,'tz-gaillardia-pulchella',.8,back,14.5,0,1.5,Math.floor((maxy-14.5)/1.5)+1);
+    row(b,'tz-melampodium-leucanthum',.65,inner,14.5,0,2,Math.floor((maxy-14.5)/2)+1);
+    row(b,'tz-calylophus-berlandieri',.85,edgeX,14.5,0,1.5,Math.floor((maxy-14.5)/1.5)+1);
+    // A second, perfectly straight row of silver foliage in the wider left bed.
+    if(left)row(b,'tz-stemodia-lanata',.52,5.8,14.5,0,2,20);
+    continue;
+   }
+   if(miny>=55&&maxy<=59){
+    for(const y of [56,58.2])row(b,'orn-mondo',.95,minx+.6,y,1.15,0,Math.floor((maxx-minx-1.2)/1.15)+1);
+    continue;
+   }
+   // Front foundation: consistent narrow rows parallel to the house and side walls.
+   for(let y=miny+1;y<maxy;y+=1.65){
+    const j=Math.round((y-miny-1)/1.65);
+    const [id,k]=j%3===0?['tz-stemodia-lanata',.53]:j%3===1?['tz-calylophus-berlandieri',.85]:['tz-melampodium-leucanthum',.65];
+    for(let x=minx+1;x<maxx;x+=1.65)put(id,X(x),Y(y),k,b);
    }
   }
  }
@@ -550,7 +571,7 @@ function build({uid,plantById,hardObject}){
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
- {id:'traditional',name:'Traditional landscaping',description:'Full ornamental beds, 598 plants, cast-stone fountain, planted containers, warm lighting and garden seating.'},
+ {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental rows, 554 plants, cast-stone fountain, planted containers, warm lighting and garden seating.'},
  {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 512 plants, natural drifts, wildlife habitat and rain gardens.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){

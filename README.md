@@ -1058,3 +1058,8 @@ Retained the actual rain basin object, expanded its irregular footprint to 131.2
 ### Garden examples v20 — full traditional ornamental planting
 
 Only Builder, Traditional and Ecology are exposed in the garden example chooser; the full neighborhood generator remains internally available for regression testing and future restoration. Existing saved project JSON remains compatible. Traditional: 598 plants (525 added), 10 taxa, 205 explicitly non-native plant instances, 687 objects. Expanded rear and side beds and four tree rings with original edging; added repeated flower/foliage drifts and clipped boxwood, retaining every existing plant, hardscape, house and open lawn. Builder and Ecology geometry unchanged. Isolated generator and new-plant access checks passed; browser QA updated, live visual review pending. Example sizes are illustrative established landscape sizes, not a field planting specification. No new palette species introduced; no new BONAP audit.
+
+
+### Garden examples v21 — formal traditional planting rows
+
+Replaced v20 randomized infill with fixed centerlines, uniform intervals, continuous species bands and paired concentric rings under crape myrtles. Existing 73 original plants and all nonplant geometry retained; fixture/access checks omit obstructed positions, so some rows have intentional gaps. Traditional: 554 plants, 10 taxa, 204 explicitly non-native instances, 643 objects. Builder and ecology unchanged. Full neighborhood remains hidden. Four isolated generators, unique IDs, original plant and hardscape preservation and new plant access checks passed. Browser QA updated; visual review pending.
