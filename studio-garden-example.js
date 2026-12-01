@@ -365,6 +365,77 @@ function build({uid,plantById,hardObject}){
   for(const [x,y] of [[27,32],[29.5,32],[26.5,34.5],[29,34.5],[31.5,34.5],[27,37],[29.5,37],[31.5,37]])plant('tz-carex-cherokeensis',X(x),Y(y),.9);
   for(const [x,y] of [[26,31.2],[32,33],[32,35.8],[30,38.6],[26.8,38.6]])plant('p4',X(x),Y(y),.65);
  }
+ // Ecology finishing pass: organic drifts, understory islands and front-yard runoff concept.
+ {
+  const X=x=>80+x,Y=y=>162+y;
+  const inside=(x,y,p)=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
+  const local=objects.filter(o=>o.points?o.points.every(([x,y])=>x>=80&&x<=160&&y>=162&&y<=298):o.x>=80&&o.x<=160&&o.y>=162&&o.y<=298);
+  const plants=local.filter(o=>o.type==='plant'),walks=local.filter(o=>o.points&&o.walkway),homes=local.filter(o=>o.type==='house'),fixtures=local.filter(o=>o.type==='hard'&&o.kind!=='woodfence'&&o.kind!=='solidpipe');
+  const trees=new Set(['p8','tz-diospyros-texana','tz-ungnadia-speciosa','tz-eysenhardtia-texana']);
+  const rad=o=>trees.has(o.species)?1.1:o.w/2;
+  let seed=527391;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const probes=(x,y,r)=>[[x,y],...Array.from({length:12},(_,i)=>[x+r*Math.cos(i*Math.PI/6),y+r*Math.sin(i*Math.PI/6)])];
+  const safe=(o,x,y,b,skip=null)=>{
+   const r=rad(o),p=probes(x,y,r);
+   if(!p.every(([a,z])=>inside(a,z,b.points))||p.some(([a,z])=>walks.some(w=>inside(a,z,w.points))||homes.some(w=>a>w.x&&a<w.x+w.w&&z>w.y&&z<w.y+w.h)))return false;
+   if(fixtures.some(w=>Math.abs(x-w.x)<Math.max(w.w,w.h)/2+r&&Math.abs(y-w.y)<Math.max(w.w,w.h)/2+r))return false;
+   return plants.every(w=>w===o||w===skip||Math.hypot(w.x-x,w.y-y)>=.80*(rad(w)+r));
+  };
+  const groups=new Set(['tz-salvia-farinacea','p6','p0','tz-melampodium-leucanthum']);
+  const beds=local.filter(o=>o.points&&['horseherb','frogfruit'].includes(o.material)&&!o.walkway&&!(o.points.length===4&&(Math.max(...o.points.map(p=>p[0]))-Math.min(...o.points.map(p=>p[0])))>=18));
+  // Exchange compatible positions to form neighboring same-species drifts; then
+  // perturb individual grid positions with deterministic, footprint-safe offsets.
+  for(const b of beds){
+   const mid=plants.filter(o=>groups.has(o.species)&&Math.abs(o.w/plantById(o.species).w-.78)<.001&&inside(o.x,o.y,b.points));
+   const cohesion=(o,x,y,skip)=>mid.reduce((n,q)=>q===o||q===skip||q.species!==o.species?n:n+Math.exp(-Math.hypot(q.x-x,q.y-y)/3.5),0);
+   for(let i=0;i<mid.length*30&&mid.length>1;i++){
+    const a=mid[Math.floor(rnd()*mid.length)],d=mid[Math.floor(rnd()*mid.length)];
+    if(a===d||a.species===d.species)continue;
+    const before=cohesion(a,a.x,a.y,d)+cohesion(d,d.x,d.y,a),after=cohesion(a,d.x,d.y,d)+cohesion(d,a.x,a.y,a);
+    if(after<=before+.03||!safe(a,d.x,d.y,b,d)||!safe(d,a.x,a.y,b,a)||Math.hypot(a.x-d.x,a.y-d.y)<.80*(rad(a)+rad(d)))continue;
+    [a.x,d.x]=[d.x,a.x];[a.y,d.y]=[d.y,a.y];
+   }
+   const low=plants.filter(o=>['p4','tz-calyptocarpus-vialis'].includes(o.species)&&inside(o.x,o.y,b.points));
+   for(const o of [...mid,...low]){
+    const ox=o.x,oy=o.y;
+    for(let i=0;i<18;i++){
+     const t=rnd()*Math.PI*2,d=.18+rnd()*(mid.includes(o)?.90:.52),x=ox+Math.cos(t)*d,y=oy+Math.sin(t)*d;
+     if(safe(o,x,y,b)){o.x=x;o.y=y;break;}
+    }
+   }
+  }
+  // Expand the two former mulch circles as asymmetrical understory islands.
+  const islands=[
+   {center:[8,128],points:[[1.3,124],[3,120.8],[6,121.5],[10,122.6],[14.4,123.4],[16,126.4],[15,130.8],[11.8,133.6],[6,134],[2.4,131.5]],material:'horseherb',plantings:[
+    ['tz-malvaviscus-arboreus-var-drummondii',4.2,126,.72],['tz-malvaviscus-arboreus-var-drummondii',11.7,130.3,.72],
+    ['tz-conoclinium-coelestinum',12.8,125.2,.83],['tz-conoclinium-coelestinum',14,127.2,.83],
+    ['tz-carex-cherokeensis',5,130,.95],['tz-carex-cherokeensis',6.3,132,.95],['tz-carex-cherokeensis',9,133,.95],['tz-carex-cherokeensis',2.8,128.5,.95],
+    ['tz-calyptocarpus-vialis',3.1,123.5,.9],['tz-calyptocarpus-vialis',10,124.3,.9]]},
+   {center:[72,128],points:[[64,124],[66,120.7],[70,120],[74,121.2],[78.5,124],[79,128.5],[76.7,133.3],[71.8,134],[66.4,131.9],[63.9,128.1]],material:'frogfruit',plantings:[
+    ['tz-malvaviscus-arboreus-var-drummondii',73.2,124,.65],
+    ['tz-conoclinium-coelestinum',66.7,125,.85],['tz-conoclinium-coelestinum',67.4,127.2,.85],['tz-conoclinium-coelestinum',68.7,129.5,.85],
+    ['tz-conoclinium-coelestinum',75.8,129.2,.85],['tz-conoclinium-coelestinum',76.7,126.7,.85],
+    ['tz-carex-cherokeensis',70,132,.9],['tz-carex-cherokeensis',73,132,.9],
+    ['p4',65.6,128.8,.7],['p4',76.7,131,.7]]}
+  ];
+  for(const a of islands){
+   const b=local.find(o=>o.material==='arboristchips'&&!o.walkway&&o.points?.length===16&&inside(X(a.center[0]),Y(a.center[1]),o.points));
+   if(!b)throw Error('Missing tree collar');
+   b.points=a.points.map(([x,y])=>[X(x),Y(y)]);b.material=a.material;b.smooth=false;b.edging=edge();
+   // Retain a small ungraded, mulched root collar around each trunk.
+   bed(Array.from({length:12},(_,j)=>[X(a.center[0]+1.25*Math.cos(j*Math.PI/6)),Y(a.center[1]+1.25*Math.sin(j*Math.PI/6))]),'arboristchips');
+   for(const [id,x,y,k] of a.plantings){const s=plantById(id),o={species:id,w:s.w*k};if(safe(o,X(x),Y(y),b)){plants.push(plant(id,X(x),Y(y),k));}}
+  }
+  // Move the character rock off the service sidewalk. Create a shallow
+  // depression and porous stone sill away from both tree trunks and buildings.
+  const rock=local.find(o=>o.kind==='boulder'&&Math.abs(o.x-X(8.5))<.01&&Math.abs(o.y-Y(112))<.01);
+  if(!rock)throw Error('Missing front character boulder');
+  Object.assign(rock,{x:X(59.5),y:Y(129.15),w:2.5,h:1.8,height:1.15,angle:12,rockVariant:3});
+  add({type:'terrain',kind:'depression',x:X(59.5),y:Y(125.6),w:9,h:7,height:.32});
+  bed([[55.2,123],[57,122.1],[61.5,122.4],[63.5,124.5],[63.4,127.4],[61.7,129.8],[57.1,129.9],[55,127.1]].map(([x,y])=>[X(x),Y(y)]),'frogfruit');
+  for(const [x,y,w,d,z,a,v] of [[56.6,128.8,2.2,1.45,.9,350,6],[62.1,128.9,2,1.5,.8,18,10],[55.8,127.8,1.1,.9,.45,29,2],[63,127.9,1.15,.95,.48,67,12]])hard('boulder',X(x),Y(y),w,d,z,a,{rockVariant:v});
+  for(const [x,y] of [[56.9,124.1],[58.5,123.7],[60.1,124.1],[61.9,125.2],[57.4,126.1],[60.4,126.7]])plant('tz-carex-cherokeensis',X(x),Y(y),.8);
+ }
  const draftNotes=[['Builder basic',40],['Native landscape',120],['Conventional ornamentals',200]].map(([text,x])=>({id:uid(),kind:'note',a:[x,294],text}));
  return {version:1,width,depth,boundary,objects,draftNotes};
 }
@@ -373,7 +444,7 @@ function build({uid,plantById,hardObject}){
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
  {id:'traditional',name:'Traditional landscaping',description:'Layered ornamental beds, 73 plants, cast-stone fountain, planted containers, warm landscape lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 470 plants, living groundcovers, wildlife habitat and rain garden.'},
+ {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 496 plants, natural drifts, wildlife habitat and rain gardens.'},
  {id:'comparison',name:'Full neighborhood comparison',description:'All six houses, three styles side by side.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
