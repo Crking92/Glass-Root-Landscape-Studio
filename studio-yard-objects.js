@@ -50,7 +50,7 @@ else if(k==='tropicalpot'){
  const colors=['#416d40','#527b45','#68924f','#7da35c','#335e3d'];
  for(let i=0;i<(detail?12:8);i++){
   const a=i*2.3999632297,outer=i<8,r=outer?.20:.115,y=outer?.67:.78;
-  p('tropical-leaf',colors[i%colors.length],Math.cos(a)*r,y,Math.sin(a)*r,outer?.27:.22,outer?.56:.43,outer?.55:.37,Math.PI/2-a);
+  p('tropical-leaf',colors[i%colors.length],Math.cos(a)*r,y,Math.sin(a)*r,outer?.27:.22,outer?.56:.43,outer?.55:.37,a-Math.PI/2);
  }
  cy('#466d3e',0,.47,0,.035,.23,.035);
 }
