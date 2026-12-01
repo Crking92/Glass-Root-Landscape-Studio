@@ -1,0 +1,58 @@
+name: Studio performance benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      counts:
+        description: 'Comma-separated plant counts (blank = all six)'
+        type: string
+        default: ''
+      repetitions:
+        description: 'Edit repetitions per operation (1–5)'
+        type: string
+        default: '3'
+  push:
+    branches: [main]
+    paths:
+      - 'qa/performance-benchmark.mjs'
+      - '.github/workflows/performance-benchmark.yml'
+permissions:
+  contents: read
+# Each run is pinned to its triggering commit; routine editor and plant-model pushes do not cancel it.
+concurrency:
+  group: studio-performance-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run controlled editor benchmarks
+        env:
+          BENCH_COUNTS: ${{ inputs.counts || '' }}
+          BENCH_REPS: ${{ inputs.repetitions || '3' }}
+        run: |
+          node --check qa/performance-benchmark.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/studio-bench-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node qa/performance-benchmark.mjs
+      - name: Upload benchmark data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-performance-results
+          path: benchmark-results/
+          retention-days: 30
+          if-no-files-found: warn

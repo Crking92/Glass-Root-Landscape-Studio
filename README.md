@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — repeatable six-scale editor benchmark
+
+Separate non-cancelling Actions workflow, pinned Playwright/Chromium, deterministic synthetic 100 / 500 / 1,500 / 5,000 / 10,000 / 15,000 plant fixtures. Compares normal incremental editor against the same revision with updateModel forced to return false in a benchmark-only intercepted module (not a historical release). Measures first rendered status, plant height and bench rotation edit latency, canvas retention, navigation render-status intervals, triangles, draw calls and plant mesh array memory; raw repetitions and median/p95 emitted in JSON and CSV. Headless SwiftShader results are software-rendered and not device FPS or total GPU/JS memory. Run locally with a static server and pinned Playwright, then `node qa/performance-benchmark.mjs`; optional BENCH_COUNTS and BENCH_REPS. Benchmark execution and measured speedups pending. No production editor changes.
+
 ## Performance — mixed terrain/water dependency handling
 
 Ordinary dry surfaces can now refresh independently in scenes with unchanged ponds, creeks and rain basins. Water/feature meshes remain session-owned; their original drape and edge-budget checkpoints are replayed in original object order. If an earlier dry edit changes feature edge ordering, exhausts the drape budget or may alter an existing fallback, the renderer conservatively rebuilds the entire scene. Attached edging and ecological tufts regenerate with the dry layer; fitted paving refreshes the hardscape layer only as needed. Actual terrain elevation, basin geometry, water configuration and other non-dry changes still rebuild the complete scene because their dependencies include plants, buildings and all draped geometry. Added planner/budget and mixed-pond editor regressions. Previous dry surface deployment succeeded; browser QA pending for new changes. No schema changes or measured speed claim.
