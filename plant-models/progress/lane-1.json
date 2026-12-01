@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 1,
-  "nextIndex": 18,
+  "nextIndex": 19,
   "next": {
-    "id": "tz-chloracantha-spinosa",
-    "scientific": "Chloracantha spinosa",
-    "common": "Spiny Chloracantha",
-    "kind": "shrub",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CHSP11"
+    "id": "tz-clematis-texensis",
+    "scientific": "Clematis texensis",
+    "common": "Scarlet Clematis",
+    "kind": "vine",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CLTE2"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
