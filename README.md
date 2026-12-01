@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.67
 
+## Aerial calibration compatibility (December 1, 2026)
+
+Aerial calibration now uses an accessible in-page distance dialog instead of window.prompt, which threw an unsupported-operation error in the embedded browser during live QA. The original first-point anchor, image scaling, 20,000-ft limits and undoable project action are retained. Cancel or Escape leaves the image unchanged. Added a real-browser regression covering half-scale calibration, anchoring, cancellation and refresh recovery.
+
 ## Isolated pond preview visibility (December 1, 2026)
 
 The dedicated Water Feature Studio preview now omits surrounding scenery trees, which could block a small pond at the initial camera angle. The landscape's background preference and all saved pond settings remain intact. Added a real-browser check for a rendered unobstructed preview and cancel preserving the project. Syntax validation passed; deployed visual retest is recorded in the audit report.

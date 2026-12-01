@@ -72,6 +72,19 @@ async function run(name,fn){
 }
 try{
 
+await run('aerial-calibration-html-dialog',async p=>{
+ await load(p,{version:1,width:100,depth:100,objects:[]});
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><rect width="1000" height="1000" fill="#aabb88"/><path d="M200 200H800" stroke="#333" stroke-width="8"/></svg>';
+ await button(p,'aerialFile').setInputFiles({name:'qa-reference.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});
+ await until(p,()=>!!JSON.parse(localStorage.getItem('glassroot-studio-v1'))?.aerial);
+ await clickWorld(p,20,20);await clickWorld(p,80,20);
+ const d=p.getByRole('dialog',{name:'Calibrate aerial image'});await d.waitFor({state:'visible'});
+ await d.getByRole('spinbutton',{name:'Known distance (ft)',exact:true}).fill('30');await d.getByRole('button',{name:'Apply scale',exact:true}).click();
+ let m=await project(p);assert(Math.abs(m.aerial.w-50)<.01&&Math.abs(m.aerial.h-50)<.01);assert(Math.abs(m.aerial.x-10)<.01&&Math.abs(m.aerial.y-10)<.01);
+ const original=m.aerial;await p.locator('[data-tool="calibrate"]').click();await clickWorld(p,15,15);await clickWorld(p,30,15);await d.waitFor({state:'visible'});await d.getByRole('button',{name:'Cancel',exact:true}).click();assert.deepEqual((await project(p)).aerial,original);
+ await p.reload();assert.deepEqual((await project(p)).aerial,original);await screenshot(p,'aerial-calibration-dialog-result');return {width:m.aerial.w,height:m.aerial.h,anchored:true,cancelPreservedImage:true};
+});
+
 await run('accessible-object-dimensions',async p=>{
  await loadClassicGarden(p);await clickWorld(p,42,76);
  for(const name of ['X position (ft)','Y position (ft)','Width (ft)','Depth (ft)','Height (ft)','Rotation (degrees)'])assert.equal(await p.getByRole('spinbutton',{name,exact:true}).count(),1);
