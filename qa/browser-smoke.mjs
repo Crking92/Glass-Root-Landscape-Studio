@@ -70,6 +70,24 @@ async function run(name,fn){
   finally{item.elapsedMs=Math.round(performance.now()-started);await context.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));console.log((item.passed?'PASS ':'FAIL ')+name+' '+item.elapsedMs+' ms'+(item.failure?'\n'+item.failure:''));}
 }
 try{
+
+await run('responsive-canvas-after-resize',async p=>{
+  await loadClassicGarden(p);
+  const before=await project(p);
+  await button(p,'toggleWorkspace').click();
+  const sizes=[[390,844],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
+  const metrics=[];
+  for(const [width,height] of sizes){
+    await p.setViewportSize({width,height});
+    await until(p,()=>{const c=document.getElementById('canvaswrap').getBoundingClientRect(),l=document.getElementById('workspaceLayout').getBoundingClientRect();return c.height>=100&&c.height<=l.height+1;},null,10000);
+    const rect=await button(p,'canvaswrap').boundingBox();
+    metrics.push({width,height,canvasWidth:rect.width,canvasHeight:rect.height});
+  }
+  assert.deepEqual((await project(p)).objects,before.objects,'Resizing must preserve geometry');
+  await screenshot(p,'responsive-resize-desktop');
+  return metrics;
+});
+
 await run('editable-curved-wall-assembly',async p=>{
  await load(p,{version:1,width:100,depth:100,objects:[{id:'old',type:'hard',kind:'fieldstoneborder',x:80,y:80,w:4,h:.5,height:.4,angle:0}]});await button(p,'tab-hard').click();await button(p,'hardscapeType').selectOption('fieldstoneborder');await button(p,'placeHardscape').click();await button(p,'stoneDrawMode').selectOption('curve');await clickWorld(p,15,25);await clickWorld(p,35,25);await clickWorld(p,50,45);await button(p,'finish').click();const first=await project(p),root=first.objects.find(o=>o.wallPath);assert(root);assert.equal(root.wallPath.points.length,3);assert(first.objects.filter(o=>o.wallGroup===root.id).length>2);await button(p,'wall-run-height').fill('1.2');await button(p,'wall-run-height').press('Tab');assert((await project(p)).objects.filter(o=>o.wallGroup===root.id).every(o=>o.height===1.2));await button(p,'wall-edit-points').click();await button(p,'addVertex').click();await clickWorld(p,25,25);assert.equal((await project(p)).objects.find(o=>o.id===root.id).wallPath.points.length,4);await p.reload();const saved=await project(p);assert.equal(saved.objects.find(o=>o.id===root.id).wallPath.points.length,4);assert.deepEqual(saved.objects.find(o=>o.id==='old'),first.objects.find(o=>o.id==='old'));return {wallSections:saved.objects.filter(o=>o.wallGroup===root.id).length};
 });
