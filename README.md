@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Performance — in-place freestanding hardscape moves
+
+Pure translations of existing, allowlisted freestanding furniture and yard objects now update their existing instance matrices and bounding volumes rather than disposing the 3D scene. Ground exclusions, contact shadows and the shadow map refresh; the camera, plants, terrain, materials and unrelated geometry remain intact. Attachments, lighting, structure edits, rotations, resizing, creation, deletion and other model changes retain full rebuilds. No schema change or visual detail reduction. The status reports in-place move counts. Added browser regression comparing instance matrices with a fresh build on sloped ground, shared mesh identity and conservative fallback checks. Actual browser results and measured speed are pending.
+
 ## Performance follow-up — contact geometry reuse and dedicated QA
 
 The contact-shadow mesh is retained when a plant edit does not change the sampled ground footprints (position, spread, orientation, order and sampling). This avoids needless geometry disposal and reallocation on height/species-only edits with unchanged footprints; movement, spread changes, rotation and removal still invalidate the cache. Terrain, surface, building and hardscape edits continue using the conservative full-scene rebuild path because ground exclusions, deck mounts, lighting and other dependencies are coupled. No saved-project changes or detail reduction. Added a real Chromium regression for mesh identity reuse and footprint invalidation; runtime result and measured speed remain pending. Manual browser QA runs now use their own concurrency group per run, so routine pushes cannot cancel them. Automated push QA still cancels superseded push runs. No claim of real-device performance improvement.

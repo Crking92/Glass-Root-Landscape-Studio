@@ -73,6 +73,20 @@ async function run(name,fn){
 }
 try{
 
+await run('hardscape-in-place-translation',async p=>{
+ const result=await p.evaluate(async()=>{
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),H=await import('./studio-hardscape.js?v=1473-translation'),G=await import('./studio-ground-detail.js?v=5-exclusions');
+  const bench={id:'bench',type:'hard',kind:'bench',x:10,y:12,w:5,h:2,height:3,angle:35},bin={id:'bin',type:'hard',kind:'trashcart',x:21,y:20,w:2.2,h:2.6,height:3.7,angle:0},model={width:100,depth:100,objects:[bench,bin]},moved={...bench,x:42,y:36},next={...model,objects:[moved,bin]};
+  const plan=H.hardscapeTranslations(model,next),world=(x,y,z=0)=>new T.Vector3(x,.04*x-.02*y+z,y);
+  const kitFor=m=>{const scene=new T.Scene(),geos=new Set(),mats=new Set(),geo=g=>{geos.add(g);return g;},mat=(color,extra)=>{const v=new T.MeshStandardMaterial({color,...extra});mats.add(v);return v;},box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(.5,.5,1,12)),kit=H.makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadowOn:true,model:m});m.objects.forEach(o=>kit.add(o,true));kit.finish();return {scene,kit,dispose(){scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geos)g.dispose();for(const m of mats)m.dispose();}};};
+  const a=kitFor(model),b=kitFor(next),original=[...a.scene.children],geometries=original.map(o=>o.geometry);
+  const accepted=a.kit.translateObjects(plan),sameMeshes=original.every((o,i)=>a.scene.children[i]===o&&o.geometry===geometries[i]),matrixEqual=a.scene.children.every((o,i)=>Array.from(o.instanceMatrix.array).every((v,j)=>Math.abs(v-b.scene.children[i].instanceMatrix.array[j])<1e-5)),bounds=a.scene.children.every(o=>!!o.boundingSphere&&Number.isFinite(o.boundingSphere.radius)),back=a.kit.translateObjects([bench]),restored=back&&a.kit.translateObjects([moved]);
+  const fallback=H.hardscapeTranslations(model,{...model,objects:[{...bench,angle:50},bin]})===null&&H.hardscapeTranslations(model,{...model,objects:[bin]})===null&&H.hardscapeTranslations(model,{...model,width:120})===null&&H.hardscapeTranslations(model,{...model,objects:[{...bench,deckMount:{deck:'d'}},bin]})===null;
+  const exclusions=G.groundExclusions(next.objects,o=>o.points),footprintMoved=exclusions[0].loX>35;
+  a.dispose();b.dispose();return {accepted,sameMeshes,matrixEqual,bounds,restored,fallback,footprintMoved};
+ });for(const [key,pass] of Object.entries(result))assert(pass,key);return result;
+});
+
 await run('ground-contact-cache',async p=>{
  const result=await p.evaluate(async()=>{
   const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),G=await import('./studio-ground-detail.js?v=4-contact-cache');
