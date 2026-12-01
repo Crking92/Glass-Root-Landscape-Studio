@@ -15,7 +15,7 @@ function setup({uid,plantById,hardObject},width,lotDepth){
  return {objects,rect,add,bed,surface,pave,hard,house,plant,line,road,model};
 }
 function modern(deps){
- const {surface,pave,hard,house,plant,line,road,model}=setup(deps,36,96);
+ const {objects,surface,pave,hard,house,plant,line,road,model}=setup(deps,36,96);
  surface(0,0,36,96,'buffalograss');
  const edge={edging:g.StudioEdging.defaults('blacksteel')};
  const slab=(x,y,w,h)=>surface(x,y,w,h,'concrete',{walkway:true,paving:{...g.StudioPaving.defaults('largeslab'),material:'gray',piece:2.5}});
@@ -27,22 +27,35 @@ function modern(deps){
  for(const y of [78.5,82.5,86.5,90.5])plant('tz-leucophyllum-frutescens',30,y,.65);
  for(const y of [78,81,84,87,90,93])plant('tz-stemodia-lanata',33.5,y,.65);
  for(const y of [86,88,90,92])plant('tz-melampodium-leucanthum',19,y,.6);
- slab(7,18,22,12);surface(8,8,20,10,'buffalograss',edge);
+ slab(7,18,22,12);surface(12,8,16,10,'buffalograss',edge);
  surface(1,2,6,27,'darkmulch',edge);surface(29,2,6,27,'darkmulch',edge);
- surface(7,2,8,6,'crushedlimestone',edge);surface(21,2,8,6,'crushedlimestone',edge);slab(15,2,6,6);
- hard('caststonefountain',18,4.8,3,3,3.2);
- for(const x of [9,12.5,23,26.5])plant('tz-hesperaloe-parviflora',x,4.5,.68);
- for(const x of [8.5,11,13.5,22.5,25,27.5])plant('tz-stemodia-lanata',x,6.9,.6);
+ surface(12,2,3,6,'crushedlimestone',edge);surface(21,2,8,6,'crushedlimestone',edge);slab(15,2,6,6);
+ hard('modernfountain',18,4.8,5.5,2.8,2.8,180);
+ for(const x of [13.5,24.5,27.4])plant('tz-hesperaloe-parviflora',x,5.2,.58);
+ for(const x of [13.5,22.5,25,27.5])plant('tz-stemodia-lanata',x,7,.55);
  for(const y of [4,9,14,19,24])for(const x of [3,33])plant('tz-leucophyllum-frutescens',x,y,.60);
  for(const y of [4,7,10,13,16,19,22,25,28])for(const x of [5.9,30.1])plant('tz-muhlenbergia-reverchonii',x,y,.56);
  for(const y of [6.5,11.5,16.5,21.5,26.5])for(const x of [2.1,33.9])plant('tz-melampodium-leucanthum',x,y,.5);
- hard('bench',18,20,5,2,3);hard('table',18,25,5.5,4.5,3);
- for(const x of [9.2,26.8])hard('tropicalpot',x,27.8,2.4,2.4,3.8);
- // Privacy enclosure; a side-offset gate avoids the fountain axis.
- line('woodfence',[.5,.5],[8,.5],.35,6);line('woodfence',[12,.5],[35.5,.5],.35,6);hard('woodgate',10,.5,4,.35,6);
- line('woodfence',[.5,.5],[.5,30],.35,6);line('woodfence',[35.5,.5],[35.5,30],.35,6);
+ // A four-foot clear route from rear gate to the patio, away from the fountain.
+ // Lawn remains usable; the path occupies only its left edge.
+ slab(8,2,4,16);
+ // A modern lounge in the left half, leaving an unobstructed rear-door approach.
+ const furniture=(kind,x,y,w,d,z,angle=0)=>hard(kind,x,y,w,d,z,angle,{furniture:{finish:'charcoal',fabric:'cream',lit:false}});
+ furniture('outdoorsofa',16,27.2,6.5,3,2.8,180);
+ furniture('coffeetable',16,23.9,3.8,2,1.4);
+ furniture('outdoorarmchair',10.2,22.8,2.8,2.8,2.8,270);
+ furniture('outdoorarmchair',21.8,22.8,2.8,2.8,2.8,90);
+ const canopy=hard('pergola',16,24,17,10,9.2);
+ canopy.pergola=g.StudioPergola.normalize({pergola:{frame:'steel',cover:'wood',roof:'louvers',profile:'flat',posts:2,postSize:.32,overhang:.3,louverAngle:35,privacy:'none'}});
+ // Matching architectural planters sit at either end of the water feature.
+ hard('modernplanter',13.8,3.1,3.0,1.6,1.65);
+ hard('modernplanter',24.3,3.1,3.0,1.6,1.65);
+ // Freestanding screens are original placeable objects, not baked into the scene.
+ line('slatscreen',[.5,.5],[8,.5],.45,6);line('slatscreen',[12,.5],[35.5,.5],.45,6);
+ hard('woodgate',10,.5,4,4,6,0);
+ line('slatscreen',[.5,.5],[.5,30],.45,6);line('slatscreen',[35.5,.5],[35.5,30],.45,6);
  const light=(x,y)=>{const s=g.StudioLandscapeLights.catalog.pathlight;hard('pathlight',x,y,s.w,s.h,s.height,0,{landscapeLight:{...g.StudioLandscapeLights.defaults('pathlight'),temperature:2700,finish:'bronze'}});};
- for(const y of [81,88,94])light(26.5,y);for(const x of [7.6,28.4])light(x,17.4);
+ for(const y of [81,88,94])light(26.5,y);for(const x of [7.4,28.4])light(x,17.4);
  return model();
 }
 function country(deps){

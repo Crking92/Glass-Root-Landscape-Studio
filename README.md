@@ -1077,3 +1077,8 @@ Luxury button now loads a fictional 36 × 96 ft modern townhome: formal courtyar
 ### Unified property examples chooser
 
 One header Examples button replaces the previous three separate entries. Three collapsible groups: subdivision homes (Builder, Traditional, Ecology), compact urban (Modern townhome), and acreage (Country home, original Wooded acreage). All six existing generators and saved geometry unchanged; hidden neighborhood comparison and former luxury module remain unexposed. Menu selection uses existing validated project replacement and undo paths. Simulated DOM dispatch passed for six choices, non-destructive open, and keeping the dialog open on a loader error. Browser suite updated with grouped-menu, mobile layout, collapse/expand, and undo checks; actual browser results pending.
+
+
+### Modern townhome courtyard refinement
+
+Replaced traditional fountain and picnic furniture with a rectangular spillway fountain, charcoal architectural planters, horizontal privacy screens, a steel louver pergola and coordinated lounge furniture. Added original reusable editable modernfountain, modernplanter and slatscreen catalog kinds using existing yard-part renderers and thumbnail paths. Open rear gate has a four-foot paved route to patio, with planting adjusted for clearance. Townhome {"plants":63,"objects":109,"taxa":5,"screens":12,"planters":2}; unchanged country generator, original acreage and subdivision examples. Isolated generation, unique ID, part geometry, pergola/furniture configuration, plant clearance checks passed. Static water depiction, no engineering or code compliance assessment; browser visual QA pending.

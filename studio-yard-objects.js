@@ -14,6 +14,9 @@ const rows=[
 ['treestakes','Young tree support stakes',3.4,.45,5,'#99805d'],
 ['hosebib','Outdoor water spigot / riser',.65,.65,1.8,'#89908b'],
 ['caststonefountain','Formal two-tier cast-stone fountain',4,4,4.5,'#c3b59a'],
+['modernfountain','Rectangular architectural fountain',6,2.8,3.1,'#666e6b'],
+['modernplanter','Charcoal rectangular architectural planter',5,1.8,1.8,'#424948'],
+['slatscreen','Horizontal slat privacy screen',6,.45,6,'#8b7157'],
 ['tropicalpot','Tropical foliage in decorative pot (generic)',3.4,3.4,4.5,'#b77b5e']
 ];
 const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e'}])),kinds=Object.keys(catalog);
@@ -53,6 +56,33 @@ else if(k==='tropicalpot'){
   p('tropical-leaf',colors[i%colors.length],Math.cos(a)*r,y,Math.sin(a)*r,outer?.27:.22,outer?.56:.43,outer?.55:.37,a-Math.PI/2);
  }
  cy('#466d3e',0,.47,0,.035,.23,.035);
+}
+else if(k==='modernfountain'){
+ // Original rectangular recirculating concept: open basin, dark cap, central
+ // raised spillway and a static translucent water sheet. No hydraulic claims.
+ const stone='#777f7b',cap='#bdbfb5',dark='#3d4442',water='#7199a3';
+ b(dark,0,.035,0,1,.07,1);b(stone,0,.115,0,.98,.15,.98);
+ for(const x of [-.46,.46])b(stone,x,.24,0,.08,.34,.98);
+ for(const z of [-.46,.46])b(stone,0,.24,z,.84,.34,.08);
+ for(const x of [-.46,.46])b(cap,x,.42,0,.08,.06,1);
+ for(const z of [-.46,.46])b(cap,0,.42,z,.84,.06,.08);
+ b(water,0,.36,0,.84,.018,.83);
+ b(dark,0,.655,-.29,.65,.62,.23);b(cap,0,.975,-.29,.69,.05,.27);
+ b('#a2c6ce',0,.65,-.159,.43,.57,.018);out.at(-1).opacity=.75;
+ b('#a2c6ce',0,.945,-.20,.43,.012,.105);out.at(-1).opacity=.75;
+}
+else if(k==='modernplanter'){
+ const c='#424948',rim='#69716d';
+ b(c,0,.06,0,.94,.12,.92);for(const x of [-.46,.46])b(c,x,.51,0,.08,.90,1);
+ for(const z of [-.46,.46])b(c,0,.51,z,.84,.90,.08);
+ b('#514b3d',0,.91,0,.84,.03,.84);
+ for(const x of [-.46,.46])b(rim,x,.97,0,.08,.06,1);
+ for(const z of [-.46,.46])b(rim,0,.97,z,.84,.06,.08);
+}
+else if(k==='slatscreen'){
+ const n=detail?13:9;
+ for(let j=0;j<n;j++)b(j%3===0?'#a48665':'#8b7157',0,(j+.5)/n,0,.94,.78/n,.46);
+ for(const x of [-.47,.47])b('#404745',x,.5,0,.055,1,1);
 }
 else if(k==='caststonefountain'){
  // Original generic classical fountain: plinth, turned pedestal, two hollow bowls,
