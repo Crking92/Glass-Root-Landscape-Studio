@@ -11,7 +11,7 @@
   succulent:{years:10,spread:.25,height:.3},fern:{years:4,spread:.3,height:.35}
  });
  const wfc=code=>'https://www.wildflower.org/plants/result.php?id_plant='+code;
- const profiles=Object.freeze({
+ const coreProfiles=Object.freeze({
   p4:{scientific:'Phyla nodiflora',habit:'Spreading mat',reference:{height:[0,.5],spread:null,foliage:null},
    design:{height:.5,spread:5,initialHeight:1/6,initialSpread:.5,heightYears:1,spreadYears:5},
    sources:[['Wildflower Center',wfc('PHNO2')]],
@@ -45,9 +45,41 @@
    sources:[['Wildflower Center',wfc('ASVI2')]],
    note:'Height range converts the reference measurements from inches. Target spread is an editable design allowance, not a verified clonal expansion rate.'}
  });
+ let profiles=coreProfiles,publishedLoad=null;
+ const coreIds=Object.freeze(Object.keys(coreProfiles));
  const numericKeys=['initialSpread','initialHeight','targetSpread','targetHeight','years','heightYears'];
  const positive=v=>typeof v==='number'&&Number.isFinite(v)&&v>=.01&&v<=2000;
  const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+ function validProfile(p){
+  const text=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
+  const range=v=>v===null||Array.isArray(v)&&v.length===2&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=2000)&&v[1]>0&&v[0]<=v[1];
+  if(!p||typeof p!=='object'||Array.isArray(p)||!text(p.scientific,160)||!text(p.habit,120)||!text(p.note,2000))return false;
+  const r=p.reference,d=p.design;
+  if(!r||!['height','spread','foliage'].every(k=>range(r[k]))||![r.height,r.spread,r.foliage].some(v=>v!==null))return false;
+  if(!d||!['height','spread','initialHeight','initialSpread'].every(k=>positive(d[k]))||d.initialHeight>d.height||d.initialSpread>d.spread)return false;
+  if(!['heightYears','spreadYears'].every(k=>typeof d[k]==='number'&&Number.isFinite(d[k])&&d[k]>=.25&&d[k]<=200))return false;
+  return Array.isArray(p.sources)&&p.sources.length>0&&p.sources.length<=8&&p.sources.every(v=>Array.isArray(v)&&v.length===2&&text(v[0],100)&&typeof v[1]==='string'&&v[1].length<=2000&&/^https:\/\/[a-z0-9][a-z0-9.-]*(?::\d+)?(?:[/?#][^\s]*)?$/i.test(v[1]));
+ }
+ function validPublished(data){
+  if(!data||data.schema!==1||!data.profiles||typeof data.profiles!=='object'||Array.isArray(data.profiles))return false;
+  const entries=Object.entries(data.profiles);
+  return entries.length<=1000&&entries.every(([id,p])=>/^[a-z0-9][a-z0-9_-]{0,119}$/i.test(id)&&!coreIds.includes(id)&&validProfile(p));
+ }
+ function applyPublishedProfiles(data){
+  if(!validPublished(data))throw Error('Invalid published growth profiles');
+  const added=JSON.parse(JSON.stringify(data.profiles));
+  profiles=Object.freeze({...added,...coreProfiles});
+  return {status:'loaded',count:Object.keys(added).length};
+ }
+ function loadPublishedProfiles(fetcher){
+  if(publishedLoad)return publishedLoad;
+  if(!fetcher&&typeof root.fetch==='function')fetcher=root.fetch.bind(root);
+  if(typeof fetcher!=='function')return Promise.resolve({status:'unavailable',count:0});
+  publishedLoad=Promise.resolve().then(()=>fetcher('./plant-growth/reviewed-profiles.json',{cache:'no-store'})).then(response=>{
+   if(!response.ok)throw Error('Growth profile data unavailable');return response.json();
+  }).then(applyPublishedProfiles).catch(()=>{publishedLoad=null;return {status:'unavailable',count:0};});
+  return publishedLoad;
+ }
  function valid(o){
   if(o.growth===undefined)return true;
   const g=o.growth;
@@ -58,6 +90,7 @@
  }
  function profile(o,s={}){const p=profiles[o.species||s.id];return p&&s.latin===p.scientific?p:null;}
  function paletteSize(s){const p=profile({species:s.id},s);return p?{w:p.design.spread,h:p.design.height,note:p.note}:null;}
+ function preparePlant(o,s){return o.type==='plant'&&o.growth===undefined&&profile(o,s)?{...o,growth:{basis:'profile'}}:o;}
  function sizes(o,s={}){
   const g=valid(o)?o.growth||{}:{},a=assumptions[s.kind]||assumptions.forb,p=profile(o,s);
   const spread=Math.max(.01,o.w),height=Math.max(.01,o.height),basis=g.basis==='profile'&&!p?'target':g.basis||(p?'profile':'target');
@@ -98,6 +131,7 @@
  }
  function label(stage){return stages.find(v=>v[0]===stage)?.[1]||'Saved sizes';}
  function caption(stage){return stage==='saved'?'':'Estimated growth · '+label(stage);}
- root.StudioGrowth=Object.freeze({stages,assumptions,profiles,profile,paletteSize,valid,sizes,plant,development,snapshot,label,caption});
+ root.StudioGrowth=Object.freeze({stages,assumptions,coreIds,get profiles(){return profiles;},profile,paletteSize,preparePlant,validProfile,validPublished,applyPublishedProfiles,loadPublishedProfiles,valid,sizes,plant,development,snapshot,label,caption});
 })(typeof window==='undefined'?globalThis:window);
+
 

@@ -1,6 +1,7 @@
 // Browser QA for the real editor and exported client HTML. No application test hooks.
 import './project-recovery.mjs';
 import './growth-preview.mjs';
+import './growth-publication.mjs';
 import './parking-builder.mjs';
 import './meadow.mjs';
 import './seed-mix.mjs';
@@ -160,6 +161,26 @@ await run('growth-reviewed-small-plants',async p=>{
  await png(p,'#export','growth-reviewed-year10.png');
  const path=await download(p,'#save','growth-reviewed-project.json');assert.deepEqual(JSON.parse(await readFile(path,'utf8')),saved);
  await screenshot(p,'growth-reviewed-year10');return {reviewedSpecies:8,independentHeightSpread:true,preservedSavedGeometry:true};
+});
+
+await run('growth-published-profiles-and-new-placements',async p=>{
+ // Synthetic fixture only: not source-reviewed botanical data and never published by this test.
+ const entry={scientific:'Bouteloua curtipendula',habit:'QA fixture',reference:{height:[1,5],spread:null,foliage:null},design:{height:4,spread:3,initialHeight:.5,initialSpread:.5,heightYears:2,spreadYears:5},sources:[['Synthetic QA reference','https://example.invalid/qa']],note:'Synthetic fixture; stock size and years are assumptions.'};
+ let requests=0;await p.route('**/plant-growth/reviewed-profiles.json',route=>{requests++;return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({schema:1,profiles:{p2:entry}})});});
+ await p.reload();await until(p,()=>!!window.StudioGrowth.profiles.p2);
+ await button(p,'tab-plants').click();await button(p,'openPlantCatalog').click();await button(p,'catalogSearch').fill('Sideoats');await p.locator('[data-catalog-id="p2"]').click();
+ await clickWorld(p,30,30);await count(p,1);
+ const first=(await project(p)).objects[0];assert.equal(first.growth.basis,'profile');assert.equal(first.height,4);assert.equal(first.w,3);
+ const mass=await p.evaluate(()=>massPlan({id:'qa-bed',type:'bed',points:[[10,10],[20,10],[20,20],[10,20]]},{spacing:2,margin:0,pattern:'square',mix:[{id:'p2',pct:100}],avoid:false,vary:false,seed:42},[]));
+ assert(mass.plants.length>0);assert(mass.plants.every(o=>o.growth.basis==='profile'));
+ await enter3(p,1);await button(p,'studioMode').selectOption('place');
+ await button(p,'catalogSearch').fill('Sideoats');await p.locator('[data-catalog-id="p2"]').click();
+ const box=await p.locator('#studioHost canvas').boundingBox();assert(box);await p.mouse.click(box.x+box.width/2,box.y+box.height/2);await count(p,2);await ready3(p,2);
+ assert((await project(p)).objects.every(o=>o.growth.basis==='profile'));
+ await button(p,'studioGrowthStage').selectOption('3');await ready3(p,2);const saved=await project(p);
+ await p.reload();await until(p,()=>!!window.StudioGrowth.profiles.p2);assert.deepEqual(await project(p),saved);assert(requests>=2);
+ await button(p,'growthStage').selectOption('mature');const shown=await p.evaluate(()=>viewLayerSnapshot());assert(shown.objects.every(o=>o.height===4&&o.w===3));
+ await screenshot(p,'growth-shared-profile-new-plants');return {individual2D:true,individual3D:true,massPlanting:true,registryReload:true,unchangedSavedProject:true};
 });
 
 await run('growth-mobile-controls',async p=>{
@@ -855,5 +876,6 @@ for(const [name,n,w,h] of [['one-acre',1000,220,198],['restoration',5000,660,660
 }
 }finally{await browser.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));}
 if(results.some(r=>!r.passed))process.exitCode=1;
+
 
 

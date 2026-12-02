@@ -1,0 +1,34 @@
+# Landscape Studio — handoff for plant and property chats
+
+Updated 2026-12-02. Read this and the current root `AGENTS.md` from `Crking92/Glass-Root-Landscape-Studio` when resuming work; a prior chat summary can describe an older version. Shared changes are in the repository. This document cannot change an already-running chat's cached context.
+
+## Growth preview already implemented
+
+The 2D and Three.js toolbars share Saved sizes, Installation, Years 1/3/5/10 and Mature / target. Season is separate. The authoritative saved project geometry is not resized by changing the viewing year. Current-view exports identify the estimated stage. Client HTML freezes the selected snapshot. Source size, design target, installation stock, growth timing and mesh approval are separate concepts.
+
+Eight core size/habit profiles are reviewed: frogfruit (`p4`), little bluestem (`p0`), Lindheimer's muhly (`p1`), mealy blue sage (`tz-salvia-farinacea`), blackfoot daisy (`tz-melampodium-leucanthum`), butterflyweed (`tz-asclepias-tuberosa`), antelope-horns (`tz-asclepias-asperula`) and green milkweed (`tz-asclepias-viridis`). See `docs/growth-calibration.md` for references, chosen targets and limitations. Do not claim that every palette species or calendar curve has been verified.
+
+Additional reviewed species come from `plant-growth/reviewed-profiles.json`, loaded afresh at editor startup. New model drafts follow `plant-models/GROWTH-CONTRACT.md`, including `metadata.growthProfile` and independently changing developmental geometry. The publisher validates complete assets and merges profiles using `plant-growth/README.md`; existing migration and mature-geometry preservation rules remain intact. This does not change plant quantities, nativity labels or production mesh approvals. Species without profiles retain labeled generic estimates; incomplete new assets remain resumable rather than bypassing publication requirements.
+
+## Property JSON and installed landscapes
+
+Keep version-1 Studio projects and the current `valid()` contract. Plant IDs must exist in the latest palette. Plant `w` and `h` represent the plan spread/depth in feet (normally equal); `height` is vertical height in feet. Do not substitute mesh meters, stage labels or a different file schema.
+
+Use canonical optional `growth` settings:
+
+| Plant situation | Settings |
+| --- | --- |
+| Existing plant that should stay fixed | `growth: {basis:'existing'}` |
+| Saved dimensions describe measured/estimated installation stock | `growth: {basis:'installation', targetSpread, targetHeight, years, heightYears}` using source-supported targets and clearly estimated times |
+| Deliberate user-sized mature target | `growth: {basis:'target', initialSpread, initialHeight, years, heightYears}` |
+| Reviewed species profile is appropriate | `growth: {basis:'profile'}` or use `StudioGrowth.preparePlant()` when creating an object |
+
+The supported numeric override keys are `initialSpread`, `initialHeight`, `targetSpread`, `targetHeight`, `years` (time to spread) and `heightYears`. Refer to `StudioGrowth.valid()` for exact ranges. Do not invent `age`, `matureWidth`, `growthRate` or other unsupported keys inside `growth`. Exact scientific-name matching keeps wild species separate from named cultivar records.
+
+Preserve user/measured sizes and explicit overrides. Use `existing` for retained trees rather than shrinking them into new installations. Do not silently replace observed planting positions or dimensions with palette defaults. Unknown installation sizes and site conditions must remain estimates. For the eight reviewed profiles, unconfigured year views use reference sizes rather than treating a small saved symbol as a mature ceiling.
+
+Prefer one editable project and the built-in viewing year. Avoid hand-written Year 3 / Year 10 scaling loops or a competing plant list. A previously baked year snapshot must be identified and frozen, or reconstructed from its original installation geometry, before applying another growth preview; otherwise it can be grown twice. Preserve valid private project files without publishing site plans, photos or coordinates to the public repository.
+
+## Verification and coordination
+
+Refresh file and branch SHAs before writes; other chats and plant automations work concurrently. Preserve unrelated source changes, approved geometry and user decisions. Run `node qa/growth-preview.mjs` and `node qa/growth-publication.mjs` for growth-related code/data work, with focused browser checks when controls or rendering change. Numerical checks do not establish field accuracy. Report what is implemented, what actually passed and which dimensions/rates remain unverified.

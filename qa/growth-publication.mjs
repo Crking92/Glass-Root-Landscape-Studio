@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import vm from 'node:vm';
+import {publishProfile} from '../plant-growth/publish-profile.mjs';
+const source=await readFile(new URL('../studio-growth.js',import.meta.url),'utf8');
+const make=()=>{const c={};vm.runInNewContext(source,c);return c.StudioGrowth;};
+const G=make(),copy=x=>JSON.parse(JSON.stringify(x));
+// Synthetic QA data: these dimensions are not botanical findings or published profiles.
+const profile={scientific:'Bouteloua curtipendula',habit:'QA fixture',reference:{height:[1,5],spread:null,foliage:null},design:{height:4,spread:3,initialHeight:.5,initialSpread:.5,heightYears:2,spreadYears:5},sources:[['Synthetic QA reference','https://example.invalid/qa']],note:'Synthetic test only; installation sizes and timing are assumptions.'};
+const envelope={schema:1,profiles:{p2:copy(profile)}},species={id:'p2',latin:profile.scientific,kind:'grass'};
+assert(G.validProfile(profile));assert(G.validPublished(envelope));
+for(const bad of [null,{},[],{...profile,reference:{height:null,spread:null,foliage:null}},{...profile,design:{...profile.design,spread:-1}},{...profile,design:{...profile.design,heightYears:0}},{...profile,design:{...profile.design,initialHeight:10}},{...profile,sources:[['Bad','javascript:alert(1)']]}])assert(!G.validProfile(bad));
+assert(!G.validPublished({schema:1,profiles:{p4:profile}}));
+assert(!G.validPublished({schema:2,profiles:{}}));assert(!G.validPublished({schema:1,profiles:[]}));
+const small={id:'new',type:'plant',species:'p2',x:10,y:15,w:.5,h:.5,height:.5,angle:20};
+assert.strictEqual(G.preparePlant(small,species),small);
+assert.equal(G.applyPublishedProfiles(envelope).count,1);assert.equal(Object.keys(G.profiles).length,9);
+envelope.profiles.p2.design.height=99;assert.equal(G.profiles.p2.design.height,4,'The registry owns an independent data copy');
+const prepared=G.preparePlant(small,species);assert.equal(prepared.growth.basis,'profile');assert.equal(small.growth,undefined);
+assert.equal(G.plant(prepared,species,'mature').height,4);assert.equal(G.plant(prepared,species,'mature').w,3);
+assert.equal(G.paletteSize(species).h,4);
+assert.equal(G.profile(prepared,{...species,latin:species.latin+" 'Cultivar'"}),null);
+const explicit={...small,growth:{basis:'existing'}};assert.strictEqual(G.preparePlant(explicit,species),explicit);
+assert.equal(G.plant(explicit,species,'10').height,.5);
+assert.strictEqual(G.preparePlant({type:'house'},species).type,'house');
+const late=make();let calls=0;
+const fetcher=async(url,options)=>{calls++;assert.equal(url,'./plant-growth/reviewed-profiles.json');assert.equal(options.cache,'no-store');return {ok:true,json:async()=>({schema:1,profiles:{p2:profile}})};};
+const both=await Promise.all([late.loadPublishedProfiles(fetcher),late.loadPublishedProfiles(fetcher)]);assert.equal(calls,1);assert(both.every(x=>x.status==='loaded'));
+assert.equal(late.preparePlant(small,species).growth.basis,'profile');
+const offline=make();assert.equal((await offline.loadPublishedProfiles(async()=>({ok:false}))).status,'unavailable');assert.equal(Object.keys(offline.profiles).length,8);
+assert.equal((await offline.loadPublishedProfiles(async()=>({ok:true,json:async()=>({schema:1,profiles:{p2:{}}})}))).status,'unavailable');
+assert.equal(Object.keys(offline.profiles).length,8);
+assert.equal((await offline.loadPublishedProfiles(fetcher)).status,'loaded','A failed load can be retried');
+const folder=await mkdtemp(join(tmpdir(),'studio-growth-qa-'));
+try{
+ const catalog=join(folder,'catalog.html'),output=join(folder,'profiles.json');
+ await writeFile(catalog,'const species='+JSON.stringify([{id:'p2',latin:profile.scientific},{id:'p4',latin:'Phyla nodiflora'}])+';\n');
+ await writeFile(output,JSON.stringify({schema:1,profiles:{}}));
+ async function draft(name,metadata){const path=join(folder,name+'.mjs');await writeFile(path,'export const metadata='+JSON.stringify(metadata)+';');return path;}
+ const candidate=await draft('ready',{id:'p2',scientific:profile.scientific,growthProfile:profile});
+ assert.equal((await publishProfile({draft:candidate,catalog,output,dryRun:true})).status,'validated');assert.equal(Object.keys(JSON.parse(await readFile(output)).profiles).length,0);
+ assert.equal((await publishProfile({draft:candidate,catalog,output})).status,'published');
+ assert.equal(JSON.parse(await readFile(output)).profiles.p2.design.height,4);
+ const before=await readFile(output,'utf8');assert.equal((await publishProfile({draft:candidate,catalog,output})).status,'already-published');assert.equal(await readFile(output,'utf8'),before);
+ const pending=await draft('pending',{id:'p2',scientific:profile.scientific,growthProfile:null});
+ assert.equal((await publishProfile({draft:pending,catalog,output})).status,'needs-review');
+ const invalid=await draft('invalid',{id:'p2',scientific:'Wrong taxon',growthProfile:profile});
+ await assert.rejects(()=>publishProfile({draft:invalid,catalog,output}),/scientific name/);
+ const core=await draft('core',{id:'p4',scientific:'Phyla nodiflora',growthProfile:copy(G.profiles.p4)});
+ assert.equal((await publishProfile({draft:core,catalog,output})).status,'core-preserved');assert.equal(await readFile(output,'utf8'),before);
+}finally{await rm(folder,{recursive:true,force:true});}
+console.log('PASS growth publication: registry validation, late loading, failure fallback, automatic new plants, exact identity, protected core and idempotent publisher');
