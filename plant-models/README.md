@@ -2,6 +2,10 @@
 
 Owners: botanical-model chat owns this directory and species-mesh-lab/. Studio chat owns studio-three.js and main editor. Coordinate before replacing the working Studio muhly generator.
 
+## Owner foliage revisions — 2026-12-02, part B
+
+- Spiny hackberry and American smoke tree: denser attached foliage and inner canopy fill at all LODs. tz-celtis-ehrenbergiana: 75 cases passed; mature H/M/L 14910/11070/8430 triangles; 0 warnings. tz-cotinus-obovatus: 75 cases passed; mature H/M/L 124516/72448/38744 triangles; 0 warnings. Revision flags retained pending visual review; no palette or editor changes.
+
 ## Owner foliage revisions — 2026-12-02, part A
 
 - Black dalea and Texas hogplum: denser attached foliage at all LODs. p5: 75 cases passed; mature H/M/L 204960/81228/51156 triangles; 0 warnings. tz-colubrina-texensis: 75 cases passed; mature H/M/L 141990/103608/71370 triangles; 0 warnings. Revision flags retained pending visual review; no palette or editor changes.
