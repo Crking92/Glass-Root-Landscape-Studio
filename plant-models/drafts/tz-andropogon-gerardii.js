@@ -1,4 +1,4 @@
-export function buildSpecies(seed=42,stage='mature',detail='high'){
+export function buildSpecies(seed=42,stage='mature',detail='high',development=1){
 let s=seed>>>0;const rnd=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
 const p=[],n=[],c=[],lod={high:0,medium:1,low:2}[detail]??0;
 const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,k)=>a.map(v=>v*k), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], unit=a=>mul(a,1/(Math.hypot(...a)||1));
@@ -10,9 +10,9 @@ const green=dry?[.58,.43,.26]:fall?[.55,.29,.16]:young?[.32,.48,.36]:[.25,.39,.2
 const stem=dry?[.62,.45,.29]:fall?[.47,.24,.19]:[.31,.35,.36];
 function blade(base,angle,len,width,col){const dir=[Math.cos(angle),0,Math.sin(angle)],side=[-dir[2],0,dir[0]],steps=[10,7,4][lod];let prev;
 for(let i=0;i<=steps;i++){const t=i/steps,center=add(base,add(mul(dir,len*(.22*t+.65*t*t)),[0,len*(.95*t-.57*t*t*t),0]));const w=width*(.15+.85*Math.sin(Math.PI*Math.pow(t,.65)))*(1-t*.65)+.00005;const row=[add(center,mul(side,-w/2)),add(center,[0,w*.13,0]),add(center,mul(side,w/2))];if(prev){for(let j=0;j<2;j++){quad(prev[j],prev[j+1],row[j+1],row[j],col);quad(prev[j],row[j],row[j+1],prev[j+1],mul(col,.88))}}prev=row}}
-const count=young?[20,14,9][lod]:[44,30,18][lod];
+const count=Math.max(2,Math.round((young?[20,14,9][lod]:[44,30,18][lod])*(.22+.78*development)));
 for(let i=0;i<count;i++){const a=rnd()*Math.PI*2,r=.23*Math.sqrt(rnd())*(young?.65:1),base=[r*Math.cos(a),0,r*Math.sin(a)],h=(heads?1.25+rnd()*.65:young?.25+rnd()*.22:.55+rnd()*.45),lean=.07+rnd()*.12,top=add(base,[Math.cos(a)*lean,h,Math.sin(a)*lean]);const at=t=>add(base,mul(sub(top,base),t));tube(base,top,.0032,.0015,stem,[6,5,4][lod]);
-for(let j=0;j<(dry?3:5);j++){const t=(j+1)*.105,origin=at(t);tube(at(t-.07),origin,.004,.0035,stem,4);blade(origin,a+j*2.4+rnd()*.5,(young?.25:.42)+rnd()*.22,.008+rnd()*.005,mul(green,.83+rnd()*.3))}
+for(let j=0;j<Math.max(2,Math.round((dry?3:5)*(.55+.45*development)));j++){const t=(j+1)*.105,origin=at(t);tube(at(t-.07),origin,.004,.0035,stem,4);blade(origin,a+j*2.4+rnd()*.5,(young?.25:.42)+rnd()*.22,.008+rnd()*.005,mul(green,.83+rnd()*.3))}
 if(!heads)continue;
 const toes=3+(rnd()<.18?1:0),az=rnd()*6.28;
 for(let j=0;j<toes;j++){const ang=az+j*6.28/toes,dir=unit([Math.cos(ang)*(.35+j*.14),1,Math.sin(ang)*(.35+j*.14)]),len=.065+rnd()*.035,end=add(top,mul(dir,len)),side=unit(cross(dir,[0,0,1]));const grain=dry?[.48,.35,.23]:fall?[.48,.25,.19]:[.36,.22,.31];tube(top,end,.0014,.0007,grain,4);
@@ -59,7 +59,12 @@ export const metadata = {
       "low": 7882
     }
   },
-  "tests": "15 seed-42 stage/LOD checks passed; finite matching Float32Arrays, positive bounds, bounded RGB; seed 42 repeatability and 73 variation passed.",
+  "tests": {
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
+  },
   "stageLabels": {
     "leafy": "Leafy",
     "young": "Young",
@@ -68,5 +73,41 @@ export const metadata = {
     "dry": "Dormant"
   },
   "framing": "bounds",
-  "ready": true
+  "ready": true,
+  "growthArchitecture": true,
+  "architectureNote": "Development increases tillers and leaves per culm, preserving turkeyfoot racemes, paired spikelets and seasonal colors. Legacy seasonal young proportions preserved; counts illustrative.",
+  "growthProfile": {
+    "scientific": "Andropogon gerardii",
+    "habit": "Tall warm-season bunchgrass with upright culms and branched turkeyfoot inflorescences",
+    "reference": {
+      "height": [
+        4,
+        8
+      ],
+      "spread": [
+        2,
+        3
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 6,
+      "spread": 2.5,
+      "initialHeight": 0.75,
+      "initialSpread": 0.4,
+      "heightYears": 3,
+      "spreadYears": 5
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=ange"
+      ],
+      [
+        "NC State Extension",
+        "https://plants.ces.ncsu.edu/plants/andropogon-gerardi/"
+      ]
+    ],
+    "note": "Both sources describe 4–8 ft height; NC State gives 2–3 ft width and slow establishment. Overall height includes flowering stems. Six-ft design target, nursery dimensions and timing are editable estimates; no rhizome, fire, grazing or recruitment simulation."
+  }
 };
