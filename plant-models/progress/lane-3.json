@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 3,
-  "nextIndex": 20,
+  "nextIndex": 21,
   "next": {
-    "id": "tz-coreopsis-basalis",
-    "scientific": "Coreopsis basalis",
-    "common": "Goldenmane Tickseed",
+    "id": "tz-croton-texensis",
+    "scientific": "Croton texensis",
+    "common": "Texas Croton",
     "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COBA2"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CRTE4"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
