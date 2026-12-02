@@ -105,7 +105,8 @@ await run('growth-timeline-and-saved-project-safety',async p=>{
   assert.equal(await button(p,'studioGrowthStage').inputValue(),stage);
   const shot=await p.evaluate(()=>viewLayerSnapshot());snapshots.push(shot);
   assert.deepEqual(await project(p),saved);
-  assert.deepEqual(shot.objects[2],m.objects[2]);
+  // Development is a transient render hint; an existing tree stays fully developed and otherwise identical.
+  assert.deepEqual(shot.objects[2],{...m.objects[2],development:1});
  }
  assert.equal(snapshots[0].objects[0].height,9.6);
  assert(snapshots[4].objects[0].height<40);
