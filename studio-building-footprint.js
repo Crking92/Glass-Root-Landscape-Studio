@@ -160,7 +160,7 @@ function footprintAPI(){
  const trimFinishes=['white','dark','wood','match'];
  function validEaves(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>['depth','pitch','fasciaDepth','fasciaFinish','soffit'].includes(k))&&Number.isFinite(v.depth)&&v.depth>=0&&v.depth<=4&&Number.isFinite(v.pitch)&&v.pitch>=0&&v.pitch<=12&&(v.fasciaDepth===undefined||Number.isFinite(v.fasciaDepth)&&v.fasciaDepth>=0&&v.fasciaDepth<=1.5)&&(v.fasciaFinish===undefined||trimFinishes.includes(v.fasciaFinish))&&(v.soffit===undefined||['none',...trimFinishes].includes(v.soffit));}
  function customEaves(o,m=mesh(o),structures=null){
-  const spec=o.architecture?.customEaves,empty=(reason='',depth=0)=>({depth,requested:spec?.depth||0,reason,roof:[],outline:[],strips:[],edges:[],fascia:[],soffit:[],trimDepth:0,area:0});if(!validEaves(spec)||spec.depth<eps)return empty();
+  const spec=o.architecture?.customEaves,empty=(reason='',depth=0)=>({depth,requested:spec?.depth||0,reason,roof:[],outline:[],strips:[],edges:[],edgeRefs:[],fascia:[],soffit:[],trimDepth:0,area:0});if(!validEaves(spec)||spec.depth<eps)return empty();
   let p=local(o);if(signed(p)<0)p=p.slice().reverse();const n=p.length;
   const vec=(a,b)=>[b[0]-a[0],b[1]-a[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],det=(a,b)=>a[0]*b[1]-a[1]*b[0],unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l);},lerp=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),outside=(q,v)=>!contains(q,v)||q.some((a,i)=>on(a,q[(i+1)%q.length],v)),proper=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<-eps&&cross(c,d,a)*cross(c,d,b)<-eps;
   const overlap=(a,b)=>a.some(v=>!outside(b,v))||b.some(v=>!outside(a,v))||a.some((v,i)=>b.some((q,j)=>proper(v,a[(i+1)%a.length],q,b[(j+1)%b.length])))||!outside(a,b.reduce((s,v)=>[s[0]+v[0]/b.length,s[1]+v[1]/b.length],[0,0]))||!outside(b,a.reduce((s,v)=>[s[0]+v[0]/a.length,s[1]+v[1]/a.length],[0,0]));
@@ -172,19 +172,48 @@ function footprintAPI(){
    return {q,strips};
   };
   let depth=spec.depth,C=null;for(let i=0;i<12&&depth>=.025;i++,depth/=2){C=candidate(depth);if(C)break;}if(!C)return empty('outline too tight or acute for a joined overhang');
-  const drop=Math.min(depth*spec.pitch/12,Math.max(0,m.eave-.1)),roof=[],edges=[],heightAt=(a,b,t)=>{const v=lerp(a,b,t);let result=-Infinity;for(const f of m.walls){const A=[f[2][0],f[2][2]],B=[f[3][0],f[3][2]];if(on(A,B,v)){const d=vec(A,B),u=dot(vec(A,v),d)/Math.max(eps,dot(d,d));result=Math.max(result,f[2][1]+(f[3][1]-f[2][1])*u);}}return Number.isFinite(result)?result:m.eave;};
+  const drop=Math.min(depth*spec.pitch/12,Math.max(0,m.eave-.1)),roof=[],edges=[],edgeRefs=[],heightAt=(a,b,t)=>{const v=lerp(a,b,t);let result=-Infinity;for(const f of m.walls){const A=[f[2][0],f[2][2]],B=[f[3][0],f[3][2]];if(on(A,B,v)){const d=vec(A,B),u=dot(vec(A,v),d)/Math.max(eps,dot(d,d));result=Math.max(result,f[2][1]+(f[3][1]-f[2][1])*u);}}return Number.isFinite(result)?result:m.eave;};
   for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],A=C.q[i],B=C.q[(i+1)%n],v=vec(a,b),vv=dot(v,v),cuts=[0,1];for(const f of m.walls)for(const w of f.slice(2)){const q=[w[0],w[2]],t=dot(vec(a,q),v)/vv;if(t>eps&&t<1-eps&&on(a,b,q))cuts.push(t);}cuts.sort((a,b)=>a-b);const ts=cuts.filter((v,i)=>!i||v-cuts[i-1]>eps),at=(q,h)=>[q[0],h,q[1]];
    for(let j=1;j<ts.length;j++){const s=ts[j-1],t=ts[j],h0=heightAt(a,b,s),h1=heightAt(a,b,t),a0=at(lerp(a,b,s),h0),a1=at(lerp(a,b,t),h1),b0=at(lerp(A,B,s),h0-drop),b1=at(lerp(A,B,t),h1-drop),f=[a0,a1,b1,b0];
     // Both triangles have upward normals. Triangulation also handles
     // noncoplanar rake transitions at sloped gable ends.
-    for(let tri of [[f[0],f[1],f[2]],[f[0],f[2],f[3]]]){if(signed(tri.map(v=>[v[0],v[2]]))>0)tri=tri.reverse();roof.push(tri);}edges.push([b0,b1]);
+    for(let tri of [[f[0],f[1],f[2]],[f[0],f[2],f[3]]]){if(signed(tri.map(v=>[v[0],v[2]]))>0)tri=tri.reverse();roof.push(tri);}edges.push([b0,b1]);const reversed=signed(local(o))<0;edgeRefs.push({edge:reversed?(n-2-i+n)%n:i,start:reversed?1-s:s,end:reversed?1-t:t});
    }
   }
   const fasciaRequested=spec.fasciaDepth||0,soffitFinish=spec.soffit||'none',minY=Math.min(...roof.flat().map(v=>v[1])),trimDepth=Math.min(Math.max(fasciaRequested,soffitFinish!=='none'?.08:0),Math.max(0,minY-.05)),lower=v=>[v[0],v[1]-trimDepth,v[2]],fascia=trimDepth>eps?edges.map(([a,b])=>[a,b,lower(b),lower(a)]):[],soffit=trimDepth>eps&&soffitFinish!=='none'?roof.map(f=>f.map(lower).reverse()):[];
   const st=structures||wallStructures(o,m);for(const s of st){if(s.reason)continue;for(const part of s.parts){if(!part.plan.length)continue;const ymax=Math.max(...part.faces.flat().map(v=>v[1])),ymin=Math.min(...part.faces.flat().map(v=>v[1]));for(const f of roof){const q=f.map(v=>[v[0],v[2]]),lo=Math.min(...f.map(v=>v[1])),hi=Math.max(...f.map(v=>v[1]));if(ymax>=lo-trimDepth-.06&&ymin<=hi+.06&&overlap(q,part.plan))return empty('overhang conflicts with an exterior feature');}}}
-  return {depth,requested:spec.depth,reason:depth<spec.depth-eps?'projection reduced to fit outline':'',roof,outline:C.q,strips:C.strips,edges,fascia,soffit,trimDepth,fasciaFinish:spec.fasciaFinish||'white',soffitFinish,area:C.strips.reduce((s,v)=>s+Math.abs(signed(v)),0),drop};
+  return {depth,requested:spec.depth,reason:depth<spec.depth-eps?'projection reduced to fit outline':'',roof,outline:C.q,strips:C.strips,edges,edgeRefs,fascia,soffit,trimDepth,fasciaFinish:spec.fasciaFinish||'white',soffitFinish,area:C.strips.reduce((s,v)=>s+Math.abs(signed(v)),0),drop};
  }
 
- return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,validEaves,customEaves,trimFinishes,area:p=>Math.abs(signed(p))});
+
+ // Custom drainage is an illustrative perimeter system, not a hydraulic model.
+ const gutterFinishes=['white','charcoal','metal'];
+ function validDrainage(v,p){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>['enabled','width','finish','style','spouts','rain','efficiency'].includes(k))&&typeof v.enabled==='boolean'&&Number.isFinite(v.width)&&v.width>=.25&&v.width<=.75&&gutterFinishes.includes(v.finish)&&['box','halfround'].includes(v.style)&&Array.isArray(v.spouts)&&v.spouts.length<=40&&valid(p)&&v.spouts.every(s=>s&&Object.keys(s).length===2&&Number.isInteger(s.edge)&&s.edge>=0&&s.edge<p.length&&Number.isFinite(s.center)&&s.center>=0&&s.center<=1)&&(v.rain===undefined||Number.isFinite(v.rain)&&v.rain>=0&&v.rain<=100)&&(v.efficiency===undefined||Number.isFinite(v.efficiency)&&v.efficiency>=0&&v.efficiency<=1);}
+ function catchment(o,apron=customEaves(o)){const s=o.architecture?.customDrainage||{},area=Math.abs(signed(local(o)))+apron.area,rain=s.rain??1,efficiency=s.efficiency??.85;return {area,rain,efficiency,gallons:area*rain*144/231*efficiency};}
+ function customDrainage(o,m=mesh(o),apron=customEaves(o,m)){
+  const spec=o.architecture?.customDrainage,empty={runs:[],spouts:[],faces:[],length:0,catchment:catchment(o,apron)};
+  if(!validDrainage(spec,o.architecture?.footprint)||!spec.enabled)return empty;
+  const es=wallEdges(o),details=wallDetails(o,m),structures=wallStructures(o,m,details),runs=[],spouts=[],faces=[],width=spec.width;
+  const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),dist=(a,b)=>Math.hypot(b[0]-a[0],b[2]-a[2]),at=(a,n,d,y=0)=>[a[0]+n[0]*d,a[1]+y,a[2]+n[1]*d],ring=local(o);
+  const source=apron.depth?apron.edges.map((pair,i)=>({pair,...apron.edgeRefs[i]})):m.walls.map(f=>{const edge=wallFaceEdge(o,f,es),e=es[edge];if(!e)return null;const pair=[f[2],f[3]],t=v=>((v[0]-e.a[0])*e.u[0]+(v[2]-e.a[1])*e.u[1])/e.length;return {pair,edge,start:t(pair[0]),end:t(pair[1])};}).filter(Boolean);
+  for(const s of source){const [a,b]=s.pair,e=es[s.edge],length=dist(a,b);if(length<width*1.1||Math.abs(a[1]-b[1])>length*.035||Math.min(a[1],b[1])<width+.1)continue;
+   const inset=Math.min(.49,width*.55/length),A=lerp(a,b,inset),B=lerp(a,b,1-inset),start=s.start+(s.end-s.start)*inset,end=s.start+(s.end-s.start)*(1-inset),y=-.035;
+   const profile=spec.style==='box'?[[0,0],[0,-width*.65],[width,-width*.65],[width,0]]:[[0,0],[width*.067,-width*.25],[width*.25,-width*.433],[width*.5,-width*.5],[width*.75,-width*.433],[width*.933,-width*.25],[width,0]],q=profile.map(([d,h])=>[d,h+y]);
+   const ff=[];for(let i=1;i<q.length;i++){const [d0,h0]=q[i-1],[d1,h1]=q[i],f=[at(A,e.n,d0,h0),at(B,e.n,d0,h0),at(B,e.n,d1,h1),at(A,e.n,d1,h1)];ff.push(f,f.slice().reverse());} // thin double-sided open channel
+   const run={edge:s.edge,start,end,a:A,b:B,length:dist(A,B),faces:ff,plan:[at(A,e.n,width*.5),at(B,e.n,width*.5)]};runs.push(run);faces.push(...ff);
+  }
+  const pipe=(a,b,size)=>{const d=b.map((v,i)=>v-a[i]),len=Math.hypot(...d);if(len<eps)return [];const u=d.map(v=>v/len),ref=Math.abs(u[1])>.9?[1,0,0]:[0,1,0],cross3=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],v=cross3(u,ref),vl=Math.hypot(...v),n=v.map(x=>x/vl),w=cross3(u,n),pts=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>p.map((z,k)=>z+size/2*(n[k]*x+w[k]*y))),A=pts(a),B=pts(b),mid=lerp(a,b,.5),all=[A,B,...A.map((v,i)=>[v,A[(i+1)%4],B[(i+1)%4],B[i]])];return all.map(f=>{const N=cross3(f[1].map((v,k)=>v-f[0][k]),f[2].map((v,k)=>v-f[0][k])),c=f.reduce((s,v)=>s.map((x,k)=>x+v[k]/4),[0,0,0]);return N.reduce((s,v,k)=>s+v*(c[k]-mid[k]),0)>0?f:f.slice().reverse();});};
+  for(const [index,s] of spec.spouts.entries()){const e=es[s.edge],run=runs.find(v=>v.edge===s.edge&&s.center>=Math.min(v.start,v.end)-eps&&s.center<=Math.max(v.start,v.end)+eps),fail=reason=>spouts.push({index,edge:s.edge,reason,faces:[],path:[]});if(!run){fail('no eligible gutter at this position');continue;}const t=(s.center-run.start)/(run.end-run.start),start=at(lerp(run.a,run.b,t),e.n,width*.5,-width*.6),size=Math.min(.27,width*.55),l=s.center*e.length,wall=[e.a[0]+e.u[0]*l,0,e.a[1]+e.u[1]*l],offset=size*.75+.04,top=start[1]-Math.min(.6,Math.max(.18,start[1]*.12)),baseY=.16;
+   if(top<.65){fail('insufficient height');continue;}
+   if(details[s.edge].openings.some(v=>l+size/2+.1>v.left&&l-size/2-.1<v.right)){fail('crosses an opening');continue;}
+   if(spouts.some(v=>!v.reason&&v.edge===s.edge&&Math.abs(v.center-s.center)*e.length<size+.1)){fail('overlaps another downspout');continue;}
+   const q=at([wall[0],top,wall[2]],e.n,offset),bottom=at([wall[0],baseY,wall[2]],e.n,offset),out=at(bottom,e.n,.55,-.06),path=[start,q,bottom,out];
+   const blocked=path.slice(1).some((b,i)=>{const a=path[i];for(let j=0;j<=24;j++){const v=lerp(a,b,j/24),p=[v[0],v[2]];if(contains(ring,p))return true;for(const s of structures)for(const part of s.parts){const ys=part.faces.flat().map(v=>v[1]);if(v[1]>=Math.min(...ys)-size&&v[1]<=Math.max(...ys)+size&&contains(part.plan,p))return true;}}return false;});if(blocked){fail('conflicts with building or exterior feature');continue;}
+   const ff=path.slice(1).flatMap((b,i)=>pipe(path[i],b,size));faces.push(...ff);spouts.push({index,edge:s.edge,center:s.center,path,faces:ff,outlet:out});
+  }
+  return {runs,spouts,faces,length:runs.reduce((s,r)=>s+r.length,0),catchment:empty.catchment,finish:spec.finish};
+ }
+
+ return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,validEaves,customEaves,trimFinishes,validDrainage,customDrainage,catchment,gutterFinishes,area:p=>Math.abs(signed(p))});
 }
 g.StudioBuildingFootprint=footprintAPI();})(globalThis);

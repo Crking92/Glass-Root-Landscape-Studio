@@ -39,3 +39,7 @@ console.log('Custom roof apron passed');
 // V27: fascia and closed soffit follow the same joined apron.
 {const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:12,architecture:{footprint:a.footprint,customEaves:{depth:2,pitch:3,fasciaDepth:.5,fasciaFinish:'dark',soffit:'wood'}}},e=H.customEaves(o);assert.equal(e.fascia.length,e.edges.length);assert.equal(e.soffit.length,e.roof.length);assert.equal(e.trimDepth,.5);assert.equal(e.soffitFinish,'wood');assert.ok(e.soffit.every((f,i)=>f.every((v,j)=>Math.abs(e.roof[i][2-j][1]-v[1]-.5)<1e-8)));}
 console.log('Custom fascia and soffit passed');
+
+// V28: roof plan catchment and custom gutter/downspout attachment.
+{const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:12,architecture:{footprint:a.footprint,customDrainage:{enabled:true,width:.42,finish:'white',style:'box',spouts:[{edge:0,center:.5}],rain:1,efficiency:1}}},d=H.customDrainage(o);assert.equal(d.runs.length,4);assert.ok(!d.spouts[0].reason);assert.equal(d.spouts[0].path.length,4);assert.ok(Math.abs(d.catchment.gallons-800*144/231)<1e-7);}
+console.log('Custom drainage passed');
