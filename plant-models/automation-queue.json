@@ -2430,7 +2430,8 @@
       "tz-andropogon-virginicus",
       "tz-desmanthus-illinoensis",
       "tz-conoclinium-coelestinum",
-      "tz-callirhoe-involucrata"
+      "tz-callirhoe-involucrata",
+      "tz-wedelia-acapulcensis-var-hispida"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }

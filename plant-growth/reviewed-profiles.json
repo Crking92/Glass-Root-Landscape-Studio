@@ -1235,6 +1235,44 @@
         ]
       ],
       "note": "Austin reports 6–12 inches height and 4–5 ft spread. Wildflower Center describes trailing habit and possible summer dormancy with regrowth following rain. Stock and timing are editable estimates; root/tuber development and rainfall-driven dormancy not simulated. Retain legacy season states."
+    },
+    "tz-wedelia-acapulcensis-var-hispida": {
+      "scientific": "Wedelia acapulcensis var. hispida",
+      "habit": "Spreading woody-based perennial subshrub",
+      "reference": {
+        "height": [
+          1.5,
+          2.5
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.75,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/wedelia-acapulcensis-var-hispida/"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=WEACH"
+        ],
+        [
+          "University of Texas vascular plants of Williamson County",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Wedelia%20acapulcensis%20hispida.html"
+        ]
+      ],
+      "note": "Reference size range from NPSOT; Wildflower Center reports broader height variation. Design target, stock dimensions and maturation times are editable estimates, not observed growth rates."
     }
   }
 }
