@@ -635,6 +635,74 @@
         ]
       ],
       "note": "Wildflower Center reports height up to 3 ft; Austin lists 1–3 ft height and representative 3-ft spread. Chosen target and installation dimensions and timing are editable design estimates."
+    },
+    "tz-coreopsis-lanceolata": {
+      "scientific": "Coreopsis lanceolata",
+      "habit": "Clumping perennial with basal foliage and upright flowering stalks; can form colonies",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.75,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=COLA5"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/coreopsis-lanceolata/"
+        ]
+      ],
+      "note": "Wildflower Center describes 1–2 ft height; NC State reports 1–3 ft height and 1–2 ft spread. Height includes flowering stalks. Design target, stock dimensions and timing are editable estimates; self-seeding and new colony recruitment are not simulated."
+    },
+    "tz-dichondra-carolinensis": {
+      "scientific": "Dichondra carolinensis",
+      "habit": "Low creeping perennial mat, runners rooting at nodes, kidney-shaped leaves",
+      "reference": {
+        "height": [
+          0,
+          0.16666666666666666
+        ],
+        "spread": null,
+        "foliage": [
+          0,
+          0.16666666666666666
+        ]
+      },
+      "design": {
+        "height": 0.16666666666666666,
+        "spread": 2,
+        "initialHeight": 0.08333333333333333,
+        "initialSpread": 0.35,
+        "heightYears": 1,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=DICA3"
+        ],
+        [
+          "Wildflower Center herbarium (Bexar County specimen)",
+          "https://www.wildflower.org/herbaria/show.php?id=768"
+        ]
+      ],
+      "note": "Wildflower Center reports plants up to 2 inches tall and creeping stems up to about 1 ft long; local herbarium specimen reaches 5 cm. No bounded colony spread is documented, so spread reference remains null. 2-ft design patch is a chosen coverage allowance, not biological maximum. Installation and timing are editable estimates; rooting, competition and self-seeding are not physically simulated."
     }
   }
 }

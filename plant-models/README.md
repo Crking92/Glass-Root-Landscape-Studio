@@ -255,3 +255,7 @@ Sotol: increasing radial leaf count, woody base thickness, reproductive clusters
 ## Purple prairie clover and black dalea growth migration
 
 Purple prairie clover develops additional basal shoots and compound leaf sites; black dalea develops basal woody axes, laterals, secondary shoots and compound foliage. Both passed 75 base and 150 development cases and 75 exact mature buffer comparisons each, zero warnings. Existing black dalea foliage revision retained. Source-linked size profiles use Wildflower Center, Missouri Botanical Garden, USDA Forest Service and Austin Watershed Protection. Installation and timing are editable design estimates. Mature approvals and production defaults unchanged; live browser review pending.
+
+## Lanceleaf coreopsis and Carolina ponyfoot growth migration
+
+Coreopsis develops basal foliage and flowering stems; ponyfoot develops creeping runners, nodes and lateral branches. Each passed 75 base and 150 developmental cases and 75 exact original mature buffer comparisons with zero warnings. Coreopsis design size uses Wildflower Center and NC State references. Ponyfoot height follows Wildflower Center and Bexar County herbarium evidence; the 2-ft coverage patch is a design allowance, not a biological spread limit. Timing and nursery dimensions are estimates. No recruitment or ecological competition simulation. Existing approvals and production defaults unchanged; live browser verification pending.
