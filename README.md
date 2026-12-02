@@ -1,5 +1,15 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Plant growth timeline — installation through mature target
+
+The 2D and Three.js toolbars now offer **Growth preview**: Saved sizes (default), Installation, Year 1, Year 3, Year 5, Year 10 and Mature / target. Season stays independent. Selecting a year changes displayed plant dimensions, shadows and picking footprints while retaining plant positions, quantities, saved dimensions and camera. Existing plants can be held fixed. The classic compatibility view shares the projected plant sizes.
+
+Select a plant and open **Object → Plant growth**. Saved dimensions can represent the mature/design target, the installation size, or an existing plant that stays fixed. For target-size designs, edit installation height/spread; for installation-size designs, edit target height/spread. Set estimated years to target per plant. These optional `growth` settings persist in version-1 JSON, duplicate and undo; older files need no migration. Files with small installed plants should use the installation-size basis; unconfigured plants treat saved dimensions as the intended design target. The viewing year is session-only and resets to Saved sizes on reload.
+
+This first version uses original, editable growth-form assumptions and a bounded illustrative size curve, not botanically verified species growth rates. No weather, irrigation, mortality, competition, plant spreading/recruitment or age-specific botanical geometry simulation. Year ten is not automatically mature. Source plant records and species meshes are unchanged.
+
+Current-view 2D/3D PNGs, printed proposal plans and downloaded plan PNGs show the chosen sizes with an estimated-growth label. Client HTML exports freeze the selected growth snapshot and identify its stage; they do not offer an independent growth slider. Plant counts/material takeoffs remain unchanged. Local deterministic checks cover every palette plant across stages, custom times, existing plants, validation, and non-mutating control routing (`node qa/growth-preview.mjs`). Browser regressions added for actual menus, inspector, undo, PNG/JSON exports, Three.js camera retention and proposal labeling; live browser results recorded separately.
+
 ## Navigation — consistent right-button camera pan
 
 Right-button drag pans without editing in the 2D designer, Three.js orbit/select/move/place modes, and classic 3D fallback. Three.js pan uses the camera screen plane and actual perspective scale, so vertical and horizontal movement follow the mouse; wheel and left-drag orbit remain unchanged. Classic rotation is available through Orbit mode or Alt + right-drag. Eye-level walkthrough retains drag-to-look controls. Added browser regression for all six editing/view contexts and object preservation; browser execution pending. No saved-project schema changes.
@@ -1108,3 +1118,4 @@ Added a separate Pollinator & habitat gardens example: a 10 × 10 ft edged bed i
 
 ### Close-up navigation and right-button orbit
 Raised 2D/classic plan zoom from 3× to 15× (slider, wheel and mobile controls); 2D wheel zoom holds the point beneath the cursor. Three.js orbit camera minimum distance is now 0.5 ft independent of property size; wheel zoom shifts toward the cursor's point on the orbit target plane. Plain right-drag orbits without selecting, placing or moving objects in all non-walk 3D modes; Shift-right-drag or middle-drag pans. 2D right-drag remains pan; walkthrough retains its look controls. Added browser regression coverage for close zoom, orbit/pan gestures and unchanged object data. Live browser QA pending.
+

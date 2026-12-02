@@ -1,5 +1,6 @@
 // Browser QA for the real editor and exported client HTML. No application test hooks.
 import './project-recovery.mjs';
+import './growth-preview.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -60,6 +61,7 @@ function capture(p,errors,diagnostics){
   p.on('dialog',d=>{errors.push('Unexpected '+d.type()+': '+d.message());void d.dismiss();});
 }
 async function run(name,fn){
+  if(process.env.QA_FILTER&&!name.includes(process.env.QA_FILTER))return;
   const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,acceptDownloads:true,locale:'en-US',reducedMotion:'no-preference'});
   context.setDefaultTimeout(120000);
   const errors=[],diagnostics=[],pages=[];
@@ -72,6 +74,62 @@ async function run(name,fn){
   finally{item.elapsedMs=Math.round(performance.now()-started);await context.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));console.log((item.passed?'PASS ':'FAIL ')+name+' '+item.elapsedMs+' ms'+(item.failure?'\n'+item.failure:''));}
 }
 try{
+
+await run('growth-timeline-and-saved-project-safety',async p=>{
+ const m={version:1,width:100,depth:100,objects:[
+  {id:'growth-oak',type:'plant',species:'p8',x:25,y:60,w:40,h:40,height:40,angle:15},
+  {id:'growth-sage',type:'plant',species:'p0',x:65,y:60,w:3,h:3,height:4,angle:0},
+  {id:'growth-existing',type:'plant',species:'p8',x:80,y:80,w:12,h:12,height:15,angle:0,growth:{basis:'existing'}}
+ ]};
+ await load(p,m);const saved=await project(p);
+ assert.equal(await button(p,'growthStage').inputValue(),'saved');
+ const snapshots=[];
+ for(const stage of ['0','1','3','5','10','mature','saved']){
+  await button(p,'growthStage').selectOption(stage);
+  assert.equal(await button(p,'studioGrowthStage').inputValue(),stage);
+  const shot=await p.evaluate(()=>viewLayerSnapshot());snapshots.push(shot);
+  assert.deepEqual(await project(p),saved);
+  assert.deepEqual(shot.objects[2],m.objects[2]);
+ }
+ assert.equal(snapshots[0].objects[0].height,9.6);
+ assert(snapshots[4].objects[0].height<40);
+ assert.equal(snapshots[5].objects[0].height,40);
+ await button(p,'growthStage').selectOption('3');
+ const shown=await p.evaluate(()=>viewLayerSnapshot());
+ assert(shown.objects[0].height>snapshots[0].objects[0].height);
+ await png(p,'#export','growth-year-3-plan.png');
+ await clickWorld(p,25,60);
+ const d=p.locator('#selection details').filter({hasText:'Plant growth'});await d.locator('summary').click();
+ await button(p,'growthBasis').selectOption('installation');
+ await button(p,'growth-targetSpread').fill('60');await button(p,'growth-targetSpread').dispatchEvent('change');
+ assert.equal((await project(p)).objects[0].growth.targetSpread,60);
+ assert.equal((await project(p)).objects[0].w,40);
+ await button(p,'undo').click();assert.equal((await project(p)).objects[0].growth.targetSpread,undefined);
+ await load(p,m);await until(p,()=>!JSON.parse(localStorage.getItem('glassroot-studio-v1')).objects[0].growth);await button(p,'growthStage').selectOption('3');await enter3(p,3);
+ const camera=await p.evaluate(()=>studioSession.getCamera());
+ await button(p,'studioGrowthStage').selectOption('10');await ready3(p,3);
+ assert.equal(await button(p,'growthStage').inputValue(),'10');
+ assert.deepEqual(await p.evaluate(()=>studioSession.getCamera()),camera);
+ assert.deepEqual(await project(p),saved);
+ await png(p,'#export','growth-year-10-3d.png');
+ const path=await download(p,'#save','growth-project.json');
+ assert.deepEqual(JSON.parse(await readFile(path,'utf8')),saved);
+ await button(p,'studioClose').click();await button(p,'reportOpen').click();
+ await waitText(p,'reportSheet',/Estimated growth.*Year 10/);
+ await screenshot(p,'growth-year-10-proposal');
+ return {stages:7,fixedExisting:true,unchangedProject:true,cameraRetained:true};
+});
+
+await run('growth-mobile-controls',async p=>{
+ await p.setViewportSize({width:390,height:844});await p.reload();
+ await button(p,'growthStage').selectOption('1');
+ assert.equal(await button(p,'growthStage').inputValue(),'1');
+ assert.equal(await button(p,'studioGrowthStage').inputValue(),'1');
+ await button(p,'seasonMonth').selectOption('6');
+ assert.equal(await button(p,'growthStage').inputValue(),'1');
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
+ await screenshot(p,'growth-mobile-year-1');return {mobile:true,seasonIndependent:true};
+});
 
 await run('close-zoom-and-right-drag-orbit',async p=>{
  const m={version:1,width:100,depth:100,objects:[{id:'pan-plant',type:'plant',species:'p1',x:50,y:50,w:3,h:3,height:4,angle:0}]};
@@ -755,3 +813,4 @@ for(const [name,n,w,h] of [['one-acre',1000,220,198],['restoration',5000,660,660
 }
 }finally{await browser.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));}
 if(results.some(r=>!r.passed))process.exitCode=1;
+
