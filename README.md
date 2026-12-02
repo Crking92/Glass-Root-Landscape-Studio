@@ -1119,3 +1119,10 @@ Added a separate Pollinator & habitat gardens example: a 10 × 10 ft edged bed i
 ### Close-up navigation and right-button orbit
 Raised 2D/classic plan zoom from 3× to 15× (slider, wheel and mobile controls); 2D wheel zoom holds the point beneath the cursor. Three.js orbit camera minimum distance is now 0.5 ft independent of property size; wheel zoom shifts toward the cursor's point on the orbit target plane. Plain right-drag orbits without selecting, placing or moving objects in all non-walk 3D modes; Shift-right-drag or middle-drag pans. 2D right-drag remains pan; walkthrough retains its look controls. Added browser regression coverage for close zoom, orbit/pan gestures and unchanged object data. Live browser QA pending.
 
+
+### Municipal and commercial catalog expansion (2026-12-02)
+
+- Adds seven original, reusable catalog objects: elevated water tower, utility pole, overhead wire span, commercial parking light, blank limestone monument sign, mechanical cabinet, and coir erosion-control log. Available under Municipal & commercial in the utility tools; dimensions and rotation use the existing object editor.
+- Adds an original terracotta roof finish to the building editor, plan graphics and Three.js renderer. The pattern is illustrative, not a manufacturer product.
+- Adds Mexican oregano (`supp-lippia-graveolens`) as a supplemental, explicitly local-nativity-unverified landscape plant. Existing regional IDs remain unchanged; generic shrub appearance and estimated dimensions are provisional. See the [Wildflower Center species entry](https://www.wildflower.org/plants/result.php?id_plant=ligr6) and [BONAP Lippia maps](https://bonap.net/Napa/TaxonMaps/Genus/County/Lippia) for reference.
+- Verified catalog group membership, unique plant IDs, 14 detailed/simplified geometry generator checks, roof profile and classic inline-script syntax, and updated module cache keys. No live-browser or deployment QA was performed in this session. Objects represent visual concepts, not structural, electrical or erosion-control design specifications. No municipal plans, aerial imagery or project JSON were published to this public repository.
