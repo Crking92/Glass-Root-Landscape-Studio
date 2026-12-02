@@ -1,7 +1,7 @@
 // Original shared building geometry; feet, local center, Y up. No image assets.
 (function(g){'use strict';
-function profile(o){const a=o.architecture||{},pick=(v,allowed,d)=>allowed.includes(v)?v:d,roof=pick(a.roof,['gable','crossgable','hip','compoundhip','shed','flat'],'gable'),pitch=Number.isFinite(a.pitch)?Math.max(0,Math.min(12,a.pitch)):5,x=roof==='crossgable'?!(a.front==='east'||a.front==='west'):a.ridge==='x'||a.ridge!=='z'&&o.w>=o.h,span=roof==='compoundhip'?Math.min(o.w,o.h):x?o.h:o.w,floor=Number.isFinite(a.floorHeight)?Math.min(Math.max(0,a.floorHeight),o.height*.65):0,rise=roof==='flat'?0:Math.min((o.height-floor)*.48,span*(roof==='shed'?1:.5)*pitch/12);return {roof,pitch,x,rise,floor,eave:o.height-rise,rearDoor:a.rearDoor===true,finish:pick(a.finish,['limestone','brick','siding','verticalsiding','stucco'],'limestone'),roofFinish:pick(a.roofFinish,['charcoal','metal','brown','terracotta'],'charcoal'),front:pick(a.front,['south','north','east','west'],'south'),windows:a.windows!==false,garage:a.garage===true,porch:a.porch===true};}
-function envelope(o,p=profile(o)){if(p.roof==='compoundhip')return compoundEnvelope(o,p);const a=(p.x?o.w:o.h)/2,b=(p.x?o.h:o.w)/2,h=p.eave,H=o.height,r=Math.max(0,a-b),q=pts=>pts.map(([x,y,z])=>p.x?[x,y,z]:[z,y,x]),A=[-a,h,-b],B=[a,h,-b],C=[a,h,b],D=[-a,h,b],E=[-a,H,0],F=[a,H,0];let roof=[],walls=[];if(p.rise<.001)roof=[[A,B,C,D]];else if(p.roof==='crossgable'){
+function profile(o){const a=o.architecture||{},pick=(v,allowed,d)=>allowed.includes(v)?v:d,roof=a.footprint?'flat':pick(a.roof,['gable','crossgable','hip','compoundhip','shed','flat'],'gable'),pitch=Number.isFinite(a.pitch)?Math.max(0,Math.min(12,a.pitch)):5,x=roof==='crossgable'?!(a.front==='east'||a.front==='west'):a.ridge==='x'||a.ridge!=='z'&&o.w>=o.h,span=roof==='compoundhip'?Math.min(o.w,o.h):x?o.h:o.w,floor=Number.isFinite(a.floorHeight)?Math.min(Math.max(0,a.floorHeight),o.height*.65):0,rise=roof==='flat'?0:Math.min((o.height-floor)*.48,span*(roof==='shed'?1:.5)*pitch/12);return {roof,pitch,x,rise,floor,eave:o.height-rise,rearDoor:a.rearDoor===true,finish:pick(a.finish,['limestone','brick','siding','verticalsiding','stucco'],'limestone'),roofFinish:pick(a.roofFinish,['charcoal','metal','brown','terracotta'],'charcoal'),front:pick(a.front,['south','north','east','west'],'south'),windows:a.windows!==false,garage:a.garage===true,porch:a.porch===true};}
+function envelope(o,p=profile(o)){if(o.architecture?.footprint)return {roof:g.StudioBuildingFootprint.mesh(o).roof,walls:[]};if(p.roof==='compoundhip')return compoundEnvelope(o,p);const a=(p.x?o.w:o.h)/2,b=(p.x?o.h:o.w)/2,h=p.eave,H=o.height,r=Math.max(0,a-b),q=pts=>pts.map(([x,y,z])=>p.x?[x,y,z]:[z,y,x]),A=[-a,h,-b],B=[a,h,-b],C=[a,h,b],D=[-a,h,b],E=[-a,H,0],F=[a,H,0];let roof=[],walls=[];if(p.rise<.001)roof=[[A,B,C,D]];else if(p.roof==='crossgable'){
  const u=Math.min(a*.32,b*.70),v=b-u,M=[0,h,b],L=[-u,h,b],R=[u,h,b],K=[0,h+p.rise*u/b,b],V=[0,h+p.rise*u/b,v];
  roof=[[A,B,F,E],[D,L,V,E],[R,C,F,V],[E,V,F],[L,K,V],[K,R,V]];
  walls=[[A,D,E],[B,F,C],[L,R,K]];
@@ -68,7 +68,7 @@ function joinedEaves(o,p,rr,joined,requested,th){
 function eaves(o,p=profile(o),rr=envelope(o,p)){
  const a=o.architecture||{},d=Math.min(4,Math.max(0,Number(a.overhang)||0),o.w*.2,o.h*.2),th=Math.min(1.5,Math.max(0,Number(a.fasciaDepth??.5)||0)),X=o.w/2,Z=o.h/2,eps=1e-7;
  const result={roof:[],fascia:[],soffit:[],outline:[],perimeter:[],depth:d,thickness:th};
- if(d<eps&&!a.gutters)return result;
+ if(a.footprint||d<eps&&!a.gutters)return {...result,depth:0};
  const joined=wings(o).filter(w=>w.joinedRoof);if(d>=eps&&joined.length)return joinedEaves(o,p,rr,joined,d,th);
  const sides=[{axis:2,fixed:-Z,lo:-X,hi:X},{axis:0,fixed:X,lo:-Z,hi:Z},{axis:2,fixed:Z,lo:-X,hi:X},{axis:0,fixed:-X,lo:-Z,hi:Z}],edges=sides.map(()=>[]);
  function gradient(poly){for(let i=1;i<poly.length-1;i++){const A=poly[0],B=poly[i],C=poly[i+1],x=B[0]-A[0],z=B[2]-A[2],u=C[0]-A[0],v=C[2]-A[2],det=x*v-z*u;if(Math.abs(det)>eps)return [( (B[1]-A[1])*v-(C[1]-A[1])*z)/det,(x*(C[1]-A[1])-u*(B[1]-A[1]))/det];}return null;}
@@ -129,7 +129,7 @@ function joinedHipEnvelope(o,p,original){
  }
  return {roof:cells.map(c=>c.poly.map(v=>[v[0],val(c.f,v),v[1]])),walls:original.walls};
 }
-function wings(o){const a=o.architecture||{},p=profile(o),out=[];if(!validWings(a.wings||[]))return out;
+function wings(o){const a=o.architecture||{},p=profile(o),out=[];if(a.footprint||!validWings(a.wings||[]))return out;
  for(const v of a.wings||[]){const ns=v.side==='north'||v.side==='south',span=ns?o.w:o.h;if(span<2||p.eave<4.2)continue;const width=Math.min(span,v.width),u=Math.max(-(span-width)/2,Math.min((span-width)/2,v.offset*span)),w=ns?width:v.depth,h=ns?v.depth:width,x=ns?o.x+o.w/2+u-w/2:v.side==='west'?o.x-w:o.x+o.w,y=ns?v.side==='north'?o.y-h:o.y+o.h:o.y+o.h/2+u-h/2,opposite={north:'south',south:'north',east:'west',west:'east'}[v.side],joinedRoof=joinInfo(o,p,v,width,u),height=joinedRoof?joinedRoof.height:Math.min(v.height,p.eave-.15),openings={[opposite]:[]};
  // A lower, abutting roof volume, not a Boolean union or a structural connection.
  if(!v.door)openings[v.side]=v.windows?[-.25,.25].map(offset=>({kind:'window',offset,width:Math.min(3,width*.18),height:3,sill:2.5})):[];

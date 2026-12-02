@@ -1,5 +1,6 @@
 // Original architectural concept models (feet, Y-up).
-import './studio-house-shape.js?v=12-joined-eaves';
+import './studio-building-footprint.js?v=1';
+import './studio-house-shape.js?v=13-footprints';
 import {drawCraftsmanFacade} from './studio-facade-craftsman.js?v=1';
 export const {profile,envelope}=globalThis.StudioHouseShape;
 export function makeBuildingRenderer(T,{mat,geo,addMesh,world,box,textures,renderer,structureTexture}){
@@ -9,6 +10,7 @@ const trim=mat('#e0ddd1'),glass=mat('#49676c',{roughness:.35,metalness:.12}),doo
 return function draw(o,parentBase=null){const p=profile(o),base=world(o.x+o.w/2,o.y+o.h/2),wall=material(p.finish),roof=material(p.roofFinish),part=(m,x,y,z,w,h,d)=>addMesh(box,m,new T.Vector3(base.x+x,base.y+y,base.z+z),[w,h,d]);
 if(parentBase!==null)base.y=parentBase;
 function face(points,m,scale=6){const v=[],uv=[],sx=Math.max(...points.map(a=>a[0]))-Math.min(...points.map(a=>a[0])),sz=Math.max(...points.map(a=>a[2]))-Math.min(...points.map(a=>a[2]));for(let k=1;k<points.length-1;k++)for(const q of [points[0],points[k],points[k+1]]){v.push(base.x+q[0],base.y+q[1],base.z+q[2]);uv.push((m===roof?q[0]:sx>=sz?q[0]:q[2])/scale,(m===roof?q[2]:q[1])/scale);}const g=geo(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();addMesh(g,m);}
+if(o.architecture?.footprint){const m=globalThis.StudioBuildingFootprint.mesh(o);for(const f of m.foundation)face(f,foundation);for(const f of m.walls)face(f,wall);for(const f of m.roof)face(f,roof,8);return;}
 const X=o.w/2,Z=o.h/2,H=p.eave,F=p.floor,WH=H-F,cs=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]];part(foundation,0,Math.max(F,Math.min(.4,H*.1))/2,0,o.w,Math.max(F,Math.min(.4,H*.1)),o.h);for(let i=0;i<4;i++){const a=cs[i],b=cs[(i+1)%4];face([[a[0],F,a[1]],[b[0],F,b[1]],[b[0],H,b[1]],[a[0],H,a[1]]],i===1&&Object.hasOwn(pal,o.architecture?.eastFinish)&&!['charcoal','metal','brown'].includes(o.architecture.eastFinish)?material(o.architecture.eastFinish):wall);}const rr=envelope(o,p);for(const pts of rr.roof)face(pts,roof,8);for(const pts of rr.walls)face(pts,wall);const eaves=globalThis.StudioHouseShape.eaves(o,p,rr),fasciaMat=({white:trim,charcoal:darkTrim,match:roof})[o.architecture?.fasciaFinish||'white']||trim;
 for(const pts of eaves.roof)face(pts,roof,8);for(const pts of eaves.fascia)face(pts,fasciaMat);for(const pts of eaves.soffit)face(pts,fasciaMat);
 const rain=globalThis.StudioHouseShape.roofDrainage(o,p,rr,eaves),rainMat=({white:trim,charcoal:darkTrim,metal:mat('#a4a9a7')})[o.architecture?.gutterFinish||'charcoal'];for(const pts of [...rain.gutters,...rain.pipes])face(pts,rainMat);
