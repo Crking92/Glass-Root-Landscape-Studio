@@ -1,5 +1,5 @@
 // Salvia greggii realism review 01; previous prototype blob d053074962e24fb524ab7e89d559eaef38a0143a. Meters, Y-up, display RGB. Sources in registry and README.
-export function buildAutumnSage(seed=42,stage="mature",detail="high"){
+export function buildAutumnSage(seed=42,stage="mature",detail="high",development=1){
  const high=detail==="high",med=detail==="medium",v=[],n=[],c=[],TAU=Math.PI*2;
  let state=seed>>>0;const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand(),reset=(i,s)=>{state=(Math.imul(seed+s,2654435761)^Math.imul(i+1,1597334677))>>>0;rand()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t),tone=(a,t)=>a.map(x=>Math.max(0,Math.min(1,x*t))),rad=(a,s,y=0)=>[Math.cos(a)*s,y,Math.sin(a)*s];
@@ -25,7 +25,7 @@ function connected(pts,radius,col,sides=6){let prev;for(let k=0;k<pts.length;k++
  const ridge=pos(.023,0,-.0065);for(let i=0;i<edge.length-1;i++)tri(ridge,edge[i],edge[i+1],tone(red,i%3===0?.92:1.08));tri(l,edge[0],ridge,tone(red,.83));tri(l,ridge,edge[edge.length-1],tone(red,.83));
  if(high)tube(pos(.022,0,.002),pos(.029,0,.004),.00022,.00012,[.83,.40,.43],3);
  }
- reset(0,17);const spread=r(.88,1.12),height=r(.86,1.12),main=high?15:med?11:8,branchCount=high?5:med?4:3,shoots=high?3:med?3:2;
+ reset(0,17);const spread=r(.88,1.12),height=r(.86,1.12),main=Math.max(2,Math.round((high?15:med?11:8)*(.26+.74*development))),branchCount=Math.max(2,Math.round((high?5:med?4:3)*(.6+.4*development))),shoots=Math.max(2,Math.round((high?3:med?3:2)*(.70+.30*development)));
  for(let i=0;i<main;i++){reset(i,31);const a=i*2.399+r(-.35,.35),base=rad(a,r(.01,.065),.006),h=r(.38,.72)*height,reach=r(.20,.40)*spread,thick=r(.009,.017),pts=[];for(let k=0;k<=7;k++){const t=k/7;pts.push(add(base,rad(a+.20*Math.sin(t*3),reach*t**1.55,h*t)));}connected(pts,t=>thick*(1-.88*t),wood,high?8:5);
  for(let j=0;j<branchCount;j++){reset(i*20+j,43);const f=.20+j*.71/(branchCount-1),k=Math.min(6,Math.floor(f*7)),p=add(pts[k],mul(sub(pts[k+1],pts[k]),f*7-k)),phi=a+(j%2?1:-1)*r(.45,1.5),reach2=r(.13,.24)*(1-.48*f)*spread,up=r(.07,.17)*(1-.30*f)*height,q=add(p,rad(phi,reach2*.55,up*.39)),tip=add(p,rad(phi,reach2,up));tube(p,q,.0032,.0018,wood,high?5:4);tube(q,tip,.0018,.00095,twig,4); // Foliage at actual branch nodes, including interior and lower canopy.
  for(let l=0;l<(high?3:med?2:1);l++){const t=(l+.55)/(high?3:med?2:1),node=t<.55?add(p,mul(sub(q,p),t/.55)):add(q,mul(sub(tip,q),(t-.55)/.45)),id=800000+i*100+j*10+l;reset(id,71);if(!winterStage||rand()>.25)pair(node,phi+l*Math.PI/2,id,true);}
@@ -37,3 +37,90 @@ function connected(pts,radius,col,sides=6){let prev;for(let k=0;k<pts.length;k++
  }
  return {positions:new Float32Array(v),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
+
+export const metadata = {
+  "id": "p6",
+  "scientific": "Salvia greggii",
+  "common": "Autumn sage",
+  "primary": "https://www.wildflower.org/plants/result.php?id_plant=SAGR4",
+  "morphology": "https://plants.ces.ncsu.edu/plants/salvia-greggii/",
+  "notes": "Original approved autumn sage geometry; developmental counts illustrative.",
+  "stageLabels": {
+    "leafy": "Leafy",
+    "young": "Early bloom",
+    "mature": "Full bloom",
+    "fall": "Fall flowering",
+    "dry": "Winter foliage"
+  },
+  "framing": "bounds",
+  "growthArchitecture": true,
+  "architectureNote": "Increasing basal stems, lower-canopy lateral branches and leafy shoots as the woody mound develops; bloom remains separate from age. Counts illustrative.",
+  "growthProfile": {
+    "scientific": "Salvia greggii",
+    "habit": "Low woody mound with opposite leaves and flowering shoots",
+    "reference": {
+      "height": [
+        2,
+        3
+      ],
+      "spread": [
+        2,
+        3
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 2.5,
+      "spread": 2.5,
+      "initialHeight": 0.5,
+      "initialSpread": 0.5,
+      "heightYears": 3,
+      "spreadYears": 4
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=SAGR4"
+      ],
+      [
+        "NC State Extension",
+        "https://plants.ces.ncsu.edu/plants/salvia-greggii/"
+      ]
+    ],
+    "note": "NC State reports 2–3 ft height and spread. Design target uses midrange; installation dimensions and years are editable estimates, not observed growth data."
+  },
+  "triangleCounts": {
+    "leafy": {
+      "high": 74130,
+      "medium": 20834,
+      "low": 5072
+    },
+    "young": {
+      "high": 120786,
+      "medium": 40270,
+      "low": 10376
+    },
+    "mature": {
+      "high": 191706,
+      "medium": 64682,
+      "low": 15992
+    },
+    "fall": {
+      "high": 206610,
+      "medium": 69380,
+      "low": 15992
+    },
+    "dry": {
+      "high": 68094,
+      "medium": 21322,
+      "low": 5768
+    }
+  },
+  "tests": {
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
+  },
+  "ready": true
+};
