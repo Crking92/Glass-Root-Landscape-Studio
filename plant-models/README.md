@@ -206,3 +206,8 @@ Asclepias viridis (`tz-asclepias-viridis`), draft blob `8272a0d2c6056966cfa5ad67
 ## Unified growth retrofit — 2026-12-02
 
 Mealy blue sage and blackfoot daisy now have independent developmental architecture, using their existing reviewed size profiles. Each passed 75 base cases, 150 development cases, and 75 exact mature-buffer comparisons against the previous generator; no validation warnings. Mature approvals are retained, juvenile appearance still requires visual review. The registry and Lab cache key were updated. No new species, saved-project changes or production default promotion. Live browser and deployment checks pending.
+
+## Growth migration — five additional species
+
+- Antelope-horns, butterflyweed and green milkweed: independent shoot and leaf-node development; butterflyweed also develops flowering laterals. Little bluestem and Lindheimer's muhly: blade/tiller and culm density progression. Existing eight size profiles retained. Geometry development remains an artistic approximation, separate from season and estimated calendar rates.
+- All five passed 75 base plus 150 development cases per species, zero errors/warnings; mature geometry matched previous generators exactly in 75 comparisons per species. Registry routes all five to their updated generators. No mature approval changes. Live browser validation pending.
