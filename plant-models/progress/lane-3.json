@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 3,
-  "nextIndex": 21,
+  "nextIndex": 22,
   "next": {
-    "id": "tz-croton-texensis",
-    "scientific": "Croton texensis",
-    "common": "Texas Croton",
+    "id": "tz-dalea-purpurea",
+    "scientific": "Dalea purpurea",
+    "common": "Purple Prairie Clover",
     "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CRTE4"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DAPU5"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
