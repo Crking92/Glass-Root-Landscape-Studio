@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Roof eaves, fascia and soffit
+
+Optional building architecture settings `overhang` (0–4 ft), `fasciaDepth` (0–1.5 ft), and `fasciaFinish` (light, charcoal, match roof) extend the existing roof perimeter without moving walls. Shared perimeter strips and joined corner vertices support all six roof styles, with effective extension limited to 20% of the smaller footprint dimension. Zero/missing overhang retains legacy rendering. Three.js renders roof strips, fascia and soffits; illustrated 2D and classic fallback consume the same geometry. Technical footprint stays unchanged. 240 geometry cases passed finite-coordinate and projected strip-area checks, plus editor/renderer syntax and input validation. Complex intersections use interpolated perimeter extensions, not engineered roofing details. Live browser, deployment and pinned standalone presentation compatibility are not verified. No private property data committed.
+
 ## Compound roof gable positioning
 
 The compound hip roof now accepts four optional per-side center offsets (`gableNorthOffset`, `gableEastOffset`, `gableSouthOffset`, `gableWestOffset`), expressed as fractions of wall length between -0.5 and 0.5. The building inspector exposes position and width separately; the shared roof geometry clamps each center to keep its gable within the footprint. Missing or zero offsets preserve existing centered roofs. 180 varied footprint, pitch, width and offset cases passed projected-area and finite-height checks, along with a targeted ridge-movement check, legacy geometry comparison, editor syntax and loader integration checks. This remains rectangular-footprint concept geometry; overhangs, arbitrary footprints and structural engineering are not implemented here. Live browser, deployment and pinned standalone presentation compatibility remain unverified. No private project files or images committed.
