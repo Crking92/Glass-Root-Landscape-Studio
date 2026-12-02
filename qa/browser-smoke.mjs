@@ -691,7 +691,7 @@ await run('residential-detail-kit',async p=>{
   return {house:{id:'residential-home',...house},objects,checks,panels,disabled:H.solarPanels({...house,architecture:{...house.architecture,solar:'none'}}).length};
  },kinds);
  assert(result.checks.every(Boolean));assert(result.panels.length>0&&result.panels.every(q=>q.length===4&&q.every(v=>v.length===3&&v.every(Number.isFinite))));assert.equal(result.disabled,0);
- const m={version:1,width:100,depth:100,objects:[result.house,...result.objects]};await load(p,m);
+ const road=[{id:'road',type:'bed',material:'asphalt',walkway:true,points:[[1,86],[99,86],[99,99],[1,99]]},{id:'stripe',type:'bed',material:'roadpaintwhite',walkway:true,points:[[40,87],[44,87],[44,98],[40,98]]},{id:'center',type:'bed',material:'roadpaintyellow',walkway:true,points:[[5,92],[20,92],[20,92.5],[5,92.5]]}];assert(await p.evaluate(()=>['asphalt','roadpaintwhite','roadpaintyellow'].every(k=>window.StudioGroundCatalog.info(k)?.section==='patios'&&window.StudioGroundCatalog.group(k)==='area')));const m={version:1,width:100,depth:100,objects:[...road,result.house,...result.objects]};await load(p,m);
  const saved=JSON.parse(await readFile(await download(p,'#save','residential-detail-kit.json'),'utf8'));assert.deepEqual(saved.objects,m.objects);await load(p,saved);
  await screenshot(p,'residential-detail-kit-plan');const info=await enter3(p,0);await screenshot(p,'residential-detail-kit-3d');return {yardObjects:kinds.length,panels:result.panels.length,...info};
 });

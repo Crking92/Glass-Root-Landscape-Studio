@@ -1,7 +1,7 @@
 // Original seamless procedural ground tiles. One shared texture per material per scene.
 // Tile sizes in feet: surface details repeat at world scale, not polygon scale.
 import './studio-eco-ground.js?v=1';
-import './studio-ground-catalog.js?v=1';
+import './studio-ground-catalog.js?v=5-road';
 export const groundStyles={
 leaflitter:{tile:4,base:'#71543b',colors:['#ab8652','#c09d6b','#946b43','#84613e','#634b35','#ad925f'],count:760},
 mulch:{tile:4,base:'#71543c',colors:['#513923','#856044','#a07852','#674933','#bb946c'],count:1400},

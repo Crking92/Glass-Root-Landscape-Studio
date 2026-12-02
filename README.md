@@ -1106,3 +1106,6 @@ Residential detail kit follow-up: adds four generic catalog objects (full-size t
 Optional front-door offset (-0.4 to +0.4 of facade width) allows an entry to remain visible beside an attached garage. Default zero preserves older projects. Three.js and classic facade visualization use the same offset convention. Browser visual checks pending.
 
 Residential detail integration: merged the current main snapshot into the feature branch without replacing concurrent changes; added a fictional save/load and Three.js regression fixture for all seven new yard items and gable solar. Earlier branch QA failed two showcase-example checks; exact updated revision requires fresh browser QA before publication.
+
+### Residential road surface detail
+Added asphalt and white/yellow marking paint as original procedural hard surface swatches (not loose gravel). Paint layers above the asphalt; crisp unfeathered edges in Three.js. Excluded these materials from mass planting. Use separate editable polygons for road markings. Concept visualization only, not traffic-engineering guidance. Exact revision browser QA pending.
