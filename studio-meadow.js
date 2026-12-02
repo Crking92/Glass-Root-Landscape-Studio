@@ -42,8 +42,36 @@ function season(month){return month<0?'mixed':month===11||month<=1?'winter':mont
 function color(p,month){const s=season(month),i=p.seed%4;return (s==='winter'?['#a99b70','#b5a17b','#867d59','#c1aa82']:s==='fall'?['#a89057','#8e8951','#b49b69','#747e4e']:s==='spring'?['#72884a','#849c56','#647d43','#93a663']:['#7d8a4d','#899459','#697e48','#a5a66c'])[i];}
 function petalColors(p,base){if(p.species==='tz-ratibida-columnifera'&&p.dualRatibida)return p.seed%2===0?['#a33e30','#e5bf39']:['#e5bf39','#e5bf39'];if(p.species==='tz-gaillardia-pulchella')return ['#bc4934','#edbd39'];if(p.species==='seed-coreopsis-tinctoria')return ['#793b2d','#e5b738'];return [base,base];}
 function bloom(p,month){if(p.grass)return null;if(p.species)return (month<0||p.months.includes(month))&&/^#[0-9a-f]{6}$/i.test(p.bloomColor||'')?petalColors(p,p.bloomColor)[1]:null;const s=season(month),n=p.seed%12;if(s==='winter'||s==='spring'&&n>8||s==='summer'&&n>6||s==='fall'&&n>4)return null;return ['#dbb94b','#e4d7ad','#a58bc5','#d49558'][p.seed%4];}
+// Opt-in shared low-detail accents; the inexpensive proxy layer supplies all other cover.
+const sharedPilot=new Set(['p2','tz-bouteloua-gracilis','tz-bouteloua-dactyloides','tz-dalea-purpurea','tz-coreopsis-lanceolata','tz-elymus-canadensis']);
+function sharedPlanner(registry,lookup,month,mobile=false){
+ const maxTriangles=mobile?30000:100000,maxInstances=mobile?24:72,maxBatches=mobile?3:6,maxAssetTriangles=10000;
+ const batches=new Map(),failed=new Set();let triangles=0,instances=0;
+ function take(p,age){
+  if(!registry||!lookup||!sharedPilot.has(p.species)||p.seed%5!==0||instances>=maxInstances||triangles>=maxTriangles)return false;
+  const species=lookup(p.species);if(!species)return false;
+  const asset=registry.findPlantModel(p.species);if(!asset||asset.scientific!==species.latin)return false;
+  const stage=month<0?'mature':p.months?.includes(month)?'mature':season(month)==='winter'?'dry':season(month)==='fall'?'fall':'leafy';
+  const development=age==='1'?.25:age==='3'?.75:1,key=JSON.stringify([asset.id,stage,development]);
+  if(failed.has(key))return false;
+  let batch=batches.get(key);
+  if(!batch){
+   if(batches.size>=maxBatches)return false;
+   try{
+    const raw=registry.buildPlantModel(asset.id,{seed:42,stage,detail:'low',units:'normalized',colorSpace:'linear',development});
+    const {positions,normals,colors}=raw,n=positions?.length,tri=n/9;
+    if(!Number.isInteger(tri)||tri<1||tri>maxAssetTriangles||normals?.length!==n||colors?.length!==n||![positions,normals,colors].every(a=>a.every(Number.isFinite))){failed.add(key);return false;}
+    if(triangles+tri>maxTriangles){failed.add(key);return false;}
+    batch={raw,tri,points:[]};batches.set(key,batch);
+   }catch(e){failed.add(key);return false;}
+  }
+  if(triangles+batch.tri>maxTriangles)return false;
+  batch.points.push(p);triangles+=batch.tri;instances++;return true;
+ }
+ return {take,batches,stats:()=>({triangles,instances,batches:batches.size,maxTriangles,maxInstances,maxBatches})};
+}
 const cache=new Map();
 function planPoints(o,pts,lookup){const key=JSON.stringify([o.id,o.meadow,o.seedMix,pts]);if(cache.has(key))return cache.get(key);const p=points(o,pts,Math.min(850,Math.max(80,Math.ceil(area(pts)*.4))),lookup);if(cache.size>=48)cache.delete(cache.keys().next().value);cache.set(key,p);return p;}
 function draw(ctx,o,pts,project,preview,month,scale,lookup){const s=snapshot(o,preview);if(!active(s))return;ctx.save();const outline=pts.map(p=>project(...p));ctx.beginPath();outline.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.clip();ctx.fillStyle='#a18a67';ctx.fill();for(const p of planPoints(s,pts,lookup)){const [x,y]=project(p.x,p.y),radius=clamp(p.rad*scale*seasonalScale(p,month),.35,8);ctx.fillStyle=color(p,month);ctx.beginPath();ctx.ellipse(x,y,radius,radius*.72,p.phase*Math.PI,0,Math.PI*2);ctx.fill();const b=bloom(p,month);if(b){ctx.fillStyle=b;ctx.beginPath();ctx.arc(x,y,Math.max(.7,radius*.32),0,Math.PI*2);ctx.fill();}}ctx.restore();}
-g.StudioMeadow={defaults,ranges,stages,valid,active,style,state,snapshot,points,development,seasonalScale,petalColors,plantHabit,headForm,season,color,bloom,draw,area,inside};
+g.StudioMeadow={defaults,ranges,stages,valid,active,style,state,snapshot,points,sharedPlanner,development,seasonalScale,petalColors,plantHabit,headForm,season,color,bloom,draw,area,inside};
 })(globalThis);
