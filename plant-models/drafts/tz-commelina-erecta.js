@@ -22,13 +22,40 @@ export const metadata = {
     "Ascending to spreading herb with alternate sheathing lanceolate leaves, folded green spathes, two conspicuous blue petals and a small pale third petal."
   ],
   "notes": [
-    "Wildflower Center profile is the assigned reference; live source verification pending. Stem curvature, density, seasonal colors and simplified reproductive structures are artistic approximations. Eight shoots are retained across all LODs to preserve the spreading silhouette; tessellation alone changes. Paired converging spathe surfaces and reduced lower petal approximate the folded bract and unequal corolla. Upper leaves taper in width toward shoot tips; seasonal random draws are now fixed per node to preserve shoot architecture across stages; smoke testing remains pending."
+    "Wildflower Center profile is the assigned reference; live source verification pending. Stem curvature, density, seasonal colors and simplified reproductive structures are artistic approximations. Eight shoots are retained across all LODs to preserve the spreading silhouette; tessellation alone changes. Paired converging spathe surfaces and reduced lower petal approximate the folded bract and unequal corolla. Upper leaves taper in width toward shoot tips; seasonal random draws are now fixed per node to preserve shoot architecture across stages; smoke testing remains pending.",
+    "Runtime smoke tests passed for all stage/LOD combinations, finite matching buffers, triangle alignment and seed behavior."
   ],
-  "triangleCounts": {},
+  "triangleCounts": {
+    "leafy": {
+      "high": 5600,
+      "medium": 4480,
+      "low": 3360
+    },
+    "young": {
+      "high": 5600,
+      "medium": 4480,
+      "low": 3360
+    },
+    "mature": {
+      "high": 14272,
+      "medium": 11456,
+      "low": 8640
+    },
+    "fall": {
+      "high": 6030,
+      "medium": 4820,
+      "low": 3610
+    },
+    "dry": {
+      "high": 784,
+      "medium": 672,
+      "low": 560
+    }
+  },
   "tests": {
-    "smokeCases": 0,
-    "seedRepeatability": false,
-    "seedVariation": false
+    "smokeCases": 15,
+    "seedRepeatability": true,
+    "seedVariation": true
   },
   "stageLabels": {
     "leafy": "Leafy",
@@ -38,5 +65,5 @@ export const metadata = {
     "dry": "Dry stems"
   },
   "framing": "bounds",
-  "ready": false
+  "ready": true
 };
