@@ -1,6 +1,9 @@
 /* MIT original generic everyday outdoor objects; dimensions in feet. */
 (function(g){'use strict';
 const rows=[
+['streetcurb','Raised concrete street curb',8,.65,.5,'#c1beb4'],
+['contextpickup','Generic light pickup truck (context)',6.7,18.5,6,'#d8d9d5'],
+['contextsedan','Generic charcoal sedan (context)',6.2,15.5,4.8,'#4c565c'],
 ['fulltrampoline','Full-size round trampoline (concept)',12,12,8,'#426a84'],
 ['swingset','Two-seat backyard swing frame (concept)',12,7,8,'#84694d'],
 ['basketballhoop','Freestanding basketball hoop (concept)',4,5,10.7,'#59666b'],
@@ -26,10 +29,32 @@ const rows=[
 ['slatscreen','Horizontal slat privacy screen',6,.45,6,'#8b7157'],
 ['tropicalpot','Tropical foliage in decorative pot (generic)',3.4,3.4,4.5,'#b77b5e']
 ];
-const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e'}])),kinds=Object.keys(catalog);
+const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e',...(k==='streetcurb'?{linear:true}:{})}])),kinds=Object.keys(catalog);
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
 const p=(shape,color,x,y,z,w,h,d,turn=0)=>out.push({shape,color,x,y,z,w,h,d,turn}),b=(...a)=>p('box',...a),cy=(...a)=>p('cylinder',...a),wheel=(x,y,z,w,h,d)=>{p('yardwheel',dark,x,y,z,w,h,d);p('yardwheel',metal,x,y,z,w*1.08,h*.43,d*.43);};
-if(k==='fulltrampoline'){
+if(k==='streetcurb'){
+ b(c,0,.44,0,1,.88,1);b('#d5d2c8',0,.94,-.04,1,.12,.84);
+}
+else if(k==='contextpickup'||k==='contextsedan'){
+ const truck=k==='contextpickup',glass='#33474e',bumper='#a4a8a7';
+ b('#323739',0,.25,0,.86,.16,.90);
+ b(c,0,.43,0,.92,.27,.97);
+ b(c,0,.57,-.29,.88,.12,.36);
+ b(c,0,.56,.38,.90,.13,.20);
+ const cabZ=truck?-.12:0,cabD=truck?.38:.52;
+ b(c,0,.69,cabZ,.86,.27,cabD);
+ b(c,0,.88,cabZ,.76,.19,cabD*.70);
+ b(glass,0,.79,cabZ-cabD*.50,.73,.22,.018);
+ b(glass,0,.79,cabZ+cabD*.50,.73,.22,.018);
+ for(const x of [-.434,.434]){b(glass,x,.79,cabZ,.018,.22,cabD*.82);if(detail){b(c,x,.79,cabZ,.025,.23,.022);b('#30393c',x,.55,cabZ+.08,.02,.02,.05);b(c,x*1.09,.71,cabZ-cabD*.34,.09,.07,.06);}}
+ if(truck){b('#343c3e',0,.56,.31,.70,.025,.30);for(const x of [-.40,.40])b(c,x,.66,.31,.10,.20,.32);b(c,0,.65,.46,.88,.18,.06);}
+ else b(c,0,.62,.33,.86,.15,.28);
+ for(const x of [-.42,.42])for(const z of [-.32,.32])wheel(x,.23,z,.15,.43,.43*o.height/o.h);
+ for(const z of [-.49,.49])b(bumper,0,.34,z,.88,.10,.035);
+ for(const x of [-.32,.32]){b('#f0e5c9',x,.51,-.49,.17,.10,.018);b('#a94437',x,.51,.49,.17,.10,.018);}
+ b('#41484a',0,.45,-.49,.42,.13,.02);
+}
+else if(k==='fulltrampoline'){
  cy('#333b3d',0,.25,0,.94,.035,.94);cy(c,0,.27,0,1,.04,1);cy('#30383a',0,.296,0,.86,.016,.86);
  for(let j=0;j<8;j++){const t=j*Math.PI/4,x=.43*Math.cos(t),z=.43*Math.sin(t);cy(metal,x,.12,z,.025,.24,.025);cy('#647077',x,.61,z,.019,.72,.019);}
  for(let j=0;j<16;j++){const t=(j+.5)*Math.PI/8,x=.43*Math.cos(t),z=.43*Math.sin(t);b('#3b515d',x,.96,z,.17,.019,.016,Math.PI/2-t);}

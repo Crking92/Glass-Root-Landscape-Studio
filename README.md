@@ -1109,3 +1109,6 @@ Residential detail integration: merged the current main snapshot into the featur
 
 ### Residential road surface detail
 Added asphalt and white/yellow marking paint as original procedural hard surface swatches (not loose gravel). Paint layers above the asphalt; crisp unfeathered edges in Three.js. Excluded these materials from mass planting. Use separate editable polygons for road markings. Concept visualization only, not traffic-engineering guidance. Exact revision browser QA pending.
+
+### Residential street context objects
+Added original raised curb segment (linear), generic light pickup, and charcoal sedan (editable size and rotation). Cars are illustrative parked objects, not identified makes/models; curb is conceptual, not a civil engineering specification. Extended the fictional residential browser fixture. Prior residential-detail-kit browser check passed; full suite still had two existing example regressions, so this branch remains unpublished pending QA.

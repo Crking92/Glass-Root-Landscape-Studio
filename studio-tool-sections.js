@@ -6,7 +6,7 @@ const groups=[
  ['Landscape lighting','lights','pathlight uplight welllight downlight steplight bollardlight wallwasher decklight lanternlight'],
  ['Wood & structures','wood','deck crossing pergola pavilion gazebo shadesail rusticlogborder woodfence slatscreen splitrail cedarposts ranchwire hogpanel wovenbranch shed trellis planter modernplanter wirearch boxtrellis'],
  ['Stone & walls','stone','segmentalwall smoothwall tumbledwall largeblockwall buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
- ['Patios & paving','patios','flagstonepaving stepping'],
+ ['Patios & paving','patios','flagstonepaving stepping streetcurb'],
  ['Steps & ramps','patios','concretestairs limestonestairs blockstairs timberstairs floatingstairs concreteramp paverramp'],
  ['Water features','water','caststonefountain modernfountain birdbath rainbarrel'],
  ['Irrigation components','irrigation','irspray irrotor irbubbler iremitter irdrip irmain irlateral irvalve irbackflow ircontroller irfilter'],
