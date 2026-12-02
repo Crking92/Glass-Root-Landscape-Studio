@@ -1,5 +1,5 @@
 // Dermatophyllum secundiflorum realism review 01: fuller canopy and racemes. Previous blob 2bd77a779a7f4a144242852e8815d2cbae40f36e. Meters, Y-up, display RGB. See registry and README for citations.
-export function buildMountainLaurel(seed=42,stage="mature",detail="high"){
+export function buildMountainLaurel(seed=42,stage="mature",detail="high",development=1){
  const hi=detail==="high",md=detail==="medium",v=[],n=[],c=[],TAU=Math.PI*2;
  let state=seed>>>0;const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand(),reset=(i,s)=>{state=(Math.imul(seed+s,2654435761)^Math.imul(i+1,1597334677))>>>0;rand()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t),tone=(a,t)=>a.map(x=>Math.max(0,Math.min(1,x*t))),rad=(a,s,y=0)=>[Math.cos(a)*s,y,Math.sin(a)*s];
@@ -26,9 +26,9 @@ export function buildMountainLaurel(seed=42,stage="mature",detail="high"){
  }
  function raceme(p,phi,id){reset(id,181);const length=r(.095,.17),lean=r(.035,.075),count=hi?18:md?14:9,at=t=>add(p,rad(phi,lean*t,-length*t+.012*Math.sin(Math.PI*t)));branch([at(0),at(.33),at(.66),at(1)],.0018,.00055,twig,4);for(let j=0;j<count;j++){reset(id*30+j,201);const t=(j+.3)/count,a=phi+j*2.399+r(-.24,.24),node=at(t),end=add(node,rad(a,r(.008,.016),r(-.005,.002)));tube(node,end,.00075,.00045,twig,3);pea(end,a,id*30+j,stage==="young"?j>count*.25:j>count*.85);}}
  function pod(p,phi,id){reset(id,211);const len=r(.065,.135),lobes=2+Math.floor(rand()*4),col=stage==="dry"?[.39,.32,.25]:[.58,.56,.47],at=t=>add(p,rad(phi,.025*t,-len*t));tube(p,at(.13),.0014,.001,col,4);const pts=[],radii=[];for(let j=0;j<=lobes*2;j++){const t=j/(lobes*2);pts.push(at(.13+.87*t));radii.push((j===0||j===lobes*2?.002:j%2?.009:.0048)*r(.88,1.1))}for(let j=1;j<pts.length;j++)tube(pts[j-1],pts[j],radii[j-1],radii[j],col,hi?7:5);}
- reset(0,17);const height=r(.88,1.12),spread=r(.85,1.13),trunks=2+Math.floor(rand()*3),branches=hi?7:md?5:4,twigs=hi?5:md?4:3,leaves=hi?10:md?8:5;
+ reset(0,17);const height=r(.88,1.12),spread=r(.85,1.13),trunks=Math.max(1,Math.round((2+Math.floor(rand()*3))*(.5+.5*development))),branches=Math.max(2,Math.round((hi?7:md?5:4)*(.40+.60*development))),twigs=Math.max(2,Math.round((hi?5:md?4:3)*(.55+.45*development))),leaves=Math.max(2,Math.round((hi?10:md?8:5)*(.5+.5*development)));
  for(let i=0;i<trunks;i++){
-  reset(i,31);const phi=i*TAU/trunks+r(-.32,.32),base=rad(phi,r(.035,.15),0),H=r(2.65,3.55)*height,R=r(.48,1.08)*spread,thick=r(.085,.145),points=[];for(let k=0;k<=8;k++){const t=k/8;points.push(add(base,rad(phi+.42*Math.sin(t*4),R*t**1.65,H*t)));}branch(points,thick,.009,bark,hi?9:6);branch([base,points[1]],thick*1.45,thick*.88,bark,hi?10:7);
+  reset(i,31);const phi=i*TAU/trunks+r(-.32,.32),base=rad(phi,r(.035,.15),0),H=r(2.65,3.55)*height,R=r(.48,1.08)*spread,thick=r(.085,.145)*(.35+.65*development),points=[];for(let k=0;k<=8;k++){const t=k/8;points.push(add(base,rad(phi+.42*Math.sin(t*4),R*t**1.65,H*t)));}branch(points,thick,.009,bark,hi?9:6);branch([base,points[1]],thick*1.45,thick*.88,bark,hi?10:7);
   const on=t=>{const k=Math.min(7,Math.floor(t*8));return add(points[k],mul(sub(points[k+1],points[k]),t*8-k));};
   for(let j=0;j<branches;j++){
    reset(i*20+j,43);const t=.33+j*.64/(branches-1),p=on(t),a=phi+(j%2?1:-1)*r(.55,1.7),reach=r(.48,.96)*(1-.55*t)*spread,up=r(.35,.78)*(1-.25*t)*height,mid=add(p,rad(a,reach*.49,up*.40)),end=add(p,rad(a,reach,up));branch([p,mid,end],.026*(1-.45*t),.0045,bark,hi?7:5);
@@ -47,3 +47,90 @@ export function buildMountainLaurel(seed=42,stage="mature",detail="high"){
  }
  return {positions:new Float32Array(v),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
+
+export const metadata = {
+  "id": "p7",
+  "scientific": "Dermatophyllum secundiflorum",
+  "common": "Texas mountain laurel",
+  "primary": "https://www.wildflower.org/plants/result.php?id_plant=DESE5",
+  "morphology": "https://landscapeplants.oregonstate.edu/plants/dermatophyllum-secundiflorum",
+  "notes": "Retains previous approved evergreen compound foliage and lavender racemes. Seasonal stages remain separate.",
+  "growthArchitecture": true,
+  "architectureNote": "Development gradually increases basal trunk count and radius, crown branches, twigs and compound leaf sprays. Structural counts are illustrative; no measured ontogenetic schedule.",
+  "growthProfile": {
+    "scientific": "Dermatophyllum secundiflorum",
+    "habit": "Slow-growing, commonly multi-trunk evergreen shrub or small tree",
+    "reference": {
+      "height": [
+        10,
+        15
+      ],
+      "spread": [
+        15,
+        15
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 12,
+      "spread": 10,
+      "initialHeight": 2,
+      "initialSpread": 1.5,
+      "heightYears": 20,
+      "spreadYears": 25
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=DESE5"
+      ],
+      [
+        "West Texas Urban Forestry Council",
+        "https://wtufc.org/index.php/wiki/texas-mtn-laurel-sophora-secundiflora/"
+      ]
+    ],
+    "note": "Wildflower Center gives usual mature height 10–15 ft, occasionally over 30 ft. West Texas Urban Forestry Council gives a mature 15-ft spread, a single representative estimate rather than a range. Chosen 12-by-10-ft design target, installation dimensions and slow growth durations are editable illustrations, not measured growth curves."
+  },
+  "stageLabels": {
+    "leafy": "Evergreen foliage",
+    "young": "Early bloom",
+    "mature": "Full bloom",
+    "fall": "Pods",
+    "dry": "Winter foliage and pods"
+  },
+  "framing": "bounds",
+  "triangleCounts": {
+    "leafy": {
+      "high": 128424,
+      "medium": 49000,
+      "low": 15056
+    },
+    "young": {
+      "high": 144462,
+      "medium": 55912,
+      "low": 17378
+    },
+    "mature": {
+      "high": 164304,
+      "medium": 67144,
+      "low": 20816
+    },
+    "fall": {
+      "high": 131060,
+      "medium": 50168,
+      "low": 15680
+    },
+    "dry": {
+      "high": 131060,
+      "medium": 50168,
+      "low": 15680
+    }
+  },
+  "tests": {
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
+  },
+  "ready": true
+};
