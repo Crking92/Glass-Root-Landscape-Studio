@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 3,
-  "nextIndex": 25,
+  "nextIndex": 26,
   "next": {
-    "id": "tz-engelmannia-peristenia",
-    "scientific": "Engelmannia peristenia",
-    "common": "Engelmann's Daisy",
-    "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ENPE4"
+    "id": "tz-eragrostis-trichodes",
+    "scientific": "Eragrostis trichodes",
+    "common": "Sand Love Grass",
+    "kind": "grass",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ERTR3"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
