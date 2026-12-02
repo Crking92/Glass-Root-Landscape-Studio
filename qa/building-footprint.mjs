@@ -27,3 +27,7 @@ console.log('Custom wall details passed');
 // V24: decorative openings and lower wall accent.
 {const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),customWalls=[{edge:0,finish:'siding',accent:{finish:'limestone',height:3},openings:[{kind:'window',center:.5,width:4,height:4,sill:3,surround:'stone',shutters:'wood'}]}],o={...a,height:16,architecture:{footprint:a.footprint,customWalls}},d=H.wallDetails(o)[0];assert.ok(H.validWalls(customWalls,a.footprint));assert.equal(d.panels.filter(p=>p.kind==='accent').length,1);assert.equal(d.panels.filter(p=>p.kind==='surroundStone').length,4);assert.equal(d.panels.filter(p=>p.kind==='shutterWood').length,2);assert.equal(d.openings[0].decorOmitted,0);}
 console.log('Decorative wall detail passed');
+
+// V25: wall-attached volumetric entrance and supports.
+{const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:16,architecture:{footprint:a.footprint,customWalls:[{edge:0,finish:'match',openings:[{kind:'door',center:.5,width:3,height:7,sill:0}],structures:[{kind:'canopy',center:.5,width:8,depth:5,height:8,finish:'metal',posts:2,postFinish:'limestone'}]}]}},s=H.wallStructures(o)[0];assert.ok(!s.reason);assert.equal(s.parts.length,3);assert.ok(s.parts.every(p=>p.faces.length===6));assert.equal(s.depth,5);}
+console.log('Custom entrance volume passed');

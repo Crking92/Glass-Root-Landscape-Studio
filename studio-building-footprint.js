@@ -91,7 +91,9 @@ function footprintAPI(){
 
  // Wall indices follow the saved corner order, independent of mesh winding.
  const wallFinishes=['match','limestone','brick','siding','verticalsiding','stucco'],wallKinds=['window','doublewindow','door','doubledoor','glassdoor','garage'];
- function validWalls(v,p){return Array.isArray(v)&&valid(p)&&v.length<=p.length&&new Set(v.map(w=>w?.edge)).size===v.length&&v.every(w=>w&&typeof w==='object'&&Object.keys(w).every(k=>['edge','finish','openings','accent'].includes(k))&&(w.accent===undefined||w.accent&&Object.keys(w.accent).length===2&&wallFinishes.slice(1).includes(w.accent.finish)&&Number.isFinite(w.accent.height)&&w.accent.height>=.25&&w.accent.height<=20)&&Number.isInteger(w.edge)&&w.edge>=0&&w.edge<p.length&&wallFinishes.includes(w.finish)&&Array.isArray(w.openings)&&w.openings.length<=24&&w.openings.every(a=>a&&typeof a==='object'&&Object.keys(a).every(k=>['kind','center','width','height','sill','surround','shutters'].includes(k))&&(a.surround===undefined||['none','white','stone','dark'].includes(a.surround))&&(a.shutters===undefined||['none','wood','dark'].includes(a.shutters))&&wallKinds.includes(a.kind)&&Number.isFinite(a.center)&&a.center>=0&&a.center<=1&&Number.isFinite(a.width)&&a.width>=.25&&a.width<=40&&Number.isFinite(a.height)&&a.height>=.25&&a.height<=30&&Number.isFinite(a.sill)&&a.sill>=0&&a.sill<=30));}
+ const columnFinishes=['limestone','brick','wood','white','dark'],canopyFinishes=['metal','charcoal','brown','terracotta'];
+ function validStructures(v){return Array.isArray(v)&&v.length<=12&&v.every(s=>s&&typeof s==='object'&&!Array.isArray(s)&&Object.keys(s).every(k=>['kind','center','width','depth','height','finish','posts','postFinish'].includes(k))&&['pilaster','canopy'].includes(s.kind)&&Number.isFinite(s.center)&&s.center>=0&&s.center<=1&&Number.isFinite(s.width)&&s.width>=.25&&s.width<=40&&Number.isFinite(s.depth)&&s.depth>=.1&&s.depth<=20&&Number.isFinite(s.height)&&s.height>=.5&&s.height<=30&&(s.kind==='pilaster'?columnFinishes.includes(s.finish)&&s.posts===undefined&&s.postFinish===undefined:canopyFinishes.includes(s.finish)&&[0,2,4].includes(s.posts)&&columnFinishes.includes(s.postFinish)));}
+ function validWalls(v,p){return Array.isArray(v)&&valid(p)&&v.length<=p.length&&new Set(v.map(w=>w?.edge)).size===v.length&&v.every(w=>w&&typeof w==='object'&&Object.keys(w).every(k=>['edge','finish','openings','accent','structures'].includes(k))&&(w.structures===undefined||validStructures(w.structures))&&(w.accent===undefined||w.accent&&Object.keys(w.accent).length===2&&wallFinishes.slice(1).includes(w.accent.finish)&&Number.isFinite(w.accent.height)&&w.accent.height>=.25&&w.accent.height<=20)&&Number.isInteger(w.edge)&&w.edge>=0&&w.edge<p.length&&wallFinishes.includes(w.finish)&&Array.isArray(w.openings)&&w.openings.length<=24&&w.openings.every(a=>a&&typeof a==='object'&&Object.keys(a).every(k=>['kind','center','width','height','sill','surround','shutters'].includes(k))&&(a.surround===undefined||['none','white','stone','dark'].includes(a.surround))&&(a.shutters===undefined||['none','wood','dark'].includes(a.shutters))&&wallKinds.includes(a.kind)&&Number.isFinite(a.center)&&a.center>=0&&a.center<=1&&Number.isFinite(a.width)&&a.width>=.25&&a.width<=40&&Number.isFinite(a.height)&&a.height>=.25&&a.height<=30&&Number.isFinite(a.sill)&&a.sill>=0&&a.sill<=30));}
  function wallEdges(o){const p=local(o),sign=signed(p)>0?1:-1;return p.map((a,i)=>{const b=p[(i+1)%p.length],length=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/length,(b[1]-a[1])/length],n=[u[1]*sign,-u[0]*sign];return {edge:i,a,b,length,u,n};});}
  function wallDetails(o,m=mesh(o)){
   const edges=wallEdges(o),spec=validWalls(o.architecture?.customWalls,o.architecture?.footprint)?o.architecture.customWalls:[],floor=Math.min(Math.max(0,Number(o.architecture?.floorHeight)||0),o.height*.65),available=m.eave-floor,details=[];
@@ -124,6 +126,34 @@ function footprintAPI(){
  }
  function wallFaceEdge(o,f,edges=wallEdges(o)){const v=[(f[0][0]+f[1][0])/2,(f[0][2]+f[1][2])/2];return edges.find(e=>{const d=[v[0]-e.a[0],v[1]-e.a[1]],t=d[0]*e.u[0]+d[1]*e.u[1];return Math.abs(d[0]*e.n[0]+d[1]*e.n[1])<1e-6&&t>=-eps&&t<=e.length+eps;})?.edge??-1;}
 
- return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,area:p=>Math.abs(signed(p))});
+
+ // Local wall coordinates: t follows the saved edge; d points outdoors.
+ // Boxes have actual depth and outward-facing triangles in either winding.
+ function wallStructures(o,m=mesh(o),details=wallDetails(o,m)){
+  const ring=local(o),result=[],occupied=[],floor=Math.min(Math.max(0,Number(o.architecture?.floorHeight)||0),o.height*.65),spec=validWalls(o.architecture?.customWalls,o.architecture?.footprint)?o.architecture.customWalls:[];
+  const orient=(a,b,c)=>cross(a,b,c),proper=(a,b,c,d)=>orient(a,b,c)*orient(a,b,d)<-eps&&orient(c,d,a)*orient(c,d,b)<-eps;
+  const interior=(p,q)=>contains(p,q)&&!p.some((v,i)=>on(v,p[(i+1)%p.length],q));
+  const intersect=(a,b)=>a.some(q=>interior(b,q))||b.some(q=>interior(a,q))||a.some((v,i)=>b.some((q,j)=>proper(v,a[(i+1)%a.length],q,b[(j+1)%b.length])))||interior(a,b.reduce((s,v)=>[s[0]+v[0]/b.length,s[1]+v[1]/b.length],[0,0]))||interior(b,a.reduce((s,v)=>[s[0]+v[0]/a.length,s[1]+v[1]/a.length],[0,0]));
+  for(const e of details){const w=spec.find(v=>v.edge===e.edge),at=(t,y,d)=>[e.a[0]+e.u[0]*t+e.n[0]*d,y,e.a[1]+e.u[1]*t+e.n[1]*d],plan=(l,r,d0,d1)=>[at(l,0,d0),at(r,0,d0),at(r,0,d1),at(l,0,d1)].map(v=>[v[0],v[2]]);
+   for(const [index,s] of (w?.structures||[]).entries()){
+    const margin=Math.min(.1,e.length*.02),width=Math.min(s.width,e.length-2*margin),center=Math.max(margin+width/2,Math.min(e.length-margin-width/2,s.center*e.length)),l=center-width/2,r=center+width/2,depth=s.depth,top=Math.min(floor+s.height,m.eave-.08),parts=[],outline=plan(l,r,0,depth);
+    const fail=reason=>result.push({edge:e.edge,index,kind:s.kind,reason,parts:[],plan:[]});
+    if(width<.25||top-floor<.5){fail('wall too small');continue;}
+    if(intersect(outline,ring)){fail('projects into building');continue;}
+    if(occupied.some(p=>intersect(outline,p))){fail('overlaps another exterior structure');continue;}
+    if(s.kind==='pilaster'&&e.openings.some(v=>l<v.right+.05&&r>v.left-.05&&top>v.bottom)){fail('covers an opening');continue;}
+    const thickness=Math.min(.35,Math.max(.12,depth*.07)),roofTop=Math.min(top+thickness,m.eave),clear=top;
+    if(s.kind==='canopy'&&(roofTop-clear<.05||e.openings.some(v=>l<v.right&&r>v.left&&clear<v.top+.08))){fail('canopy clearance conflicts with opening or eave');continue;}
+    const postWidth=Math.min(.65,width/5,depth/3),postDepth=postWidth;
+    if(s.kind==='canopy'&&s.posts&& (width<1.5||depth<.75)){fail('too small for support columns');continue;}
+    const box=(a,b,y0,y1,d0,d1,finish,kind)=>{if(b-a<eps||y1-y0<eps||d1-d0<eps)return;const vs=[at(a,y0,d0),at(b,y0,d0),at(b,y0,d1),at(a,y0,d1),at(a,y1,d0),at(b,y1,d0),at(b,y1,d1),at(a,y1,d1)],mid=vs.reduce((q,v)=>q.map((x,k)=>x+v[k]/8),[0,0,0]);const faces=[[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]].map(ids=>{const f=ids.map(i=>vs[i]),u=f[1].map((x,k)=>x-f[0][k]),v=f[2].map((x,k)=>x-f[0][k]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],c=f.reduce((q,v)=>q.map((x,k)=>x+v[k]/4),[0,0,0]);return n.reduce((q,x,k)=>q+x*(c[k]-mid[k]),0)>0?f:f.reverse();});parts.push({finish,kind,faces,plan:plan(a,b,d0,d1)});};
+    if(s.kind==='pilaster'){box(l,r,0,top,0,depth,s.finish,'pilaster');}
+    else {box(l,r,clear,roofTop,0,depth,s.finish,'roof');if(s.posts){const positions=s.posts===4?[l+postWidth/2,l+width/3,l+width*2/3,r-postWidth/2]:[l+postWidth/2,r-postWidth/2];for(const t of positions)box(t-postWidth/2,t+postWidth/2,0,clear,depth-postDepth,depth,s.postFinish,'column');}}
+    occupied.push(outline);result.push({edge:e.edge,index,kind:s.kind,parts,plan:outline,adjusted:Math.abs(width-s.width)>eps||Math.abs(center-s.center*e.length)>eps||Math.abs(top-floor-s.height)>eps,width,height:top-floor,depth});
+   }
+  }return result;
+ }
+
+ return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,area:p=>Math.abs(signed(p))});
 }
 g.StudioBuildingFootprint=footprintAPI();})(globalThis);
