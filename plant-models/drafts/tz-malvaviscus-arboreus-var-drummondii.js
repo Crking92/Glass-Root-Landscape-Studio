@@ -1,5 +1,5 @@
 // Original species-specific botanical model, meters Y-up, display RGB.
-function mallow(seed=42,stage="mature",detail="high",turk=true){
+function mallow(seed=42,stage="mature",detail="high",turk=true,development=1){
  const hi=detail==="high",md=detail==="medium",v=[],n=[],c=[],T=2*Math.PI;let state=seed>>>0;
  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand(),reset=(i,s)=>{state=(Math.imul(seed+s,2654435761)^Math.imul(i+1,1597334677))>>>0;rand()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t),tone=(a,t)=>a.map(x=>Math.max(0,Math.min(1,x*t))),rad=(a,s,y=0)=>[Math.cos(a)*s,y,Math.sin(a)*s];
@@ -23,7 +23,7 @@ function tube(a,b,ra,rb,col,sides=4){const d=unit(sub(b,a)),[u,w]=frame(d),ring=
  const end=add(cl,mul(axis,.008));tube(cl,end,.0010,.0008,[.96,.81,.60],5);for(let j=0;j<(hi?16:md?9:5);j++){const a=j*2.399,q=add(cl,mul(axis,.003+.004*(j%5)/4)),d=add(mul(u,Math.cos(a)),mul(w,Math.sin(a)));tube(q,add(q,mul(d,.0026)),.00035,.0009,[.97,.73,.15],3);}
  }}
  function fruit(p,id){reset(id,91);const color=turk?[.80,.21,.16]:[.49,.36,.23],size=turk?.0065:.004;for(let j=0;j<5;j++){const a=j*T/5,q=add(p,rad(a,size*.45,.002));tube(q,add(q,[0,size*.75,0]),size*.62,size*.4,color,5);}}
- reset(0,17);const scale=r(.86,1.15),trunks=hi?(turk?11:10):md?8:6,branches=hi?5:md?4:3,twigs=hi?3:md?3:2,leaves=hi?(turk?6:8):md?5:4;
+ reset(0,17);const scale=r(.86,1.15),trunks=Math.max(2,Math.round((hi?(turk?11:10):md?8:6)*(.25+.75*development))),branches=Math.max(2,Math.round((hi?5:md?4:3)*(.58+.42*development))),twigs=Math.max(2,Math.round((hi?3:md?3:2)*(.65+.35*development))),leaves=Math.max(2,Math.round((hi?(turk?6:8):md?5:4)*(.6+.4*development)));
  for(let i=0;i<trunks;i++){reset(i,43);const phi=i*2.399+r(-.3,.3),base=rad(phi,r(.025,.13),0),H=r(turk?.68:.43,turk?1.36:.80)*scale,R=r(turk?.23:.30,turk?.55:.62)*scale,at=t=>add(base,rad(phi+.18*Math.sin(t*3),R*t**1.25,H*t*(1-.24*t*t)));connected(Array.from({length:7},(_,k)=>at(k/6)),t=>(.010+.002*(i%4))*(1-.84*t),bark,hi?7:5);
  for(let j=0;j<branches;j++){reset(i*20+j,53);const t=.14+j*.81/(branches-1),p=at(t),a=phi+(j%2?1:-1)*r(.55,1.8),reach=r(.12,turk?.32:.28)*(1-.34*t),up=r(.04,turk?.23:.18),end=add(p,rad(a,reach,up));tube(p,end,.0035,.0014,twig,4);
  for(let k=0;k<twigs;k++){reset(i*1000+j*50+k,61);const q=mix(p,end,.30+.70*k/(twigs-1)),a2=a+(k%2?1:-1)*r(.50,1.5),reach2=r(.08,turk?.22:.14),up2=r(.05,turk?.24:.16),point=f=>add(q,rad(a2,reach2*f,up2*f)),tip=point(1);tube(q,tip,.0018,.0006,twig,4);
@@ -33,8 +33,8 @@ function tube(a,b,ra,rb,col,sides=4){const d=unit(sub(b,a)),[u,w]=frame(d),ring=
  }}
  return {positions:new Float32Array(v),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
-export function buildSpecies(seed=42,stage='mature',detail='high'){return mallow(seed,stage,detail,true);}
-export const metadata={
+export function buildSpecies(seed=42,stage='mature',detail='high',development=1){return mallow(seed,stage,detail,true,development);}
+export const metadata = {
   "id": "tz-malvaviscus-arboreus-var-drummondii",
   "scientific": "Malvaviscus arboreus var. drummondii",
   "common": "Turk's cap",
@@ -72,10 +72,52 @@ export const metadata={
       "low": 972
     }
   },
-  "tests": 75,
+  "tests": {
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
+  },
   "stageLabels": {
     "fall": "Fall / flowers and fruit",
     "dry": "Winter / reduced foliage"
   },
-  "framing": "bounds"
+  "framing": "bounds",
+  "growthArchitecture": true,
+  "architectureNote": "More basal shoots, lateral branches, and foliage nodes develop independently of seasonal flowering and winter dieback; structural counts are illustrative.",
+  "growthProfile": {
+    "scientific": "Malvaviscus arboreus var. drummondii",
+    "habit": "Spreading leafy deciduous shrub that can expand by layering",
+    "reference": {
+      "height": [
+        2,
+        6
+      ],
+      "spread": [
+        3,
+        5
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 4,
+      "spread": 4,
+      "initialHeight": 1,
+      "initialSpread": 0.75,
+      "heightYears": 3,
+      "spreadYears": 5
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=MAARD"
+      ],
+      [
+        "Austin Watershed Protection",
+        "https://www.austintexas.gov/watershed-protection/plant-guide/turks-cap"
+      ]
+    ],
+    "note": "Austin's guide gives 2–6 ft height and 3–5 ft spread; Wildflower Center describes typical 2–3 ft plants and occasional taller specimens. Design targets and time estimates are adjustable; layering and winter regrowth are not explicitly simulated."
+  },
+  "ready": true
 };
