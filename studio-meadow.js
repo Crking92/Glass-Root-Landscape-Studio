@@ -1,0 +1,26 @@
+/* MIT original seeded meadow concept graphics. No species recipe or growth prediction. */
+(function(g){'use strict';
+const defaults={density:.8,grass:.7,height:2.5,patchiness:.55,seed:1,savedStage:'0'};
+const stages=['0','1','3','5','10','mature'];
+const stageFactor={'0':0,'1':.34,'3':.77,'5':.92,'10':1,mature:1};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ranges={density:[.05,1],grass:[0,1],height:[.25,6],patchiness:[0,1],seed:[0,2147483647]};
+function valid(o){const a=o.meadow;if(a===undefined)return true;return ['bed','path'].includes(o.type)&&a!==null&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='savedStage'?stages.includes(a[k]):Object.hasOwn(ranges,k)&&Number.isFinite(a[k])&&a[k]>=ranges[k][0]&&a[k]<=ranges[k][1]&&(k!=='seed'||Number.isInteger(a[k])));}
+function active(o){return !!o.meadow&&!o.feature&&!o.paving&&['grass','soil'].includes(o.material);}
+function style(o){return {...defaults,...o.meadow};}
+function stage(o,preview='saved'){const a=style(o);return stages.includes(preview)?preview:a.savedStage;}
+function state(o,preview='saved'){const a=style(o),f=stageFactor[stage(o,preview)]??0;return {...a,cover:a.density*f,visualHeight:a.height*(.25+.75*f)};}
+function snapshot(o,preview){if(!active(o)||preview==='saved'||!stages.includes(preview))return o;return {...o,meadow:{...o.meadow,savedStage:preview}};}
+function rng(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>((h=(Math.imul(h,1664525)+1013904223)>>>0)/4294967296);}
+function inside(x,y,pts){let hit=false;for(let j=0,k=pts.length-1;j<pts.length;k=j++){const a=pts[j],b=pts[k];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
+function distance(x,y,pts){let d=Infinity;for(let j=0;j<pts.length;j++){const [ax,ay]=pts[j],[bx,by]=pts[(j+1)%pts.length],dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1),0,1);d=Math.min(d,Math.hypot(x-ax-t*dx,y-ay-t*dy));}return d;}
+function area(pts){return Math.abs(pts.reduce((n,p,i)=>{const q=pts[(i+1)%pts.length];return n+p[0]*q[1]-p[1]*q[0];},0))/2;}
+function points(o,pts,limit=1000){if(!active(o)||pts.length<3||limit<=0)return [];const a=state(o);if(!a.cover)return [];const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,A=area(pts);if(A<=0)return [];
+ const n=Math.min(limit,Math.ceil(A*a.cover*.38)),r=rng(o.id+'-meadow-'+a.seed),out=[],attempts=Math.min(26000,Math.max(n*8,Math.ceil(n*w*h/A*3)));
+ for(let i=0;i<attempts&&out.length<n;i++){const x=x0+r()*w,y=y0+r()*h,gate=r(),form=r(),size=r(),spread=r(),phase=r();if(!inside(x,y,pts))continue;const edge=distance(x,y,pts),patch=.5+.5*Math.sin(x*.17+Math.sin(y*.21)*2)*Math.cos(y*.13-x*.08);if(edge<.15||gate>1-a.patchiness*.68*(1-patch))continue;const grass=form<a.grass,rad=Math.min(edge*.84,(grass?.20:.14)+spread*(grass?.68:.38));out.push({x,y,grass,rad,h:a.visualHeight*(.45+size*.75)*clamp(edge/.85,.25,1),phase,seed:Math.floor(phase*1e7)});}return out;}
+function season(month){return month<0?'mixed':month===11||month<=1?'winter':month<=4?'spring':month<=7?'summer':'fall';}
+function color(p,month){const s=season(month),i=p.seed%4;return (s==='winter'?['#a99b70','#b5a17b','#867d59','#c1aa82']:s==='fall'?['#a89057','#8e8951','#b49b69','#747e4e']:s==='spring'?['#72884a','#849c56','#647d43','#93a663']:['#7d8a4d','#899459','#697e48','#a5a66c'])[i];}
+function bloom(p,month){if(p.grass)return null;const s=season(month),n=p.seed%12;if(s==='winter'||s==='spring'&&n>8||s==='summer'&&n>6||s==='fall'&&n>4)return null;return ['#dbb94b','#e4d7ad','#a58bc5','#d49558'][p.seed%4];}
+function draw(ctx,o,pts,project,preview,month,scale){const s=snapshot(o,preview);if(!active(s))return;ctx.save();const outline=pts.map(p=>project(...p));ctx.beginPath();outline.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.clip();ctx.fillStyle='#a18a67';ctx.fill();for(const p of points(s,pts,Math.min(850,Math.max(80,Math.ceil(area(pts)*.4))))){const [x,y]=project(p.x,p.y),radius=clamp(p.rad*scale,.8,8);ctx.fillStyle=color(p,month);ctx.beginPath();ctx.ellipse(x,y,radius,radius*.72,p.phase*Math.PI,0,Math.PI*2);ctx.fill();const b=bloom(p,month);if(b){ctx.fillStyle=b;ctx.beginPath();ctx.arc(x,y,Math.max(.7,radius*.32),0,Math.PI*2);ctx.fill();}}ctx.restore();}
+g.StudioMeadow={defaults,ranges,stages,valid,active,style,state,snapshot,points,season,color,bloom,draw,area,inside};
+})(globalThis);
