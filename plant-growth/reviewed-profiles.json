@@ -563,6 +563,78 @@
         ]
       ],
       "note": "Wildflower Center describes 1–2 ft overall height; Austin lists 1 ft height and 1.5–2 ft spread. Chosen design target, initial stock and years are editable estimates. Seasonal young proportions retained for compatibility."
+    },
+    "tz-dalea-purpurea": {
+      "scientific": "Dalea purpurea",
+      "habit": "Upright perennial forb with wiry leafy stems and terminal flower spikes",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.25,
+        "initialHeight": 0.4,
+        "initialSpread": 0.3,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=DAPU5"
+        ],
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=280337"
+        ],
+        [
+          "USDA Forest Service",
+          "https://research.fs.usda.gov/feis/species-reviews/dalpur"
+        ]
+      ],
+      "note": "Missouri Botanical Garden gives 1–3 ft height and 1–1.5 ft spread. USDA describes variable branching and height of 8–35 inches. Selected target, installation size and growth timing are editable design estimates; underground root development not simulated."
+    },
+    "p5": {
+      "scientific": "Dalea frutescens",
+      "habit": "Low branching thornless deciduous shrub with fine pinnate foliage",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          3,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 3,
+        "initialHeight": 0.6,
+        "initialSpread": 0.6,
+        "heightYears": 4,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=DAFR2"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/dalea-black"
+        ]
+      ],
+      "note": "Wildflower Center reports height up to 3 ft; Austin lists 1–3 ft height and representative 3-ft spread. Chosen target and installation dimensions and timing are editable design estimates."
     }
   }
 }

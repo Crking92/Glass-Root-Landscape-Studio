@@ -251,3 +251,7 @@ Added developmental basal stem count, lateral branching, shoots and leaf nodes. 
 ## Texas sotol and damianita growth migration
 
 Sotol: increasing radial leaf count, woody base thickness, reproductive clusters. Damianita: increasing basal shoots, lateral branches, shoots and leaf nodes. Each passed 75 base and 150 development checks and 75 exact mature comparisons, zero warnings/errors. Source-linked sizes from Wildflower Center and Austin Watershed Protection. Sotol separates 9–15-ft stalk reference from 1.5–2.5-ft foliage reference; 3.5-ft landscape target follows Austin. Single-height normalization may compress stalks, so separate seasonal height calibration remains a renderer limitation. Stock size and timing are illustrative; live browser verification and juvenile visual review pending. Mature approvals and defaults unchanged.
+
+## Purple prairie clover and black dalea growth migration
+
+Purple prairie clover develops additional basal shoots and compound leaf sites; black dalea develops basal woody axes, laterals, secondary shoots and compound foliage. Both passed 75 base and 150 development cases and 75 exact mature buffer comparisons each, zero warnings. Existing black dalea foliage revision retained. Source-linked size profiles use Wildflower Center, Missouri Botanical Garden, USDA Forest Service and Austin Watershed Protection. Installation and timing are editable design estimates. Mature approvals and production defaults unchanged; live browser review pending.

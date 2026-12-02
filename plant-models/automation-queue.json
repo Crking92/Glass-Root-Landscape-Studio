@@ -2410,7 +2410,9 @@
       "tz-pavonia-lasiopetala",
       "tz-ageratina-havanensis",
       "tz-dasylirion-texanum",
-      "tz-chrysactinia-mexicana"
+      "tz-chrysactinia-mexicana",
+      "tz-dalea-purpurea",
+      "p5"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }
