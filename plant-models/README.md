@@ -231,3 +231,7 @@ Adds independent basal stems, lateral branching and foliage-node development. Pa
 ## Escarpment live oak growth migration
 
 Adds independently increasing trunk/scaffold radii, primary and secondary limbs, twigs and foliage density. Passed 75 base cases, 120 additional juvenile cases, 75 exact mature buffer comparisons and 30 default/explicit mature comparisons; mature developmental cases are covered by the base checks. No warnings or errors. Source profile: Wildflower Center 20–40 ft height, UC Davis 30–40 ft spread, OSU slow growth. 35-by-40-ft target, installation size and growth durations are editable estimates. Mature geometry and existing approval unchanged. Browser verification pending.
+
+## Requested bigtooth maple and false indigo bush revisions
+
+Bigtooth maple: short connected tapered trunk group, low forked scaffolds, denser interior/lower crown, larger display leaves. False indigo bush: added lower vegetative laterals around 11–46% of stem height; flowering tips preserved. Both now have independent developmental geometry and sourced size profiles. Each passed 75 base and 150 development cases, zero warnings. Mature geometry deliberately changed at owner request; previous review holds retained and both flagged for re-review. Live browser/visual QA pending.

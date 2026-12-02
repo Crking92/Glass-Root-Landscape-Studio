@@ -212,6 +212,78 @@
         ]
       ],
       "note": "Wildflower Center and OSU describe heights 20–40 ft; UC Davis gives 30–40 ft crown width. OSU describes slow growth. Open-grown 35-by-40-ft target, installation stock and decades to target are editable design estimates, not observed Texas growth rates or biological maxima."
+    },
+    "tz-acer-grandidentatum": {
+      "scientific": "Acer grandidentatum",
+      "habit": "Deciduous shrub or small to medium tree, short trunk, rounded dense crown, stout branches",
+      "reference": {
+        "height": [
+          20,
+          30
+        ],
+        "spread": [
+          20,
+          25
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 25,
+        "spread": 22.5,
+        "initialHeight": 5,
+        "initialSpread": 2,
+        "heightYears": 25,
+        "spreadYears": 30
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ACGR3"
+        ],
+        [
+          "Utah State University Arboretum",
+          "https://extension.usu.edu/botanicalcenter/trees-of-varga-arboretum/bigtooth-maple"
+        ],
+        [
+          "Utah State University Extension",
+          "https://extension.usu.edu/rangeplants/shrubs-and-trees/bigtooth-maple"
+        ]
+      ],
+      "note": "USU arboretum reports 20–30 ft height and 20–25 ft spread; Wildflower Center gives upper height near 45 ft and variable shrub/tree habit. Chosen size is an illustrative landscape target, not a Central Texas maximum. Installation stock, age timing and branching counts are editable estimates."
+    },
+    "tz-amorpha-fruticosa": {
+      "scientific": "Amorpha fruticosa",
+      "habit": "Loose spreading multi-stem deciduous shrub, sometimes thicket forming",
+      "reference": {
+        "height": [
+          6,
+          12
+        ],
+        "spread": [
+          6,
+          15
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 8,
+        "spread": 10,
+        "initialHeight": 1.5,
+        "initialSpread": 1,
+        "heightYears": 6,
+        "spreadYears": 7
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=AMFR"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/amorpha-fruticosa/common-name/indigo-bush/"
+        ]
+      ],
+      "note": "Wildflower Center describes 6–12 ft height; NC State lists 6–15 ft spread. Design target and nursery dimensions and time to target are editable estimates, not measured growth rates."
     }
   }
 }

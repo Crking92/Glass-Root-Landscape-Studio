@@ -75,9 +75,7 @@
     "tz-acmella-oppositifolia-var-repens",
     "tz-acourtia-runcinata",
     "tz-acourtia-wrightii",
-    "tz-acer-grandidentatum",
     "tz-amorpha-canescens",
-    "tz-amorpha-fruticosa",
     "tz-andropogon-glomeratus",
     "tz-andropogon-virginicus",
     "tz-aquilegia-canadensis",
@@ -91,9 +89,11 @@
     "tz-diospyros-texana",
     "tz-cephalanthus-occidentalis",
     "tz-arbutus-xalapensis",
-    "tz-aesculus-pavia"
+    "tz-aesculus-pavia",
+    "tz-acer-grandidentatum",
+    "tz-amorpha-fruticosa"
   ],
-  "note": "Owner approved four foliage revisions. New validated backlog drafts are pending review; previous seven revision flags retained.",
+  "note": "Owner requested bigtooth maple trunk/canopy and false indigo bush lower foliage revisions; revised variants published for re-review, prior approvals and revision holds retained.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
