@@ -259,3 +259,7 @@ Purple prairie clover develops additional basal shoots and compound leaf sites; 
 ## Lanceleaf coreopsis and Carolina ponyfoot growth migration
 
 Coreopsis develops basal foliage and flowering stems; ponyfoot develops creeping runners, nodes and lateral branches. Each passed 75 base and 150 developmental cases and 75 exact original mature buffer comparisons with zero warnings. Coreopsis design size uses Wildflower Center and NC State references. Ponyfoot height follows Wildflower Center and Bexar County herbarium evidence; the 2-ft coverage patch is a design allowance, not a biological spread limit. Timing and nursery dimensions are estimates. No recruitment or ecological competition simulation. Existing approvals and production defaults unchanged; live browser verification pending.
+
+## Horseherb and aromatic aster growth migration
+
+Horseherb adds creeping stems, nodes and lateral shoots; aromatic aster develops additional basal stems, branches and leaf sites. Each passed 75 base and 150 developmental cases and 75 exact original mature buffer comparisons with zero warnings. Size profiles reference regional Wildflower Center evidence, Austin Watershed Protection, AgriLife and NC State Extension. Horseherb's 2-ft patch is a design allowance, not a biological maximum. Timing and nursery dimensions remain estimates; mowing, recruitment and competition are not dynamically simulated. Existing approvals and production defaults unchanged; live browser verification pending.
