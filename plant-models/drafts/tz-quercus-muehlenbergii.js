@@ -82,5 +82,33 @@ export const metadata = {
     ],
     "note": "TTU landscape size 40–50 ft tall and wide; Austin 50–70+ ft height and 30–40 ft spread. Existing 50 x 45 ft design retained. Installation dimensions and 35/40-year target timing editable estimates, not measured local rates."
   },
-  "ready": false
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 151482,
+      "medium": 48102,
+      "low": 15354
+    },
+    "young": {
+      "high": 154452,
+      "medium": 51102,
+      "low": 18534
+    },
+    "mature": {
+      "high": 151482,
+      "medium": 48102,
+      "low": 15354
+    },
+    "fall": {
+      "high": 124642,
+      "medium": 41234,
+      "low": 15084
+    },
+    "dry": {
+      "high": 2370,
+      "medium": 2322,
+      "low": 2274
+    }
+  },
+  "tests": "75 base and 150 developmental validation cases passed using actual repository validator functions; shared profile valid; visual review pending."
 };
