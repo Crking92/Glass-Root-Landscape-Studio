@@ -7,7 +7,7 @@ const groups=[
  ['Wood & structures','wood','deck crossing pergola pavilion gazebo shadesail rusticlogborder woodfence slatscreen splitrail cedarposts ranchwire hogpanel wovenbranch shed trellis planter modernplanter wirearch boxtrellis'],
  ['Stone & walls','stone','segmentalwall smoothwall tumbledwall largeblockwall buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
  ['Patios & paving','patios','flagstonepaving stepping'],
- ['Steps & ramps','patios','concretestairs limestonestairs blockstairs timberstairs floatingstairs concreteramp paverramp'],
+ ['Steps & ramps','patios','concretestairs limestonestairs blockstairs timberstairs floatingstairs concreteramp paverramp curbramp'],
  ['Water features','water','caststonefountain parkfountain modernfountain birdbath rainbarrel'],
  ['Irrigation components','irrigation','irspray irrotor irbubbler iremitter irdrip irmain irlateral irvalve irbackflow ircontroller irfilter irmeter irbooster irquickcoupler'],
  ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
