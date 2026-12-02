@@ -73,6 +73,23 @@ async function run(name,fn){
 }
 try{
 
+await run('right-drag-camera-pan',async p=>{
+ const m={version:1,width:100,depth:100,objects:[{id:'pan-plant',type:'plant',species:'p1',x:50,y:50,w:3,h:3,height:4,angle:0}]};
+ await load(p,m);await button(p,'planMove').click();await clickWorld(p,50,50);
+ const b=await button(p,'cv').boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
+ async function dragRight(a,b){await p.mouse.move(a,b);await p.mouse.down({button:'right'});await p.mouse.move(a+45,b+30,{steps:6});await p.mouse.up({button:'right'});}
+ await p.mouse.move(x+1,y);await p.mouse.move(x,y);const coord=await button(p,'coords').textContent();await dragRight(x,y);await p.mouse.move(x,y);assert.notEqual(await button(p,'coords').textContent(),coord);assert.deepEqual((await project(p)).objects,m.objects);
+ await enter3(p,1);await button(p,'studioPlantPick').selectOption('pan-plant');
+ async function camera(name){await openDetails(p,'studioViewsPanel');await button(p,'studioViewName').fill(name);await button(p,'studioViewSave').click();const saved=(await project(p)).views.at(-1).camera;await button(p,'studioViewsPanel').evaluate(e=>e.open=false);return saved;}
+ for(const mode of ['select','move','place','orbit']){
+  await button(p,'studioMode').selectOption(mode);const before=await camera(mode+' before'),cv=await p.locator('#studioHost canvas').boundingBox();
+  await dragRight(cv.x+cv.width*.5,cv.y+cv.height*.5);
+  const after=await camera(mode+' after');assert.notDeepEqual(after.target,before.target,mode+' right-drag must pan');assert.equal(after.az,before.az);assert.equal(after.el,before.el);assert.equal(after.dist,before.dist);assert.deepEqual((await project(p)).objects,m.objects,mode+' right-drag must not edit');
+ }
+ await button(p,'studioClose').click();await p.locator('.legacy-menu').evaluate(e=>e.open=true);await button(p,'view3').click();const c=await button(p,'cv').boundingBox(),cx=c.x+c.width/2,cy=c.y+c.height/2;const rotation=await button(p,'rotation').inputValue(),tilt=await button(p,'tilt').inputValue();await p.mouse.move(cx+1,cy);await p.mouse.move(cx,cy);const start=await button(p,'coords').textContent();await dragRight(cx,cy);await p.mouse.move(cx,cy);assert.notEqual(await button(p,'coords').textContent(),start);assert.equal(await button(p,'rotation').inputValue(),rotation);assert.equal(await button(p,'tilt').inputValue(),tilt);assert.deepEqual((await project(p)).objects,m.objects);
+ return {planPan:true,classicPan:true,studioModes:4,objectsUnchanged:true};
+});
+
 await run('adaptive-navigation-hold-and-restore',async p=>{
  const result=await p.evaluate(async()=>{
   const P=await import('./studio-performance.js?v=2-navigation');

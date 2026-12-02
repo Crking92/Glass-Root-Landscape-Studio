@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Navigation — consistent right-button camera pan
+
+Right-button drag pans without editing in the 2D designer, Three.js orbit/select/move/place modes, and classic 3D fallback. Three.js pan uses the camera screen plane and actual perspective scale, so vertical and horizontal movement follow the mouse; wheel and left-drag orbit remain unchanged. Classic rotation is available through Orbit mode or Alt + right-drag. Eye-level walkthrough retains drag-to-look controls. Added browser regression for all six editing/view contexts and object preservation; browser execution pending. No saved-project schema changes.
+
 ## Architecture — optional two-story Craftsman preset
 
 Building inspector adds a two-story façade with paneled garage, shuttered windows and limestone base; optional twin front gables on compatible parallel-ridge gable roofs are integrated in the shared envelope instead of duplicate building boxes. East wall finish is individually configurable. Existing projects retain standard defaults. Door recess is optical; roof and windows are procedural approximations, and classic view retains simplified façade details. Saved JSON and presentation serialization retain the new options. Added standalone geometry regression; browser and export visual QA pending. No private project data or photos included.
