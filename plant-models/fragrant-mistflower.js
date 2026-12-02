@@ -6,6 +6,7 @@ export function buildMistflower(seed=42,stage="mature",detail="high"){
  function tri(a,b,d,col){const q=cross(sub(b,a),sub(d,a)),l=Math.hypot(...q);if(l<1e-12)return;const normal=mul(q,1/l);for(const p of [a,b,d]){v.push(...p);n.push(...normal);c.push(...col)}}
  function quad(a,b,d,e,col){tri(a,b,d,col);tri(a,d,e,col)}
  function frame(d){const u=unit(cross(d,Math.abs(d[1])>.92?[1,0,0]:[0,1,0]));return [u,cross(d,u)]}
+function connected(pts,radius,col,sides=6){let prev;for(let k=0;k<pts.length;k++){const t=k/(pts.length-1),[u,w]=frame(unit(sub(pts[Math.min(k+1,pts.length-1)],pts[Math.max(k-1,0)]))),rr=radius(t),ring=Array.from({length:sides},(_,j)=>add(pts[k],add(mul(u,rr*Math.cos(j*2*Math.PI/sides)),mul(w,rr*Math.sin(j*2*Math.PI/sides)))));if(prev)for(let j=0;j<sides;j++)quad(prev[j],prev[(j+1)%sides],ring[(j+1)%sides],ring[j],tone(col,.9+.12*Math.cos(j*2*Math.PI/sides)));prev=ring;}}
  function tube(a,b,ra,rb,col,sides=4){const d=unit(sub(b,a)),[u,w]=frame(d),ring=(p,r,i)=>add(p,add(mul(u,r*Math.cos(i*TAU/sides)),mul(w,r*Math.sin(i*TAU/sides))));for(let i=0;i<sides;i++)quad(ring(a,ra,i),ring(a,ra,i+1),ring(b,rb,i+1),ring(b,rb,i),tone(col,.90+.12*Math.cos(i*TAU/sides)))}
  function needle(a,b,w,col){const d=unit(sub(b,a)),[u,s]=frame(d);tri(add(a,mul(u,w)),add(a,mul(u,-w)),b,col);tri(add(a,mul(s,w)),add(a,mul(s,-w)),b,col)}
  const dry=stage==="dry",early=stage==="young",leafy=stage==="leafy",wood=[.46,.35,.25],twig=[.36,.46,.24],green=[.32,.49,.22],cream=[.95,.92,.87],pink=[.85,.75,.76];
@@ -57,10 +58,10 @@ export function buildMistflower(seed=42,stage="mature",detail="high"){
  }
  reset(0,17);const scale=r(.90,1.14),height=r(.88,1.14),main=hi?12:md?9:6,branches=hi?5:md?4:3,shoots=hi?3:md?2:2;
  for(let i=0;i<main;i++){
-  reset(i,31);const a=i*2.399+r(-.38,.38),base=rad(a,r(.015,.08),.006),reach=r(.25,.48)*scale,h=r(.48,.88)*height,thick=r(.006,.014),pts=[];
-  for(let k=0;k<=7;k++){const t=k/7;pts.push(add(base,rad(a+.22*Math.sin(t*3),reach*t**1.33,h*t)));if(k)tube(pts[k-1],pts[k],thick*(1-(k-1)/8),thick*(1-k/8),mix(wood,twig,t*.63),hi?6:4)}
+  reset(i,31);const a=i*2.399+r(-.38,.38),base=rad(a,r(.015,.08),.006),reach=r(.25,.48)*scale,h=r(.48,.88)*height,thick=r(.012,.022),pts=[];
+  for(let k=0;k<=7;k++){const t=k/7;pts.push(add(base,rad(a+.22*Math.sin(t*3),reach*t**.88,h*t)));}connected(pts,t=>thick*(1-.85*t),wood,hi?8:5);
   for(let j=0;j<branches;j++){
-   reset(i*20+j,43);const f=.22+j*.70/(branches-1),k=Math.min(6,Math.floor(f*7)),p=add(pts[k],mul(sub(pts[k+1],pts[k]),f*7-k)),phi=a+(j%2?1:-1)*r(.40,1.4),reach2=r(.13,.30)*(1-.46*f)*scale,up=r(.12,.24)*(1-.30*f)*height,q=add(p,rad(phi,reach2*.50,up*.42)),tip=add(p,rad(phi,reach2,up));tube(p,q,.004,.0022,wood,5);tube(q,tip,.0022,.0010,twig,4);
+   reset(i*20+j,43);const f=.13+j*.79/(branches-1),k=Math.min(6,Math.floor(f*7)),p=add(pts[k],mul(sub(pts[k+1],pts[k]),f*7-k)),phi=a+(j%2?1:-1)*r(.40,1.4),reach2=r(.13,.30)*(1-.46*f)*scale,up=r(.12,.24)*(1-.30*f)*height,q=add(p,rad(phi,reach2*.50,up*.42)),tip=add(p,rad(phi,reach2,up));tube(p,q,.004,.0022,wood,5);tube(q,tip,.0022,.0010,twig,4);
    const on=t=>t<.5?add(p,mul(sub(q,p),t*2)):add(q,mul(sub(tip,q),(t-.5)*2));
    for(let l=0;l<(hi?3:md?2:1);l++){const id=700000+i*100+j*10+l;reset(id,71);if(!dry||rand()>.32)pair(on((l+.5)/(hi?3:md?2:1)),phi+l*Math.PI/2,id,true)}
    for(let k=0;k<shoots;k++){
