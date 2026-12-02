@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 3,
-  "nextIndex": 26,
+  "nextIndex": 27,
   "next": {
-    "id": "tz-eragrostis-trichodes",
-    "scientific": "Eragrostis trichodes",
-    "common": "Sand Love Grass",
-    "kind": "grass",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ERTR3"
+    "id": "tz-eryngium-leavenworthii",
+    "scientific": "Eryngium leavenworthii",
+    "common": "Leavenworth's Eryngo",
+    "kind": "forb",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ERLE11"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
