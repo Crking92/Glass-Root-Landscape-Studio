@@ -26,7 +26,7 @@ for(let i=0;i<count;i++){
     let z=dir+(m%2?.38:-.38),end=add(old,[len/4*Math.cos(z),len*(.12+.045*m),len/4*Math.sin(z)]);
     stem(old,end,.0038*scale*(1-(m-1)*.19),.0038*scale*(1-m*.19),twig);old=end;
     nodes.push([end,z]);
-    if(m===2||m===3){
+    if(m===1||m===2||m===3){
      let side=z+(k?1:-1)*1.1,tip=add(end,[.075*scale*Math.cos(side),.045*scale,.075*scale*Math.sin(side)]);
      stem(end,tip,.0018*scale,.00065*scale,twig);nodes.push([tip,side]);
     }
@@ -45,7 +45,7 @@ function leaf(o,az,len){
 }
 for(const [o,az] of nodes){
  const keep=rnd(),phase=rnd()*T,flower=rnd();
- if(!dry&&(!fall||keep>.55))for(let j=0;j<2+L;j++)leaf(o,az+phase+j*2.399,(.011+rnd()*.008)*scale);
+ if(!dry&&(!fall||keep>.55))for(let j=0;j<4+L;j++)leaf(o,az+phase+j*2.399,(.014+rnd()*.010)*scale);
  if(stage==='mature'&&flower<.28){
   for(let j=0;j<3;j++){let a=phase+j*T/3,b=add(o,[.004*Math.cos(a),.005,.004*Math.sin(a)]);stem(o,b,.00045,.0003,twig);
    rings(b,[0,1,0],[[0,.001],[.001,.0027],[.002,.003,.2]],5*(L+1),[.72,.72,.28],5);
@@ -64,40 +64,42 @@ export const metadata = {
     "Wildflower Center herbarium specimen 345: much-branched shrub to 1.5 m, zigzag nodes, fascicled ovate leaves approximately 7 x 14 mm, clustered flowers. https://www.wildflower.org/herbaria/show.php?id=345"
   ],
   "notes": [
-    "Three to five unequal basal stems, modest root flare, low scaffolds, gray-brown bark, branch angles and density are artistic approximations; specimen does not establish stem count. Architecture is generated before foliage and independent of LOD. Flowers and three-lobed capsules simplified; dormant visual inspection pending."
+    "Three to five unequal basal stems, modest root flare, low scaffolds, gray-brown bark, branch angles and density are artistic approximations; specimen does not establish stem count. Architecture is generated before foliage and independent of LOD. Flowers and three-lobed capsules simplified; dormant visual inspection pending.",
+    "Owner foliage revision: additional inner secondary shoots, two more leaves per node at every LOD and modestly enlarged ovate leaf blades. Preserve zigzag woody habit and seasonal thinning."
   ],
   "triangleCounts": {
     "leafy": {
-      "high": 73572,
-      "medium": 49896,
-      "low": 30828
+      "high": 118020,
+      "medium": 85032,
+      "low": 57420
     },
     "young": {
-      "high": 73572,
-      "medium": 49896,
-      "low": 30828
+      "high": 118020,
+      "medium": 85032,
+      "low": 57420
     },
     "mature": {
-      "high": 95568,
-      "medium": 67392,
-      "low": 41928
+      "high": 141990,
+      "medium": 103608,
+      "low": 71370
     },
     "fall": {
-      "high": 41352,
-      "medium": 32528,
-      "low": 21288
+      "high": 65538,
+      "medium": 50880,
+      "low": 32634
     },
     "dry": {
-      "high": 4452,
-      "medium": 3816,
-      "low": 3180
+      "high": 5124,
+      "medium": 4392,
+      "low": 3660
     }
   },
   "tests": {
-    "smokeCases": 15,
+    "combinations": 75,
+    "finiteBuffers": true,
     "seedRepeatability": true,
     "seedVariation": true,
-    "fullPublisherValidation": false
+    "warnings": []
   },
   "stageLabels": {
     "leafy": "Leafy",

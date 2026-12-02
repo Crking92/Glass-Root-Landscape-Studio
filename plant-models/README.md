@@ -2,6 +2,10 @@
 
 Owners: botanical-model chat owns this directory and species-mesh-lab/. Studio chat owns studio-three.js and main editor. Coordinate before replacing the working Studio muhly generator.
 
+## Owner foliage revisions — 2026-12-02, part A
+
+- Black dalea and Texas hogplum: denser attached foliage at all LODs. p5: 75 cases passed; mature H/M/L 204960/81228/51156 triangles; 0 warnings. tz-colubrina-texensis: 75 cases passed; mature H/M/L 141990/103608/71370 triangles; 0 warnings. Revision flags retained pending visual review; no palette or editor changes.
+
 ## Manual publication backlog — third batch, 2026-12-02
 
 - Registered Black Dalea (validation run 46838277172), Texas Hogplum (validation run 46837512472), American Smoke Tree (validation run 46829198979), Carolina Snailseed (validation run 46813921438), Old Man's Beard (validation run 46807347865), Rose Heath (validation run 46807258917), Desert (Spiny) Hackberry (validation run 46800248521) as review-pending prototypes. Exact draft blobs matched successful 75-case validation runs. No geometry, palette or production defaults changed. Live rendering and deployment not verified.
