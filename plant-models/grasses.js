@@ -1,6 +1,6 @@
 // Realism review 03: little bluestem foliage and silky racemes. Preserve muhly review 02 geometry (blob 640984b480584d3ebbb274ac9f2c37e72ea4ee76).
 // Raw coordinates: meters, Y up. Raw vertex colors: display RGB (sRGB-like).
-export function buildGrass(species="muhly",seed=42,stage="mature",detail="high"){
+export function buildGrass(species="muhly",seed=42,stage="mature",detail="high",development=1){
  const blue=species==="bluestem",high=detail==="high",mid=detail==="medium",v=[],n=[],c=[];
  let rng=seed>>>0;const random=()=>((rng=(Math.imul(rng,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*random(),reseed=(i,salt)=>{rng=(Math.imul(seed+salt,2654435761)^Math.imul(i+1,1597334677))>>>0;random()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),tint=(col,f)=>col.map(x=>Math.min(1,x*f)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t);
@@ -10,7 +10,7 @@ export function buildGrass(species="muhly",seed=42,stage="mature",detail="high")
  function spindle(p,dir,len,width,col){const u=unit(cross(dir,Math.abs(dir[2])>.9?[1,0,0]:[0,0,1])),w=cross(dir,u),a=add(p,mul(dir,-len*.5)),b=add(p,mul(dir,len*.5)),ring=[add(p,mul(u,width)),add(p,mul(w,width)),add(p,mul(u,-width)),add(p,mul(w,-width))];for(let j=0;j<4;j++){tri(a,ring[j],ring[(j+1)%4],col);tri(b,ring[(j+1)%4],ring[j],col)}}
  function ribbon(base,phi,reach,height,droop,width,twist,col,segments,fold){const dir=[Math.cos(phi),0,Math.sin(phi)],side=[-dir[2],0,dir[0]];function point(t){const center=add(base,add(mul(dir,reach*t**1.6),[0,height*Math.sin(t*1.55)-droop*t*t*t,0])),half=width*Math.max(.025,(1-t)**.65),sway=Math.sin(t*2.8)*twist,edge=add(mul(side,Math.cos(sway)),[0,Math.sin(sway),0]),ridge=add(center,[0,half*fold,0]);return [add(center,mul(edge,-half)),ridge,add(center,mul(edge,half))]}
  let prev=point(0);for(let j=1;j<=segments;j++){const cur=point(j/segments),tone=1-.16*(j/segments);quad(prev[0],prev[1],cur[1],cur[0],tint(col,tone*1.08));quad(prev[1],prev[2],cur[2],cur[1],tint(col,tone*.86));prev=cur}}
- const count=blue?(high?520:mid?240:100):(high?990:mid?450:160),seg=high?12:mid?8:5,stems=blue?(high?48:mid?27:12):(high?56:mid?30:15);
+ const count=Math.max(12,Math.round((blue?(high?520:mid?240:100):(high?990:mid?450:160))*(.19+.81*development))),seg=high?12:mid?8:5,stems=Math.max(2,Math.round((blue?(high?48:mid?27:12):(high?56:mid?30:15))*(.15+.85*development)));
  const dry=stage==="dry",fall=stage==="fall",leafy=stage==="leafy",young=stage==="young";
  reseed(0,77);const stature=r(.88,1.12),spread=r(.87,1.12);
  const green=blue?[.34,.50,.46]:[.35,.49,.38],copper=[.65,.34,.17],straw=[.65,.52,.33];
