@@ -1171,3 +1171,9 @@ Added `tz-asclepias-verticillata` (*Asclepias verticillata*) as an editable pale
 
 ### Asphalt pavement surface
 Added the reusable `asphalt` ground material for road and parking reconstruction: neutral weathered gray, original fine procedural texture, area-based quantities (not loose aggregate volume). Existing materials and saved geometry remain unchanged. Catalog rows parsed and unique IDs checked; live browser and deployment validation pending.
+
+### Linked utility spans and water tower refinement (2026-12-02)
+
+- Utility pole inspector can connect to another pole; existing `overheadspan` objects support optional endpoint IDs and adjustable visual sag. Reconciliation updates linked geometry on committed pole moves, rotations and height changes; if an endpoint is removed, the span becomes a free-standing legacy span. Existing unlinked project objects remain compatible. Wire geometry is illustrative, not electrical or clearance engineering.
+- Water tower uses a rounded lathed tank shell, tapered steel legs, diagonal bracing and ladder details; the existing catalog ID and dimensions are preserved. Three.js hardscape instances now support optional pitch on individual parts.
+- Verified 36 linked span scenarios, committed-move recalculation and detachment, plus 84 detailed tower parts and editor syntax. No full browser visual verification or survey confirmation. Senior Center project downloads include saved presentation viewpoints and linked spans; no project files or aerials published to the public repository.
