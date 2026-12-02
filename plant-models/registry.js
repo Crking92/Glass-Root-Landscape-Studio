@@ -29,8 +29,8 @@ import {buildSpecies as spotlight0} from './drafts/p9.js?v=aafb46ecfd97';
 import {buildSpecies as spotlight1,buildPruned as cenizoPruned} from './drafts/tz-leucophyllum-frutescens.js?v=f8ee6f44bec2';
 import {buildSpecies as spotlight2} from './drafts/tz-opuntia-engelmannii.js?v=spotlight02';
 
-import {buildSpecies as mallow0} from './drafts/tz-malvaviscus-arboreus-var-drummondii.js?v=prototype01';
-import {buildSpecies as mallow1} from './drafts/tz-pavonia-lasiopetala.js?v=prototype01';
+import {buildSpecies as mallow0} from './drafts/tz-malvaviscus-arboreus-var-drummondii.js?v=6fcd3da6abf6';
+import {buildSpecies as mallow1} from './drafts/tz-pavonia-lasiopetala.js?v=8da02d3ecb80';
 
 import {buildSpecies as common0} from './drafts/tz-salvia-farinacea.js?v=prototype01';
 import {buildSpecies as common1} from './drafts/tz-lantana-urticoides.js?v=08a41ee72318';
