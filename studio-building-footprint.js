@@ -13,12 +13,12 @@ function footprintAPI(){
  // Roof bands partition the normalized footprint along one axis. Adjacent
  // sections share the same eave height, so no vertical gaps or roof overlaps.
  function validCross(v){return Array.isArray(v)&&v.length<=4&&v.every(s=>s&&typeof s==='object'&&!Array.isArray(s)&&Object.keys(s).length===4&&Number.isFinite(s.angle)&&s.angle>=0&&s.angle<180&&Number.isFinite(s.center)&&s.center>=0&&s.center<=1&&Number.isFinite(s.width)&&s.width>=.05&&s.width<=1&&Number.isFinite(s.pitch)&&s.pitch>=0&&s.pitch<=12&&s.center-s.width/2>=-eps&&s.center+s.width/2<=1+eps);}
- function validRoof(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>['axis','bands','cross'].includes(k))&&(v.cross===undefined||validCross(v.cross))&&['x','z'].includes(v.axis)&&Array.isArray(v.bands)&&v.bands.length>=1&&v.bands.length<=8&&v.bands.every((b,i,a)=>b&&typeof b==='object'&&Object.keys(b).length===3&&['flat','gable'].includes(b.style)&&Number.isFinite(b.pitch)&&b.pitch>=0&&b.pitch<=12&&Number.isFinite(b.end)&&b.end-(i?a[i-1].end:0)>=.025-eps&&b.end<=1)&&v.bands.at(-1).end===1;}
+ function validRoof(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>['axis','bands','cross','hipPitch'].includes(k))&&(v.hipPitch===undefined||Number.isFinite(v.hipPitch)&&v.hipPitch>=0&&v.hipPitch<=12)&&(v.cross===undefined||validCross(v.cross))&&['x','z'].includes(v.axis)&&Array.isArray(v.bands)&&v.bands.length>=1&&v.bands.length<=8&&v.bands.every((b,i,a)=>b&&typeof b==='object'&&Object.keys(b).length===3&&['flat','gable'].includes(b.style)&&Number.isFinite(b.pitch)&&b.pitch>=0&&b.pitch<=12&&Number.isFinite(b.end)&&b.end-(i?a[i-1].end:0)>=.025-eps&&b.end<=1)&&v.bands.at(-1).end===1;}
  function roofProfile(o){const H=o.height,F=Math.min(Math.max(0,Number(o.architecture?.floorHeight)||0),H*.65),v=o.architecture?.customRoof,spec=validRoof(v)?v:{axis:'z',bands:[{style:'flat',pitch:0,end:1}]},axis=spec.axis==='x'?0:1,span=axis===0?o.w:o.h;let lo=0;const bands=spec.bands.map(b=>{const start=lo;lo=b.end;return {...b,start,mid:(start+b.end)/2,rise:b.style==='gable'?span*(b.end-start)*b.pitch/24:0};}),max=Math.max(...bands.map(b=>b.rise)),factor=max?Math.min(1,(H-F)*.48/max):1,eave=H-max*factor;
  const cells=bands.flatMap((b,i)=>b.rise>eps?[{lo:b.start,hi:b.mid,from:0,to:b.rise*factor,shade:1,band:i},{lo:b.mid,hi:b.end,from:b.rise*factor,to:0,shade:2,band:i}]:[{lo:b.start,hi:b.end,from:0,to:0,shade:0,band:i}]),t=p=>p[axis]/span+.5,at=(p,c)=>[p[0],eave+c.from+(c.to-c.from)*Math.max(0,Math.min(1,(t(p)-c.lo)/(c.hi-c.lo))),p[1]],height=p=>{const c=cells.find(c=>t(p)<=c.hi+eps)||cells.at(-1);return at(p,c)[1];};
  return {axis,span,eave,floor:F,cells,t,at,height,factor};
  }
- function mesh(o){if(validRoof(o.architecture?.customRoof)&&o.architecture.customRoof.cross?.some(s=>s.pitch>eps))return crossMesh(o);let p=local(o);if(signed(p)<0)p=p.slice().reverse();const H=o.height,R=roofProfile(o),F=R.floor,base=Math.max(F,Math.min(.4,H*.1)),at=(a,y)=>[a[0],y,a[1]],ts=triangles(p),walls=[],foundation=[],roof=[],facets=[],seams=[];
+ function mesh(o){if(validRoof(o.architecture?.customRoof)&&o.architecture.customRoof.hipPitch!==undefined)return crossMesh(o,hipProfile(o));if(validRoof(o.architecture?.customRoof)&&o.architecture.customRoof.cross?.some(s=>s.pitch>eps))return crossMesh(o);let p=local(o);if(signed(p)<0)p=p.slice().reverse();const H=o.height,R=roofProfile(o),F=R.floor,base=Math.max(F,Math.min(.4,H*.1)),at=(a,y)=>[a[0],y,a[1]],ts=triangles(p),walls=[],foundation=[],roof=[],facets=[],seams=[];
  function clip(poly,bound,sign){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],x=(R.t(a)-bound)*sign,y=(R.t(b)-bound)*sign;if(x>=-eps)out.push(a);if((x>eps&&y< -eps)||(x< -eps&&y>eps)){const f=x/(x-y);out.push(a.map((v,k)=>v+(b[k]-v)*f));}}return out;}
  for(const c of R.cells)for(const tri of ts){const q=clip(clip(tri,c.lo,1),c.hi,-1);if(q.length<3||Math.abs(signed(q))<eps)continue;const face=q.map(a=>R.at(a,c)).reverse();roof.push(face);facets.push({face,shade:c.shade,band:c.band});}
  // Only show real breaks in roof slope, not the triangulation edges.
@@ -48,8 +48,37 @@ function footprintAPI(){
   const height=v=>{const t=R.t(v),c=raw.find(c=>t<=c.hi+eps)||raw.at(-1),b=c.from+(c.to-c.from)*Math.max(0,Math.min(1,(t-c.lo)/(c.hi-c.lo))),h=Math.max(b,...strips.map(s=>Math.max(0,Math.min(...s.planes.map(f=>val(f,v))))));return eave+h*factor;};
   return {facets,height,eave,floor:R.floor,factor};
  }
- function crossMesh(o){
-  let p=local(o);if(signed(p)<0)p=p.slice().reverse();const R=crossProfile(o),F=R.floor,base=Math.max(F,Math.min(.4,o.height*.1)),at=(v,y=R.height(v))=>[v[0],y,v[1]],walls=[],foundation=[],seams=[],groups=new Map(),seen=new Set();
+
+ // Convex outlines: exact lower envelope of inward edge planes.
+ // Concave outlines: continuous piecewise-linear distance to finite wall
+ // segments in an edge-aligned max norm. This is a concept hip, not a
+ // straight-skeleton solution. Every boundary point has zero roof rise.
+ function hipProfile(o){
+  let p=local(o);if(signed(p)<0)p=p.slice().reverse();
+  const pitch=o.architecture?.customRoof?.hipPitch||0,F=Math.min(Math.max(0,Number(o.architecture?.floorHeight)||0),o.height*.65),
+  ts=triangles(p),convex=p.every((v,i)=>cross(p[(i+p.length-1)%p.length],v,p[(i+1)%p.length])>=-eps),
+  val=(f,v)=>f[0]*v[0]+f[1]*v[1]+f[2],sub=(a,b)=>a.map((v,i)=>v-b[i]),neg=f=>f.map(v=>-v),zero=f=>f.every(v=>Math.abs(v)<eps);
+  const edges=p.map((a,i)=>{const b=p[(i+1)%p.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/len,(b[1]-a[1])/len],n=[-u[1],u[0]],dot=(v,q)=>v[0]*q[0]+v[1]*q[1],f=[...n,-dot(n,a)];return convex?[f]:[f,neg(f),[-u[0],-u[1],dot(u,a)],[...u,-dot(u,b)]];});
+  function clip(poly,f){if(zero(f))return poly;const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],A=val(f,a),B=val(f,b);if(A>=-eps)out.push(a);if(A>eps&&B< -eps||A< -eps&&B>eps){const t=A/(A-B);out.push(a.map((v,k)=>v+(b[k]-v)*t));}}const q=out.filter((v,i)=>!i||Math.hypot(v[0]-out[i-1][0],v[1]-out[i-1][1])>eps);if(q.length>1&&Math.hypot(q[0][0]-q.at(-1)[0],q[0][1]-q.at(-1)[1])<eps)q.pop();return q;}
+  const good=q=>q.length>=3&&Math.abs(signed(q))>eps;
+  const heightRaw=v=>Math.max(0,Math.min(...edges.map(fs=>Math.max(...fs.map(f=>val(f,v))))));
+  const flat=(limited=false)=>({facets:ts.map(q=>({q,f:[0,0,0],shade:0,band:0})),height:()=>o.height,eave:o.height,floor:F,factor:1,limited,convex});
+  if(pitch<=eps)return flat();
+  let cells=ts.map(q=>({q,f:[0,0,Math.hypot(o.w,o.h)*2]}));
+  for(const fs of edges){const next=[];for(const c of cells){let rem=c.q;const push=(q,f)=>{if(good(q))next.push({q,f});};
+    // The old plane wins wherever at least one segment plane is above it.
+    // Split these disjoint regions off before taking the segment maximum.
+    for(const f of fs){const d=sub(f,c.f);if(zero(d))continue;push(clip(rem,d),c.f);rem=clip(rem,neg(d));if(!good(rem))break;}
+    if(good(rem))for(const [i,f] of fs.entries()){let q=rem;for(const [j,b] of fs.entries()){if(i===j)continue;const d=sub(f,b);if(zero(d)){if(j<i){q=[];break;}continue;}q=clip(q,d);if(!good(q))break;}push(q,f);}
+   }cells=next;if(cells.length>4500)return flat(true);
+  }
+  const max=Math.max(0,...cells.flatMap(c=>c.q.map(v=>val(c.f,v)))),slope=pitch/12,rise=max*slope,factor=rise?Math.min(1,(o.height-F)*.48/rise):1,eave=o.height-rise*factor;
+  const facets=cells.map(c=>({q:c.q,f:c.f.map(v=>v*slope),shade:c.f[0]+c.f[1]<-eps?2:1,band:0}));
+  return {facets,height:v=>eave+heightRaw(v)*slope*factor,eave,floor:F,factor,limited:false,convex};
+ }
+
+ function crossMesh(o,profile=null){
+  let p=local(o);if(signed(p)<0)p=p.slice().reverse();const R=profile||crossProfile(o),F=R.floor,base=Math.max(F,Math.min(.4,o.height*.1)),at=(v,y=R.height(v))=>[v[0],y,v[1]],walls=[],foundation=[],seams=[],groups=new Map(),seen=new Set();
   // Match collinear boundary intervals of adjacent facets. A gradient change
   // is a ridge, valley or slope break; coplanar triangulation is invisible.
   for(const cell of R.facets)for(let i=0;i<cell.q.length;i++){const a=cell.q[i],b=cell.q[(i+1)%cell.q.length],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<eps)continue;let u=[dx/len,dz/len];if(u[0]<-eps||Math.abs(u[0])<eps&&u[1]<0)u=u.map(x=>-x);const n=[-u[1],u[0]],off=n[0]*a[0]+n[1]*a[1],dot=v=>u[0]*v[0]+u[1]*v[1],key=[...u,off].map(v=>Math.round(v*1e6)).join('|'),row=groups.get(key)||[];row.push({u,n,off,lo:Math.min(dot(a),dot(b)),hi:Math.max(dot(a),dot(b)),f:cell.f});groups.set(key,row);}
@@ -59,6 +88,6 @@ function footprintAPI(){
   const facets=R.facets.map(c=>({face:c.q.map(v=>at(v,R.eave+R.factor*(c.f[0]*v[0]+c.f[1]*v[1]+c.f[2]))).reverse(),shade:c.shade,band:c.band}));return {roof:facets.map(c=>c.face),facets,seams,walls,foundation,eave:R.eave};
  }
 
- return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,area:p=>Math.abs(signed(p))});
+ return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,area:p=>Math.abs(signed(p))});
 }
 g.StudioBuildingFootprint=footprintAPI();})(globalThis);

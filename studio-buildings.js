@@ -1,5 +1,5 @@
 // Original architectural concept models (feet, Y-up).
-import './studio-building-footprint.js?v=3-cross-ridges';
+import './studio-building-footprint.js?v=4-hip';
 import './studio-house-shape.js?v=13-footprints';
 import {drawCraftsmanFacade} from './studio-facade-craftsman.js?v=1';
 export const {profile,envelope}=globalThis.StudioHouseShape;

@@ -15,3 +15,7 @@ console.log('Custom roof band geometry passed');
 for(const angle of [0,35,45,90,135,175]){const a=H.normalize(p),o={...a,height:14,architecture:{footprint:a.footprint,customRoof:{axis:'z',bands:[{style:'gable',pitch:5,end:1}],cross:[{angle,center:.5,width:.7,pitch:8}]}}},m=H.mesh(o),r=H.crossProfile(o);assert.ok(Math.abs(m.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-H.area(H.local(o)))<1e-6);assert.ok(Math.abs(Math.max(...m.roof.flat().map(v=>v[1]))-14)<1e-6);assert.ok(m.seams.length);for(const f of m.roof)for(const v of f)assert.ok(Math.abs(v[1]-r.height([v[0],v[2]]))<1e-6);}
 assert.equal(H.validCross([{angle:90,center:.1,width:.8,pitch:5}]),false);
 console.log('Crossing roof geometry passed');
+
+// V22: uniform eave hip roof on convex and concave outlines.
+for(const q of [p,[...p].reverse(),[[0,0],[40,0],[40,20],[0,20]],[[0,0],[20,0],[30,12],[20,20],[0,20]]])for(const pitch of [0,3,6,12]){const a=H.normalize(q),o={...a,height:20,architecture:{footprint:a.footprint,customRoof:{axis:'z',bands:[{style:'flat',pitch:0,end:1}],hipPitch:pitch}}},r=H.hipProfile(o),m=H.mesh(o);assert.ok(!r.limited);assert.ok(Math.abs(m.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-H.area(H.local(o)))<1e-6);assert.ok(Math.abs(Math.max(...m.roof.flat().map(v=>v[1]))-o.height)<1e-6);for(const f of m.walls)for(const v of f.slice(2))assert.ok(Math.abs(v[1]-r.eave)<1e-6);}
+console.log('Custom hip roof geometry passed');
