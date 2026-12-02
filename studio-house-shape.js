@@ -8,4 +8,15 @@ function envelope(o,p=profile(o)){const a=(p.x?o.w:o.h)/2,b=(p.x?o.h:o.w)/2,h=p.
  if((p.x&&p.front==='north')||(!p.x&&p.front==='west')){const flip=pts=>pts.map(([x,y,z])=>[x,y,-z]);roof=roof.map(flip);walls=walls.map(flip);}
  }else if(p.roof==='gable'){roof=[[A,B,F,E],[D,E,F,C]];walls=[[A,D,E],[B,F,C]];}else if(p.roof==='hip'){const U=[-r,H,0],V=[r,H,0];roof=r>0?[[A,B,V,U],[D,U,V,C],[A,U,D],[B,C,V]]:[[A,B,U],[B,C,U],[C,D,U],[D,A,U]];}else{const U=[-a,H,b],V=[a,H,b];roof=[[A,B,V,U]];walls=[[A,D,U],[B,V,C],[D,C,V,U]];}return {roof:roof.map(q),walls:walls.map(q)};}
 
-g.StudioHouseShape=Object.freeze({profile,envelope});})(globalThis);
+// Individual, conceptual photovoltaic modules on one slope of a gable roof.
+// All coordinates match the building envelope; no electrical or structural claims.
+function solarPanels(o,p=profile(o)){
+ const side=o.architecture?.solar;if(p.roof!=='gable'||p.rise<.01||!['negative','positive'].includes(side))return [];
+ const along=p.x?o.w:o.h,half=(p.x?o.h:o.w)/2,sign=side==='negative'?-1:1;
+ const slope=Math.hypot(half,p.rise),across=5.5*half/slope;
+ if(half<across+1.5||along<5.5)return [];
+ const n=Math.min(8,Math.floor((along-2)/3.5)),start=-n*3.5/2,near=(half-across)/2,far=near+across;
+ const q=(u,t)=>{const h=o.height-p.rise*t/half+.09;return p.x?[u,h,sign*t]:[sign*t,h,u];};
+ return Array.from({length:n},(_,i)=>{const a=start+i*3.5+.06,b=a+3.38;return [q(a,near),q(b,near),q(b,far),q(a,far)];});
+}
+g.StudioHouseShape=Object.freeze({profile,envelope,solarPanels});})(globalThis);
