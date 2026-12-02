@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 21,
+  "nextIndex": 22,
   "next": {
-    "id": "tz-cotinus-obovatus",
-    "scientific": "Cotinus obovatus",
-    "common": "American Smoke Tree",
-    "kind": "tree",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COOB2"
+    "id": "p5",
+    "scientific": "Dalea frutescens",
+    "common": "Black Dalea",
+    "kind": "shrub",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DAFR2"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
