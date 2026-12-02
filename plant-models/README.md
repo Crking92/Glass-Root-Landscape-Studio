@@ -287,3 +287,7 @@ Both develop additional blades and reproductive culms; bushy bluestem also devel
 ## Broomsedge bluestem and Illinois bundleflower growth migration
 
 Broomsedge develops more tillers and leaf sites while preserving sheathed hairy seedheads. Bundleflower develops basal stems and compound leaf-bearing nodes with additional axillary reproductive sites. Each passed 75 base and 150 developmental cases and 75 exact original mature buffer comparisons with zero warnings. Verified size sources: Texas A&M Plants of Texas Rangelands, NC State Extension and Wildflower Center. Bundleflower spread and stock sizes/timing are editable design estimates. Previous review status and production defaults unchanged; live browser verification pending.
+
+## Blue mistflower and winecup growth migration
+
+Blue mistflower develops additional shoots, opposite leaf pairs and terminal corymb branches. Winecup develops spreading stems, leaf nodes and solitary flower sites. Each passed 75 base and 150 developmental cases and 75 exact mature buffer comparisons with zero warnings. Size references: Wildflower Center, NC State Extension and Austin Watershed Protection. Stock sizes, target selections and growth durations are editable design estimates. Winecup rainfall-driven dormancy and mistflower colony spread are not dynamically simulated. Prior review statuses and production defaults unchanged; live browser and scene performance verification pending.
