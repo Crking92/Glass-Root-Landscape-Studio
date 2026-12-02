@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Compound roof gable positioning
+
+The compound hip roof now accepts four optional per-side center offsets (`gableNorthOffset`, `gableEastOffset`, `gableSouthOffset`, `gableWestOffset`), expressed as fractions of wall length between -0.5 and 0.5. The building inspector exposes position and width separately; the shared roof geometry clamps each center to keep its gable within the footprint. Missing or zero offsets preserve existing centered roofs. 180 varied footprint, pitch, width and offset cases passed projected-area and finite-height checks, along with a targeted ridge-movement check, legacy geometry comparison, editor syntax and loader integration checks. This remains rectangular-footprint concept geometry; overhangs, arbitrary footprints and structural engineering are not implemented here. Live browser, deployment and pinned standalone presentation compatibility remain unverified. No private project files or images committed.
+
 ## Custom building facade openings
 
 Buildings now support optional per-side `architecture.openings` arrays, including single/double windows, single/double doors and glazed doors. The selected building inspector allows adding, removing and changing each opening's type, normalized center offset, width, height and sill in feet; absent sides retain legacy automatic openings and empty arrays suppress them. Shared geometry clamps openings to the wall envelope during resizing. Three.js renders decorative trim, glazing and mullions; the classic fallback uses basic facade panels. These are exterior visualization details, not structural wall cutouts or construction drawings. Opening overlap is not automatically prevented. 100 bounded-placement cases, invalid-input and legacy fallback checks, renderer and editor syntax checks passed. Live browser, deployment and pinned standalone presentation renderer verification remain pending. No private property files or imagery committed.
