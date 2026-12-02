@@ -2,6 +2,10 @@
 
 Owners: botanical-model chat owns this directory and species-mesh-lab/. Studio chat owns studio-three.js and main editor. Coordinate before replacing the working Studio muhly generator.
 
+## Manual publication backlog — second batch, 2026-12-02
+
+- Registered Dayflower (validation run 46868015392), Texas Croton (validation run 46866912029), Goldenmane Tickseed (validation run 46857405442), Larkspur (validation run 46846856462) as review-pending prototypes. All four exact draft blobs matched successful 75-case validation runs. No geometry, palette or production defaults changed. Live rendering and deployment not verified.
+
 ## Manual publication backlog — 2026-12-02
 
 - Registered Engelmann's Daisy, Snake Herb, Clasping Coneflower as review-pending prototypes. Exact draft blobs matched successful GitHub Actions validation runs 46921581825, 46909557678 and 46887833771 (75 cases each); no geometry, palette or production defaults changed. Live rendering and deployment not verified. Purple lovegrass remains held because its ready flag is false.
