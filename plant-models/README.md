@@ -223,3 +223,7 @@ Natural and optional clipped forms both independently develop stems and foliage 
 ## Texas mountain laurel growth migration
 
 Adds progressive basal trunk thickness/count, crown branching, twigs and compound leaf sprays. Passed 75 base and 150 development cases, zero warnings, and 75 exact mature-buffer comparisons. Shared size profile uses usual 10–15-ft reference height and a reported 15-ft representative spread. Chosen editable 12-by-10-ft target and slow-growth timing are design assumptions. Existing mature approval retained; juvenile appearance and browser verification pending.
+
+## Turk's cap growth migration
+
+Adds independent basal stems, lateral branching and foliage-node development. Passed 75 base and 150 development cases, zero warnings, and 75 exact mature-buffer comparisons. Shared size profile uses Austin's 2–6-ft height and 3–5-ft spread ranges; 4-by-4-ft target and growth timing are editable estimates. Existing mature approval retained; younger forms and live browser verification pending.

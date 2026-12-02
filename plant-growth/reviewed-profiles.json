@@ -140,6 +140,40 @@
         ]
       ],
       "note": "Wildflower Center gives usual mature height 10–15 ft, occasionally over 30 ft. West Texas Urban Forestry Council gives a mature 15-ft spread, a single representative estimate rather than a range. Chosen 12-by-10-ft design target, installation dimensions and slow growth durations are editable illustrations, not measured growth curves."
+    },
+    "tz-malvaviscus-arboreus-var-drummondii": {
+      "scientific": "Malvaviscus arboreus var. drummondii",
+      "habit": "Spreading leafy deciduous shrub that can expand by layering",
+      "reference": {
+        "height": [
+          2,
+          6
+        ],
+        "spread": [
+          3,
+          5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 4,
+        "initialHeight": 1,
+        "initialSpread": 0.75,
+        "heightYears": 3,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MAARD"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/turks-cap"
+        ]
+      ],
+      "note": "Austin's guide gives 2–6 ft height and 3–5 ft spread; Wildflower Center describes typical 2–3 ft plants and occasional taller specimens. Design targets and time estimates are adjustable; layering and winter regrowth are not explicitly simulated."
     }
   }
 }
