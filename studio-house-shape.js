@@ -44,8 +44,8 @@ function openings(o,side,p=profile(o)){const a=o.architecture?.openings;if(!a||!
 // Each perimeter vertex is shared by adjoining strips, including at corners.
 function eaves(o,p=profile(o),rr=envelope(o,p)){
  const a=o.architecture||{},d=Math.min(4,Math.max(0,Number(a.overhang)||0),o.w*.2,o.h*.2),th=Math.min(1.5,Math.max(0,Number(a.fasciaDepth??.5)||0)),X=o.w/2,Z=o.h/2,eps=1e-7;
- const result={roof:[],fascia:[],soffit:[],outline:[],depth:d,thickness:th};
- if(d<eps)return result;
+ const result={roof:[],fascia:[],soffit:[],outline:[],perimeter:[],depth:d,thickness:th};
+ if(d<eps&&!a.gutters)return result;
  const sides=[{axis:2,fixed:-Z,lo:-X,hi:X},{axis:0,fixed:X,lo:-Z,hi:Z},{axis:2,fixed:Z,lo:-X,hi:X},{axis:0,fixed:-X,lo:-Z,hi:Z}],edges=sides.map(()=>[]);
  function gradient(poly){for(let i=1;i<poly.length-1;i++){const A=poly[0],B=poly[i],C=poly[i+1],x=B[0]-A[0],z=B[2]-A[2],u=C[0]-A[0],v=C[2]-A[2],det=x*v-z*u;if(Math.abs(det)>eps)return [( (B[1]-A[1])*v-(C[1]-A[1])*z)/det,(x*(C[1]-A[1])-u*(B[1]-A[1]))/det];}return null;}
  for(const poly of rr.roof){const g=gradient(poly);if(!g)continue;for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length];for(const [j,S] of sides.entries()){const t=S.axis===0?2:0;if(Math.abs(A[S.axis]-S.fixed)<eps&&Math.abs(B[S.axis]-S.fixed)<eps&&Math.abs(A[t]-B[t])>eps)edges[j].push({A,B,t,g});}}}
@@ -54,7 +54,26 @@ function eaves(o,p=profile(o),rr=envelope(o,p)){
  const corners=new Map();for(const row of samples)for(const v of [row[0],row.at(-1)]){const k=v.inner[0].toFixed(6)+'|'+v.inner[2].toFixed(6),list=corners.get(k)||[];list.push(v);corners.set(k,list);}
  for(const list of corners.values()){const y=list.reduce((n,v)=>n+v.inner[1],0)/list.length,oy=list.reduce((n,v)=>n+v.outer[1],0)/list.length;for(const v of list){v.inner[1]=y;v.outer[1]=oy;}}
  const lower=v=>[v[0],v[1]-th,v[2]];
- for(const row of samples)for(let i=1;i<row.length;i++){const A=row[i-1],B=row[i],q=[A.inner,B.inner,B.outer,A.outer];result.roof.push([q[0],q[1],q[2]],[q[0],q[2],q[3]]);if(th>eps){result.fascia.push([A.outer,B.outer,lower(B.outer),lower(A.outer)]);result.soffit.push([lower(q[0]),lower(q[1]),lower(q[2])],[lower(q[0]),lower(q[2]),lower(q[3])]);}result.outline.push([A.outer,B.outer]);}
+ for(const [j,row] of samples.entries())for(let i=1;i<row.length;i++){const A=row[i-1],B=row[i],q=[A.inner,B.inner,B.outer,A.outer];result.perimeter.push({side:sides[j].axis===2?(j===0?'north':'south'):(j===1?'east':'west'),inner:[A.inner,B.inner],outer:[A.outer,B.outer]});if(d<eps)continue;result.roof.push([q[0],q[1],q[2]],[q[0],q[2],q[3]]);if(th>eps){result.fascia.push([A.outer,B.outer,lower(B.outer),lower(A.outer)]);result.soffit.push([lower(q[0]),lower(q[1]),lower(q[2])],[lower(q[0]),lower(q[2]),lower(q[3])]);}result.outline.push([A.outer,B.outer]);}
  return result;
 }
-g.StudioHouseShape=Object.freeze({profile,envelope,eaves,validOpenings,openings,openingKinds,sides});})(globalThis);
+
+function validDownspouts(a){return Array.isArray(a)&&a.length<=40&&a.every(v=>v&&typeof v==='object'&&Object.keys(v).length===2&&sides.includes(v.side)&&Number.isFinite(v.offset)&&Math.abs(v.offset)<=.5);}
+function roofDrainage(o,p=profile(o),rr=envelope(o,p),e=eaves(o,p,rr)){
+ const a=o.architecture||{},out={gutters:[],pipes:[],runs:[],spouts:[],length:0};
+ if(!a.gutters)return out;
+ const width=Math.min(.75,Math.max(.25,a.gutterWidth??.5)),depth=width*.65,pipe=Math.min(.5,Math.max(.17,width*.62)),norm={north:[0,0,-1],east:[1,0,0],south:[0,0,1],west:[-1,0,0]},add=(x,y)=>x.map((v,i)=>v+y[i]),mul=(v,k)=>v.map(x=>x*k);
+ // Only near-horizontal perimeter edges receive a gutter; sloped gable rakes do not.
+ for(const v of e.perimeter){const [A,B]=v.outer,[I,J]=v.inner,L=Math.hypot(B[0]-A[0],B[2]-A[2]),IL=Math.hypot(J[0]-I[0],J[2]-I[2]);if(L<1e-5||IL<1e-5||Math.abs(I[1]-J[1])>Math.max(1e-5,IL*.015))continue;
+ const n=norm[v.side],bottom=Math.min(e.thickness||.5,.12),make=(P,t,y)=>add(add(P,mul(n,t)),[0,y-bottom,0]),q=[make(A,0,0),make(B,0,0),make(B,width,0),make(A,width,0)],b=q.map(v=>add(v,[0,-depth,0]));out.gutters.push(b,[q[0],q[1],b[1],b[0]],[q[3],q[2],b[2],b[3]]);
+ const center=q.map(v=>v);out.runs.push({side:v.side,a:add(q[0],mul(n,width/2)),b:add(q[1],mul(n,width/2))});out.length+=L;
+ }
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
+ function tube(A,B){const d=B.map((v,i)=>v-A[i]);if(Math.hypot(...d)<1e-5)return;const u=mul(unit(cross(d,Math.abs(d[1])>Math.hypot(d[0],d[2])?[1,0,0]:[0,1,0])),pipe/2),v=mul(unit(cross(d,u)),pipe/2),ring=P=>[add(add(P,u),v),add(add(P,mul(u,-1)),v),add(add(P,mul(u,-1)),mul(v,-1)),add(add(P,u),mul(v,-1))],x=ring(A),y=ring(B);for(let i=0;i<4;i++)out.pipes.push([x[i],x[(i+1)%4],y[(i+1)%4],y[i]]);}
+ for(const spec of a.downspouts||[]){const ns=spec.side==='north'||spec.side==='south',axis=ns?0:2,span=ns?o.w:o.h,requested=Math.max(-span/2+pipe,Math.min(span/2-pipe,spec.offset*span)),runs=out.runs.filter(v=>v.side===spec.side);let best=null;
+ for(const run of runs){const lo=Math.min(run.a[axis],run.b[axis]),hi=Math.max(run.a[axis],run.b[axis]),t=Math.max(lo,Math.min(hi,requested)),distance=Math.abs(t-requested);if(!best||distance<best.distance)best={run,t,distance};}
+ if(!best)continue;const {run,t}=best,k=(t-run.a[axis])/(run.b[axis]-run.a[axis]),start=run.a.map((v,i)=>v+(run.b[i]-v)*k);start[1]-=depth;const along=Math.max(-span/2+pipe,Math.min(span/2-pipe,t)),n=norm[spec.side],edge=ns?o.h/2:o.w/2,wall=ns?[along,Math.max(.35,start[1]-.8),n[2]*(edge+pipe*.6)]:[n[0]*(edge+pipe*.6),Math.max(.35,start[1]-.8),along],bottom=[wall[0],.15,wall[2]];if(start[1]<.6)continue;tube(start,wall);tube(wall,bottom);out.spouts.push({side:spec.side,requested:spec.offset,start,bottom});
+ }
+ return out;
+}
+g.StudioHouseShape=Object.freeze({profile,envelope,eaves,roofDrainage,validDownspouts,validOpenings,openings,openingKinds,sides});})(globalThis);
