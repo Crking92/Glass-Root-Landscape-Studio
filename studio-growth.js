@@ -41,8 +41,8 @@
   if(o.type!=='plant'||stage==='saved'||!stages.some(v=>v[0]===stage))return o;
   const v=sizes(o,s);
   if(v.basis==='existing')return o;
-  const t=fraction(stage,v.years),w=v.initialSpread+(v.targetSpread-v.initialSpread)*t;
-  return {...o,w,h:w,height:v.initialHeight+(v.targetHeight-v.initialHeight)*t};
+  const t=fraction(stage,v.years),lerp=(a,b)=>t===0?a:t===1?b:a+(b-a)*t,w=lerp(v.initialSpread,v.targetSpread);
+  return {...o,w,h:w,height:lerp(v.initialHeight,v.targetHeight)};
  }
  function snapshot(model,lookup,stage='saved'){
   if(stage==='saved')return model;
