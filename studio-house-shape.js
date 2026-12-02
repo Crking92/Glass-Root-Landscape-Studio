@@ -9,7 +9,7 @@ function envelope(o,p=profile(o)){if(p.roof==='compoundhip')return compoundEnvel
  }else if(p.roof==='gable'){roof=[[A,B,F,E],[D,E,F,C]];walls=[[A,D,E],[B,F,C]];}else if(p.roof==='hip'){const U=[-r,H,0],V=[r,H,0];roof=r>0?[[A,B,V,U],[D,U,V,C],[A,U,D],[B,C,V]]:[[A,B,U],[B,C,U],[C,D,U],[D,A,U]];}else{const U=[-a,H,b],V=[a,H,b];roof=[[A,B,V,U]];walls=[[A,D,U],[B,V,C],[D,C,V,U]];}const front=o.architecture?.frontGables==='double'&&p.roof==='gable'&&p.rise>.1&&((p.x&&['north','south'].includes(p.front))||(!p.x&&['east','west'].includes(p.front)));if(front){const sign=['north','west'].includes(p.front)?-1:1,mirror=['north','east'].includes(p.front)?-1:1;for(const [lo,hi,ratio] of [[-.48,.085,.56],[.16,.48,.43]]){const l=lo*2*a*mirror,r=hi*2*a*mirror,c=(l+r)/2,R=p.rise*ratio,frontZ=sign*b,joinZ=sign*b*(1-ratio),L=[l,h,frontZ],U=[r,h,frontZ],P=[c,h+R,frontZ],J=[c,h+R,joinZ];roof.push([L,P,J],[P,U,J]);walls.push([L,U,P]);}}return {roof:roof.map(q),walls:walls.map(q)};}
 
 
-// Piecewise planar hip roof plus optional centered gables. Overlay the upper
+// Piecewise planar hip roof plus optional adjustable gables. Overlay the upper
 // envelope of each gable without overlapping roof faces or hidden intersections.
 function compoundEnvelope(o,p){
  if(p.rise<1e-8)return {roof:[[[-o.w/2,p.eave,-o.h/2],[o.w/2,p.eave,-o.h/2],[o.w/2,p.eave,o.h/2],[-o.w/2,p.eave,o.h/2]]],walls:[]};
@@ -23,7 +23,8 @@ function compoundEnvelope(o,p){
   const ratio=Number.isFinite(a[key])?Math.max(0,Math.min(.8,a[key])):0;if(ratio<.01||p.rise<eps)continue;
   const ns=side==='north'||side==='south',span=ns?X:Z,across=ns?Z:X,w=span*ratio,sign=side==='north'||side==='west'?-1:1,sl=Math.min(s,p.rise*.83/w),top=h+sl*w;
   // Opposite edge cap confines this wing to its own half of the roof.
-  const wing=ns?[[sl,0,top],[-sl,0,top],[0,sign*s,h+p.rise*.28]]:[[0,sl,top],[0,-sl,top],[sign*s,0,h+p.rise*.28]];
+  const requested=Number.isFinite(a[key+'Offset'])?a[key+'Offset']:0,limit=Math.max(0,span-w),center=Math.max(-limit,Math.min(limit,requested*2*span));
+  const wing=ns?[[sl,0,top-sl*center],[-sl,0,top+sl*center],[0,sign*s,h+p.rise*.28]]:[[0,sl,top-sl*center],[0,-sl,top+sl*center],[sign*s,0,h+p.rise*.28]];
   const next=[];
   for(const c of cells){let remaining=c.poly;for(const f of wing){if(!good(remaining))break;const d=sub(f,c.f);if(d.every(v=>Math.abs(v)<eps))continue;const outside=clip(remaining,d.map(v=>-v));if(good(outside))next.push({f:c.f,poly:outside});remaining=clip(remaining,d);}
    if(good(remaining)){for(const f of wing){const poly=wing.reduce((v,g)=>g===f?v:clip(v,sub(g,f)),remaining);if(good(poly))next.push({f,poly});}}
