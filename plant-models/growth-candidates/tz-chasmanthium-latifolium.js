@@ -52,9 +52,9 @@ export const metadata = {
   },
   "tests": {
     "baseCases": 75,
+    "developmentCases": 150,
     "matureEquality": 75,
-    "warnings": 0,
-    "development": "pending source profile and validation"
+    "warnings": 0
   },
   "stageLabels": {
     "leafy": "Vegetative",
@@ -64,7 +64,41 @@ export const metadata = {
     "dry": "Dry stalks"
   },
   "framing": "bounds",
-  "ready": false,
+  "ready": true,
   "growthArchitecture": true,
-  "architectureNote": "Development increases upright culm number, alternate broad leaf sites and panicle branching. Flattened pendant spikelets and seasonal colors preserved; counts illustrative."
+  "architectureNote": "Development increases upright culm number, alternate broad leaf sites and panicle branching. Flattened pendant spikelets and seasonal colors preserved; counts illustrative.",
+  "growthProfile": {
+    "scientific": "Chasmanthium latifolium",
+    "habit": "Clumping perennial grass with broad alternate leaves and drooping flattened spikelets",
+    "reference": {
+      "height": [
+        2,
+        4
+      ],
+      "spread": [
+        3,
+        6
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 3,
+      "spread": 3,
+      "initialHeight": 0.65,
+      "initialSpread": 0.5,
+      "heightYears": 3,
+      "spreadYears": 4
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=CHLA5"
+      ],
+      [
+        "Austin Watershed Protection",
+        "https://www.austintexas.gov/watershed-protection/plant-guide/inland-seaoats"
+      ]
+    ],
+    "note": "Both sources give 2–4 ft height; Austin lists 3–6+ ft spread, so 6 ft is not a biological maximum. Design uses a 3-ft clump target; installation dimensions and timing are editable estimates. Reseeding, recruitment and competition not simulated."
+  }
 };
