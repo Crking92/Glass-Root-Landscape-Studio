@@ -13,12 +13,13 @@ const groups=[
  ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
  ['Growing & Nursery','growing','greenhouse hoophouse shadehouse nurserybench pottingbench metalraisedbed coldframe lowtunnel diyshade outdoorsink compoststation ibctank plugtray nurserypot mistbench propagationrack containerpad hardeningpad'],
+ ['Municipal & commercial','utility','waterTower utilitypole overheadspan parkinglight monumentsign hvaccabinet coirlog'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol trashcart recyclingcart roundtrashcan wheelbarrow gardenwagon hosereel wateringcan gardenbucket deckbox']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
 const surfaceSection=k=>g.StudioGroundCatalog?.info(k)?.section||(k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds');
 const hardSection=k=>groups.find(v=>v[2].includes(k))?.[1]||'utility';
 const preset=name=>Object.fromEntries(sections.map(([id,n,e])=>[id,name==='all'||name==='everyday'&&e]));
 function normalize(v){const a=preset('all');if(v&&typeof v==='object'&&!Array.isArray(v))for(const [id] of sections)if(typeof v[id]==='boolean')a[id]=v[id];return a;}
-function availableGroups(state,catalog){const listed=new Set(groups.flatMap(v=>v[2])),extra=Object.keys(catalog).filter(k=>!listed.has(k));return groups.filter(v=>state[v[1]]).map(([label,id,keys])=>[label,[...keys,...(id==='utility'?extra:[])].filter(k=>Object.hasOwn(catalog,k))]).filter(v=>v[1].length);}
+function availableGroups(state,catalog){const listed=new Set(groups.flatMap(v=>v[2])),extra=Object.keys(catalog).filter(k=>!listed.has(k));return groups.filter(v=>state[v[1]]).map(([label,id,keys])=>[label,[...keys,...(label==='Garden & utility'?extra:[])].filter(k=>Object.hasOwn(catalog,k))]).filter(v=>v[1].length);}
 function allowed(t,s,k){if(t==='plant'||t==='group')return s.plants;if(t==='bed')return s.beds||s.patios||s.stone||s.eco;if(t==='path'||t==='curvepath')return s.patios||s.stone||s.beds;if(t==='house')return s.wood;if(t==='water')return s.water;if(t==='landform')return s.terrain;if(t==='object'||t==='fence')return k?!!s[hardSection(k)]:groups.some(v=>s[v[1]]);return true;}
 g.StudioToolSections={sections,groups,surfaceSection,hardSection,preset,normalize,availableGroups,allowed};
 })(globalThis);
