@@ -41,7 +41,7 @@ import {buildSpecies as commonNext1} from './drafts/tz-callicarpa-americana.js?v
 import {buildSpecies as batch17_0} from './drafts/tz-asclepias-asperula.js?v=prototype01';
 import {buildSpecies as batch17_1} from './drafts/tz-asclepias-tuberosa.js?v=prototype01';
 import {buildSpecies as batch17_2} from './drafts/p2.js?v=prototype01';
-import {buildSpecies as batch17_3} from './drafts/p8.js?v=b499656ea01f';
+import {buildSpecies as batch17_3} from './drafts/p8.js?v=03dee64bac5e';
 
 export const appearanceStates=Object.freeze(['leafy','young','mature','fall','dry']);
 export const detailLevels=Object.freeze(['high','medium','low']);
