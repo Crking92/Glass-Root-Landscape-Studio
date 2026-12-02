@@ -145,6 +145,7 @@ else if(k==='overheadspan'){
  for(const z of [-.34,0,.34]){const n=detail?12:6;for(let i=0;i<n;i++){const t=(i+.5)/n; b(c,t-.5,.98-.055*4*t*(1-t),z,1/n+.002,.0015,.035);}}
 }
 else if(k==='parkinglight'){
+ if(g.StudioLandscapeLights?.kinds.includes(k))return g.StudioLandscapeLights.parts(o);
  cy(c,0,.46,0,.09,.92,.17);cy('#adaeaa',0,.025,0,.20,.05,.40);b(c,0,.935,0,.75,.023,.16);
  for(const x of [-.34,.34]){b(c,x,.968,0,.30,.043,.78);b('#e3e7d9',x,.943,0,.25,.008,.62);}
 }
