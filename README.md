@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Plant palette — opt-in conventional plants and native-species cultivars
+
+Adds seven stable catalog IDs: four separately labeled native-species cultivated selections and three non-native conventional ornamentals. The default plant palette and mass-plant availability exclude both groups; the existing opt-in checkbox reveals them, with distinct grouped sidebar categories. Cultivar-specific ecology is not inferred from the parent species, and sizes and generic growth-form models remain illustrative. Inline script syntax and unique IDs checked; live browser, presentation export and deployment verification pending. No private project data or drawings committed.
+
 ## Plant growth timeline — installation through mature target
 
 The 2D and Three.js toolbars now offer **Growth preview**: Saved sizes (default), Installation, Year 1, Year 3, Year 5, Year 10 and Mature / target. Season stays independent. Selecting a year changes displayed plant dimensions, shadows and picking footprints while retaining plant positions, quantities, saved dimensions and camera. Existing plants can be held fixed. The classic compatibility view shares the projected plant sizes.
