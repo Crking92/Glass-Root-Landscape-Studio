@@ -9,7 +9,7 @@ const dry=stage==='dry',fall=stage==='fall',scale=stage==='young'?.55:1,wood=dry
 function blade(o,az,len,width,col,rise=.25){let d=[Math.cos(az),rise,Math.sin(az)],side=[-Math.sin(az),0,Math.cos(az)],prev;for(let i=0;i<=L*2+3;i++){let t=i/(L*2+3),w=width*(.03+.97*Math.pow(Math.sin(Math.PI*t),.8))*(1.15-.3*t),mid=add(o,add(mul(d,len*t),[0,len*(.24*Math.sin(Math.PI*t)-.23*t*t),0])),row=[add(mid,add(mul(side,w),[0,-w*.35,0])),mid,add(mid,add(mul(side,-w),[0,-w*.35,0]))];if(prev)for(let j=0;j<2;j++)sheet(prev[j],row[j],row[j+1],prev[j+1],col);prev=row}}
 function petal(o,u,v,len,width,col){let prev;for(let i=0;i<=L*2+3;i++){let t=i/(L*2+3),w=width*(.04+.96*Math.pow(Math.sin(Math.PI*t),.65)),m=add(o,add(mul(u,len*t),[0,.003*Math.sin(Math.PI*t),0])),row=[add(m,mul(v,w)),m,add(m,mul(v,-w))];if(prev)for(let j=0;j<2;j++)sheet(prev[j],row[j],row[j+1],prev[j+1],col);prev=row}}
 function flower(o,az,fruit){let f=[Math.cos(az),0,Math.sin(az)],side=[-f[2],0,f[0]],tip=add(o,[0,.018,0]);blade(o,az,.035,.012,[.27,.49,.19],.15);blade(o,az+.3,.031,.009,[.35,.55,.23],.35);stem(o,tip,.001,wood);if(fruit){stem(tip,add(tip,[0,.009,0]),.003,[.55,.43,.24]);return}for(let sign of [-1,1]){let u=unit(add(mul(side,sign*.72),[0,.68,0]));petal(tip,u,unit(cross(f,u)),.019,.009,[.10,.32,.94])}petal(tip,[0,-1,0],side,.007,.003,[.85,.88,.93]);for(let j=0;j<6;j++){let end=add(tip,add(mul(side,(j-2.5)*.002),[0,.004+(j%2)*.003,0]));end=add(end,mul(f,.008));stem(tip,end,.00035,[.91,.76,.18]);stem(end,add(end,[0,.0015,0]),.0008,[1,.82,.12])}}
-for(let i=0;i<4+L*2;i++){let az=i*2.399+rnd()*.4,R=(.18+rnd()*.27)*scale,H=(.25+rnd()*.37)*scale,prev=[0,.005,0];for(let j=1;j<=7;j++){let t=j/7,a=az+.18*Math.sin(j+i),at=[R*t*Math.cos(a),.008+H*Math.pow(t,1.5),R*t*Math.sin(a)];stem(prev,at,.003*scale*(1-.65*t),wood);let d=a+(j%2?1.45:-1.45);if(!dry&&(!fall||rnd()>.35)){let co=fall?[.57,.55,.22]:[.20+rnd()*.09,.42+rnd()*.15,.18];stem(add(at,[0,-.009*scale,0]),at,.004*scale,co);blade(at,d,(.065+rnd()*.065)*scale,.013*scale,co)}if(j>=5&&((stage==='mature'&&rnd()<.7)||(fall&&rnd()<.5)))flower(at,d,fall);prev=at}}
+for(let i=0;i<8;i++){let az=i*2.399+rnd()*.4,R=(.18+rnd()*.27)*scale,H=(.25+rnd()*.37)*scale,prev=[0,.005,0];for(let j=1;j<=7;j++){let t=j/7,a=az+.18*Math.sin(j+i),at=[R*t*Math.cos(a),.008+H*Math.pow(t,1.5),R*t*Math.sin(a)];stem(prev,at,.003*scale*(1-.65*t),wood);let d=a+(j%2?1.45:-1.45);if(!dry&&(!fall||rnd()>.35)){let co=fall?[.57,.55,.22]:[.20+rnd()*.09,.42+rnd()*.15,.18];stem(add(at,[0,-.009*scale,0]),at,.004*scale,co);blade(at,d,(.065+rnd()*.065)*scale,.013*scale,co)}if(j>=5&&((stage==='mature'&&rnd()<.7)||(fall&&rnd()<.5)))flower(at,d,fall);prev=at}}
 return {positions:new Float32Array(p),normals:new Float32Array(n),colors:new Float32Array(c)}
 }
 
@@ -22,7 +22,7 @@ export const metadata = {
     "Ascending to spreading herb with alternate sheathing lanceolate leaves, folded green spathes, two conspicuous blue petals and a small pale third petal."
   ],
   "notes": [
-    "Wildflower Center profile is the assigned reference; live source verification pending. Stem curvature, density, seasonal colors and simplified reproductive structures are artistic approximations."
+    "Wildflower Center profile is the assigned reference; live source verification pending. Stem curvature, density, seasonal colors and simplified reproductive structures are artistic approximations. Eight shoots are retained across all LODs to preserve the spreading silhouette; tessellation alone changes. Smoke testing remains pending."
   ],
   "triangleCounts": {},
   "tests": {
