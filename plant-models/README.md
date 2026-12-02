@@ -2,6 +2,11 @@
 
 Owners: botanical-model chat owns this directory and species-mesh-lab/. Studio chat owns studio-three.js and main editor. Coordinate before replacing the working Studio muhly generator.
 
+## Owner approvals and backlog publication — 2026-12-02
+
+- Recorded owner approval of black dalea, Texas hogplum, spiny hackberry and American smoke tree foliage revisions.
+- Published Common Yarrow (75 validator cases, zero warnings), Spotflower (75 validator cases, zero warnings), Featherleaf Desertpeony (75 validator cases, zero warnings), Brownfoot (75 validator cases, zero warnings), Bigtooth Maple (75 validator cases, zero warnings). No palette or main renderer changes; live visual and deployment checks pending.
+
 ## Owner foliage revisions — 2026-12-02, part B
 
 - Spiny hackberry and American smoke tree: denser attached foliage and inner canopy fill at all LODs. tz-celtis-ehrenbergiana: 75 cases passed; mature H/M/L 14910/11070/8430 triangles; 0 warnings. tz-cotinus-obovatus: 75 cases passed; mature H/M/L 124516/72448/38744 triangles; 0 warnings. Revision flags retained pending visual review; no palette or editor changes.
