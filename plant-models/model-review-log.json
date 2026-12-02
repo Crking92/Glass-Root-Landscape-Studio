@@ -37,7 +37,9 @@
     "tz-symphyotrichum-oblongifolium",
     "tz-carex-cherokeensis"
   ],
-  "publishedPending": [],
+  "publishedPending": [
+    "tz-dasylirion-texanum"
+  ],
   "needsRevision": [
     "tz-bernardia-myricifolia",
     "tz-carya-illinoinensis",
