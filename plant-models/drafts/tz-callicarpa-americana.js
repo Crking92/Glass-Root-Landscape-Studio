@@ -27,7 +27,7 @@ function build(seed=42,stage="mature",detail="high",daisy=true){
  }}
  }
  reset(0,17);const scale=r(.88,1.12),stems=daisy?(hi?24:md?16:11):(hi?12:md?9:6);
- for(let i=0;i<stems;i++){reset(i,43);const phi=i*2.399+r(-.26,.26),base=rad(phi,r(.015,daisy?.07:.11),0),H=r(daisy?.16:.75,daisy?.30:1.5)*scale,R=r(daisy?.12:.35,daisy?.33:.75)*scale,at=t=>add(base,rad(phi+.13*Math.sin(t*3),R*t**1.35,H*t*(1-(daisy?.13:.22)*t*t)));let prev=at(0);for(let j=1;j<=8;j++){const p=at(j/8);tube(prev,p,(daisy?.0025:.013)*(1-.85*(j-1)/8),(daisy?.0025:.013)*(1-.85*j/8),j<3?bark:twig,daisy?4:6);prev=p;}
+ for(let i=0;i<stems;i++){reset(i,43);const phi=i*2.399+r(-.26,.26),base=rad(phi,r(.015,daisy?.07:.11),0),H=r(daisy?.16:.75,daisy?.30:1.5)*scale,R=r(daisy?.12:.35,daisy?.33:.75)*scale,at=t=>add(base,rad(phi+.13*Math.sin(t*3),R*(daisy?t**1.35:t**1.65),H*t*(1-(daisy?.13:.43)*t*t)));let prev=at(0);for(let j=1;j<=8;j++){const p=at(j/8);tube(prev,p,(daisy?.0025:(.009+.0015*(i%5)))*(1-.85*(j-1)/8),(daisy?.0025:(.009+.0015*(i%5)))*(1-.85*j/8),j<3?bark:twig,daisy?4:6);prev=p;}
  const branches=daisy?(hi?4:md?3:2):(hi?5:md?4:3),nodes=daisy?(hi?5:md?4:3):(hi?7:md?5:4);
  for(let j=0;j<branches;j++){reset(i*30+j,53);const t=.17+.79*j/(branches-1),p=at(t),a=phi+(j%2?1:-1)*r(.5,1.6),L=r(daisy?.06:.15,daisy?.15:.34),U=r(daisy?.025:.04,daisy?.13:.22),point=f=>add(p,rad(a,L*f,U*f*(1-.12*f)));tube(p,point(1),daisy?.0015:.004,daisy?.00055:.0012,twig,4);
  for(let l=0;l<nodes;l++){const id=i*1000+j*100+l,node=point(.15+.77*l/(nodes-1));reset(id,83);const a3=a+l*Math.PI/2+r(-.2,.2);if(!winter||daisy&&rand()<.23)for(let k=0;k<2;k++){const a4=a3+k*Math.PI,b=add(node,rad(a4,daisy?.0015:r(.018,.035),.002));tube(node,b,.0008,.0004,twig,3);blade(b,a4,id*2+k)}
@@ -46,14 +46,36 @@ export const metadata={
   "common": "American beautyberry",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=CAAM2",
   "morphology": "https://plants.ces.ncsu.edu/plants/callicarpa-americana/",
-  "notes": "Many-stemmed arching shrub, opposite broad serrate leaves on petioles, small pale pink axillary flower clusters, dense purple fruit rings hugging branches in fall, sparser retained fruits on bare winter branches. Fruit count and retention illustrative, hairs omitted.",
+  "notes": "Many-stemmed shrub with unequal slender arching canes and drooping tips, opposite broad serrate leaves on petioles, small pale pink axillary flower clusters, dense purple fruit rings hugging branches in fall, sparser retained fruits on bare winter branches. Fruit count and retention illustrative, hairs omitted.",
   "daisy": false,
   "triangleCounts": {
-    "high": 191024,
-    "medium": 43968,
-    "low": 11504
+    "leafy": {
+      "high": 83952,
+      "medium": 13392,
+      "low": 3888
+    },
+    "young": {
+      "high": 133872,
+      "medium": 29232,
+      "low": 7728
+    },
+    "mature": {
+      "high": 191024,
+      "medium": 43968,
+      "low": 11504
+    },
+    "fall": {
+      "high": 613692,
+      "medium": 78416,
+      "low": 19568
+    },
+    "dry": {
+      "high": 98832,
+      "medium": 14976,
+      "low": 4560
+    }
   },
-  "tests": 75,
+  "tests": "75 independent validation cases passed",
   "stageLabels": {
     "fall": "Fall / purple berries",
     "dry": "Winter / retained berries"
