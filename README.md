@@ -1167,3 +1167,7 @@ Added `tz-asclepias-verticillata` (*Asclepias verticillata*) as an editable pale
 - Existing `parkinglight` objects now participate in the landscape light system, with editable visual intensity, finish, beam, bearing, tilt, color temperature and range. The existing global active-emitter budget applies. No photometric or electrical calculations.
 - Verified 108 numerical curb-ramp geometry cases, mocked parking light emitter registration and night update, curb renderer registration and classic inline script syntax. Live browser render and deployment not yet verified. No municipal plans or private project JSON published.
 
+
+
+### Asphalt pavement surface
+Added the reusable `asphalt` ground material for road and parking reconstruction: neutral weathered gray, original fine procedural texture, area-based quantities (not loose aggregate volume). Existing materials and saved geometry remain unchanged. Catalog rows parsed and unique IDs checked; live browser and deployment validation pending.
