@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Custom building facade openings
+
+Buildings now support optional per-side `architecture.openings` arrays, including single/double windows, single/double doors and glazed doors. The selected building inspector allows adding, removing and changing each opening's type, normalized center offset, width, height and sill in feet; absent sides retain legacy automatic openings and empty arrays suppress them. Shared geometry clamps openings to the wall envelope during resizing. Three.js renders decorative trim, glazing and mullions; the classic fallback uses basic facade panels. These are exterior visualization details, not structural wall cutouts or construction drawings. Opening overlap is not automatically prevented. 100 bounded-placement cases, invalid-input and legacy fallback checks, renderer and editor syntax checks passed. Live browser, deployment and pinned standalone presentation renderer verification remain pending. No private property files or imagery committed.
+
 ## Reviewed growth sizes — eight common small plants
 
 Frogfruit, little bluestem, Lindheimer's muhly, mealy blue sage, blackfoot daisy, butterflyweed, antelope-horns and green milkweed now have source-linked size/habit profiles. New catalog/placement dimensions use reviewed design targets; historical source fields are retained. Unconfigured plants in this set use **Species reference sizes** for year views, so small saved installation symbols no longer cap mature size. Saved sizes and explicit existing/target/installation settings retain their saved dimensions and meaning.
