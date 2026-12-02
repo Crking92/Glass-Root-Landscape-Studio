@@ -271,3 +271,7 @@ Both develop additional blades and reproductive culms as the clump establishes. 
 ## Buffalograss and inland sea oats growth migration
 
 Buffalograss develops additional stolons, nodes and blades per tuft, retaining sex-specific reproductive geometry. Inland sea oats develops additional culms, broad leaves and branched panicles. Each passed 75 base and 150 developmental cases, plus 75 exact original mature buffer comparisons, with no warnings. Source profiles: Wildflower Center, NC State Extension and Austin Watershed Protection. Two-foot buffalograss patch is a coverage allowance, not maximum spread; sea oats uses a 3-ft clump target within Austin's 3–6+ ft range. Timing and stock dimensions illustrative. Mowing, reseeding and plant competition not simulated; prior approvals and production defaults unchanged. Browser verification pending.
+
+## Canada wildrye and big bluestem growth migration
+
+Both develop additional culms and leaf sites, preserving the nodding awned wildrye spikes and branched big bluestem racemes. Each passed 75 base and 150 developmental cases plus 75 exact original mature buffer comparisons with zero warnings. Size references independently checked at Wildflower Center and NC State Extension. Height includes reproductive culms; nursery sizes and timing remain editable estimates. No recruitment, grazing, fire or rhizome dynamics. Previous approvals and production defaults unchanged; live browser review pending.
