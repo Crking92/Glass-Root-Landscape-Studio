@@ -76,3 +76,15 @@ assert.deepEqual(Array.from(M.petalColors({...rat,seed:3},rat.bloomColor)),['#e5
 assert.equal(M.bloom(rat,0),null);
 assert.equal(M.headForm({species:'seed-chloris-cucullata',grass:true}),'windmill');assert.equal(M.headForm({species:'tz-bouteloua-gracilis',grass:true}),'eyebrow');
 console.log('PASS annual development, seasonal cover, flower color forms and distinct grass heads');
+
+// Shared accent selection uses exact palette matches, safe fallbacks and cumulative triangle limits.
+const pilotId='tz-bouteloua-gracilis',pilotSpecies={id:pilotId,latin:'Bouteloua gracilis',kind:'grass'},pilotLookup=id=>id===pilotId?pilotSpecies:null;
+const fakeRegistry={findPlantModel:id=>({id,scientific:'Bouteloua gracilis'}),buildPlantModel:()=>({positions:new Float32Array(9000),normals:new Float32Array(9000),colors:new Float32Array(9000)})};
+for(const mobile of [false,true]){const plan=M.sharedPlanner(fakeRegistry,pilotLookup,5,mobile);let n=0;for(let j=0;j<1000;j++)if(plan.take({species:pilotId,seed:j*5,months:[5]},'1'))n++;const stats=plan.stats();assert.equal(n,mobile?24:72);assert.equal(stats.instances,n);assert.equal(stats.triangles,n*1000);assert(stats.triangles<=stats.maxTriangles&&stats.batches<=stats.maxBatches);}
+const point={species:pilotId,seed:5,months:[5]};
+assert(!M.sharedPlanner(null,pilotLookup,5).take(point,'1'));
+assert(!M.sharedPlanner({...fakeRegistry,findPlantModel:()=>({id:pilotId,scientific:'wrong'})},pilotLookup,5).take(point,'1'));
+assert(!M.sharedPlanner({...fakeRegistry,buildPlantModel:()=>{throw Error('asset failed')}},pilotLookup,5).take(point,'1'));
+assert(!M.sharedPlanner({...fakeRegistry,buildPlantModel:()=>({positions:new Float32Array(90009),normals:new Float32Array(90009),colors:new Float32Array(90009)})},pilotLookup,5).take(point,'1'));
+assert(!M.sharedPlanner(fakeRegistry,pilotLookup,5).take({...point,seed:3},'1'));
+console.log('PASS shared meadow accent opt-in, exact species matching, fallback and triangle/instance caps');
