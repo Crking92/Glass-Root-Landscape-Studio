@@ -18,11 +18,16 @@ const pts=[[0,0],[80,0],[80,60],[0,60]],o={id:'test',type:'bed',material:'grass'
 console.log('PASS seed mix: '+cases+' quantity cases and '+p.length+' deterministic visual samples');
 
 // NAS preset rate checks: each coverage value is exactly one pound at its own garden rate.
-assert.equal(Object.keys(S.presets).length,13);
+assert.equal(Object.keys(S.presets).length,34);
 for(const [id,p] of Object.entries(S.presets)){
  const v=S.preset(id);assert(S.valid({type:'bed',seedMix:v},lookup));assert.equal(v.rate,null);assert.equal(v.rows.length,0);assert.equal(v.basis,'product');
  assert(Math.abs(S.quantities({...v,rate:p.rates.garden},p.gardenSqft).total-1)<1e-9);
  assert(Math.abs(S.quantities({...v,rate:p.rates.open},43560).total-p.rates.open)<1e-9);
  assert(M.valid({type:'bed',meadow:{...M.defaults,...S.visualProfile(id)}}));
 }
-console.log('PASS NAS preset rate checks: 13 products, 26 rate conversions');
+console.log('PASS NAS preset rate checks: 34 products, 68 rate conversions');
+
+assert.equal(new Set(Object.values(S.presets).map(p=>p.item)).size,34);
+assert.equal(new Set(Object.values(S.presets).map(p=>p.group)).size,9);
+assert(Object.values(S.presets).every(p=>p.nativity==='unverified'));
+for(const id of ['shadeGrass','drainfield','dam'])assert(S.presets[id].caution.includes('non-native'));
