@@ -1,4 +1,77 @@
 {
   "schema": 1,
-  "profiles": {}
+  "profiles": {
+    "p9": {
+      "scientific": "Anisacanthus quadrifidus var. wrightii",
+      "habit": "Spreading deciduous shrub with multiple basal shoots",
+      "reference": {
+        "height": [
+          3,
+          5
+        ],
+        "spread": [
+          3,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5.5,
+        "spread": 4,
+        "initialHeight": 1,
+        "initialSpread": 0.75,
+        "heightYears": 5,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/expert/show.php?id=6095"
+        ],
+        [
+          "Texas Master Gardener / AgriLife",
+          "https://txmg.org/grayson/plant-library-3/2025-plant-sale-library/flame-acanthus/"
+        ],
+        [
+          "Central Texas Gardener",
+          "https://www.centraltexasgardener.org/resource/flame-acanthus/"
+        ]
+      ],
+      "note": "Typical published size 3–5 ft tall and 3–4 ft wide; Central Texas Gardener notes some plants exceed 5 ft. Retain owner's 5–6 ft mature concept as a 5.5 ft design target, not a typical maximum. Installation stock and time to target are editable illustrative assumptions."
+    },
+    "p6": {
+      "scientific": "Salvia greggii",
+      "habit": "Low woody mound with opposite leaves and flowering shoots",
+      "reference": {
+        "height": [
+          2,
+          3
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SAGR4"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/salvia-greggii/"
+        ]
+      ],
+      "note": "NC State reports 2–3 ft height and spread. Design target uses midrange; installation dimensions and years are editable estimates, not observed growth data."
+    }
+  }
 }
