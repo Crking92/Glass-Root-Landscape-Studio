@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Municipal hardscape — park furnishings and masonry
+
+Adds editable white and charcoal decorative metal picket fence sections, brick columns with limestone caps, commercial slatted benches and generic inverted-U-style bicycle racks to the Municipal & commercial group. A brick-colored masonry finish is available for the existing straight and curved retaining-wall objects. Uses shared original procedural geometry and existing 2D/classic/Three.js dispatch. Fence segments are rigid and may need individual grade adjustments; bike rack uses squared corners as a visual approximation. Finishes are illustrative rather than manufacturer-specific. Default geometry finite/positive checks and straight/curved brick wall validation passed; editor script syntax checked. Live browser, deployment, and standalone client presentation verification pending. No municipal drawings, private project JSON or external image assets committed.
+
 ## Plant palette — opt-in conventional plants and native-species cultivars
 
 Adds seven stable catalog IDs: four separately labeled native-species cultivated selections and three non-native conventional ornamentals. The default plant palette and mass-plant availability exclude both groups; the existing opt-in checkbox reveals them, with distinct grouped sidebar categories. Cultivar-specific ecology is not inferred from the parent species, and sizes and generic growth-form models remain illustrative. Inline script syntax and unique IDs checked; live browser, presentation export and deployment verification pending. No private project data or drawings committed.
