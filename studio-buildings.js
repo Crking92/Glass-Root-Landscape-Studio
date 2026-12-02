@@ -1,5 +1,5 @@
 // Original architectural concept models (feet, Y-up).
-import './studio-house-shape.js?v=4-terracotta';
+import './studio-house-shape.js?v=5-compound';
 import {drawCraftsmanFacade} from './studio-facade-craftsman.js?v=1';
 export const {profile,envelope}=globalThis.StudioHouseShape;
 export function makeBuildingRenderer(T,{mat,geo,addMesh,world,box,textures,renderer,structureTexture}){
