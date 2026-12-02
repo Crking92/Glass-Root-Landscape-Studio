@@ -1273,6 +1273,86 @@
         ]
       ],
       "note": "Reference size range from NPSOT; Wildflower Center reports broader height variation. Design target, stock dimensions and maturation times are editable estimates, not observed growth rates."
+    },
+    "tz-yucca-rupicola": {
+      "scientific": "Yucca rupicola",
+      "habit": "Evergreen stemless rosettes forming open clumps",
+      "reference": {
+        "height": null,
+        "spread": [
+          2,
+          2
+        ],
+        "foliage": [
+          0,
+          2
+        ]
+      },
+      "design": {
+        "height": 2,
+        "spread": 2.5,
+        "initialHeight": 0.75,
+        "initialSpread": 1,
+        "heightYears": 3,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=YURU"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/yucca-rupicola-2/"
+        ],
+        [
+          "Flora of North America",
+          "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=242102074"
+        ]
+      ],
+      "note": "Foliage reaches under 2 ft in Wildflower Center account, NPSOT gives 2 ft spread and foliage height. Zero is unknown lower bound for the explicit upper limit. Flower stalks can exceed 5 ft; not used as the evergreen foliage target. Current normalization to one saved height may compress flowering stalks in Studio; separate stalk scale needs runtime review. Design spread, initial stock and times are estimates."
+    },
+    "tz-sabal-minor": {
+      "scientific": "Sabal minor",
+      "habit": "Usually trunkless evergreen fan palm, solitary crown and erect inflorescences",
+      "reference": {
+        "height": [
+          3,
+          5
+        ],
+        "spread": [
+          4,
+          6
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 5,
+        "initialHeight": 1,
+        "initialSpread": 1.25,
+        "heightYears": 8,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/palmetto-texas-dwarf"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SAMI8"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/sabal-minor/common-name/dwarf-palmetto/"
+        ],
+        [
+          "University of Texas",
+          "https://www.biosci.utexas.edu/prc/DigFlora/Waller/Texas_Dwarf.html"
+        ]
+      ],
+      "note": "Austin landscape ranges are 3–5 ft height and 4–6 ft spread; Wildflower Center gives 5–10 ft and occasional tree-size individuals. NC Extension describes slow growth. Chosen garden dimensions, initial stock and eight-year timing are estimates; stalk height may exceed the modeled foliage envelope."
     }
   }
 }
