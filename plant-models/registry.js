@@ -19,8 +19,8 @@ import {buildSpecies as manualBatch4} from './drafts/tz-aloysia-gratissima.js?v=
 import {buildSpecies as greenMilkweed} from './drafts/tz-asclepias-viridis.js?v=8272a0d2c605';
 // Shared botanical asset contract v1. No engine or DOM dependency.
 import {buildGrass} from './grasses.js?v=realism03';
-import {buildAutumnSage} from './autumn-sage.js?v=realism01';
-import {buildMistflower} from './fragrant-mistflower.js?v=realism01';
+import {buildAutumnSage} from './autumn-sage.js?v=f4a72235a97f';
+import {buildMistflower} from './fragrant-mistflower.js?v=72ae53919a0e';
 import {buildMountainLaurel} from './texas-mountain-laurel.js?v=d6f6f5c56b1d';
 import {buildRedYucca} from './red-yucca.js?v=prototype01';
 import {buildFrogfruit} from './frogfruit.js?v=prototype01';
@@ -33,7 +33,7 @@ import {buildSpecies as mallow0} from './drafts/tz-malvaviscus-arboreus-var-drum
 import {buildSpecies as mallow1} from './drafts/tz-pavonia-lasiopetala.js?v=prototype01';
 
 import {buildSpecies as common0} from './drafts/tz-salvia-farinacea.js?v=prototype01';
-import {buildSpecies as common1} from './drafts/tz-lantana-urticoides.js?v=prototype01';
+import {buildSpecies as common1} from './drafts/tz-lantana-urticoides.js?v=08a41ee72318';
 
 import {buildSpecies as commonNext0} from './drafts/tz-melampodium-leucanthum.js?v=prototype01';
 import {buildSpecies as commonNext1} from './drafts/tz-callicarpa-americana.js?v=e8b5db635c52';
