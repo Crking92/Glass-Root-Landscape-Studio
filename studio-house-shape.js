@@ -12,6 +12,7 @@ function envelope(o,p=profile(o)){if(p.roof==='compoundhip')return compoundEnvel
 // Piecewise planar hip roof plus optional centered gables. Overlay the upper
 // envelope of each gable without overlapping roof faces or hidden intersections.
 function compoundEnvelope(o,p){
+ if(p.rise<1e-8)return {roof:[[[-o.w/2,p.eave,-o.h/2],[o.w/2,p.eave,-o.h/2],[o.w/2,p.eave,o.h/2],[-o.w/2,p.eave,o.h/2]]],walls:[]};
  const X=o.w/2,Z=o.h/2,h=p.eave,H=o.height,eps=1e-8,base=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]],s=p.rise/Math.min(X,Z),val=(f,v)=>f[0]*v[0]+f[1]*v[1]+f[2],sub=(a,b)=>a.map((v,i)=>v-b[i]),area=a=>Math.abs(a.reduce((n,v,i)=>n+v[0]*a[(i+1)%a.length][1]-v[1]*a[(i+1)%a.length][0],0))/2;
  function clip(poly,f){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],A=val(f,a),B=val(f,b);if(A>=-eps)out.push(a);if((A>eps&&B< -eps)||(A< -eps&&B>eps)){const t=A/(A-B);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}return out.filter((v,i)=>!i||Math.hypot(v[0]-out[i-1][0],v[1]-out[i-1][1])>eps);}
  const good=a=>a.length>=3&&area(a)>1e-7;
