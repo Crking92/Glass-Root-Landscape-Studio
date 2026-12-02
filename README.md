@@ -6,6 +6,8 @@ Joined gable wings now support conventional hip parents and the eave sides of si
 
 ## Shared growth workflow for all project chats and new plants
 
+Growth sizing controls retain their expanded panel when changing basis, numeric assumptions or resetting; explicit interaction state is captured before the inspector redraws.
+
 The canonical handoff is [docs/STUDIO-HANDOFF.md](docs/STUDIO-HANDOFF.md), linked from root and plant-model instructions. New drafts carry a source-linked `metadata.growthProfile` under the existing unified developmental-geometry contract; the publisher validates complete assets and merges them into [plant-growth/reviewed-profiles.json](plant-growth/reviewed-profiles.json). The original eight core profiles remain protected. Size publication is independent of mesh production approval; incomplete legacy meshes remain resumable, while new registry publication requires both size and developmental-geometry validation.
 
 Studio loads additional profiles with cache bypass at startup and refreshes the palette/view without changing saved geometry. Reviewed profiles apply automatically to new individual, 3D and mass placements; exact ID/name matching and explicit user overrides remain intact. Unknown species retain editable estimates until reviewed. The [publisher helper and contract](plant-growth/README.md) support both checkout and connector-only workflows. Unit coverage includes validation, late-loaded profiles, failure fallback, new-plant metadata, exact matching, publication and idempotency; focused browser coverage verifies automatic placement and reload behavior. Calendar rates and installation stock remain estimates.
@@ -1250,3 +1252,6 @@ Custom outline buildings have an optional hipPitch setting (0–12). The hip roo
 
 ### V23 individual custom wall details (development branch)
 Each saved footprint edge can have its own wall finish and up to 24 visual opening panels: window, double window, door, double door, glass door and garage. Inspector chooses a wall and edits center percentage, width, height and sill in feet. The selected wall and opening markers appear in 2D, and wall finishes and framed panels appear in Three.js; classic and sheet paths have corresponding concept rendering. Opening dimensions clamp to shared eave and wall width; overlaps are skipped with inspector feedback. Panels are overlays, not cutouts or interiors. Wall indices follow corner order regardless of winding; adding/removing corners is blocked while details exist, with explicit clear/reset and undo. Existing rectangular buildings and roof settings are preserved. Isolated checks: 20115 across 128 configurations, 4912 panels checked; edited scripts parsed. No browser, full regression, export verification or deployment. More trim, shutters, columns, overhangs and drainage remain pending.
+
+### V23 integration checkpoint
+Merged current main (945362c22304) into the architecture branch, retaining the shared meadow preview, expanded seed palette and growth inspector controls. Existing focused footprint/roof/wall QA executed in isolated JavaScript: 926 assertions. Merged editor scripts parsed. No live browser or deployment verification.
