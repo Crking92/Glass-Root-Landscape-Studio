@@ -1,6 +1,13 @@
 /* MIT original generic everyday outdoor objects; dimensions in feet. */
 (function(g){'use strict';
 const rows=[
+['waterTower','Elevated municipal water tower',38,38,100,'#b9c5c9'],
+['utilitypole','Wood utility pole with crossarm',10,3,35,'#806449'],
+['overheadspan','Overhead utility wire span',60,2,30,'#424849'],
+['parkinglight','Commercial parking lot light',6,3,24,'#515957'],
+['monumentsign','Limestone monument sign (blank panel)',8,2.5,5,'#c8bea8'],
+['hvaccabinet','Commercial mechanical cabinet',5,3.5,4,'#929c9b'],
+['coirlog','Coir erosion-control log',10,1,1,'#967549'],
 ['trashcart','Wheeled trash can',2.2,2.6,3.7,'#414a42'],
 ['recyclingcart','Wheeled recycling bin',2.2,2.6,3.7,'#416b91'],
 ['roundtrashcan','Round outdoor trash can',2,2,2.8,'#68716b'],
@@ -23,6 +30,42 @@ const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
 const p=(shape,color,x,y,z,w,h,d,turn=0)=>out.push({shape,color,x,y,z,w,h,d,turn}),b=(...a)=>p('box',...a),cy=(...a)=>p('cylinder',...a),wheel=(x,y,z,w,h,d)=>{p('yardwheel',dark,x,y,z,w,h,d);p('yardwheel',metal,x,y,z,w*1.08,h*.43,d*.43);};
 if(k==='trashcart'||k==='recyclingcart'){b(c,0,.46,0,.82,.74,.80);b(c,0,.82,0,.92,.14,.86);b(dark,0,.925,0,.98,.07,.93);b(c,0,.975,0,.94,.035,.90);for(const x of [-.42,.42]){wheel(x,.12,.34,.11,.22,.31);b(dark,x,.77,.38,.065,.18,.08);}b(dark,0,.88,.46,.78,.045,.075);if(detail)for(const x of [-.29,-.15,.15,.29])b(c,x,.44,-.41,.035,.59,.035);b('#a3b1a3',0,.63,-.421,.23,.12,.02);}
+else if(k==='waterTower'){
+ const steel='#bac6ca',shade='#879ba4',white='#dbe4e5';
+ // Four-legged elevated tank with cylindrical shell, rounded shoulders and braces.
+ for(const x of [-.25,.25])for(const z of [-.25,.25]){cy(shade,x,.335,z,.055,.67,.055);b(shade,x,.018,z,.12,.036,.12);}
+ for(const y of [.18,.36,.54]){for(const x of [-.25,.25])b(shade,x,y,0,.025,.012,.52);for(const z of [-.25,.25])b(shade,0,y,z,.52,.012,.025);}
+ cy(shade,0,.36,0,.075,.72,.075);
+ cy(steel,0,.70,0,.62,.08,.62);cy(steel,0,.76,0,.86,.055,.86);
+ cy(white,0,.845,0,1,.13,1);cy(white,0,.925,0,.9,.035,.9);cy(white,0,.955,0,.65,.025,.65);cy(steel,0,.975,0,.31,.018,.31);
+ cy(shade,0,.99,0,.04,.02,.04);
+}
+else if(k==='utilitypole'){
+ cy(c,0,.475,0,.085,.95,.27);b(c,0,.86,0,.94,.025,.28);
+ for(const x of [-.42,0,.42]){cy('#b1b9b0',x,.902,0,.045,.065,.20);cy('#626e68',x,.936,0,.035,.016,.14);}
+ cy('#b3b9b6',0,.78,.16,.20,.13,.40);
+}
+else if(k==='overheadspan'){
+ for(const z of [-.34,0,.34]){const n=detail?12:6;for(let i=0;i<n;i++){const t=(i+.5)/n; b(c,t-.5,.98-.055*4*t*(1-t),z,1/n+.002,.0015,.035);}}
+}
+else if(k==='parkinglight'){
+ cy(c,0,.46,0,.09,.92,.17);cy('#adaeaa',0,.025,0,.20,.05,.40);b(c,0,.935,0,.75,.023,.16);
+ for(const x of [-.34,.34]){b(c,x,.968,0,.30,.043,.78);b('#e3e7d9',x,.943,0,.25,.008,.62);}
+}
+else if(k==='monumentsign'){
+ b('#b8ad97',0,.075,0,1,.15,1);b(c,0,.49,0,.91,.70,.87);b('#dbd1bb',0,.90,0,1,.10,1);
+ for(const x of [-.40,.40])b('#d0c4ad',x,.52,0,.13,.74,.97);
+ for(const z of [-.445,.445])b('#48544e',0,.56,z,.65,.42,.04);
+}
+else if(k==='hvaccabinet'){
+ b(c,0,.46,0,.96,.90,.96);b('#b4bdbb',0,.94,0,1,.08,1);
+ for(const z of [-.49,.49])for(let j=0;j<8;j++)b('#4f5b59',0,.20+j*.072,z,.77,.024,.022);
+ for(const x of [-.25,.25]){cy('#4a5353',x,.984,0,.36,.025,.66);for(let j=0;j<5;j++)b('#9ba5a3',x,.999,-.25+j*.12,.30,.002,.035);}
+}
+else if(k==='coirlog'){
+ p('yardwheel',c,0,.5,0,1,1,1);
+ for(let j=1;j<10;j++)p('yardwheel','#68573b',j/10-.5,.5,0,.014,1.025,1.025);
+}
 else if(k==='roundtrashcan'){cy(c,0,.44,0,.87,.86,.87);for(const y of [.12,.43,.79])cy(metal,0,y,0,.91,.025,.91);cy(dark,0,.91,0,.98,.075,.98);cy(c,0,.965,0,.89,.055,.89);b(dark,0,.995,0,.33,.03,.13);for(const x of [-.47,.47])b(dark,x,.72,0,.075,.07,.23);}
 else if(k==='wheelbarrow'){b(c,0,.59,-.13,.73,.09,.48);for(const x of [-.39,.39])b(c,x,.74,-.13,.09,.25,.57);for(const z of [-.43,.15])b(c,0,.74,z,.8,.25,.08);for(const x of [-.29,.29]){b(metal,x,.28,.14,.055,.50,.065);b(metal,x,.43,.22,.065,.06,.56);b(dark,x,.43,.46,.09,.09,.08);}wheel(0,.20,-.33,.17,.39,.22);}
 else if(k==='gardenwagon'){b(c,0,.45,0,.88,.10,.68);for(const x of [-.44,.44])b(c,x,.65,0,.055,.32,.70);for(const z of [-.34,.34])b(c,0,.65,z,.92,.32,.045);for(const x of [-.45,.45])for(const z of [-.25,.25])wheel(x,.18,z,.11,.33,.18);b(dark,0,.38,-.42,.07,.06,.20);b(dark,0,.63,-.48,.06,.50,.04);}
