@@ -87,12 +87,17 @@
   const t=fraction(stage,v.years),ht=fraction(stage,v.heightYears),lerp=(a,b,f)=>f===0?a:f===1?b:a+(b-a)*f,w=lerp(v.initialSpread,v.targetSpread,t);
   return {...o,w,h:w,height:lerp(v.initialHeight,v.targetHeight,ht)};
  }
+ function development(o,s,stage='saved'){
+  if(o.type!=='plant'||stage==='saved'||!stages.some(v=>v[0]===stage))return 1;
+  const v=sizes(o,s);if(v.basis==='existing')return 1;
+  return Math.round((fraction(stage,v.years)*.65+fraction(stage,v.heightYears)*.35)*4)/4;
+ }
  function snapshot(model,lookup,stage='saved'){
   if(stage==='saved')return model;
   return {...model,objects:model.objects.map(o=>plant(o,typeof lookup==='function'?lookup(o.species):lookup?.[o.species],stage))};
  }
  function label(stage){return stages.find(v=>v[0]===stage)?.[1]||'Saved sizes';}
  function caption(stage){return stage==='saved'?'':'Estimated growth · '+label(stage);}
- root.StudioGrowth=Object.freeze({stages,assumptions,profiles,profile,paletteSize,valid,sizes,plant,snapshot,label,caption});
+ root.StudioGrowth=Object.freeze({stages,assumptions,profiles,profile,paletteSize,valid,sizes,plant,development,snapshot,label,caption});
 })(typeof window==='undefined'?globalThis:window);
 
