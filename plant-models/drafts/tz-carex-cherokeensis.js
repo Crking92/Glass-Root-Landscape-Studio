@@ -1,10 +1,10 @@
 // Original procedural mesh, MIT.
-export function buildSpecies(seed=42,stage='mature',detail='high'){
+export function buildSpecies(seed=42,stage='mature',detail='high',development=1){
  let s=seed>>>0;const rnd=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296), P=[],N=[],C=[];
  const sub=(a,b)=>a.map((v,i)=>v-b[i]), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  function tri(a,b,c,col){let n=cross(sub(b,a),sub(c,a)),m=Math.hypot(...n);if(m<1e-12)return;n=n.map(v=>v/m);for(const p of [a,b,c]){P.push(...p);N.push(...n);C.push(...col);}}
  function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
- const lod={high:[76,12,10,12],medium:[48,8,7,8],low:[26,5,4,5]}[detail], [count,steps,culms,grains]=lod;
+ const lod={high:[76,12,10,12],medium:[48,8,7,8],low:[26,5,4,5]}[detail], [matureCount,steps,matureCulms,grains]=lod,count=Math.max(5,Math.round(matureCount*(.24+.76*development))),culms=Math.max(1,Math.round(matureCulms*(.25+.75*development)));
  const dry=stage==='dry', young=stage==='young', fall=stage==='fall';
  for(let i=0;i<count;i++){let a=rnd()*Math.PI*2,dx=Math.cos(a),dz=Math.sin(a),r=.015+.065*rnd(),h=(.19+.13*rnd())*(young?.72:1),reach=.09+.24*rnd(),w=.003+.004*rnd(),v=rnd(),col=dry&&v<.35?[.48,.40,.23]:[.13+.10*v,.29+.18*v,.09+.07*v];let prev;
  for(let j=0;j<=steps;j++){let t=j/steps,x=dx*(r+reach*t*t),z=dz*(r+reach*t*t),y=h*(1.65*t-.75*t*t),b=w*(.35+.65*Math.sin(Math.PI*t))*(1-.94*t*t),row=[[x-dz*b,y,z+dx*b],[x,y+b*.48,z],[x+dz*b,y,z-dx*b]];if(prev){for(let k=0;k<2;k++){quad(prev[k],row[k],row[k+1],prev[k+1],col);quad(prev[k+1],row[k+1],row[k],prev[k],col.map(v=>v*.87));}}prev=row;}}
@@ -48,11 +48,10 @@ export const metadata = {
     }
   },
   "tests": {
-    "combinations": 15,
-    "seedRepeatability": true,
-    "seedVariation": true,
-    "finiteBuffers": true,
-    "unitNormals": true
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
   },
   "stageLabels": {
     "leafy": "Evergreen foliage",
@@ -62,5 +61,44 @@ export const metadata = {
     "dry": "Evergreen with dry remnants"
   },
   "framing": "bounds",
-  "ready": true
+  "ready": true,
+  "growthArchitecture": true,
+  "architectureNote": "Development increases arching blade count and reproductive culms. Mature spike architecture and seasonal appearances preserved; blade and culm counts illustrative.",
+  "growthProfile": {
+    "scientific": "Carex cherokeensis",
+    "habit": "Arching evergreen to semi-evergreen sedge clump with pendulous reproductive spikes",
+    "reference": {
+      "height": [
+        0,
+        1.5
+      ],
+      "spread": [
+        1,
+        2.5
+      ],
+      "foliage": [
+        0,
+        1
+      ]
+    },
+    "design": {
+      "height": 1.5,
+      "spread": 1.75,
+      "initialHeight": 0.4,
+      "initialSpread": 0.4,
+      "heightYears": 3,
+      "spreadYears": 4
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=CACH3"
+      ],
+      [
+        "NC State Extension",
+        "https://plants.ces.ncsu.edu/plants/carex-cherokeensis/"
+      ]
+    ],
+    "note": "Wildflower Center gives upper flowering height 18 inches and nonflowering height 12 inches; NC State lists spread 1–2.5 ft. Design height includes flowering stems; single-height normalization can overstate leafy height. Stock size and timing are editable design estimates."
+  }
 };
