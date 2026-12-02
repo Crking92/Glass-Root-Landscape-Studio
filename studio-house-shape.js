@@ -34,4 +34,8 @@ function compoundEnvelope(o,p){
  return {roof,walls};
 }
 
-g.StudioHouseShape=Object.freeze({profile,envelope});})(globalThis);
+
+const sides=['north','east','south','west'],openingKinds=['window','doublewindow','door','doubledoor','glassdoor'];
+function validOpenings(a){return !!a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(side=>sides.includes(side)&&Array.isArray(a[side])&&a[side].length<=40&&a[side].every(v=>v&&typeof v==='object'&&Object.keys(v).every(k=>['kind','offset','width','height','sill'].includes(k))&&openingKinds.includes(v.kind)&&Number.isFinite(v.offset)&&Math.abs(v.offset)<=.5&&Number.isFinite(v.width)&&v.width>=.25&&v.width<=40&&Number.isFinite(v.height)&&v.height>=.25&&v.height<=30&&Number.isFinite(v.sill)&&v.sill>=0&&v.sill<=30));}
+function openings(o,side,p=profile(o)){const a=o.architecture?.openings;if(!a||!Object.hasOwn(a,side))return null;const span=['north','south'].includes(side)?o.w:o.h,available=Math.max(0,p.eave-p.floor),margin=Math.min(.25,span*.02);if(available<.35||span<.6)return [];return a[side].map(v=>{const width=Math.min(v.width,span-2*margin),height=Math.min(v.height,available-.1),sill=Math.max(0,Math.min(v.sill,available-height-.1)),limit=Math.max(0,(span-width)/2-margin),u=Math.max(-limit,Math.min(limit,v.offset*span));return {...v,width,height,sill,u,bottom:p.floor+sill};});}
+g.StudioHouseShape=Object.freeze({profile,envelope,validOpenings,openings,openingKinds,sides});})(globalThis);
