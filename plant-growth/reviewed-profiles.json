@@ -284,6 +284,78 @@
         ]
       ],
       "note": "Wildflower Center describes 6–12 ft height; NC State lists 6–15 ft spread. Design target and nursery dimensions and time to target are editable estimates, not measured growth rates."
+    },
+    "tz-hesperaloe-parviflora": {
+      "scientific": "Hesperaloe parviflora",
+      "habit": "Evergreen clump of arching basal rosettes with tall branching flower stalks",
+      "reference": {
+        "height": [
+          0,
+          5
+        ],
+        "spread": [
+          0,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 4,
+        "initialHeight": 1.5,
+        "initialSpread": 1,
+        "heightYears": 4,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=HEPA8"
+        ],
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/yucca-red"
+        ]
+      ],
+      "note": "Wildflower Center gives flowering height to about 5 ft and individual leaf length 2–3 ft, not vertical foliage height. Austin lists plant height 2–4 ft and spread up to 4 ft. Reference zeros denote unreported lower bounds. Target includes stalks; leaf-only height unverified. Installation and growth timing are illustrative; offset count and flowering stage do not predict actual age at first bloom."
+    },
+    "tz-lantana-urticoides": {
+      "scientific": "Lantana urticoides",
+      "habit": "Spreading woody deciduous shrub with opposite toothed leaves and axillary flower heads",
+      "reference": {
+        "height": [
+          3,
+          5
+        ],
+        "spread": [
+          4,
+          5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 4.5,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LAUR2"
+        ],
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/lantana-texas"
+        ],
+        [
+          "Dallas County Master Gardeners",
+          "https://dallascountymastergardeners.org/texas-lantana/"
+        ]
+      ],
+      "note": "Austin lists height 3–5 ft and spread 4–5 ft; Dallas County describes 4–6 ft height and spread. Chosen central Texas design target is adjustable; installation size and calendar timing are illustrative. No cultivar, winter pruning or frost recovery simulation."
     }
   }
 }

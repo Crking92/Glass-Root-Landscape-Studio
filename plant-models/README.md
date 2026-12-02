@@ -235,3 +235,7 @@ Adds independently increasing trunk/scaffold radii, primary and secondary limbs,
 ## Requested bigtooth maple and false indigo bush revisions
 
 Bigtooth maple: short connected tapered trunk group, low forked scaffolds, denser interior/lower crown, larger display leaves. False indigo bush: added lower vegetative laterals around 11–46% of stem height; flowering tips preserved. Both now have independent developmental geometry and sourced size profiles. Each passed 75 base and 150 development cases, zero warnings. Mature geometry deliberately changed at owner request; previous review holds retained and both flagged for re-review. Live browser/visual QA pending.
+
+## Red yucca and Texas lantana growth migration
+
+Red yucca develops rosette offsets, individual leaves and scapes; Texas lantana develops basal stems, branching and foliage nodes. Each passed 75 base and 150 developmental cases with zero warnings, plus 75 exact mature-buffer comparisons. Size profiles added with Wildflower Center and Austin guide references. Timing estimates are illustrative. Existing mature approvals and production defaults retained; browser verification pending.
