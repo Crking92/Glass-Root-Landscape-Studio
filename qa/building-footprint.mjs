@@ -19,3 +19,7 @@ console.log('Crossing roof geometry passed');
 // V22: uniform eave hip roof on convex and concave outlines.
 for(const q of [p,[...p].reverse(),[[0,0],[40,0],[40,20],[0,20]],[[0,0],[20,0],[30,12],[20,20],[0,20]]])for(const pitch of [0,3,6,12]){const a=H.normalize(q),o={...a,height:20,architecture:{footprint:a.footprint,customRoof:{axis:'z',bands:[{style:'flat',pitch:0,end:1}],hipPitch:pitch}}},r=H.hipProfile(o),m=H.mesh(o);assert.ok(!r.limited);assert.ok(Math.abs(m.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-H.area(H.local(o)))<1e-6);assert.ok(Math.abs(Math.max(...m.roof.flat().map(v=>v[1]))-o.height)<1e-6);for(const f of m.walls)for(const v of f.slice(2))assert.ok(Math.abs(v[1]-r.eave)<1e-6);}
 console.log('Custom hip roof geometry passed');
+
+// V23: per-edge wall details independent of winding and roof subdivisions.
+for(const q of [p,[...p].reverse()]){const a=H.normalize(q),customWalls=q.map((_,edge)=>({edge,finish:'brick',openings:[{kind:'window',center:.5,width:3,height:4,sill:2},{kind:'window',center:.5,width:3,height:4,sill:2}]})),o={...a,height:16,architecture:{footprint:a.footprint,customWalls,customRoof:{axis:'z',bands:[{style:'flat',pitch:0,end:1}],hipPitch:5}}},m=H.mesh(o),d=H.wallDetails(o,m);assert.ok(H.validWalls(customWalls,a.footprint));assert.ok(m.walls.every(f=>H.wallFaceEdge(o,f,d)>=0));for(const w of d){assert.equal(w.openings.length,1);assert.equal(w.skipped.length,1);assert.ok(w.panels.every(p=>p.face.every(v=>v.every(Number.isFinite))));}}
+console.log('Custom wall details passed');
