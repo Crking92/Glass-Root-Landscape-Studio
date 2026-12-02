@@ -6,7 +6,7 @@ function envelope(o,p=profile(o)){if(p.roof==='compoundhip')return compoundEnvel
  roof=[[A,B,F,E],[D,L,V,E],[R,C,F,V],[E,V,F],[L,K,V],[K,R,V]];
  walls=[[A,D,E],[B,F,C],[L,R,K]];
  if((p.x&&p.front==='north')||(!p.x&&p.front==='west')){const flip=pts=>pts.map(([x,y,z])=>[x,y,-z]);roof=roof.map(flip);walls=walls.map(flip);}
- }else if(p.roof==='gable'){roof=[[A,B,F,E],[D,E,F,C]];walls=[[A,D,E],[B,F,C]];}else if(p.roof==='hip'){const U=[-r,H,0],V=[r,H,0];roof=r>0?[[A,B,V,U],[D,U,V,C],[A,U,D],[B,C,V]]:[[A,B,U],[B,C,U],[C,D,U],[D,A,U]];}else{const U=[-a,H,b],V=[a,H,b];roof=[[A,B,V,U]];walls=[[A,D,U],[B,V,C],[D,C,V,U]];}const front=o.architecture?.frontGables==='double'&&p.roof==='gable'&&p.rise>.1&&((p.x&&['north','south'].includes(p.front))||(!p.x&&['east','west'].includes(p.front)));if(front){const sign=['north','west'].includes(p.front)?-1:1,mirror=['north','east'].includes(p.front)?-1:1;for(const [lo,hi,ratio] of [[-.48,.085,.56],[.16,.48,.43]]){const l=lo*2*a*mirror,r=hi*2*a*mirror,c=(l+r)/2,R=p.rise*ratio,frontZ=sign*b,joinZ=sign*b*(1-ratio),L=[l,h,frontZ],U=[r,h,frontZ],P=[c,h+R,frontZ],J=[c,h+R,joinZ];roof.push([L,P,J],[P,U,J]);walls.push([L,U,P]);}}const result={roof:roof.map(q),walls:walls.map(q)};return p.roof==='hip'?joinedHipEnvelope(o,p,result):result;}
+ }else if(p.roof==='gable'){roof=[[A,B,F,E],[D,E,F,C]];walls=[[A,D,E],[B,F,C]];}else if(p.roof==='hip'){const U=[-r,H,0],V=[r,H,0];roof=r>0?[[A,B,V,U],[D,U,V,C],[A,U,D],[B,C,V]]:[[A,B,U],[B,C,U],[C,D,U],[D,A,U]];}else{const U=[-a,H,b],V=[a,H,b];roof=[[A,B,V,U]];walls=[[A,D,U],[B,V,C],[D,C,V,U]];}const front=o.architecture?.frontGables==='double'&&p.roof==='gable'&&p.rise>.1&&((p.x&&['north','south'].includes(p.front))||(!p.x&&['east','west'].includes(p.front)));if(front){const sign=['north','west'].includes(p.front)?-1:1,mirror=['north','east'].includes(p.front)?-1:1;for(const [lo,hi,ratio] of [[-.48,.085,.56],[.16,.48,.43]]){const l=lo*2*a*mirror,r=hi*2*a*mirror,c=(l+r)/2,R=p.rise*ratio,frontZ=sign*b,joinZ=sign*b*(1-ratio),L=[l,h,frontZ],U=[r,h,frontZ],P=[c,h+R,frontZ],J=[c,h+R,joinZ];roof.push([L,P,J],[P,U,J]);walls.push([L,U,P]);}}const result={roof:roof.map(q),walls:walls.map(q)};return ['hip','gable'].includes(p.roof)?joinedHipEnvelope(o,p,result):result;}
 
 
 // Piecewise planar hip roof plus optional adjustable gables. Overlay the upper
@@ -42,10 +42,34 @@ function openings(o,side,p=profile(o)){const a=o.architecture?.openings;if(!a||!
 
 // Extend the actual perimeter of the existing roof without moving the walls.
 // Each perimeter vertex is shared by adjoining strips, including at corners.
+
+// Concept eave projection around the UNION of the joined wall footprints.
+// No fascia or roof strips along shared attachment lines. Rakes keep their
+// original height profile; horizontal eaves project level, not downslope.
+function joinedEaves(o,p,rr,joined,requested,th){
+ const cx=o.x+o.w/2,cz=o.y+o.h/2,rects=[o,...joined].map(w=>[w.x-cx,w.y-cz,w.x+w.w-cx,w.y+w.h-cz]),eps=1e-7,uniq=a=>a.sort((x,y)=>x-y).filter((v,i,b)=>!i||v-b[i-1]>eps),xs=uniq(rects.flatMap(r=>[r[0],r[2]])),zs=uniq(rects.flatMap(r=>[r[1],r[3]])),edges=[],key=p=>p.map(x=>x.toFixed(6)).join('|');
+ const occupied=(i,j)=>i>=0&&j>=0&&i<xs.length-1&&j<zs.length-1&&rects.some(r=>{const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2;return x>r[0]-eps&&x<r[2]+eps&&z>r[1]-eps&&z<r[3]+eps;});
+ for(let i=0;i<xs.length-1;i++)for(let j=0;j<zs.length-1;j++)if(occupied(i,j)){const a=[xs[i],zs[j]],b=[xs[i+1],zs[j]],c=[xs[i+1],zs[j+1]],d=[xs[i],zs[j+1]];if(!occupied(i,j-1))edges.push([a,b]);if(!occupied(i+1,j))edges.push([b,c]);if(!occupied(i,j+1))edges.push([c,d]);if(!occupied(i-1,j))edges.push([d,a]);}
+ const start=new Map(edges.map(e=>[key(e[0]),e])),ring=[];let e=edges[0];for(let i=0;i<edges.length;i++){if(!e)throw Error('Joined footprint perimeter incomplete');ring.push(e[0]);e=start.get(key(e[1]));}if(key(e[0])!==key(ring[0]))throw Error('Joined footprint perimeter open');
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);const vertices=ring.filter((v,i)=>Math.abs(cross(ring[(i+ring.length-1)%ring.length],v,ring[(i+1)%ring.length]))>eps);
+ const coords=[uniq(vertices.map(v=>v[0])),uniq(vertices.map(v=>v[1]))],gaps=coords.flatMap(a=>a.slice(1).map((v,i)=>v-a[i])).filter(v=>v>eps),d=Math.min(requested,.45*Math.min(...gaps));
+ const result={roof:[],fascia:[],soffit:[],outline:[],perimeter:[],depth:d,thickness:th};if(d<eps)return result;
+ const normal=(a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);return [dz/l,-dx/l];},outer=vertices.map((v,i)=>{const a=normal(vertices[(i+vertices.length-1)%vertices.length],v),b=normal(v,vertices[(i+1)%vertices.length]);return [v[0]+d*(a[0]+b[0]),v[1]+d*(a[1]+b[1])];});
+ const roofs=[...rr.roof,...joined.flatMap(w=>envelope(w).roof.map(poly=>poly.map(v=>[v[0]+w.x+w.w/2-cx,v[1],v[2]+w.y+w.h/2-cz])))];
+ for(let i=0;i<vertices.length;i++){const A=vertices[i],B=vertices[(i+1)%vertices.length],C=outer[i],D=outer[(i+1)%vertices.length],axis=Math.abs(B[0]-A[0])>eps?0:1,other=1-axis,L=B[axis]-A[axis],axis3=axis===0?0:2,other3=other===0?0:2,spans=[];
+ for(const poly of roofs)for(let j=0;j<poly.length;j++){const a=poly[j],b=poly[(j+1)%poly.length];if(Math.abs(a[other3]-A[other])>eps||Math.abs(b[other3]-A[other])>eps||Math.abs(b[axis3]-a[axis3])<eps)continue;const t=(a[axis3]-A[axis])/L,u=(b[axis3]-A[axis])/L;if(Math.max(t,u)<-eps||Math.min(t,u)>1+eps)continue;spans.push({t,u,y:a[1],z:b[1]});}
+ const ts=uniq([0,1,...spans.flatMap(v=>[v.t,v.u]).filter(t=>t>eps&&t<1-eps)]);
+ const points=ts.map(t=>{const ys=spans.filter(v=>t>=Math.min(v.t,v.u)-eps&&t<=Math.max(v.t,v.u)+eps).map(v=>v.y+(t-v.t)/(v.u-v.t)*(v.z-v.y));if(!ys.length)throw Error('Roof edge sample missing');const y=Math.max(...ys);return {a:[A[0]+t*(B[0]-A[0]),y,A[1]+t*(B[1]-A[1])],b:[C[0]+t*(D[0]-C[0]),y,C[1]+t*(D[1]-C[1])]};});
+ const low=v=>[v[0],v[1]-th,v[2]];for(let j=1;j<points.length;j++){const a=points[j-1],b=points[j],q=[a.a,b.a,b.b,a.b];result.roof.push([q[0],q[1],q[2]],[q[0],q[2],q[3]]);result.outline.push([a.b,b.b]);if(th>eps){result.fascia.push([a.b,b.b,low(b.b),low(a.b)]);result.soffit.push([low(q[0]),low(q[1]),low(q[2])],[low(q[0]),low(q[2]),low(q[3])]);}}
+ }
+ return result;
+}
+
 function eaves(o,p=profile(o),rr=envelope(o,p)){
  const a=o.architecture||{},d=Math.min(4,Math.max(0,Number(a.overhang)||0),o.w*.2,o.h*.2),th=Math.min(1.5,Math.max(0,Number(a.fasciaDepth??.5)||0)),X=o.w/2,Z=o.h/2,eps=1e-7;
  const result={roof:[],fascia:[],soffit:[],outline:[],perimeter:[],depth:d,thickness:th};
  if(d<eps&&!a.gutters)return result;
+ const joined=wings(o).filter(w=>w.joinedRoof);if(d>=eps&&joined.length)return joinedEaves(o,p,rr,joined,d,th);
  const sides=[{axis:2,fixed:-Z,lo:-X,hi:X},{axis:0,fixed:X,lo:-Z,hi:Z},{axis:2,fixed:Z,lo:-X,hi:X},{axis:0,fixed:-X,lo:-Z,hi:Z}],edges=sides.map(()=>[]);
  function gradient(poly){for(let i=1;i<poly.length-1;i++){const A=poly[0],B=poly[i],C=poly[i+1],x=B[0]-A[0],z=B[2]-A[2],u=C[0]-A[0],v=C[2]-A[2],det=x*v-z*u;if(Math.abs(det)>eps)return [( (B[1]-A[1])*v-(C[1]-A[1])*z)/det,(x*(C[1]-A[1])-u*(B[1]-A[1]))/det];}return null;}
  for(const poly of rr.roof){const g=gradient(poly);if(!g)continue;for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length];for(const [j,S] of sides.entries()){const t=S.axis===0?2:0;if(Math.abs(A[S.axis]-S.fixed)<eps&&Math.abs(B[S.axis]-S.fixed)<eps&&Math.abs(A[t]-B[t])>eps)edges[j].push({A,B,t,g});}}}
@@ -85,16 +109,18 @@ function validWings(a){return Array.isArray(a)&&a.length<=4&&new Set(a.map(v=>v?
 // parent roof before the halfway line, avoiding unwanted opposite gables.
 function joinInfo(o,p,v,width,u){
  const a=o.architecture||{},ns=v.side==='north'||v.side==='south',span=ns?o.w:o.h;
- if(!v.joinRoof||v.roof!=='gable'||p.roof!=='hip'||p.rise<.01||a.gutters||Number(a.overhang)>0||p.x&&o.w<o.h||!p.x&&o.h<o.w)return null;
- const slope=p.rise/(Math.min(o.w,o.h)/2),rise=Math.min(width/2*v.pitch/12,p.rise*.95,slope*(span/2-Math.abs(u))*.95,p.eave*.9);
+ if(!v.joinRoof||v.roof!=='gable'||!['hip','gable'].includes(p.roof)||p.rise<.01||a.gutters)return null;
+ if(p.roof==='hip'&&(p.x&&o.w<o.h||!p.x&&o.h<o.w))return null;
+ if(p.roof==='gable'&&(ns!==p.x||a.frontGables==='double'))return null;
+ const slope=p.rise/((p.roof==='gable'?(p.x?o.h:o.w):Math.min(o.w,o.h))/2),rise=Math.min(width/2*v.pitch/12,p.rise*.95,slope*(span/2-Math.abs(u))*.95,p.eave*.9);
  return rise>.01?{rise,height:p.eave+rise,pitch:24*rise/width,center:u,width,side:v.side}:null;
 }
 function joinedHipEnvelope(o,p,original){
  const joins=wings(o).filter(w=>w.joinedRoof).map(w=>w.joinedRoof);if(!joins.length)return original;
- const X=o.w/2,Z=o.h/2,h=p.eave,s=p.rise/Math.min(X,Z),eps=1e-8,base=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]],val=(f,v)=>f[0]*v[0]+f[1]*v[1]+f[2],sub=(a,b)=>a.map((v,i)=>v-b[i]),neg=a=>a.map(v=>-v);
+ const X=o.w/2,Z=o.h/2,h=p.eave,s=p.rise/(p.roof==='gable'?(p.x?Z:X):Math.min(X,Z)),eps=1e-8,base=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]],val=(f,v)=>f[0]*v[0]+f[1]*v[1]+f[2],sub=(a,b)=>a.map((v,i)=>v-b[i]),neg=a=>a.map(v=>-v);
  const area=a=>Math.abs(a.reduce((n,v,i)=>n+v[0]*a[(i+1)%a.length][1]-v[1]*a[(i+1)%a.length][0],0))/2,good=a=>a.length>=3&&area(a)>1e-7;
  function clip(poly,f){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],A=val(f,a),B=val(f,b);if(A>=-eps)out.push(a);if((A>eps&&B< -eps)||(A< -eps&&B>eps)){const t=A/(A-B);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}return out.filter((v,i)=>!i||Math.hypot(v[0]-out[i-1][0],v[1]-out[i-1][1])>eps);}
- const hip=[[s,0,h+s*X],[-s,0,h+s*X],[0,s,h+s*Z],[0,-s,h+s*Z]];
+ const hip=p.roof==='gable'?(p.x?[[0,s,h+s*Z],[0,-s,h+s*Z]]:[[s,0,h+s*X],[-s,0,h+s*X]]):[[s,0,h+s*X],[-s,0,h+s*X],[0,s,h+s*Z],[0,-s,h+s*Z]];
  let cells=hip.map(f=>({f,poly:hip.reduce((a,g)=>g===f?a:clip(a,sub(g,f)),base)})).filter(c=>good(c.poly));
  for(const j of joins){const ns=j.side==='north'||j.side==='south',sign=j.side==='north'||j.side==='west'?-1:1,k=2*j.rise/j.width,top=h+j.rise,c=j.center,domain=ns?[0,sign,0]:[sign,0,0],planes=ns?[[k,0,top-k*c],[-k,0,top+k*c]]:[[0,k,top-k*c],[0,-k,top+k*c]],next=[];
  for(const cell of cells){let rem=clip(cell.poly,domain);const outside=clip(cell.poly,neg(domain));if(good(outside))next.push({f:cell.f,poly:outside});for(const f of planes){if(!good(rem))break;const d=sub(f,cell.f);if(d.every(v=>Math.abs(v)<eps))continue;const old=clip(rem,neg(d));if(good(old))next.push({f:cell.f,poly:old});rem=clip(rem,d);}
