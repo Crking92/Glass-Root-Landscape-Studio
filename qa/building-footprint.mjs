@@ -43,3 +43,7 @@ console.log('Custom fascia and soffit passed');
 // V28: roof plan catchment and custom gutter/downspout attachment.
 {const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:12,architecture:{footprint:a.footprint,customDrainage:{enabled:true,width:.42,finish:'white',style:'box',spouts:[{edge:0,center:.5}],rain:1,efficiency:1}}},d=H.customDrainage(o);assert.equal(d.runs.length,4);assert.ok(!d.spouts[0].reason);assert.equal(d.spouts[0].path.length,4);assert.ok(Math.abs(d.catchment.gallons-800*144/231)<1e-7);}
 console.log('Custom drainage passed');
+
+// V29: roof accessory fit and slope-break rejection.
+{const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:16,architecture:{footprint:a.footprint,customRoof:{axis:'z',bands:[{style:'gable',pitch:5,end:1}]},roofAccessories:[{kind:'skylight',x:.5,z:.5,width:2,depth:2,height:.15,finish:'charcoal',angle:0},{kind:'chimney',x:.25,z:.25,width:2,depth:2,height:3,finish:'limestone',angle:35}]}},v=H.roofAccessories(o);assert.equal(v[0].reason,'skylight crosses roof slope break');assert.ok(!v[1].reason);assert.equal(v[1].parts.length,2);}
+console.log('Roof accessories passed');

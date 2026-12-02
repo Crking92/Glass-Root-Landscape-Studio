@@ -214,6 +214,31 @@ function footprintAPI(){
   return {runs,spouts,faces,length:runs.reduce((s,r)=>s+r.length,0),catchment:empty.catchment,finish:spec.finish};
  }
 
- return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,validEaves,customEaves,trimFinishes,validDrainage,customDrainage,catchment,gutterFinishes,area:p=>Math.abs(signed(p))});
+
+ const accessoryKinds=['chimney','vent','skylight'],accessoryFinishes=['limestone','brick','metal','charcoal','white'];
+ function validAccessories(v){return Array.isArray(v)&&v.length<=24&&v.every(a=>a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).length===8&&accessoryKinds.includes(a.kind)&&accessoryFinishes.includes(a.finish)&&Number.isFinite(a.x)&&a.x>=0&&a.x<=1&&Number.isFinite(a.z)&&a.z>=0&&a.z<=1&&Number.isFinite(a.width)&&a.width>=.25&&a.width<=12&&Number.isFinite(a.depth)&&a.depth>=.25&&a.depth<=12&&Number.isFinite(a.height)&&a.height>=.1&&a.height<=12&&Number.isFinite(a.angle)&&a.angle>=0&&a.angle<360);}
+ function roofAccessories(o,m=mesh(o)){
+  const specs=validAccessories(o.architecture?.roofAccessories)?o.architecture.roofAccessories:[],ring=local(o),accepted=[],out=[];
+  const sub=(a,b)=>a.map((v,k)=>v-b[k]),cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((s,v,k)=>s+v*b[k],0),mean=p=>p.reduce((s,v)=>s.map((x,k)=>x+v[k]/p.length),p[0].map(()=>0)),proper=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<-eps&&cross(c,d,a)*cross(c,d,b)<-eps;
+  const overlaps=(a,b)=>a.some(v=>contains(b,v))||b.some(v=>contains(a,v))||a.some((v,i)=>b.some((q,j)=>proper(v,a[(i+1)%a.length],q,b[(j+1)%b.length])));
+  const planes=m.roof.map(f=>{const n=cross3(sub(f[1],f[0]),sub(f[2],f[0]));return Math.abs(n[1])<eps?null:{p:f.map(v=>[v[0],v[2]]),a:-n[0]/n[1],b:-n[2]/n[1],c:dot(n,f[0])/n[1]};}).filter(Boolean);
+  const roofY=p=>{const q=planes.filter(f=>contains(f.p,p));return q.length?Math.max(...q.map(f=>f.a*p[0]+f.b*p[1]+f.c)):NaN;};
+  for(const [index,s] of specs.entries()){const cx=(s.x-.5)*o.w,cz=(s.z-.5)*o.h,t=s.angle*Math.PI/180,c=Math.cos(t),sn=Math.sin(t),rect=(w,d)=>[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([x,z])=>[cx+x*c-z*sn,cz+x*sn+z*c]),p=rect(s.width,s.depth),cap=rect(s.width*1.08,s.depth*1.08),fail=reason=>out.push({index,kind:s.kind,reason,parts:[],plan:[]});
+   const border=s.kind==='skylight'?p:cap;
+   if(!border.every(v=>contains(ring,v)&&!ring.some((a,i)=>on(a,ring[(i+1)%ring.length],v)))||border.some((a,i)=>ring.some((b,j)=>proper(a,border[(i+1)%border.length],b,ring[(j+1)%ring.length])))||ring.some(v=>contains(border,v))){fail('outside roof footprint');continue;}
+   if(accepted.some(v=>overlaps(v,border))){fail('overlaps another roof accessory');continue;}
+   const samples=[...p,mean(p),...p.map((v,i)=>mean([v,p[(i+1)%4]]))],ys=samples.map(roofY);if(ys.some(v=>!Number.isFinite(v))){fail('roof surface unavailable');continue;}
+   const parts=[],point=(v,y)=>[v[0],y,v[1]],box=(plan,low,high,finish)=>{const A=plan.map(v=>point(v,typeof low==='function'?low(v):low)),B=plan.map(v=>point(v,typeof high==='function'?high(v):high)),mid=mean([...A,...B]),faces=[A,B,...A.map((v,i)=>[v,A[(i+1)%4],B[(i+1)%4],B[i]])].map(f=>{const n=cross3(sub(f[1],f[0]),sub(f[2],f[0]));return dot(n,sub(mean(f),mid))>0?f:f.slice().reverse();});parts.push({finish,faces});};
+   if(s.kind==='skylight'){const center=mean(p),f=planes.find(f=>contains(f.p,center));if(!f){fail('roof plane unavailable');continue;}const y=v=>f.a*v[0]+f.b*v[1]+f.c;
+    // All intersecting facets must share this plane, including small facets
+    // inside the frame; sampling alone could miss a ridge.
+    if(planes.some(q=>overlaps(q.p,p)&&(Math.abs(q.a-f.a)>1e-6||Math.abs(q.b-f.b)>1e-6||Math.abs(q.c-f.c)>1e-5))){fail('skylight crosses roof slope break');continue;}
+    const h=Math.min(s.height,.5),glassPlan=rect(s.width*.84,s.depth*.84);box(p,v=>y(v)+.015,v=>y(v)+h,s.finish);box(glassPlan,v=>y(v)+h,v=>y(v)+h+.025,'glass');
+   }else{const top=Math.max(...ys)+s.height,low=Math.min(...ys)-.03;box(p,low,top,s.finish);box(cap,top,top+Math.min(.18,s.height*.25),'charcoal');}
+   accepted.push(border);out.push({index,kind:s.kind,parts,plan:border,top:Math.max(...parts.flatMap(a=>a.faces.flat().map(v=>v[1])))});
+  }return out;
+ }
+
+ return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,validEaves,customEaves,trimFinishes,validDrainage,customDrainage,catchment,gutterFinishes,validAccessories,roofAccessories,accessoryKinds,accessoryFinishes,area:p=>Math.abs(signed(p))});
 }
 g.StudioBuildingFootprint=footprintAPI();})(globalThis);
