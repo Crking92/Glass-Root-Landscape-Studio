@@ -54,9 +54,7 @@
     "tz-conoclinium-coelestinum",
     "tz-bothriochloa-laguroides",
     "tz-aristida-purpurea",
-    "tz-baptisia-bracteata"
-  ],
-  "publishedPending": [
+    "tz-baptisia-bracteata",
     "tz-engelmannia-peristenia",
     "tz-dyschoriste-linearis",
     "tz-dracopis-amplexicaulis",
@@ -64,14 +62,11 @@
     "tz-croton-texensis",
     "tz-coreopsis-basalis",
     "tz-delphinium-carolinianum",
-    "p5",
-    "tz-colubrina-texensis",
-    "tz-cotinus-obovatus",
     "tz-cocculus-carolinus",
     "tz-clematis-drummondii",
-    "tz-chaetopappa-ericoides",
-    "tz-celtis-ehrenbergiana"
+    "tz-chaetopappa-ericoides"
   ],
+  "publishedPending": [],
   "needsRevision": [
     "tz-bernardia-myricifolia",
     "tz-carya-illinoinensis",
@@ -79,9 +74,13 @@
     "tz-diospyros-texana",
     "tz-cephalanthus-occidentalis",
     "tz-arbutus-xalapensis",
-    "tz-aesculus-pavia"
+    "tz-aesculus-pavia",
+    "p5",
+    "tz-colubrina-texensis",
+    "tz-celtis-ehrenbergiana",
+    "tz-cotinus-obovatus"
   ],
-  "note": "Owner approved three models and flagged four for revision; specific visual feedback pending.",
+  "note": "Owner approved ten pending models and requested fuller foliage on black dalea, Texas hogplum, spiny hackberry and American smoke tree; previous revision flags retained.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
