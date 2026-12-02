@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Joined roofs with shared eaves and simple gable parents
+
+Joined gable wings now support conventional hip parents and the eave sides of simple gable parents (not twin front-gable variants). A shared exterior union-perimeter eave system follows the main building and joined wings, omits internal attachment edges, and includes fascia and soffits. Extensions project level from the roof edge; this is a concept model rather than engineered sloping eaves. Effective overhang is bounded near tight footprint corners and reported in the inspector. Nonjoined additions remain separate, and parent gutters still disable joined mode. 200 layout and roof-area tests passed, including 160 overhang cases, 3,000 seam samples and 3,167 connected outline endpoints. Legacy disabled mode and gutter fallback verified. Editor and renderer syntax and loader checks passed. Live visual/browser, deployment, and standalone presentation checks remain outstanding. No private property data committed.
+
 ## Shared growth workflow for all project chats and new plants
 
 The canonical handoff is [docs/STUDIO-HANDOFF.md](docs/STUDIO-HANDOFF.md), linked from root and plant-model instructions. New drafts carry a source-linked `metadata.growthProfile` under the existing unified developmental-geometry contract; the publisher validates complete assets and merges them into [plant-growth/reviewed-profiles.json](plant-growth/reviewed-profiles.json). The original eight core profiles remain protected. Size publication is independent of mesh production approval; incomplete legacy meshes remain resumable, while new registry publication requires both size and developmental-geometry validation.
