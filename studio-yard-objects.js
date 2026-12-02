@@ -1,7 +1,8 @@
 /* MIT original generic everyday outdoor objects; dimensions in feet. */
 (function(g){'use strict';
 const rows=[
-['ironpicketfence','Decorative iron picket fence',8,.35,4,'#343b38'],
+['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
+['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
 ['brickcapcolumn','Brick column with limestone cap',2.5,2.5,5,'#a56c55'],
 ['commercialbench','Commercial slatted park bench',6,2.3,3,'#343b38'],
 ['bikerack','Commercial inverted-U bicycle rack',2.8,0.55,2.8,'#515c5b'],
@@ -30,11 +31,11 @@ const rows=[
 ['slatscreen','Horizontal slat privacy screen',6,.45,6,'#8b7157'],
 ['tropicalpot','Tropical foliage in decorative pot (generic)',3.4,3.4,4.5,'#b77b5e']
 ];
-const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e',...(k==='ironpicketfence'?{linear:true}:{})}])),kinds=Object.keys(catalog);
+const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e',...(['ironpicketfence','darkpicketfence'].includes(k)?{linear:true}:{})}])),kinds=Object.keys(catalog);
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
 const p=(shape,color,x,y,z,w,h,d,turn=0)=>out.push({shape,color,x,y,z,w,h,d,turn}),b=(...a)=>p('box',...a),cy=(...a)=>p('cylinder',...a),wheel=(x,y,z,w,h,d)=>{p('yardwheel',dark,x,y,z,w,h,d);p('yardwheel',metal,x,y,z,w*1.08,h*.43,d*.43);};
 if(k==='trashcart'||k==='recyclingcart'){b(c,0,.46,0,.82,.74,.80);b(c,0,.82,0,.92,.14,.86);b(dark,0,.925,0,.98,.07,.93);b(c,0,.975,0,.94,.035,.90);for(const x of [-.42,.42]){wheel(x,.12,.34,.11,.22,.31);b(dark,x,.77,.38,.065,.18,.08);}b(dark,0,.88,.46,.78,.045,.075);if(detail)for(const x of [-.29,-.15,.15,.29])b(c,x,.44,-.41,.035,.59,.035);b('#a3b1a3',0,.63,-.421,.23,.12,.02);}
-else if(k==='ironpicketfence'){
+else if(k==='ironpicketfence'||k==='darkpicketfence'){
  const post=Math.min(.15/o.w,.09),rail=Math.min(.09/o.height,.07),pick=Math.min(.055/o.w,.045),depth=Math.min(1,.09/o.h),n=Math.min(180,Math.max(2,Math.ceil(o.w/.43)));
  for(const x of [-.5+post/2,.5-post/2]){b(c,x,.47,0,post,.94,1);b(c,x,.955,0,post*1.35,.05,1.1);}
  for(const y of [.18,.79])b(c,0,y,0,1-post,rail,depth);
