@@ -27,17 +27,24 @@
     "tz-asclepias-oenotheroides",
     "tz-bouteloua-rigidiseta",
     "tz-calyptocarpus-vialis",
-    "tz-cercis-canadensis-var-texensis"
-  ],
-  "publishedPending": [
+    "tz-cercis-canadensis-var-texensis",
     "tz-ilex-vomitoria",
     "tz-abutilon-fruticosum",
     "tz-acleisanthes-obtusa",
     "tz-adiantum-pedatum",
-    "tz-aloysia-gratissima"
+    "tz-aloysia-gratissima",
+    "tz-clematis-texensis",
+    "tz-symphyotrichum-oblongifolium",
+    "tz-carex-cherokeensis"
   ],
-  "needsRevision": [],
-  "note": "Owner approved Texas grama and horseherb on 2026-12-01. No production promotion.",
+  "publishedPending": [],
+  "needsRevision": [
+    "tz-bernardia-myricifolia",
+    "tz-carya-illinoinensis",
+    "tz-chilopsis-linearis",
+    "tz-diospyros-texana"
+  ],
+  "note": "Owner approved three models and flagged four for revision; specific visual feedback pending.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",

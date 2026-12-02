@@ -9,8 +9,8 @@ const bark=[.31,.25,.19], green=stage==='young'?[.43,.56,.22]:stage==='dry'?[.33
 function leaf(a){let ang=R()*6.283, w=unit([Math.cos(ang),R()-.55,Math.sin(ang)]),u=unit(cross(w,[0,1,0])),v=cross(u,w),len=.045+R()*.035; // modest visual enlargement at lower LOD
 len*=q===0?2.5:q===1?1.7:1.2;let tip=add(a,mul(w,len)),mid=add(a,mul(w,len*.5)),ridge=add(mid,mul(v,len*.07)),col=mul(green,.8+R()*.4);let left=add(mid,mul(u,len*.24)),right=add(mid,mul(u,-len*.24));for(const [A,B] of [[a,left],[left,tip],[tip,right],[right,a]]){tri(A,B,ridge,col);tri(B,A,ridge,mul([.46,.53,.37],.85+R()*.15))}}
 function fruit(a){let b=add(a,[0,-.009,0]),d=add(b,[0,-.017,0]);tube(a,b,.004,.007,[.43,.42,.33],6);tube(b,d,.006,.001,[.36,.20,.10],6)}
-let root=[0,0,0], fork=[.15,2.0,.1];tube(root,[.03,.6,0],.48,.35,bark,10);tube([.03,.6,0],fork,.35,.25,bark,10);
-for(let i=0;i<9;i++){let angle=i*2.399+R()*.35,dx=Math.cos(angle),dz=Math.sin(angle),reach=2.5+R()*2.0;let a=add(fork,[0,R()*.8,0]),b=[dx*reach*.55,3.1+R(),dz*reach*.55],d=[dx*reach,4.1+R()*1.8,dz*reach];tube(a,b,.19,.105,bark,8);tube(b,d,.105,.045,bark,7);
+let root=[0,0,0], fork=[.15,2.0,.1];{const saved=s;for(let k=0;k<7;k++){let a=k*6.283/7,reach=.65+R()*.35;tube([Math.cos(a)*reach,0,Math.sin(a)*reach],[.03,.42,0],.10,.25,bark,8);}tube(root,[.03,.6,0],.64,.39,bark,12);tube([.03,.6,0],[-.13,1.25,.08],.39,.31,bark,10);tube([-.13,1.25,.08],fork,.31,.25,bark,10);s=saved;}
+for(let i=0;i<9;i++){let angle=i*2.399+R()*.35,dx=Math.cos(angle),dz=Math.sin(angle),reach=2.5+R()*2.0;let a=add(fork,[0,R()*.8,0]),b=[dx*reach*.55,3.1+R(),dz*reach*.55],d=[dx*reach,4.1+R()*1.8,dz*reach];{const saved=s;let elbow=add(a,[dx*reach*.28,.35,dz*reach*.28]);tube(a,elbow,.23,.16,bark,9);tube(elbow,b,.16,.105,bark,8);let bend=add(b,mul(sub(d,b),.55));bend[1]-=.32;tube(b,bend,.105,.073,bark,8);tube(bend,d,.073,.045,bark,7);s=saved;}
 for(let j=0;j<8;j++){let theta=angle+(j-3.5)*.36, h=R(),base=add(b,mul(sub(d,b),.3+h*.7)),end=add(base,[Math.cos(theta)*(1+R()),.5+R()*1.7,Math.sin(theta)*(1+R())]);tube(base,end,.04,.009,bark,5);
 for(let k=0;k<5;k++){let t=k/5, twig=add(base,mul(sub(end,base),t)),a2=R()*6.283,tip=add(twig,[Math.cos(a2)*.6,.25+R()*.55,Math.sin(a2)*.6]);tube(twig,tip,.009,.002,bark,4);
 let count=[16,36,80][q];if(stage==='dry')count=Math.floor(count*.65);for(let l=0;l<count;l++){let a3=R()*6.283,rr=Math.sqrt(R())*.48, y=(R()-.5)*.65;leaf(add(tip,[Math.cos(a3)*rr,y,Math.sin(a3)*rr]))}
@@ -18,4 +18,53 @@ if(stage==='fall'&&R()<.3)fruit(tip);if(stage==='young'&&R()<.25){let z=tip;for(
 }}}
 return {positions:new Float32Array(p),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
-export const metadata={id:'p8',scientific:'Quercus fusiformis',common:'Escarpment Live Oak',primary:'https://www.wildflower.org/plants/result.php?id_plant=QUFU',morphology:['Short trunk and spreading crooked limbs; semi-evergreen elliptic leathery leaves; yellow catkins and elongated acorns.','Supplement: https://www.worldfloraonline.org/taxon/wfo-0000290856'],notes:['Original stylized open-grown tree; branch arrangement, leaf density, LOD enlargement and colors are artistic approximations. Dry stage retains foliage; young represents spring flush, not tree age.'],triangleCounts:{"leafy":{"high":234310,"medium":107590,"low":49990},"young":{"high":237910,"medium":111510,"low":52910},"mature":{"high":234310,"medium":107590,"low":49990},"fall":{"high":237070,"medium":110398,"low":52558},"dry":{"high":153670,"medium":70150,"low":32710}},tests:{"smokeCases":15,"seedRepeatability":true,"seedVariation":true},stageLabels:{leafy:'Green foliage',young:'Spring flush and catkins',mature:'Mature foliage',fall:'Acorns',dry:'Sparse evergreen foliage'},framing:'bounds',ready:true};
+export const metadata={
+  "id": "p8",
+  "scientific": "Quercus fusiformis",
+  "common": "Escarpment Live Oak",
+  "primary": "https://www.wildflower.org/plants/result.php?id_plant=QUFU",
+  "morphology": [
+    "Short trunk and spreading crooked limbs; semi-evergreen elliptic leathery leaves; yellow catkins and elongated acorns.",
+    "Supplement: https://www.worldfloraonline.org/taxon/wfo-0000290856"
+  ],
+  "notes": [
+    "Original stylized open-grown tree; branch arrangement, leaf density, LOD enlargement and colors are artistic approximations. Dry stage retains foliage; young represents spring flush, not tree age."
+  ],
+  "triangleCounts": {
+    "leafy": {
+      "high": 234752,
+      "medium": 108032,
+      "low": 50432
+    },
+    "young": {
+      "high": 238792,
+      "medium": 111312,
+      "low": 53512
+    },
+    "mature": {
+      "high": 234752,
+      "medium": 108032,
+      "low": 50432
+    },
+    "fall": {
+      "high": 237488,
+      "medium": 110552,
+      "low": 52568
+    },
+    "dry": {
+      "high": 154112,
+      "medium": 70592,
+      "low": 33152
+    }
+  },
+  "tests": "75 independent cases passed",
+  "stageLabels": {
+    "leafy": "Green foliage",
+    "young": "Spring flush and catkins",
+    "mature": "Mature foliage",
+    "fall": "Acorns",
+    "dry": "Sparse evergreen foliage"
+  },
+  "framing": "bounds",
+  "ready": true
+};

@@ -14,7 +14,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high'){
  for(let j=0;j<trunks;j++){let a=j*2.094+rnd()*.5,base=[Math.cos(a)*.10,0,Math.sin(a)*.10],fork=[Math.cos(a)*.43,1.5*scale,Math.sin(a)*.43],top=[Math.cos(a)*.95,3.45*scale,Math.sin(a)*.95];tube(base,fork,.13,.085,bark);tube(fork,top,.085,.035,bark);
  for(let k=0;k<count;k++){let f=.12+.83*k/count,root=add(fork,mul(sub(top,fork),f)),ang=a+(k*2.399),rad=(1.25+1.05*Math.sin(f*Math.PI))*(.85+.3*rnd()),end=add(root,[Math.cos(ang)*rad,(.65+rnd()*.65)*scale,Math.sin(ang)*rad]),bend=add(root,mul(sub(end,root),.55));bend[1]-=.14;tube(root,bend,.035*(1-f*.5),.018,bark);tube(bend,end,.018,.005,bark);
  for(let t=0;t<twigs;t++){let q=(t+1)/(twigs+1),start=add(bend,mul(sub(end,bend),q)),az=ang+(t%2?1:-1)*(.55+rnd()*.65),tip=add(start,[Math.cos(az)*(.35+rnd()*.35),.22+rnd()*.35,Math.sin(az)*(.35+rnd()*.35)]);tube(start,tip,.006,.0018,bark);
- for(let h=0;h<leaves;h++){let pos=add(start,mul(sub(tip,start),(h+1)/(leaves+1))),la=az+(h%2?1:-1)*1.25;let z=rnd();if(stage==='young'){for(let m=0;m<3;m++)flower(add(pos,[Math.cos(m*2.1)*.009,0,Math.sin(m*2.1)*.009]),la+m);if(z<.12)leaf(pos,la,.035,[.42,.55,.19]);}else if(stage!=='dry'){let col=stage==='fall'?[.67+z*.2,.37+z*.24,.10]:[.15+z*.09,.35+z*.17,.12+z*.06];if(stage!=='fall'||z>.22)leaf(pos,la,.055+rnd()*.035,col);}if((stage==='fall'||stage==='dry')&&z<.18)pod(pos,la);}
+ for(let h=0;h<leaves;h++){let pos=add(start,mul(sub(tip,start),(h+1)/(leaves+1))),la=az+(h%2?1:-1)*1.25;let z=rnd();if(stage==='young'){for(let m=0;m<3;m++)flower(add(pos,[Math.cos(m*2.1)*.009,0,Math.sin(m*2.1)*.009]),la+m);if(z<.12)leaf(pos,la,.049,[.42,.55,.19]);}else if(stage!=='dry'){let col=stage==='fall'?[.67+z*.2,.37+z*.24,.10]:[.15+z*.09,.35+z*.17,.12+z*.06];if(stage!=='fall'||z>.22)leaf(pos,la,.077+rnd()*.049,col);}if((stage==='fall'||stage==='dry')&&z<.18)pod(pos,la);}
  }
  if(stage==='young')for(let h=0;h<9;h++){let o=add(root,mul(sub(bend,root),(h+1)/10));for(let m=0;m<3;m++)flower(add(o,[Math.cos(m*2.1)*.012,.008,Math.sin(m*2.1)*.012]),ang+m);}
  }
@@ -28,7 +28,7 @@ export const metadata={
   "common": "Texas Redbud",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=CECAT",
   "morphology": "https://www.wildflower.org/herbaria/show.php?id=772",
-  "notes": "Original multi-trunk spreading small tree, rounded cordate leaves with slightly undulating margins, rose-purple clustered flowers on bare branches before foliage, flattened reddish pods and deciduous winter habit. Branch architecture, simplified pea flowers, colors and seasonal retention are artistic approximations; no imported assets.",
+  "notes": "Original multi-trunk spreading small tree, enlarged rounded cordate leaves with slightly undulating margins, rose-purple clustered flowers on bare branches before foliage, flattened reddish pods and deciduous winter habit. Branch architecture, simplified pea flowers, colors and seasonal retention are artistic approximations; no imported assets.",
   "triangleCounts": {
     "leafy": {
       "high": 44952,

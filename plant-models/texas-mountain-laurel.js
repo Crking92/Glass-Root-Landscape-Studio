@@ -26,9 +26,9 @@ export function buildMountainLaurel(seed=42,stage="mature",detail="high"){
  }
  function raceme(p,phi,id){reset(id,181);const length=r(.095,.17),lean=r(.035,.075),count=hi?18:md?14:9,at=t=>add(p,rad(phi,lean*t,-length*t+.012*Math.sin(Math.PI*t)));branch([at(0),at(.33),at(.66),at(1)],.0018,.00055,twig,4);for(let j=0;j<count;j++){reset(id*30+j,201);const t=(j+.3)/count,a=phi+j*2.399+r(-.24,.24),node=at(t),end=add(node,rad(a,r(.008,.016),r(-.005,.002)));tube(node,end,.00075,.00045,twig,3);pea(end,a,id*30+j,stage==="young"?j>count*.25:j>count*.85);}}
  function pod(p,phi,id){reset(id,211);const len=r(.065,.135),lobes=2+Math.floor(rand()*4),col=stage==="dry"?[.39,.32,.25]:[.58,.56,.47],at=t=>add(p,rad(phi,.025*t,-len*t));tube(p,at(.13),.0014,.001,col,4);const pts=[],radii=[];for(let j=0;j<=lobes*2;j++){const t=j/(lobes*2);pts.push(at(.13+.87*t));radii.push((j===0||j===lobes*2?.002:j%2?.009:.0048)*r(.88,1.1))}for(let j=1;j<pts.length;j++)tube(pts[j-1],pts[j],radii[j-1],radii[j],col,hi?7:5);}
- reset(0,17);const height=r(.88,1.12),spread=r(.85,1.13),trunks=3+Math.floor(rand()*3),branches=hi?7:md?5:4,twigs=hi?5:md?4:3,leaves=hi?10:md?8:5;
+ reset(0,17);const height=r(.88,1.12),spread=r(.85,1.13),trunks=2+Math.floor(rand()*3),branches=hi?7:md?5:4,twigs=hi?5:md?4:3,leaves=hi?10:md?8:5;
  for(let i=0;i<trunks;i++){
-  reset(i,31);const phi=i*TAU/trunks+r(-.32,.32),base=rad(phi,r(.035,.15),0),H=r(2.65,3.55)*height,R=r(.48,1.08)*spread,thick=r(.055,.10),points=[];for(let k=0;k<=8;k++){const t=k/8;points.push(add(base,rad(phi+.25*Math.sin(t*3),R*t**1.18,H*t)));}branch(points,thick,.009,bark,hi?9:6);
+  reset(i,31);const phi=i*TAU/trunks+r(-.32,.32),base=rad(phi,r(.035,.15),0),H=r(2.65,3.55)*height,R=r(.48,1.08)*spread,thick=r(.085,.145),points=[];for(let k=0;k<=8;k++){const t=k/8;points.push(add(base,rad(phi+.42*Math.sin(t*4),R*t**1.65,H*t)));}branch(points,thick,.009,bark,hi?9:6);branch([base,points[1]],thick*1.45,thick*.88,bark,hi?10:7);
   const on=t=>{const k=Math.min(7,Math.floor(t*8));return add(points[k],mul(sub(points[k+1],points[k]),t*8-k));};
   for(let j=0;j<branches;j++){
    reset(i*20+j,43);const t=.33+j*.64/(branches-1),p=on(t),a=phi+(j%2?1:-1)*r(.55,1.7),reach=r(.48,.96)*(1-.55*t)*spread,up=r(.35,.78)*(1-.25*t)*height,mid=add(p,rad(a,reach*.49,up*.40)),end=add(p,rad(a,reach,up));branch([p,mid,end],.026*(1-.45*t),.0045,bark,hi?7:5);

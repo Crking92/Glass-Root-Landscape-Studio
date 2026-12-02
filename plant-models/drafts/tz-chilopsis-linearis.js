@@ -12,7 +12,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high'){
  function flower(p,d){const [u,v]=frame(d),n=10, A=ring(p,d,.004,n),B=ring(add(p,mul(d,.021)),d,.008,n);const E=Array.from({length:n},(_,i)=>{let a=i*2*Math.PI/n,r=i%2?.012:.019;return add(add(p,mul(d,.034+(i%2?0:.004))),add(mul(u,r*Math.cos(a)),mul(v,r*Math.sin(a))));});for(let i=0;i<n;i++){let j=(i+1)%n;tri(A[i],A[j],B[j],[.76,.53,.65]);tri(A[i],B[j],B[i],[.76,.53,.65]);let c=i%2?[.78,.37,.59]:[.89,.51,.70];tri(B[i],B[j],E[j],c);tri(B[i],E[j],E[i],c);tri(E[j],B[j],B[i],[.91,.76,.65]);tri(E[i],E[j],B[i],[.83,.48,.65]);} }
  function pod(p){let b=add(p,[.012,-.09,0]),c=add(b,[-.008,-.11,.009]);tube(p,b,.003,.004,[.52,.39,.22],4);tube(b,c,.004,.001,[.52,.39,.22],4);}
  const scale=stage==='young'?.57:1;
- for(let k=0;k<4;k++){let a=k*1.57+rnd()*.4,root=[Math.cos(a)*.12,0,Math.sin(a)*.12],bend=[Math.cos(a)*.48,1.25+rnd()*.3,Math.sin(a)*.48],fork=[Math.cos(a)*.95,2.5+rnd()*.6,Math.sin(a)*.95];tube(root,bend,.13,.085,bark);tube(bend,fork,.085,.047,bark);
+ for(let k=0;k<3;k++){let a=k*2.1+rnd()*.65,root=[Math.cos(a)*.08,0,Math.sin(a)*.08],knee=[Math.cos(a)*.32,.65,Math.sin(a)*.32],bend=[Math.cos(a+.45)*(.65+k*.22),1.05+k*.35,Math.sin(a+.45)*(.65+k*.22)],fork=[Math.cos(a-.2)*(1.05+k*.3),2.35+k*.55,Math.sin(a-.2)*(1.05+k*.3)];tube(root,knee,.115-k*.015,.085-k*.01,bark);tube(knee,bend,.085-k*.01,.065,bark);tube(bend,fork,.065,.035,bark);
  for(let j=0;j<5;j++){let t=a+(j-2)*.48+rnd()*.3,base=add(bend,mul(sub(fork,bend),.35+j*.14)),elbow=add(base,[Math.cos(t)*(.65+rnd()*.4),.65+rnd()*.5,Math.sin(t)*(.65+rnd()*.4)]),end=add(elbow,[Math.cos(t)*.65,.65+rnd()*.5,Math.sin(t)*.65]);tube(base,elbow,.038,.019,bark);tube(elbow,end,.019,.008,twig);
  for(let h=0;h<(q+2);h++){let ang=t+(h%2?1:-1)*(.5+rnd()),start=add(elbow,mul(sub(end,elbow),h/(q+2))),tip=add(start,[Math.cos(ang)*(.3+rnd()*.4),.25+rnd()*.35,Math.sin(ang)*(.3+rnd()*.4)]);tube(start,tip,.006,.0018,twig,4);
  if(!dry)for(let m=0;m<q*2;m++){let p=add(start,mul(sub(tip,start),(m+1)/(q*2+1))),theta=ang+(m%2?1:-1)*(1+rnd()*.6);leaf(p,unit([Math.cos(theta),.15-rnd()*.6,Math.sin(theta)]));}
@@ -22,41 +22,41 @@ export function buildSpecies(seed=42,stage='mature',detail='high'){
  return {positions:new Float32Array(P.map(v=>v*scale)),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
 
-export const metadata = {
+export const metadata={
   "id": "tz-chilopsis-linearis",
   "scientific": "Chilopsis linearis",
   "common": "Desert Willow",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=CHLI2",
   "morphology": "Open branching deciduous tree, slender entire leaves, terminal five-lobed funnel flowers, elongated hanging capsules.",
-  "notes": "Original artistic approximation: four leaning stems, crown proportions, foliage density, rose flower palette and seasonal states; no cultivar implied. Young stage scaled. No browser review.",
+  "notes": "Original artistic approximation: three unequal, crooked, leaning stems with an open asymmetric base, crown proportions, foliage density, rose flower palette and seasonal states; no cultivar implied. Young stage scaled. No browser review.",
   "triangleCounts": {
     "leafy": {
-      "high": 27968,
-      "medium": 17216,
-      "low": 9024
+      "high": 21024,
+      "medium": 12948,
+      "low": 6792
     },
     "young": {
-      "high": 27968,
-      "medium": 17216,
-      "low": 9024
+      "high": 21024,
+      "medium": 12948,
+      "low": 6792
     },
     "mature": {
-      "high": 63968,
-      "medium": 46016,
-      "low": 30624
+      "high": 48024,
+      "medium": 34548,
+      "low": 22992
     },
     "fall": {
-      "high": 29456,
-      "medium": 18592,
-      "low": 9776
+      "high": 22288,
+      "medium": 13796,
+      "low": 7528
     },
     "dry": {
-      "high": 4016,
-      "medium": 3328,
-      "low": 2400
+      "high": 2880,
+      "medium": 2260,
+      "low": 1736
     }
   },
-  "tests": "15 seed-42 stage/LOD checks passed; finite equal Float32Array buffers, positive XYZ bounds, RGB range, exact repeatability and seed-73 position variation for every configuration.",
+  "tests": "75 independent validation cases passed; seed repeatability and variation passed.",
   "stageLabels": {
     "leafy": "Leafy",
     "young": "Young",
