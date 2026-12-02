@@ -32,19 +32,19 @@
     "tz-abutilon-fruticosum",
     "tz-acleisanthes-obtusa",
     "tz-adiantum-pedatum",
-    "tz-aloysia-gratissima"
-  ],
-  "publishedPending": [
-    "tz-bernardia-myricifolia",
-    "tz-carya-illinoinensis",
+    "tz-aloysia-gratissima",
     "tz-clematis-texensis",
-    "tz-chilopsis-linearis",
-    "tz-diospyros-texana",
     "tz-symphyotrichum-oblongifolium",
     "tz-carex-cherokeensis"
   ],
-  "needsRevision": [],
-  "note": "Owner approved Yaupon, Indian mallow, Berlandier's trumpet, Maidenhair fern and Whitebrush on 2026-12-01; visual approval only.",
+  "publishedPending": [],
+  "needsRevision": [
+    "tz-bernardia-myricifolia",
+    "tz-carya-illinoinensis",
+    "tz-chilopsis-linearis",
+    "tz-diospyros-texana"
+  ],
+  "note": "Owner approved three models and flagged four for revision; specific visual feedback pending.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
