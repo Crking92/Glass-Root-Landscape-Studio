@@ -1041,6 +1041,71 @@
         ]
       ],
       "note": "Texas A&M reports 15–20 inches overall height and small distinct clumps; NPSOT lists 1–2 ft spread. Target is the lower end of landscape spread range. Separate vertical foliage height is unverified (blade length does not establish foliage height). Stock sizes and time to target are editable estimates."
+    },
+    "tz-aristida-purpurea": {
+      "scientific": "Aristida purpurea",
+      "habit": "Dense tuft of fine rolled basal leaves with narrow nodding panicles and three spreading awns",
+      "reference": {
+        "height": [
+          1,
+          1.6666666666666667
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1,
+        "initialHeight": 0.25,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=arpu9"
+        ],
+        [
+          "Texas A&M Plants of Texas Rangelands",
+          "https://rangeplants.tamu.edu/plant/purple-threeawn/"
+        ]
+      ],
+      "note": "Wildflower Center describes typical 12–20 inch stature and separately lists culms 25–70 cm; Texas A&M gives up to 20 inches and describes a perennial. Wildflower Center duration field says annual, conflicting with Texas A&M. Use the regional perennial interpretation without modeling lifespan. Separate foliage height and clump width not verified; 1-ft design width, initial stock and timing are editable estimates."
+    },
+    "tz-andropogon-glomeratus": {
+      "scientific": "Andropogon glomeratus",
+      "habit": "Upright warm-season tufting grass with dense bushy terminal inflorescences",
+      "reference": {
+        "height": [
+          2,
+          6
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 2.5,
+        "initialHeight": 0.65,
+        "initialSpread": 0.4,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "NC State Extension (Anatherum glomeratum, synonym Andropogon glomeratus)",
+          "https://plants.ces.ncsu.edu/plants/anatherum-glomeratum/common-name/bush-beard-grass/"
+        ],
+        [
+          "Wildflower Center Central Texas recommended list",
+          "https://www.wildflower.org/collections/printable.php?collection=TX_central"
+        ]
+      ],
+      "note": "NC State reports 2–6 ft height and 2–3 ft spread and recognizes Anatherum glomeratum; keep exact existing palette name for compatibility. Wildflower Center regional list confirms perennial moist/wet-site habit. Separate foliage height unverified. Target, stock dimensions and timing are editable design estimates; no recruitment or hydrology simulation."
     }
   }
 }
