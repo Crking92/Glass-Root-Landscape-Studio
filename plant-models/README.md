@@ -202,3 +202,7 @@ Verified 150 combinations of 2 species × 5 states × 3 detail levels × 5 seeds
 ## Green milkweed — 2026-11-29
 
 Asclepias viridis (`tz-asclepias-viridis`), draft blob `8272a0d2c6056966cfa5ad67477e33c2714d3c54`. Original procedural geometry; sources and primary-profile HTTP 403 limitation retained in registry metadata. Publisher passed 75 raw combinations (finite matched nonindexed buffers, display RGB, positive bounds, repeatability and seed variation) and 75 normalized combinations (unit bounds, finite normals and exact ID/name lookup). Pending owner review; browser and deployment not verified.
+
+## Unified growth retrofit — 2026-12-02
+
+Mealy blue sage and blackfoot daisy now have independent developmental architecture, using their existing reviewed size profiles. Each passed 75 base cases, 150 development cases, and 75 exact mature-buffer comparisons against the previous generator; no validation warnings. Mature approvals are retained, juvenile appearance still requires visual review. The registry and Lab cache key were updated. No new species, saved-project changes or production default promotion. Live browser and deployment checks pending.
