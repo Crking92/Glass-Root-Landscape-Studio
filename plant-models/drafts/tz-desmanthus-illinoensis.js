@@ -22,12 +22,36 @@ export const metadata = {
     "Upright perennial legume with bipinnate leaves, pale globular flower heads and clustered curved flattened pods; Wildflower Center profile reference, not independently retrieved this run."
   ],
   "notes": [
-    "Adapted starter tube and triangle primitives; leaflet counts, pod curvature, flower detail and seasonal colors artistic approximations. Pending smoke tests."
+    "Adapted starter tube and triangle primitives; leaflet counts, pod curvature, flower detail and seasonal colors artistic approximations. All 15 combinations passed finite buffer, repeatability and variation checks."
   ],
-  "triangleCounts": {},
-  "tests": {
-    "smokeCases": 0
+  "triangleCounts": {
+    "leafy": {
+      "high": 39508,
+      "medium": 38150,
+      "low": 36792
+    },
+    "young": {
+      "high": 39508,
+      "medium": 38150,
+      "low": 36792
+    },
+    "mature": {
+      "high": 57988,
+      "medium": 49210,
+      "low": 42112
+    },
+    "fall": {
+      "high": 54628,
+      "medium": 50750,
+      "low": 46872
+    },
+    "dry": {
+      "high": 15876,
+      "medium": 13230,
+      "low": 10584
+    }
   },
+  "tests": 75,
   "stageLabels": {
     "leafy": "Leafy",
     "young": "Young",
@@ -36,5 +60,5 @@ export const metadata = {
     "dry": "Dry stems"
   },
   "framing": "bounds",
-  "ready": false
+  "ready": true
 };
