@@ -39,4 +39,22 @@ function compoundEnvelope(o,p){
 const sides=['north','east','south','west'],openingKinds=['window','doublewindow','door','doubledoor','glassdoor'];
 function validOpenings(a){return !!a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(side=>sides.includes(side)&&Array.isArray(a[side])&&a[side].length<=40&&a[side].every(v=>v&&typeof v==='object'&&Object.keys(v).every(k=>['kind','offset','width','height','sill'].includes(k))&&openingKinds.includes(v.kind)&&Number.isFinite(v.offset)&&Math.abs(v.offset)<=.5&&Number.isFinite(v.width)&&v.width>=.25&&v.width<=40&&Number.isFinite(v.height)&&v.height>=.25&&v.height<=30&&Number.isFinite(v.sill)&&v.sill>=0&&v.sill<=30));}
 function openings(o,side,p=profile(o)){const a=o.architecture?.openings;if(!a||!Object.hasOwn(a,side))return null;const span=['north','south'].includes(side)?o.w:o.h,available=Math.max(0,p.eave-p.floor),margin=Math.min(.25,span*.02);if(available<.35||span<.6)return [];return a[side].map(v=>{const width=Math.min(v.width,span-2*margin),height=Math.min(v.height,available-.1),sill=Math.max(0,Math.min(v.sill,available-height-.1)),limit=Math.max(0,(span-width)/2-margin),u=Math.max(-limit,Math.min(limit,v.offset*span));return {...v,width,height,sill,u,bottom:p.floor+sill};});}
-g.StudioHouseShape=Object.freeze({profile,envelope,validOpenings,openings,openingKinds,sides});})(globalThis);
+
+// Extend the actual perimeter of the existing roof without moving the walls.
+// Each perimeter vertex is shared by adjoining strips, including at corners.
+function eaves(o,p=profile(o),rr=envelope(o,p)){
+ const a=o.architecture||{},d=Math.min(4,Math.max(0,Number(a.overhang)||0),o.w*.2,o.h*.2),th=Math.min(1.5,Math.max(0,Number(a.fasciaDepth??.5)||0)),X=o.w/2,Z=o.h/2,eps=1e-7;
+ const result={roof:[],fascia:[],soffit:[],outline:[],depth:d,thickness:th};
+ if(d<eps)return result;
+ const sides=[{axis:2,fixed:-Z,lo:-X,hi:X},{axis:0,fixed:X,lo:-Z,hi:Z},{axis:2,fixed:Z,lo:-X,hi:X},{axis:0,fixed:-X,lo:-Z,hi:Z}],edges=sides.map(()=>[]);
+ function gradient(poly){for(let i=1;i<poly.length-1;i++){const A=poly[0],B=poly[i],C=poly[i+1],x=B[0]-A[0],z=B[2]-A[2],u=C[0]-A[0],v=C[2]-A[2],det=x*v-z*u;if(Math.abs(det)>eps)return [( (B[1]-A[1])*v-(C[1]-A[1])*z)/det,(x*(C[1]-A[1])-u*(B[1]-A[1]))/det];}return null;}
+ for(const poly of rr.roof){const g=gradient(poly);if(!g)continue;for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length];for(const [j,S] of sides.entries()){const t=S.axis===0?2:0;if(Math.abs(A[S.axis]-S.fixed)<eps&&Math.abs(B[S.axis]-S.fixed)<eps&&Math.abs(A[t]-B[t])>eps)edges[j].push({A,B,t,g});}}}
+ const samples=sides.map((S,j)=>{const t=S.axis===0?2:0,ts=[S.lo,S.hi,...edges[j].flatMap(e=>[e.A[t],e.B[t]])].sort((a,b)=>a-b).filter((v,i,arr)=>!i||v-arr[i-1]>eps);return ts.map(v=>{const candidates=edges[j].filter(e=>v>=Math.min(e.A[t],e.B[t])-eps&&v<=Math.max(e.A[t],e.B[t])+eps).map(e=>({y:e.A[1]+(v-e.A[t])/(e.B[t]-e.A[t])*(e.B[1]-e.A[1]),g:e.g}));const y=candidates.length?Math.max(...candidates.map(c=>c.y)):p.eave,x=S.axis===0?S.fixed:v,z=S.axis===2?S.fixed:v,dx=Math.abs(Math.abs(x)-X)<eps?Math.sign(x)*d:0,dz=Math.abs(Math.abs(z)-Z)<eps?Math.sign(z)*d:0,top=candidates.filter(c=>Math.abs(c.y-y)<eps),outerY=top.length?top.reduce((n,c)=>n+c.y+c.g[0]*dx+c.g[1]*dz,0)/top.length:y;return {inner:[x,y,z],outer:[x+dx,outerY,z+dz]};});});
+ // Average the two estimates at each corner so fascia and roof meet exactly.
+ const corners=new Map();for(const row of samples)for(const v of [row[0],row.at(-1)]){const k=v.inner[0].toFixed(6)+'|'+v.inner[2].toFixed(6),list=corners.get(k)||[];list.push(v);corners.set(k,list);}
+ for(const list of corners.values()){const y=list.reduce((n,v)=>n+v.inner[1],0)/list.length,oy=list.reduce((n,v)=>n+v.outer[1],0)/list.length;for(const v of list){v.inner[1]=y;v.outer[1]=oy;}}
+ const lower=v=>[v[0],v[1]-th,v[2]];
+ for(const row of samples)for(let i=1;i<row.length;i++){const A=row[i-1],B=row[i],q=[A.inner,B.inner,B.outer,A.outer];result.roof.push([q[0],q[1],q[2]],[q[0],q[2],q[3]]);if(th>eps){result.fascia.push([A.outer,B.outer,lower(B.outer),lower(A.outer)]);result.soffit.push([lower(q[0]),lower(q[1]),lower(q[2])],[lower(q[0]),lower(q[2]),lower(q[3])]);}result.outline.push([A.outer,B.outer]);}
+ return result;
+}
+g.StudioHouseShape=Object.freeze({profile,envelope,eaves,validOpenings,openings,openingKinds,sides});})(globalThis);
