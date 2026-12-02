@@ -1096,3 +1096,5 @@ Refined only the fictional 150 × 290 ft country starter: shared sinuous no-mow/
 
 ### Residential detail kit (development branch)
 Adds optional gable-roof solar arrays and a dedicated centered garage facade (default combined facade unchanged), plus original generic mini trampoline, toddler play set and contextual streetlight models. New assets are conceptual, adjustable in feet, and do not certify construction, electrical or playground safety. Solar is a building appearance option, not independently movable panels; array count/layout are automatic. Existing projects remain compatible with the new code. Branch-only until browser QA and review; no client data or third-party imagery included.
+
+Residential detail kit follow-up: adds four generic catalog objects (full-size trampoline, two-seat swing frame, basketball hoop, post mailbox). Geometry smoke checks pass for both detail settings. These are visual concepts only; no installation or safety claims. Existing shed, patio cover and downspout options remain in place. Browser and visual review remain pending.
