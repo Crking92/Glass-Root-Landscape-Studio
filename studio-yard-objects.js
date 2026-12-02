@@ -1,6 +1,9 @@
 /* MIT original generic everyday outdoor objects; dimensions in feet. */
 (function(g){'use strict';
 const rows=[
+['parkflagpole','Municipal flagpole (bare)',1.8,1.8,20,'#b9c2c3'],
+['historicmarker','Historic interpretive marker (blank plaque)',2.2,0.65,5,'#675c49'],
+['petwastestation','Pet waste bag dispenser and bin',2.1,2,6,'#425b4b'],
 ['parktrash','Commercial slatted trash receptacle',2.2,2.2,3.2,'#343b38'],
 ['parkrecycle','Commercial dome-top recycling receptacle',2.2,2.2,3.4,'#35658d'],
 ['parkfountain','Large circular formal fountain',17,17,7,'#c3b59a'],
@@ -104,6 +107,24 @@ else if(k==='playclimber'){
  const steel='#6b7772',wood='#ae8a5d';for(const x of [-.43,.43])for(const z of [-.40,.40])b(wood,x,.5,z,.065,1,.07);
  for(const z of [-.40,.40]){b(steel,0,.96,z,.91,.05,.045);for(let j=0;j<7;j++)b(steel,0,.15+j*.115,z,.85,.027,.035);}
  for(let j=0;j<7;j++)b(steel,-.42+j*.14,.96,0,.03,.035,.83);
+}
+else if(k==='parkflagpole'){
+ const wide=v=>Math.min(1,v/o.w),deep=v=>Math.min(1,v/o.h);
+ cy('#b9b4a7',0,.008,0,1,.016,1);cy('#949e9f',0,.03,0,wide(.7),.045,deep(.7));
+ for(let i=0;i<8;i++){const d=.27-.12*i/7;cy(c,0,.045+(i+.5)*.114,0,wide(d),.115,deep(d));}
+ cy('#c8b37a',0,.977,0,wide(.26),.034,deep(.26));
+}
+else if(k==='historicmarker'){
+ b('#756e58',0,.035,0,.65,.07,.94);b('#514f45',0,.43,0,.12,.86,.35);
+ b('#6d604c',0,.79,0,.94,.39,.38);b('#a5946d',0,.79,.215,.85,.34,.08);
+ b('#6d604c',0,.94,.27,.16,.09,.025);
+}
+else if(k==='petwastestation'){
+ b('#65706a',0,.025,0,.75,.05,.78);b('#3e4942',0,.48,-.28,.09,.96,.12);
+ b(c,0,.75,-.18,.65,.27,.37);b('#26332c',0,.68,.035,.30,.045,.025);
+ b('#e4e6da',0,.81,.015,.43,.10,.025);
+ cy(c,0,.24,.08,.85,.42,.80);cy('#28362c',0,.47,.08,.91,.06,.85);
+ cy('#171d19',0,.505,.08,.48,.012,.43);
 }
 else if(k==='waterTower'){
  const steel='#bac6ca',shade='#879ba4',white='#dbe4e5';
