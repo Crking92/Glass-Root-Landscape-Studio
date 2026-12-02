@@ -25,7 +25,7 @@ async function clientBoot(){
  const duration=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:data.transition;
  const pause=()=>{clearTimeout(timer);timer=null;playing=false;$('play').textContent='Play tour';};
  function focus(){ $('host').querySelector('canvas')?.focus({preventScroll:true});}
- function setMode(v){mode=v;session?.setEditing({mode,selected:null});$('walkControls').hidden=mode!=='walk';$('mode').textContent=mode==='walk'?'Switch to orbit':'Switch to walk';$('hint').textContent=mode==='walk'?'Drag to look around, click ground to jump, WASD or arrows to move.':'Drag to orbit, right-drag to pan, scroll to zoom.';}
+ function setMode(v){mode=v;session?.setEditing({mode,selected:null});$('walkControls').hidden=mode!=='walk';$('mode').textContent=mode==='walk'?'Switch to orbit':'Switch to walk';$('hint').textContent=mode==='walk'?'Drag to look around, click ground to jump, WASD or arrows to move.':'Drag or right-drag to orbit; middle-drag or Shift + right-drag to pan; scroll to zoom.';}
  function show(i,animate=true){if(!session)return;current=((i%views.length)+views.length)%views.length;const v=views[current];session.updateSettings({lighting:v.lighting,month:v.month,detail:v.detail,prototypes:v.prototypes});setMode(v.mode);session.restoreCamera(v.camera,animate?duration():0);$('view').value=String(current);$('counter').textContent=(current+1)+' / '+views.length+' · '+v.name;}
  function schedule(){clearTimeout(timer);if(!playing)return;timer=setTimeout(()=>{if(!playing)return;if(current===views.length-1){pause();return;}show(current+1);schedule();},data.dwell+duration());}
  for(const [i,v] of views.entries()){const op=document.createElement('option');op.value=String(i);op.textContent=v.name;$('view').append(op);}
