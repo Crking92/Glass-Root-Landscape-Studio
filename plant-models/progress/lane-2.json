@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 25,
+  "nextIndex": 26,
   "next": {
-    "id": "tz-elymus-canadensis",
-    "scientific": "Elymus canadensis",
-    "common": "Canada Wildrye",
+    "id": "tz-eragrostis-spectabilis",
+    "scientific": "Eragrostis spectabilis",
+    "common": "Purple Lovegrass",
     "kind": "grass",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ELCA4"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ERSP"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
