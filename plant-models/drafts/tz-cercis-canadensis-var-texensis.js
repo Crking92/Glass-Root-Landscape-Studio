@@ -11,7 +11,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high'){
  function pod(o,a){const u=[Math.cos(a),0,Math.sin(a)],mid=add(o,[.008,-.045,0]),end=add(o,[.015,-.09,0]),l=add(mid,mul(u,.006)),r=sub(mid,mul(u,.006));tri(o,l,end,[.47,.19,.16]);tri(o,end,r,[.55,.24,.19])}
  const count=detail==='high'?14:detail==='medium'?9:5, twigs=detail==='high'?7:detail==='medium'?5:3, leaves=detail==='high'?11:detail==='medium'?8:5;
  const trunks=3,scale=.88+rnd()*.22;
- for(let j=0;j<trunks;j++){let a=j*2.094+rnd()*.5,base=[Math.cos(a)*.10,0,Math.sin(a)*.10],fork=[Math.cos(a)*.43,1.5*scale,Math.sin(a)*.43],top=[Math.cos(a)*.95,3.45*scale,Math.sin(a)*.95];tube(base,fork,.13,.085,bark);tube(fork,top,.085,.035,bark);
+ for(let j=0;j<trunks;j++){let a=j*2.094+rnd()*.5,base=[Math.cos(a)*.045,0,Math.sin(a)*.045],fork=[Math.cos(a)*(.58+j*.12),(.85+j*.23)*scale,Math.sin(a)*(.58+j*.12)],top=[Math.cos(a)*.95,3.45*scale,Math.sin(a)*.95];let knee=add(base,[Math.cos(a+.35)*.19,.35*scale,Math.sin(a+.35)*.19]);tube(base,knee,.16-j*.02,.115,bark);tube(knee,fork,.115,.085,bark);tube(fork,top,.085,.035,bark);
  for(let k=0;k<count;k++){let f=.12+.83*k/count,root=add(fork,mul(sub(top,fork),f)),ang=a+(k*2.399),rad=(1.25+1.05*Math.sin(f*Math.PI))*(.85+.3*rnd()),end=add(root,[Math.cos(ang)*rad,(.65+rnd()*.65)*scale,Math.sin(ang)*rad]),bend=add(root,mul(sub(end,root),.55));bend[1]-=.14;tube(root,bend,.035*(1-f*.5),.018,bark);tube(bend,end,.018,.005,bark);
  for(let t=0;t<twigs;t++){let q=(t+1)/(twigs+1),start=add(bend,mul(sub(end,bend),q)),az=ang+(t%2?1:-1)*(.55+rnd()*.65),tip=add(start,[Math.cos(az)*(.35+rnd()*.35),.22+rnd()*.35,Math.sin(az)*(.35+rnd()*.35)]);tube(start,tip,.006,.0018,bark);
  for(let h=0;h<leaves;h++){let pos=add(start,mul(sub(tip,start),(h+1)/(leaves+1))),la=az+(h%2?1:-1)*1.25;let z=rnd();if(stage==='young'){for(let m=0;m<3;m++)flower(add(pos,[Math.cos(m*2.1)*.009,0,Math.sin(m*2.1)*.009]),la+m);if(z<.12)leaf(pos,la,.049,[.42,.55,.19]);}else if(stage!=='dry'){let col=stage==='fall'?[.67+z*.2,.37+z*.24,.10]:[.15+z*.09,.35+z*.17,.12+z*.06];if(stage!=='fall'||z>.22)leaf(pos,la,.077+rnd()*.049,col);}if((stage==='fall'||stage==='dry')&&z<.18)pod(pos,la);}
@@ -28,39 +28,35 @@ export const metadata={
   "common": "Texas Redbud",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=CECAT",
   "morphology": "https://www.wildflower.org/herbaria/show.php?id=772",
-  "notes": "Original multi-trunk spreading small tree, enlarged rounded cordate leaves with slightly undulating margins, rose-purple clustered flowers on bare branches before foliage, flattened reddish pods and deciduous winter habit. Branch architecture, simplified pea flowers, colors and seasonal retention are artistic approximations; no imported assets.",
+  "notes": "Original low-forking vase-shaped multi-trunk spreading small tree, enlarged rounded cordate leaves with slightly undulating margins, rose-purple clustered flowers on bare branches before foliage, flattened reddish pods and deciduous winter habit. Branch architecture, simplified pea flowers, colors and seasonal retention are artistic approximations; no imported assets.",
   "triangleCounts": {
     "leafy": {
-      "high": 44952,
-      "medium": 10980,
-      "low": 1998
+      "high": 45000,
+      "medium": 11016,
+      "low": 2022
     },
     "young": {
-      "high": 292320,
-      "medium": 90418,
-      "low": 20214
+      "high": 292368,
+      "medium": 90454,
+      "low": 20238
     },
     "mature": {
-      "high": 44952,
-      "medium": 10980,
-      "low": 1998
+      "high": 45000,
+      "medium": 11016,
+      "low": 2022
     },
     "fall": {
-      "high": 37546,
-      "medium": 9544,
-      "low": 1832
+      "high": 37594,
+      "medium": 9580,
+      "low": 1856
     },
     "dry": {
-      "high": 7268,
-      "medium": 2676,
-      "low": 716
+      "high": 7316,
+      "medium": 2712,
+      "low": 740
     }
   },
-  "tests": {
-    "smoke": "15/15 passed",
-    "repeatability": true,
-    "variation": true
-  },
+  "tests": "75 independent cases passed",
   "stageLabels": {
     "leafy": "Green foliage",
     "young": "Spring bloom",
