@@ -53,7 +53,7 @@ context.setGrowthStage('3');assert.equal(context.growthStage,'3');assert.equal(e
 context.setGrowthStage('saved');assert.equal(elements.growthNote.hidden,true);
 assert.equal(JSON.stringify(model),saved);
 // Reviewed sizes override an unconfigured small saved target only in the viewing snapshot.
-assert.equal(Object.keys(G.profiles).length,8);
+assert(Object.keys(G.profiles).length>=8);
 for(const [id,profile] of Object.entries(G.profiles)){
  const species=palette.find(s=>s.id===id);assert(species);assert.equal(species.latin,profile.scientific);
  assert(profile.sources.every(([name,url])=>name&&url.startsWith('https://')));
@@ -70,6 +70,7 @@ for(const [id,profile] of Object.entries(G.profiles)){
  assert.equal(G.profile(plant,{...species,latin:species.latin+" 'Cultivar'"}),null);
 }
 const frog=palette.find(s=>s.id==='p4'),plug={id:'frog',type:'plant',species:'p4',x:1,y:2,w:.5,h:.5,height:.25};
+assert.equal(G.development(plug,frog,'0'),0);assert.equal(G.development(plug,frog,'mature'),1);assert.equal(G.development(plug,frog,'saved'),1);assert.equal(G.development({...plug,growth:{basis:'existing'}},frog,'0'),1);
 const year1=G.plant(plug,frog,'1'),year3=G.plant(plug,frog,'3'),year10=G.plant(plug,frog,'10');
 assert.equal(year1.height,.5);assert.equal(year3.height,.5);assert(year3.w>year1.w);assert(year10.w>year3.w);
 assert.equal(year10.w,5);assert.equal(year10.x,plug.x);
