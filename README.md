@@ -1097,3 +1097,18 @@ Refined only the fictional 150 × 290 ft country starter: shared sinuous no-mow/
 ### 100 sq ft monarch waystation starter
 
 Added a separate Pollinator & habitat gardens example: a 10 × 10 ft edged bed in a 20 × 20 ft editable context, with 40 individually editable establishment-size plants, five green milkweeds and five butterflyweeds. Adapted from a 40-plant educational workshop mix: six frogfruit, sideoats grama, little bluestem and scarlet sage each, plus two white mistflowers (shrubby boneset) and four aromatic asters rather than six large mistflower shrubs. The dense planting is a starter concept, not mature-spacing guidance; review spacing, local provenance, sun, drainage and establishment care before installation. Milkweed species selected from existing palette; no certification implied. Reference: https://monarchwatch.org/waystations/. Existing six examples unchanged; actual palette dimensions, plant containment, quantities and unique IDs checked in isolated generation; browser smoke added, live rendering pending. No new plant records or source data imported.
+
+### Residential detail kit (development branch)
+Adds optional gable-roof solar arrays and a dedicated centered garage facade (default combined facade unchanged), plus original generic mini trampoline, toddler play set and contextual streetlight models. New assets are conceptual, adjustable in feet, and do not certify construction, electrical or playground safety. Solar is a building appearance option, not independently movable panels; array count/layout are automatic. Existing projects remain compatible with the new code. Branch-only until browser QA and review; no client data or third-party imagery included.
+
+Residential detail kit follow-up: adds four generic catalog objects (full-size trampoline, two-seat swing frame, basketball hoop, post mailbox). Geometry smoke checks pass for both detail settings. These are visual concepts only; no installation or safety claims. Existing shed, patio cover and downspout options remain in place. Browser and visual review remain pending.
+
+Optional front-door offset (-0.4 to +0.4 of facade width) allows an entry to remain visible beside an attached garage. Default zero preserves older projects. Three.js and classic facade visualization use the same offset convention. Browser visual checks pending.
+
+Residential detail integration: merged the current main snapshot into the feature branch without replacing concurrent changes; added a fictional save/load and Three.js regression fixture for all seven new yard items and gable solar. Earlier branch QA failed two showcase-example checks; exact updated revision requires fresh browser QA before publication.
+
+### Residential road surface detail
+Added asphalt and white/yellow marking paint as original procedural hard surface swatches (not loose gravel). Paint layers above the asphalt; crisp unfeathered edges in Three.js. Excluded these materials from mass planting. Use separate editable polygons for road markings. Concept visualization only, not traffic-engineering guidance. Exact revision browser QA pending.
+
+### Residential street context objects
+Added original raised curb segment (linear), generic light pickup, and charcoal sedan (editable size and rotation). Cars are illustrative parked objects, not identified makes/models; curb is conceptual, not a civil engineering specification. Extended the fictional residential browser fixture. Prior residential-detail-kit browser check passed; full suite still had two existing example regressions, so this branch remains unpublished pending QA.
