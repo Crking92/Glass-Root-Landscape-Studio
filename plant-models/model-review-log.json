@@ -27,17 +27,16 @@
     "tz-asclepias-oenotheroides",
     "tz-bouteloua-rigidiseta",
     "tz-calyptocarpus-vialis",
-    "tz-cercis-canadensis-var-texensis"
-  ],
-  "publishedPending": [
+    "tz-cercis-canadensis-var-texensis",
     "tz-ilex-vomitoria",
     "tz-abutilon-fruticosum",
     "tz-acleisanthes-obtusa",
     "tz-adiantum-pedatum",
     "tz-aloysia-gratissima"
   ],
+  "publishedPending": [],
   "needsRevision": [],
-  "note": "Owner approved Texas grama and horseherb on 2026-12-01. No production promotion.",
+  "note": "Owner approved Yaupon, Indian mallow, Berlandier's trumpet, Maidenhair fern and Whitebrush on 2026-12-01; visual approval only.",
   "approvedForms": {
     "tz-leucophyllum-frutescens": [
       "natural",
