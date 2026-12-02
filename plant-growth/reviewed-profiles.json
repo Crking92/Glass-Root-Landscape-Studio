@@ -492,6 +492,77 @@
         ]
       ],
       "note": "Austin reports height 3–5 ft and spread 2–3 ft. Chosen midpoint target, initial nursery size and time to target are editable estimates, not measured growth. No pruning or frost recovery model."
+    },
+    "tz-dasylirion-texanum": {
+      "scientific": "Dasylirion texanum",
+      "habit": "Evergreen radial rosette, short woody base, tall narrow reproductive stalk",
+      "reference": {
+        "height": [
+          9,
+          15
+        ],
+        "spread": [
+          3,
+          4
+        ],
+        "foliage": [
+          1.5,
+          2.5
+        ]
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 3.5,
+        "initialHeight": 1,
+        "initialSpread": 1,
+        "heightYears": 10,
+        "spreadYears": 10
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/expert/show.php?frontpage=true&id=8571"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/sotol-texas"
+        ]
+      ],
+      "note": "Wildflower Center distinguishes 1.5–2.5 ft leaf structure and 9–15 ft flower stalks; Austin lists 3–4 ft landscape height and spread. Chosen 3.5-by-3.5-ft landscape target follows Austin. Current renderer normalizes the entire mesh to a single object height; flowering stalks may be compressed in the Studio, and a manual height override scales the whole plant. Seasonal foliage/stalk heights need separate renderer calibration. Installation dimensions and durations are editable estimates, not flowering-age predictions."
+    },
+    "tz-chrysactinia-mexicana": {
+      "scientific": "Chrysactinia mexicana",
+      "habit": "Low evergreen aromatic woody mound with narrow leaves and yellow composite heads",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1.5,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.25,
+        "spread": 1.75,
+        "initialHeight": 0.35,
+        "initialSpread": 0.4,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=chme3"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/damianita"
+        ]
+      ],
+      "note": "Wildflower Center describes 1–2 ft overall height; Austin lists 1 ft height and 1.5–2 ft spread. Chosen design target, initial stock and years are editable estimates. Seasonal young proportions retained for compatibility."
     }
   }
 }

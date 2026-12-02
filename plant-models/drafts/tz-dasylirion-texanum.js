@@ -78,9 +78,9 @@ export const metadata = {
       ]
     },
     "design": {
-      "height": 10,
+      "height": 3.5,
       "spread": 3.5,
-      "initialHeight": 1.5,
+      "initialHeight": 1,
       "initialSpread": 1,
       "heightYears": 10,
       "spreadYears": 10
@@ -95,6 +95,6 @@ export const metadata = {
         "https://www.austintexas.gov/watershed-protection/plant-guide/sotol-texas"
       ]
     ],
-    "note": "Wildflower Center distinguishes 1.5–2.5 ft leaf structure and 9–15 ft flower stalks; Austin lists 3–4 ft height and spread. Current renderer uses one overall height per plant; design height 10 ft represents flowering specimen, not year-round foliage height. Leafy-only display requires height override until seasonal height calibration is supported. Installation size and growth timing are editable estimates, not flowering-age predictions."
+    "note": "Wildflower Center distinguishes 1.5–2.5 ft leaf structure and 9–15 ft flower stalks; Austin lists 3–4 ft landscape height and spread. Chosen 3.5-by-3.5-ft landscape target follows Austin. Current renderer normalizes the entire mesh to a single object height; flowering stalks may be compressed in the Studio, and a manual height override scales the whole plant. Seasonal foliage/stalk heights need separate renderer calibration. Installation dimensions and durations are editable estimates, not flowering-age predictions."
   }
 };

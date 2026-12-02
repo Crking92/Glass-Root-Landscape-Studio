@@ -247,3 +247,7 @@ Added independently developing trunk count, stem/limb thickness, branching and f
 ## Fragrant mistflower and rock rose growth migration
 
 Added developmental basal stem count, lateral branching, shoots and leaf nodes. Each passed 75 base and 150 development cases and 75 exact mature-buffer comparisons, with zero warnings or errors. Added source-linked profiles from Austin Watershed Protection and Wildflower Center. Chosen stock sizes and timing are editable design estimates. Existing approval and production defaults unchanged; live browser and visual QA pending.
+
+## Texas sotol and damianita growth migration
+
+Sotol: increasing radial leaf count, woody base thickness, reproductive clusters. Damianita: increasing basal shoots, lateral branches, shoots and leaf nodes. Each passed 75 base and 150 development checks and 75 exact mature comparisons, zero warnings/errors. Source-linked sizes from Wildflower Center and Austin Watershed Protection. Sotol separates 9–15-ft stalk reference from 1.5–2.5-ft foliage reference; 3.5-ft landscape target follows Austin. Single-height normalization may compress stalks, so separate seasonal height calibration remains a renderer limitation. Stock size and timing are illustrative; live browser verification and juvenile visual review pending. Mature approvals and defaults unchanged.
