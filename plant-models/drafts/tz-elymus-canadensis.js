@@ -1,17 +1,18 @@
 // Original procedural mesh, MIT.
-export function buildSpecies(seed=42,stage='mature',detail='high'){
+export function buildSpecies(seed=42,stage='mature',detail='high',development=1){
  let s=seed>>>0;const rnd=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296),P=[],N=[],C=[];
  const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  function tri(a,b,c,col){let n=cross(sub(b,a),sub(c,a)),m=Math.hypot(...n);if(m<1e-12)return;n=n.map(v=>v/m);for(const p of [a,b,c]){P.push(...p);N.push(...n);C.push(...col);}}
  function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
- const [count,steps,grains]={high:[14,12,18],medium:[9,8,12],low:[5,5,8]}[detail];
+ const [matureCount,steps,grains]={high:[14,12,18],medium:[9,8,12],low:[5,5,8]}[detail];
+ const count=Math.max(1,Math.round(matureCount*(.23+.77*development)));
  const dry=stage==='dry',young=stage==='young',fall=stage==='fall',leafy=stage==='leafy';
  const stem=dry||fall?[.57,.43,.25]:[.28,.43,.19],grain=dry||fall?[.69,.53,.31]:[.40,.53,.24];
  function tube(a,b,r,col){let d=sub(b,a),m=Math.hypot(...d),u=cross(d,[0,0,1]);if(Math.hypot(...u)<1e-8)u=cross(d,[1,0,0]);let l=Math.hypot(...u);u=u.map(v=>v/l);let v=cross(d,u).map(x=>x/m);let ring=(p,k)=>p.map((x,i)=>x+r*(u[i]*Math.cos(k*2*Math.PI/3)+v[i]*Math.sin(k*2*Math.PI/3)));for(let k=0;k<3;k++)quad(ring(a,k),ring(a,k+1),ring(b,k+1),ring(b,k),col);}
  for(let i=0;i<count;i++){let a=rnd()*6.283,dx=Math.cos(a),dz=Math.sin(a),h=(.68+.48*rnd())*(young?.76:leafy?.62:1),r=.035+.09*rnd(),reach=.10+.13*rnd(),v=rnd();
  const at=t=>[dx*(r+reach*t*t),h*t,dz*(r+reach*t*t)];
  for(let j=0;j<steps;j++)tube(at(j/steps),at((j+1)/steps),.0018,stem);
- for(let k=0;k<(dry?2:4);k++){let p=at(.08+k*.17),ang=a+k*Math.PI+.35,ex=Math.cos(ang),ez=Math.sin(ang),len=.19+.16*rnd(),w=.004+.003*rnd(),col=dry?[.52,.40,.23]:[.16+.08*v,.34+.13*v,.16+.06*v];let prev;
+ for(let k=0;k<Math.max(1,Math.round((dry?2:4)*(.55+.45*development)));k++){let p=at(.08+k*.17),ang=a+k*Math.PI+.35,ex=Math.cos(ang),ez=Math.sin(ang),len=.19+.16*rnd(),w=.004+.003*rnd(),col=dry?[.52,.40,.23]:[.16+.08*v,.34+.13*v,.16+.06*v];let prev;
  for(let j=0;j<=steps;j++){let t=j/steps,x=p[0]+ex*len*t*.82,z=p[2]+ez*len*t*.82,y=p[1]+len*(1.15*t-.95*t*t),b=w*(.8+.2*Math.sin(Math.PI*t))*(1-.98*t*t),row=[[x-ez*b,y,z+ex*b],[x,y+b*.35,z],[x+ez*b,y,z-ex*b]];if(prev)for(let q=0;q<2;q++){quad(prev[q],row[q],row[q+1],prev[q+1],col);quad(prev[q+1],row[q+1],row[q],prev[q],col.map(x=>x*.87));}prev=row;}}
  if(leafy)continue;
  let base=at(1),len=.15+.06*rnd(),bend=young?1.0:2.65;
@@ -61,11 +62,10 @@ export const metadata = {
     }
   },
   "tests": {
-    "combinations": 15,
-    "seedRepeatability": true,
-    "seedVariation": true,
-    "finiteBuffers": true,
-    "unitNormals": true
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
   },
   "stageLabels": {
     "leafy": "Vegetative",
@@ -75,5 +75,41 @@ export const metadata = {
     "dry": "Dry standing culms"
   },
   "framing": "bounds",
-  "ready": true
+  "ready": true,
+  "growthArchitecture": true,
+  "architectureNote": "Development increases culm count and leaf sites on each culm; nodding spikes and long awns are preserved. Counts illustrative.",
+  "growthProfile": {
+    "scientific": "Elymus canadensis",
+    "habit": "Cool-season short-lived perennial bunchgrass with arching culms and nodding awned spikes",
+    "reference": {
+      "height": [
+        2,
+        4
+      ],
+      "spread": [
+        2,
+        3
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 3,
+      "spread": 2.5,
+      "initialHeight": 0.5,
+      "initialSpread": 0.35,
+      "heightYears": 2,
+      "spreadYears": 3
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=elca4"
+      ],
+      [
+        "NC State Extension",
+        "https://plants.ces.ncsu.edu/plants/elymus-canadensis/"
+      ]
+    ],
+    "note": "Wildflower Center gives 2–4 ft height and describes quick establishment; NC State gives 2–5 ft height and 2–3 ft spread. Height includes reproductive culms. Nursery size and time to target are editable estimates; short lifespan, recruitment and rhizome spread not simulated."
+  }
 };
