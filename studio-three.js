@@ -1,4 +1,4 @@
-import './studio-seed-mix.js?v=2-nas';
+import './studio-seed-mix.js?v=3-nas';
 import './studio-meadow.js?v=2-seedmix';
 // Three.js studio preview — original geometry, shared instanced assets.
 // Lindheimer muhly generator adapted from species-mesh-lab/index.html (b9b30f922e765851b0fd58c316d74064a3040ba3).
