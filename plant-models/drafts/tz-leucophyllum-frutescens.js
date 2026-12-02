@@ -16,7 +16,7 @@ function shrub(seed=42,stage="mature",detail="high",cenizo=false){
  if(!cenizo){for(let k of [-1,1]){const end=add(mouth,add(mul(axis,.012),mul(u,k*.0012)));tube(mouth,end,.00035,.00027,[.94,.55,.18],3);}}
  }
  reset(0,17);const scale=r(.91,1.12),form=seed%5,shape=[[1.16,.84,.12],[.85,1.32,.20],[1.0,1.10,.10],[1.20,.94,.25],[.92,1.22,.32]][form],trunks=cenizo?(hi?13:md?10:7):(hi?9:md?7:5),branches=cenizo?(hi?6:md?5:4):(hi?5:md?4:3),twigs=cenizo?(hi?5:md?4:3):(hi?3:md?3:2),leaves=cenizo?(hi?12:md?8:6):(hi?7:md?5:4);
- for(let i=0;i<trunks;i++){reset(i,43);const phi=i*2.399+r(-.27,.27),base=rad(phi,r(.02,.13),0),H=r(.52,1.13)*scale*shape[0]*(.88+.18*Math.cos(phi*2+form)),R=r(.28,.65)*scale*shape[1]*(1+shape[2]*Math.sin(phi+form)),thick=r(.010,.021),at=t=>add(base,rad(phi+.14*Math.sin(t*3),R*t**1.3,H*t));let last=at(0);for(let k=1;k<=6;k++){const p=at(k/6);tube(last,p,thick*(1-.79*(k-1)/6),thick*(1-.79*k/6),bark,hi?7:5);last=p;}
+ for(let i=0;i<trunks;i++){reset(i,43);const phi=i*2.399+r(-.27,.27),base=rad(phi,r(.02,.13),0),H=r(.52,1.13)*scale*shape[0]*(.88+.18*Math.cos(phi*2+form)),R=r(.28,.65)*scale*shape[1]*(1+shape[2]*Math.sin(phi+form)),thick=r(.019,.034),at=t=>add(base,rad(phi+.30*Math.sin(t*4),R*t**.82,H*t));let last=at(0);tube(last,at(.16),thick*1.25,thick*.84,bark,7);for(let k=1;k<=6;k++){const p=at(k/6);tube(last,p,thick*(1-.79*(k-1)/6),thick*(1-.79*k/6),bark,hi?7:5);last=p;}
  for(let j=0;j<branches;j++){reset(i*20+j,53);const t=.12+j*.83/(branches-1),p=at(t),a=phi+(j%2?1:-1)*r(.55,1.9),reach=r(.18,.40)*(1-.42*t)*scale*shape[1],up=r(.07,.25)*(1-.40*t)*scale,mid=add(p,rad(a,reach*.48,up*.4)),end=add(p,rad(a,reach,up));tube(p,mid,.007,.004,bark,5);tube(mid,end,.004,.0018,twig,4);
  for(let k=0;k<twigs;k++){reset(i*1000+j*50+k,61);const f=.30+.70*k/(twigs-1),q=f<.5?mix(p,mid,f*2):mix(mid,end,(f-.5)*2),a2=a+(k%2?1:-1)*r(.5,1.65),reach2=r(.09,.20),up2=r(.015,.15),point=f=>add(q,rad(a2,reach2*f,up2*f)),tip=point(1);tube(q,tip,.0027,.0008,twig,4);
  for(let l=0;l<leaves;l++){const id=i*10000+j*1000+k*100+l;reset(id,83);const f=.10+.90*l/(leaves-1),node=point(f),az=a2+l*2.399+r(-.25,.25),keep=cenizo||!dry||rand()<.035;if(keep){for(let z=0;z<(cenizo?1:2);z++){const angle=az+z*Math.PI,b=add(node,rad(angle,.004,.003));tube(node,b,.0007,.0004,twig,3);blade(b,angle,id*2+z);}}
@@ -33,14 +33,36 @@ export const metadata={
   "common": "Texas sage (cenizo)",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=LEFR3",
   "morphology": "https://plants.ces.ncsu.edu/plants/leucophyllum-frutescens/",
-  "notes": "Five seed-driven shrub forms (upright, broad, rounded, asymmetric and spreading), fuller lower and lateral foliage, silver-gray alternate rounded leaves, abundant outward-facing axillary pink-lavender flowers. Silvery hairs represented by matte color; bloom flush illustrative.",
+  "notes": "Dense low woody forks and thicker irregular basal stems; five seed-driven shrub forms (upright, broad, rounded, asymmetric and spreading), fuller lower and lateral foliage, silver-gray alternate rounded leaves, abundant outward-facing axillary pink-lavender flowers. Silvery hairs represented by matte color; bloom flush illustrative.",
   "cenizo": true,
   "triangleCounts": {
-    "high": 385772,
-    "medium": 103836,
-    "low": 29296
+    "leafy": {
+      "high": 127478,
+      "medium": 32040,
+      "low": 8750
+    },
+    "young": {
+      "high": 195552,
+      "medium": 50936,
+      "low": 14408
+    },
+    "mature": {
+      "high": 385954,
+      "medium": 103976,
+      "low": 29394
+    },
+    "fall": {
+      "high": 353198,
+      "medium": 94376,
+      "low": 26846
+    },
+    "dry": {
+      "high": 127478,
+      "medium": 32040,
+      "low": 8750
+    }
   },
-  "tests": 75,
+  "tests": "75 independent validation cases passed",
   "stageLabels": {
     "fall": "Fall flowering",
     "dry": "Winter / silver foliage"
