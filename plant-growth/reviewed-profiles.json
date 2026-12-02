@@ -1106,6 +1106,67 @@
         ]
       ],
       "note": "NC State reports 2–6 ft height and 2–3 ft spread and recognizes Anatherum glomeratum; keep exact existing palette name for compatibility. Wildflower Center regional list confirms perennial moist/wet-site habit. Separate foliage height unverified. Target, stock dimensions and timing are editable design estimates; no recruitment or hydrology simulation."
+    },
+    "tz-andropogon-virginicus": {
+      "scientific": "Andropogon virginicus",
+      "habit": "Upright warm-season bunchgrass with flattened basal sheaths, branched culms and sheathed hairy racemes",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 1.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Texas A&M Plants of Texas Rangelands",
+          "https://rangeplants.tamu.edu/plant/broomsedge-bluestem/"
+        ],
+        [
+          "NC State Extension (Anatherum virginicum)",
+          "https://plants.ces.ncsu.edu/plants/anatherum-virginicum/common-name/beard-grass/"
+        ]
+      ],
+      "note": "Texas A&M reports 24–48 inch stature; NC State gives 2–4 ft height and 1–2 ft width. Retain existing palette scientific name despite synonym usage. Separate foliage height unknown. Installation sizes and time to target are editable design estimates, not measured annual rates."
+    },
+    "tz-desmanthus-illinoensis": {
+      "scientific": "Desmanthus illinoensis",
+      "habit": "Upright perennial legume with basal stems, bipinnate foliage, globular axillary flowers and clustered pods",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2,
+        "initialHeight": 0.5,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=DEIL"
+        ]
+      ],
+      "note": "Wildflower Center describes one to several upright stems reaching 1–3 ft, sometimes 5 ft. No verified numeric spread; 2-ft design allowance is not a biological limit. Installation stock and time to target are editable estimates. Leaflet counts in retained mesh are simplified; recruitment and root growth not simulated."
     }
   }
 }

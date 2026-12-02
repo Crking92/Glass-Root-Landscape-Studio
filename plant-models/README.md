@@ -283,3 +283,7 @@ Both develop more basal blades and reproductive culms as clumps establish, prese
 ## Purple threeawn and bushy bluestem growth migration
 
 Both develop additional blades and reproductive culms; bushy bluestem also develops more leaf sites per tiller. Preserve three divergent awns and bushy paired silky racemes. Each passed 75 base and 150 developmental cases and 75 exact original mature buffer comparisons with zero warnings. Verified references: Wildflower Center, Texas A&M Plants of Texas Rangelands, NC State Extension. Purple threeawn source discrepancy (annual/perennial) noted; use regional perennial interpretation, no lifespan simulation. NC State uses Anatherum glomeratum; preserve existing palette scientific name Andropogon glomeratus. Stock sizes, timing and threeawn spread remain design estimates. Prior review status and production defaults unchanged; live browser verification pending.
+
+## Broomsedge bluestem and Illinois bundleflower growth migration
+
+Broomsedge develops more tillers and leaf sites while preserving sheathed hairy seedheads. Bundleflower develops basal stems and compound leaf-bearing nodes with additional axillary reproductive sites. Each passed 75 base and 150 developmental cases and 75 exact original mature buffer comparisons with zero warnings. Verified size sources: Texas A&M Plants of Texas Rangelands, NC State Extension and Wildflower Center. Bundleflower spread and stock sizes/timing are editable design estimates. Previous review status and production defaults unchanged; live browser verification pending.
