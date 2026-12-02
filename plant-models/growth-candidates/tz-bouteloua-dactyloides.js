@@ -52,9 +52,9 @@ export const metadata = {
   },
   "tests": {
     "baseCases": 75,
+    "developmentCases": 150,
     "matureEquality": 75,
-    "warnings": 0,
-    "development": "pending source profile and validation"
+    "warnings": 0
   },
   "stageLabels": {
     "leafy": "Vegetative sod",
@@ -64,7 +64,38 @@ export const metadata = {
     "dry": "Dormant straw"
   },
   "framing": "bounds",
-  "ready": false,
+  "ready": true,
   "growthArchitecture": true,
-  "architectureNote": "Development increases radial stolons, rooted nodes and blades per tuft. Seed-selected male and female reproductive structures and mature sod geometry preserved; patch expansion illustrative."
+  "architectureNote": "Development increases radial stolons, rooted nodes and blades per tuft. Seed-selected male and female reproductive structures and mature sod geometry preserved; patch expansion illustrative.",
+  "growthProfile": {
+    "scientific": "Bouteloua dactyloides",
+    "habit": "Low warm-season stoloniferous sod-forming grass with fine curly leaves",
+    "reference": {
+      "height": [
+        0.25,
+        1
+      ],
+      "spread": null,
+      "foliage": null
+    },
+    "design": {
+      "height": 0.5,
+      "spread": 2,
+      "initialHeight": 0.167,
+      "initialSpread": 0.35,
+      "heightYears": 1,
+      "spreadYears": 2
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=BODA2"
+      ],
+      [
+        "NC State Extension",
+        "https://plants.ces.ncsu.edu/plants/bouteloua-dactyloides/"
+      ]
+    ],
+    "note": "Wildflower Center gives 3–12 inches unmowed; NC State confirms stolons and describes 4–8 inch height and 6–12 inch clump width. Colony spread is not bounded by that clump width. Two-foot design patch is an adjustable coverage allowance. Installation size and durations are illustrative, not measured growth or a mowing simulation."
+  }
 };
