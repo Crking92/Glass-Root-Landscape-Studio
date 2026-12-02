@@ -557,7 +557,9 @@ const previewIds={
     "tz-eriochloa-sericea",
     "tz-bouteloua-rigidiseta",
     "tz-dalea-multiflora",
-    "tz-tridens-albescens"
+    "tz-tridens-albescens",
+    "seed-sporobolus-cryptandrus",
+    "seed-elymus-virginicus"
   ],
   "blackland": [
     "tz-plectocephalus-americanus",
@@ -606,7 +608,9 @@ const previewIds={
     "p0",
     "tz-eragrostis-trichodes",
     "p2",
-    "tz-panicum-virgatum"
+    "tz-panicum-virgatum",
+    "seed-sporobolus-cryptandrus",
+    "seed-elymus-virginicus"
   ],
   "nativeTexas": [
     "tz-rudbeckia-hirta",
@@ -653,11 +657,14 @@ const previewIds={
     "tz-eragrostis-trichodes",
     "p2",
     "tz-panicum-virgatum",
-    "tz-eriochloa-sericea"
+    "tz-eriochloa-sericea",
+    "seed-hilaria-belangeri",
+    "seed-sporobolus-cryptandrus"
   ],
   "thunder": [
     "tz-bouteloua-dactyloides",
-    "tz-bouteloua-gracilis"
+    "tz-bouteloua-gracilis",
+    "seed-hilaria-belangeri"
   ],
   "sunTurf": [
     "tz-bouteloua-dactyloides",
@@ -675,7 +682,9 @@ const previewIds={
     "p2",
     "tz-eriochloa-sericea",
     "tz-dalea-multiflora",
-    "tz-tridens-albescens"
+    "tz-tridens-albescens",
+    "seed-sporobolus-cryptandrus",
+    "seed-elymus-virginicus"
   ],
   "coastal": [
     "tz-plectocephalus-americanus",
@@ -947,7 +956,9 @@ const previewIds={
     "tz-panicum-virgatum",
     "tz-solidago-altissima",
     "tz-eriochloa-sericea",
-    "tz-lindheimera-texana"
+    "tz-lindheimera-texana",
+    "seed-sporobolus-cryptandrus",
+    "seed-elymus-virginicus"
   ],
   "dam": [
     "tz-andropogon-gerardii",
@@ -961,7 +972,10 @@ const previewIds={
     "tz-eragrostis-trichodes",
     "p2",
     "tz-panicum-virgatum",
-    "tz-tridens-albescens"
+    "tz-tridens-albescens",
+    "seed-hilaria-belangeri",
+    "seed-sporobolus-cryptandrus",
+    "seed-elymus-virginicus"
   ],
   "hummers": [
     "tz-plectocephalus-americanus",
@@ -1050,7 +1064,9 @@ const previewIds={
     "tz-chamaecrista-fasciculata",
     "tz-oenothera-speciosa",
     "p2",
-    "tz-setaria-scheelei"
+    "tz-setaria-scheelei",
+    "seed-sporobolus-cryptandrus",
+    "seed-elymus-virginicus"
   ],
   "beeHappy": [
     "tz-plectocephalus-americanus",

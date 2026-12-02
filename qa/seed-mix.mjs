@@ -53,3 +53,10 @@ assert.equal(M.headForm({species:'tz-lupinus-texensis',grass:false}),'spike');
 assert.equal(M.headForm({species:'p2',grass:true}),'gram');
 assert.equal(M.headForm({species:'tz-ratibida-columnifera',grass:false}),'cone');
 console.log('PASS all 34 seed preview subsets and '+previewCases+' establishment cases');
+
+for(const id of ['seed-hilaria-belangeri','seed-sporobolus-cryptandrus','seed-elymus-virginicus'])assert(actualLookup(id),id);
+assert.equal(S.presets.thunder.previewCount,3);
+assert.equal(S.presets.sunTurf.previewCount,2);
+assert.equal(M.plantHabit('seed-hilaria-belangeri'),'sod');
+assert.equal(M.headForm({species:'seed-elymus-virginicus',grass:true}),'spikegrass');
+assert.equal(M.headForm({species:'seed-sporobolus-cryptandrus',grass:true}),'panicle');
