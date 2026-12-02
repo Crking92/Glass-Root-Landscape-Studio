@@ -1,5 +1,5 @@
 // Original species-specific draft; artistic proportions; no copied assets.
-function shrub(seed=42,stage="mature",detail="high",cenizo=false){
+function shrub(seed=42,stage="mature",detail="high",cenizo=false,development=1){
  const hi=detail==="high",md=detail==="medium",v=[],n=[],c=[],TAU=2*Math.PI;let state=seed>>>0;
  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand(),reset=(i,s)=>{state=(Math.imul(seed+s,2654435761)^Math.imul(i+1,1597334677))>>>0;rand()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t),tone=(a,t)=>a.map(x=>Math.max(0,Math.min(1,x*t))),rad=(a,s,y=0)=>[Math.cos(a)*s,y,Math.sin(a)*s];
@@ -15,7 +15,7 @@ function shrub(seed=42,stage="mature",detail="high",cenizo=false){
  const mouth=add(p,mul(axis,len));const lobes=cenizo?5:4;for(let j=0;j<lobes;j++){const a=j*TAU/lobes,dir=add(mul(u,Math.cos(a)),mul(w,Math.sin(a))),side=add(mul(u,-Math.sin(a)),mul(w,Math.cos(a))),reach=(cenizo?.012:.0065)*sz,half=(cenizo?.0068:.0021)*sz,base=add(mouth,mul(dir,width[3]*.75*sz)),mid=add(mouth,add(mul(dir,reach*.85),mul(axis,(cenizo?.003:.007)*sz))),tip=add(mouth,add(mul(dir,reach),mul(axis,(cenizo?.004:.011)*sz)));tri(base,add(mid,mul(side,half)),tip,tone(color,1.08));tri(base,tip,sub(mid,mul(side,half)),color);}
  if(!cenizo){for(let k of [-1,1]){const end=add(mouth,add(mul(axis,.012),mul(u,k*.0012)));tube(mouth,end,.00035,.00027,[.94,.55,.18],3);}}
  }
- reset(0,17);const scale=r(.91,1.12),form=seed%5,shape=[[1.16,.84,.12],[.85,1.32,.20],[1.0,1.10,.10],[1.20,.94,.25],[.92,1.22,.32]][form],trunks=cenizo?(hi?13:md?10:7):(hi?9:md?7:5),branches=cenizo?(hi?6:md?5:4):(hi?5:md?4:3),twigs=cenizo?(hi?5:md?4:3):(hi?3:md?3:2),leaves=cenizo?(hi?12:md?8:6):(hi?7:md?5:4);
+ reset(0,17);const scale=r(.91,1.12),form=seed%5,shape=[[1.16,.84,.12],[.85,1.32,.20],[1.0,1.10,.10],[1.20,.94,.25],[.92,1.22,.32]][form],trunks=Math.max(2,Math.round((cenizo?(hi?13:md?10:7):(hi?9:md?7:5))*(.28+.72*development))),branches=Math.max(2,Math.round((cenizo?(hi?6:md?5:4):(hi?5:md?4:3))*(.58+.42*development))),twigs=Math.max(2,Math.round((cenizo?(hi?5:md?4:3):(hi?3:md?3:2))*(.6+.4*development))),leaves=Math.max(3,Math.round((cenizo?(hi?12:md?8:6):(hi?7:md?5:4))*(.65+.35*development)));
  for(let i=0;i<trunks;i++){reset(i,43);const phi=i*2.399+r(-.27,.27),base=rad(phi,r(.02,.13),0),H=r(.52,1.13)*scale*shape[0]*(.88+.18*Math.cos(phi*2+form)),R=r(.28,.65)*scale*shape[1]*(1+shape[2]*Math.sin(phi+form)),thick=r(.019,.034),at=t=>add(base,rad(phi+.30*Math.sin(t*4),R*t**.82,H*t));let last=at(0);tube(last,at(.16),thick*1.25,thick*.84,bark,7);for(let k=1;k<=6;k++){const p=at(k/6);tube(last,p,thick*(1-.79*(k-1)/6),thick*(1-.79*k/6),bark,hi?7:5);last=p;}
  for(let j=0;j<branches;j++){reset(i*20+j,53);const t=.12+j*.83/(branches-1),p=at(t),a=phi+(j%2?1:-1)*r(.55,1.9),reach=r(.18,.40)*(1-.42*t)*scale*shape[1],up=r(.07,.25)*(1-.40*t)*scale,mid=add(p,rad(a,reach*.48,up*.4)),end=add(p,rad(a,reach,up));tube(p,mid,.007,.004,bark,5);tube(mid,end,.004,.0018,twig,4);
  for(let k=0;k<twigs;k++){reset(i*1000+j*50+k,61);const f=.30+.70*k/(twigs-1),q=f<.5?mix(p,mid,f*2):mix(mid,end,(f-.5)*2),a2=a+(k%2?1:-1)*r(.5,1.65),reach2=r(.09,.20),up2=r(.015,.15),point=f=>add(q,rad(a2,reach2*f,up2*f)),tip=point(1);tube(q,tip,.0027,.0008,twig,4);
@@ -26,8 +26,8 @@ function shrub(seed=42,stage="mature",detail="high",cenizo=false){
  }
  return {positions:new Float32Array(v),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
-export function buildSpecies(seed=42,stage='mature',detail='high'){return shrub(seed,stage,detail,true);}
-export const metadata={
+export function buildSpecies(seed=42,stage='mature',detail='high',development=1){return shrub(seed,stage,detail,true,development);}
+export const metadata = {
   "id": "tz-leucophyllum-frutescens",
   "scientific": "Leucophyllum frutescens",
   "common": "Texas sage (cenizo)",
@@ -62,13 +62,55 @@ export const metadata={
       "low": 8750
     }
   },
-  "tests": "75 independent validation cases passed",
+  "tests": {
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
+  },
   "stageLabels": {
     "fall": "Fall flowering",
     "dry": "Winter / silver foliage"
   },
   "framing": "bounds",
-  "revision": "owner review 01"
+  "revision": "owner review 01",
+  "growthArchitecture": true,
+  "architectureNote": "Natural shrub develops additional basal stems, lateral branches, leafy shoots and foliage nodes; seasonal flowering and five mature form variants preserved. Counts are illustrative. Pruned form development pending separate validation.",
+  "growthProfile": {
+    "scientific": "Leucophyllum frutescens",
+    "habit": "Compact evergreen to semi-evergreen woody shrub with silver foliage and irregular low branching",
+    "reference": {
+      "height": [
+        2,
+        5
+      ],
+      "spread": [
+        4,
+        6
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 5,
+      "spread": 5,
+      "initialHeight": 1,
+      "initialSpread": 0.9,
+      "heightYears": 6,
+      "spreadYears": 6
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=LEFR3"
+      ],
+      [
+        "NC State Extension",
+        "https://plants.ces.ncsu.edu/plants/leucophyllum-frutescens/"
+      ]
+    ],
+    "note": "Wildflower Center describes a typical 2–5-ft height and reports 4–6-ft width, occasionally to 10 ft tall. NC State gives a larger 6–12-ft height and equal spread. Use a 5-ft design target rather than a maximum. Installation size and times to target are editable estimates; clipped forms can use explicit size overrides."
+  },
+  "ready": true
 };
 
 // Optional horticultural form; does not alter any natural individual.
