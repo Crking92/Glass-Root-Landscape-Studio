@@ -47,7 +47,7 @@ const sharedPilot=new Set(['p0','p2','tz-bouteloua-gracilis','tz-bouteloua-dacty
 function sharedPlanner(registry,lookup,month,mobile=false){
  const maxTriangles=mobile?30000:100000,maxInstances=mobile?24:72,maxBatches=mobile?3:6,maxAssetTriangles=10000;
  const batches=new Map(),failed=new Set();let triangles=0,instances=0;
- function take(p,age){
+ function take(p,age,allowance=Infinity){
   if(!registry||!lookup||!sharedPilot.has(p.species)||p.seed%5!==0||instances>=maxInstances||triangles>=maxTriangles)return false;
   const species=lookup(p.species);if(!species)return false;
   const asset=registry.findPlantModel(p.species);if(!asset||asset.scientific!==species.latin)return false;
@@ -62,16 +62,21 @@ function sharedPlanner(registry,lookup,month,mobile=false){
     const {positions,normals,colors}=raw,n=positions?.length,tri=n/9;
     if(!Number.isInteger(tri)||tri<1||tri>(p.species==='p0'?12000:maxAssetTriangles)||normals?.length!==n||colors?.length!==n||![positions,normals,colors].every(a=>a.every(Number.isFinite))){failed.add(key);return false;}
     if(triangles+tri>maxTriangles){failed.add(key);return false;}
+    if(tri>allowance)return false;
     batch={raw,tri,points:[],ageAware:asset.growthArchitecture===true,species:p.species};batches.set(key,batch);
    }catch(e){failed.add(key);return false;}
   }
-  if(triangles+batch.tri>maxTriangles)return false;
+  if(triangles+batch.tri>maxTriangles||batch.tri>allowance)return false;
   batch.points.push(p);triangles+=batch.tri;instances++;return true;
  }
  return {take,batches,stats:()=>({triangles,instances,batches:batches.size,ageAware:[...batches.values()].reduce((n,b)=>n+(b.ageAware?b.points.length:0),0),maxTriangles,maxInstances,maxBatches})};
 }
 // Round-robin allocation avoids exhausting the entire accent budget in the first meadow.
-function selectShared(plan,groups){const chosen=new Set();if(!plan)return chosen;const candidates=groups.map(g=>({age:g.age,points:g.points.filter(p=>sharedPilot.has(p.species)&&p.seed%5===0),cursor:0}));let left=true;while(left){left=false;for(const g of candidates){if(g.cursor>=g.points.length)continue;left=true;const p=g.points[g.cursor++];if(plan.take(p,g.age))chosen.add(p);}if(plan.stats().instances>=plan.stats().maxInstances)break;}return chosen;}
+function selectShared(plan,groups){const chosen=new Set();if(!plan)return chosen;const candidates=groups.map(g=>({age:g.age,points:g.points.filter(p=>sharedPilot.has(p.species)&&p.seed%5===0),cursor:0})).filter(g=>g.points.length);
+ // Give each area a chance at one affordable accent before spending the remaining budget.
+ const firstAllowance=Math.floor(plan.stats().maxTriangles/Math.max(1,candidates.length));
+ for(const g of candidates){for(const p of g.points){if(plan.take(p,g.age,firstAllowance)){chosen.add(p);break;}}}
+ let left=true;while(left){left=false;for(const g of candidates){if(g.cursor>=g.points.length)continue;left=true;const p=g.points[g.cursor++];if(!chosen.has(p)&&plan.take(p,g.age))chosen.add(p);}if(plan.stats().instances>=plan.stats().maxInstances||plan.stats().triangles>=plan.stats().maxTriangles)break;}return chosen;}
 const cache=new Map();
 function planPoints(o,pts,lookup){const key=JSON.stringify([o.id,o.meadow,o.seedMix,pts]);if(cache.has(key))return cache.get(key);const p=points(o,pts,Math.min(850,Math.max(80,Math.ceil(area(pts)*.4))),lookup);if(cache.size>=48)cache.delete(cache.keys().next().value);cache.set(key,p);return p;}
 function draw(ctx,o,pts,project,preview,month,scale,lookup){const s=snapshot(o,preview);if(!active(s))return;ctx.save();const outline=pts.map(p=>project(...p));ctx.beginPath();outline.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.clip();ctx.fillStyle='#a18a67';ctx.fill();for(const p of planPoints(s,pts,lookup)){const [x,y]=project(p.x,p.y),radius=clamp(p.rad*scale*seasonalScale(p,month),.35,8);ctx.fillStyle=color(p,month);ctx.beginPath();ctx.ellipse(x,y,radius,radius*.72,p.phase*Math.PI,0,Math.PI*2);ctx.fill();const b=bloom(p,month);if(b){ctx.fillStyle=b;ctx.beginPath();ctx.arc(x,y,Math.max(.7,radius*.32),0,Math.PI*2);ctx.fill();}}ctx.restore();}

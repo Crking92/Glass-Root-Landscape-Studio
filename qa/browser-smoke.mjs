@@ -85,7 +85,7 @@ await run('seeded-meadow-shared-mesh-toggle',async p=>{
  const seedMix={name:'Native American Seed — Pocket Prairie Mix',preset:'pocket',method:'hydroseed',basis:'product',rate:null,area:3600,rows:[]};
  const m={version:1,width:100,depth:100,objects:[{id:'seeded',type:'bed',material:'grass',points:[[10,10],[70,10],[70,70],[10,70]],meadow,seedMix}]};await load(p,m);await enter3(p,0);
  await button(p,'studioPrototypes').check();
- await until(p,()=>/[1-9]\\d* shared meadow accents/.test(document.getElementById('studioStatus')?.textContent||''));
+ await until(p,()=>/[1-9]\d* shared meadow accents/.test(document.getElementById('studioStatus')?.textContent||''));
  const on=await button(p,'studioStatus').innerText();await screenshot(p,'shared-meadow-on');
  await button(p,'studioPrototypes').uncheck();await until(p,()=>!document.getElementById('studioStatus')?.textContent.includes('shared meadow accents'));
  assert.deepEqual((await project(p)).objects,m.objects);return {on};
