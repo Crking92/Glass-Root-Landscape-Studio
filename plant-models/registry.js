@@ -1,10 +1,10 @@
 import {buildSpecies as auto_tz_carex_cherokeensis} from './drafts/tz-carex-cherokeensis.js?v=74c6726f56f7';
 import {buildSpecies as auto_tz_symphyotrichum_oblongifolium} from './drafts/tz-symphyotrichum-oblongifolium.js?v=59f75a442924';
-import {buildSpecies as auto_tz_diospyros_texana} from './drafts/tz-diospyros-texana.js?v=9608c51f7a73';
-import {buildSpecies as auto_tz_chilopsis_linearis} from './drafts/tz-chilopsis-linearis.js?v=4caf3a5d66de';
+import {buildSpecies as auto_tz_diospyros_texana} from './drafts/tz-diospyros-texana.js?v=cb7d482db891';
+import {buildSpecies as auto_tz_chilopsis_linearis} from './drafts/tz-chilopsis-linearis.js?v=d78a1cd50df9';
 import {buildSpecies as auto_tz_clematis_texensis} from './drafts/tz-clematis-texensis.js?v=14ae3e7b3c3d';
-import {buildSpecies as auto_tz_carya_illinoinensis} from './drafts/tz-carya-illinoinensis.js?v=e1ba2be3bcab';
-import {buildSpecies as auto_tz_bernardia_myricifolia} from './drafts/tz-bernardia-myricifolia.js?v=7729c1e198df';
+import {buildSpecies as auto_tz_carya_illinoinensis} from './drafts/tz-carya-illinoinensis.js?v=a59dc4d2d7ef';
+import {buildSpecies as auto_tz_bernardia_myricifolia} from './drafts/tz-bernardia-myricifolia.js?v=f2e50627dfe3';
 import {buildSpecies as auto_tz_cercis_canadensis_var_texensis} from './drafts/tz-cercis-canadensis-var-texensis.js?v=21ec0cd0d45f';
 import {buildSpecies as auto_tz_calyptocarpus_vialis} from './drafts/tz-calyptocarpus-vialis.js?v=2d4b761aa486';
 import {buildSpecies as auto_tz_bouteloua_rigidiseta} from './drafts/tz-bouteloua-rigidiseta.js?v=6f14eec9fd0c';
