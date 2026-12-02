@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 18,
+  "nextIndex": 20,
   "next": {
-    "id": "tz-chrysactinia-mexicana",
-    "scientific": "Chrysactinia mexicana",
-    "common": "Damianita",
-    "kind": "shrub",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CHME3"
+    "id": "tz-conoclinium-coelestinum",
+    "scientific": "Conoclinium coelestinum",
+    "common": "Blue Mistflower",
+    "kind": "forb",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COCO13"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
