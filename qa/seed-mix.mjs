@@ -32,26 +32,24 @@ assert.equal(new Set(Object.values(S.presets).map(p=>p.group)).size,9);
 assert(Object.values(S.presets).every(p=>p.nativity==='unverified'));
 for(const id of ['shadeGrass','drainfield','dam'])assert(S.presets[id].caution.includes('non-native'));
 
-// Source-linked preview subsets do not populate or modify the commercial recipe.
-const sampleIds=["tz-plectocephalus-americanus","tz-rudbeckia-hirta","tz-bouteloua-gracilis","tz-bouteloua-dactyloides","tz-simsia-calva","tz-engelmannia-peristenia","tz-coreopsis-basalis","tz-leptochloa-dubia","tz-amblyolepis-setigera","tz-gaillardia-pulchella","tz-coreopsis-lanceolata","tz-monarda-citriodora","p0","tz-ratibida-columnifera","tz-echinacea-purpurea","tz-dalea-purpurea","tz-eragrostis-trichodes","p2","tz-setaria-scheelei","tz-ipomopsis-rubra","tz-lupinus-texensis","tz-eriochloa-sericea","tz-bouteloua-rigidiseta","tz-tridens-albescens"];
-const sampleLookup=id=>sampleIds.includes(id)?{id,kind:['p0','p2','tz-bouteloua-gracilis','tz-bouteloua-dactyloides','tz-leptochloa-dubia','tz-eragrostis-trichodes','tz-setaria-scheelei','tz-eriochloa-sericea','tz-bouteloua-rigidiseta','tz-tridens-albescens'].includes(id)?'grass':'forb',h:2,color:'#ccaa44',eco:{months:[3,4]}}:null;
-const pocket={id:'pocket-qa',type:'bed',material:'grass',meadow:{...M.defaults,grass:.7,savedStage:'3'},seedMix:S.preset('pocket')};
-const saved=JSON.stringify(pocket),fallback=S.visualRows(pocket,sampleLookup);
-assert.equal(fallback.length,24);
-assert(Math.abs(fallback.filter(v=>v.s.kind==='grass').reduce((a,v)=>a+v.weight,0)-.7)<1e-9);
-assert.equal(S.visualRows({...pocket,seedMix:{...pocket.seedMix,rows:[{species:'p0',visual:0}]}},sampleLookup).length,0);
-assert.equal(S.visualRows(pocket,()=>null).length,0);
-assert.equal(S.quantities(pocket.seedMix,13872).rows.length,0);
-let prev=0;
-for(const stage of M.stages){const v=M.snapshot(pocket,stage),samples=M.points(v,pts,1000,sampleLookup);assert(samples.length>=prev);assert(samples.every(p=>sampleIds.includes(p.species)));assert.equal(JSON.stringify(samples),JSON.stringify(M.points(v,pts,1000,sampleLookup)));prev=samples.length;}
-assert.equal(JSON.stringify(pocket),saved);
-console.log('PASS source-linked preview subsets and establishment stages');
-
-assert.equal(S.presets.trail.previewCount,23);
-assert.equal(S.presets.caliche.previewCount,10);
-assert.equal(S.presets.thunder.previewCount,2);
-assert.equal(S.presets.sunTurf.previewCount,2);
-assert.equal(S.presets.blackland.previewCount,35);
+// All presets have a source-linked visual subset; palette IDs are checked against the actual editor data.
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const catalog=new Map([...html.matchAll(/\{"id":"([^"]+)","name":"([^"]+)","aliases":"([^"]*)","latin":"([^"]+)","kind":"([^"]+)"/g)].map(m=>[m[1],{id:m[1],kind:m[5],h:2,color:'#ccaa44',eco:{months:[3,4]}}]));
+const actualLookup=id=>catalog.get(id);
+let previewCases=0;
+for(const [key,ref] of Object.entries(S.presets)){
+ const o={id:'preset-'+key,type:'bed',material:'grass',meadow:{...M.defaults,...S.visualProfile(key),savedStage:'3'},seedMix:S.preset(key)};
+ const before=JSON.stringify(o),visual=S.visualRows(o,actualLookup);
+ assert(ref.previewCount>0&&visual.length===ref.previewCount,key+' unresolved palette IDs');
+ assert(Math.abs(visual.reduce((a,v)=>a+v.weight,0)-1)<1e-9,key+' weights');
+ assert.equal(S.quantities(o.seedMix,13872).rows.length,0);
+ assert.equal(S.visualRows({...o,seedMix:{...o.seedMix,rows:[{species:'p0',visual:0}]}},actualLookup).length,0);
+ assert.equal(S.visualRows(o,()=>null).length,0);
+ let prev=0;
+ for(const stage of M.stages){const v=M.snapshot(o,stage),samples=M.points(v,pts,200,actualLookup);assert(samples.length>=prev);assert(samples.every(p=>visual.some(v=>v.s.id===p.species)));assert.equal(JSON.stringify(samples),JSON.stringify(M.points(v,pts,200,actualLookup)));prev=samples.length;previewCases++;}
+ assert.equal(JSON.stringify(o),before);
+}
 assert.equal(M.headForm({species:'tz-lupinus-texensis',grass:false}),'spike');
 assert.equal(M.headForm({species:'p2',grass:true}),'gram');
 assert.equal(M.headForm({species:'tz-ratibida-columnifera',grass:false}),'cone');
+console.log('PASS all 34 seed preview subsets and '+previewCases+' establishment cases');
