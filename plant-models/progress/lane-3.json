@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 3,
-  "nextIndex": 19,
+  "nextIndex": 20,
   "next": {
-    "id": "tz-colubrina-texensis",
-    "scientific": "Colubrina texensis",
-    "common": "Texas Hogplum",
-    "kind": "shrub",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COTE6"
+    "id": "tz-coreopsis-basalis",
+    "scientific": "Coreopsis basalis",
+    "common": "Goldenmane Tickseed",
+    "kind": "forb",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COBA2"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
