@@ -239,3 +239,7 @@ Bigtooth maple: short connected tapered trunk group, low forked scaffolds, dense
 ## Red yucca and Texas lantana growth migration
 
 Red yucca develops rosette offsets, individual leaves and scapes; Texas lantana develops basal stems, branching and foliage nodes. Each passed 75 base and 150 developmental cases with zero warnings, plus 75 exact mature-buffer comparisons. Size profiles added with Wildflower Center and Austin guide references. Timing estimates are illustrative. Existing mature approvals and production defaults retained; browser verification pending.
+
+## Texas redbud and yaupon growth migration
+
+Added independently developing trunk count, stem/limb thickness, branching and foliage. Redbud: 75 base and 150 development cases; yaupon: 75 base and 120 additional juvenile cases (mature subset covers remaining development cases). Each matched all 75 prior mature buffers, no warnings or errors. Source-linked size profiles use Austin and Wildflower Center references; installation and times are design estimates. Yaupon retains legacy young-stage proportions and female-fruit appearance for compatibility, not age or sex predictions. Mature approvals and production defaults unchanged; visual/browser verification pending.
