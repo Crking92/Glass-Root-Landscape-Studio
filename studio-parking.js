@@ -8,7 +8,10 @@ function build(config,uid=()=>String(++sequence)){
  const a={...defaults,...config};for(const [k,[lo,hi]] of Object.entries(ranges)){if(!Number.isFinite(a[k])||a[k]<lo||a[k]>hi||ints.has(k)&&!Number.isInteger(a[k]))throw Error('Invalid '+k);}
  if(!['asphalt','concrete'].includes(a.material))throw Error('Invalid pavement material.');
  const rowD=a.stallDepth,slotW=a.stalls*a.stallWidth+a.accessible*(a.accessWidth+a.accessAisle),inner=slotW+2*a.island,W=inner+2*a.endLane,D=a.modules*(2*rowD+a.aisle),out=[],co=Math.cos(a.angle*Math.PI/180),si=Math.sin(a.angle*Math.PI/180),point=(x,y)=>[a.x+(x-W/2)*co-(y-D/2)*si,a.y+(x-W/2)*si+(y-D/2)*co];
- const add=(x,y,w,h,material,walkway=true)=>{if(w<=1e-6||h<=1e-6)return;out.push({id:uid(),type:'bed',points:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(p=>point(...p)),material,walkway});};
+ const polygon=(pts,material,walkway=true)=>out.push({id:uid(),type:'bed',points:pts.map(p=>point(...p)),material,walkway});
+ const add=(x,y,w,h,material,walkway=true)=>{if(w<=1e-6||h<=1e-6)return;polygon([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],material,walkway);};
+ const line=(x,y,X,Y,w,mat='roadpaintwhite')=>{const d=Math.hypot(X-x,Y-y);if(d<1e-6)return;const u=-(Y-y)*w/(2*d),v=(X-x)*w/(2*d);polygon([[x+u,y+v],[X+u,Y+v],[X-u,Y-v],[x-u,y-v]],mat);};
+ const wheelchair=(x,y,size)=>{const p=(u,v)=>[x+u*size,y+v*size],circle=(u,v,r)=>polygon(Array.from({length:12},(_,i)=>p(u+Math.cos(i*Math.PI/6)*r,v+Math.sin(i*Math.PI/6)*r)),'roadpaintwhite'),seg=(a,b,c,d,w=.075)=>line(...p(a,b),...p(c,d),w*size);circle(-.10,-.40,.095);seg(-.10,-.26,-.05,.08);seg(-.05,-.05,.23,-.05);seg(-.05,.08,.26,.08);seg(.26,.08,.40,.33);seg(.40,.33,.52,.33);for(let j=0;j<12;j++){const a=(40+j*22)*Math.PI/180,b=(40+(j+1)*22)*Math.PI/180;seg(-.16+.29*Math.cos(a),.13+.29*Math.sin(a),-.16+.29*Math.cos(b),.13+.29*Math.sin(b),.065);}};
  let regular=0,accessible=0,islands=0;const stroke=.28,x0=a.endLane+a.island;
  const paint=(x,y,w,h,color='roadpaintwhite')=>add(x,y,w,h,color);
  // Full-depth end connections and independent pavement bands avoid counting overlapping pavement.
@@ -23,9 +26,9 @@ function build(config,uid=()=>String(++sequence)){
    if(first)for(let j=0;j<a.accessible;j++){
     const aw=a.accessWidth,awalk=a.accessAisle;
     // Blue inset and white banding identify illustrative accessible bays/aisles.
-    paint(x+.5,yy+rowD*.30,aw-1,rowD*.40,'roadpaintblue');
+    paint(x+.5,yy+rowD*.30,aw-1,rowD*.40,'roadpaintblue');wheelchair(x+aw/2,yy+rowD/2,Math.min(4,aw-1,rowD*.38));
     paint(x,yy,stroke,rowD);paint(x+aw-stroke,yy,stroke,rowD);
-    for(let z=1;z<rowD-1;z+=2.5)paint(x+aw+.25,yy+z,awalk-.5,.22);
+    for(let z=1;z<rowD-2;z+=2.5)line(x+aw+.25,yy+z,x+aw+awalk-.25,yy+z+1.25,.22);
     x+=aw+awalk;accessible++;
    }
    const n=first?a.stalls:Math.floor((slotW+.000001)/a.stallWidth);
