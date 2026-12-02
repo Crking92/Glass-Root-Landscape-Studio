@@ -46,9 +46,39 @@ export const metadata = {
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=DRAM",
   "morphology": "Upright annual forb with alternate sessile clasping lanceolate leaves, elongated dark disk cones and drooping yellow ray florets with darker bases.",
   "notes": "Adapted original Carex folded ribbon, tube and triangle primitives into clasping leaves and coneflower heads. Stem counts, leaf dimensions, disk surface, ray count and stage transitions are artistic approximations. Wildflower Center gallery confirms species listing; detailed morphology page not verified. No imported assets.",
-  "triangleCounts": {},
+  "triangleCounts": {
+    "leafy": {
+      "high": 2860,
+      "medium": 1544,
+      "low": 786
+    },
+    "young": {
+      "high": 4300,
+      "medium": 2056,
+      "low": 936
+    },
+    "mature": {
+      "high": 8620,
+      "medium": 3976,
+      "low": 1704
+    },
+    "fall": {
+      "high": 4300,
+      "medium": 2056,
+      "low": 936
+    },
+    "dry": {
+      "high": 1710,
+      "medium": 656,
+      "low": 222
+    }
+  },
   "tests": {
-    "combinations": 0
+    "combinations": 15,
+    "seedRepeatability": true,
+    "seedVariation": true,
+    "finiteBuffers": true,
+    "unitNormals": true
   },
   "stageLabels": {
     "leafy": "Vegetative",
@@ -58,5 +88,5 @@ export const metadata = {
     "dry": "Dry stems and heads"
   },
   "framing": "bounds",
-  "ready": false
+  "ready": true
 };
