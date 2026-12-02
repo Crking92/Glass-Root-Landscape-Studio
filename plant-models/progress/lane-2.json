@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 22,
+  "nextIndex": 23,
   "next": {
-    "id": "p5",
-    "scientific": "Dalea frutescens",
-    "common": "Black Dalea",
-    "kind": "shrub",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DAFR2"
+    "id": "tz-delphinium-carolinianum",
+    "scientific": "Delphinium carolinianum",
+    "common": "Larkspur",
+    "kind": "forb",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DECA3"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
