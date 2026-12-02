@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 4,
-  "nextIndex": 19,
+  "nextIndex": 20,
   "next": {
-    "id": "tz-commelina-erecta",
-    "scientific": "Commelina erecta",
-    "common": "Dayflower",
+    "id": "tz-coreopsis-lanceolata",
+    "scientific": "Coreopsis lanceolata",
+    "common": "Lanceleaf Coreopsis",
     "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COER"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COLA5"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
