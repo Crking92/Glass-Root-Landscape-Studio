@@ -16,7 +16,8 @@ const presetRows=[
   2.5,
   0.5,
   6,
-  "Feb–Dec"
+  "Feb–Dec",
+  "Prairie & trails"
  ],
  [
   "blackland",
@@ -30,7 +31,8 @@ const presetRows=[
   3,
   0.5,
   6,
-  "Feb–Dec"
+  "Feb–Dec",
+  "Prairie & trails"
  ],
  [
   "starter",
@@ -44,7 +46,8 @@ const presetRows=[
   3,
   0.5,
   6,
-  "Apr–Dec"
+  "Apr–Dec",
+  "Prairie & trails"
  ],
  [
   "nativeTexas",
@@ -58,7 +61,8 @@ const presetRows=[
   2,
   1,
   3,
-  "Apr–Nov"
+  "Apr–Nov",
+  "Wildflowers"
  ],
  [
   "roadside",
@@ -72,7 +76,8 @@ const presetRows=[
   1.8,
   0.5,
   3,
-  "Mar–Nov"
+  "Mar–Nov",
+  "Recovery & erosion"
  ],
  [
   "riparian",
@@ -86,7 +91,8 @@ const presetRows=[
   3,
   0.5,
   6,
-  "Feb–Nov"
+  "Feb–Nov",
+  "Wet areas & drainage"
  ],
  [
   "trail",
@@ -100,7 +106,8 @@ const presetRows=[
   2.5,
   0.5,
   6,
-  "Feb–Dec"
+  "Feb–Dec",
+  "Prairie & trails"
  ],
  [
   "caliche",
@@ -114,7 +121,8 @@ const presetRows=[
   2.5,
   0.5,
   6,
-  "Apr–Dec"
+  "Apr–Dec",
+  "Dryland & rangeland"
  ],
  [
   "beeHappy",
@@ -128,7 +136,8 @@ const presetRows=[
   2.5,
   0.5,
   6,
-  "Mar–Dec"
+  "Mar–Dec",
+  "Pollinator & wildlife"
  ],
  [
   "pollinator",
@@ -142,7 +151,8 @@ const presetRows=[
   1.8,
   0.5,
   3,
-  "Mar–Oct"
+  "Mar–Oct",
+  "Pollinator & wildlife"
  ],
  [
   "thunder",
@@ -156,7 +166,8 @@ const presetRows=[
   0.65,
   0.5,
   1.5,
-  "Apr–Dec"
+  "Apr–Dec",
+  "Native turf"
  ],
  [
   "sunTurf",
@@ -170,7 +181,8 @@ const presetRows=[
   0.55,
   0.5,
   1.5,
-  "Apr–Dec"
+  "Apr–Dec",
+  "Native turf"
  ],
  [
   "legacy",
@@ -184,10 +196,328 @@ const presetRows=[
   2,
   1,
   3,
-  "Mar–Oct"
+  "Mar–Oct",
+  "Wildflowers"
+ ],
+ [
+  "midway",
+  "Midway Mix",
+  "midway-mix",
+  2500,
+  8,
+  "2804",
+  "Mixed prairie",
+  0.8,
+  2,
+  0.5,
+  4,
+  "Feb–Dec",
+  "Dryland & rangeland"
+ ],
+ [
+  "coastal",
+  "Coastal Prairie Mix",
+  "coastal-prairie-mix",
+  2000,
+  10,
+  "2801",
+  "Mixed prairie",
+  0.7,
+  3,
+  0.5,
+  6,
+  "Feb–Dec",
+  "Other ecoregions"
+ ],
+ [
+  "scorched",
+  "Scorched Earth Recovery Mix",
+  "scorched-earth-recovery-mix",
+  2500,
+  9,
+  "1816",
+  "Mixed prairie",
+  0.65,
+  3,
+  0.5,
+  6,
+  "Mar–Dec",
+  "Recovery & erosion"
+ ],
+ [
+  "butterfly",
+  "Butterfly Retreat Mix",
+  "butterfly-retreat-mix",
+  1500,
+  15,
+  "4501",
+  "Wildflower only",
+  0,
+  2.5,
+  0.5,
+  6,
+  "Mar–Dec",
+  "Pollinator & wildlife"
+ ],
+ [
+  "shadeGrass",
+  "Shade Friendly Grass Mix",
+  "shade-friendly-grass-mix",
+  1500,
+  15,
+  "2862",
+  "Grass only",
+  1,
+  3,
+  1,
+  6,
+  "Mar–Nov",
+  "Woodland & shade"
+ ],
+ [
+  "springFall",
+  "Plant in Spring or Fall Mix",
+  "plant-in-spring-or-fall-mix",
+  2500,
+  9,
+  "1808",
+  "Wildflower only",
+  0,
+  2.5,
+  0.5,
+  6,
+  "Feb–Dec",
+  "Wildflowers"
+ ],
+ [
+  "comanche",
+  "Comanche Mix",
+  "comanche-mix",
+  2000,
+  12,
+  "1800",
+  "Wildflower only",
+  0,
+  1.8,
+  0.5,
+  3,
+  "Feb–Dec",
+  "Wildflowers"
+ ],
+ [
+  "apache",
+  "Apache Plateau Mix",
+  "apache-plateau-mix",
+  1250,
+  18,
+  "1805",
+  "Wildflower only",
+  0,
+  1.8,
+  0.5,
+  3,
+  "Mar–Nov",
+  "Other ecoregions"
+ ],
+ [
+  "western",
+  "Western Rangeland Mix",
+  "western-rangeland-mix",
+  2500,
+  8,
+  "2806",
+  "Grass only",
+  1,
+  2.5,
+  0.5,
+  6,
+  "Apr–Dec",
+  "Dryland & rangeland"
+ ],
+ [
+  "deer",
+  "Deer Resistant Mix",
+  "deer-resistant-mix",
+  2500,
+  9,
+  "1812",
+  "Wildflower only",
+  0,
+  2.5,
+  0.5,
+  6,
+  "Feb–Dec",
+  "Wildflowers"
+ ],
+ [
+  "shadeWF",
+  "Shade Friendly WF Mix",
+  "shade-friendly-wf-mix",
+  2000,
+  9,
+  "4504",
+  "Flowering understory",
+  0,
+  2.5,
+  0.5,
+  6,
+  "Feb–Oct",
+  "Woodland & shade"
+ ],
+ [
+  "drainfield",
+  "Drainfield Mix",
+  "drainfield-mix",
+  1000,
+  30,
+  "2861",
+  "Grass only",
+  1,
+  3,
+  1,
+  6,
+  "Apr–Oct",
+  "Wet areas & drainage"
+ ],
+ [
+  "caddo",
+  "Caddo Mix",
+  "caddo-mix",
+  1750,
+  12,
+  "1806",
+  "Wildflower only",
+  0,
+  2.5,
+  0.5,
+  6,
+  "Feb–Oct",
+  "Other ecoregions"
+ ],
+ [
+  "horned",
+  "Horned Lizard Habitat Mix",
+  "horned-lizard-habitat-mix",
+  2000,
+  12,
+  "1822",
+  "Mixed prairie",
+  0.6,
+  2,
+  0.5,
+  6,
+  "Feb–Dec",
+  "Pollinator & wildlife"
+ ],
+ [
+  "quail",
+  "Sustainable Quail & Dove Mix",
+  "sustainable-quail-dove-mix",
+  1500,
+  15,
+  "1813",
+  "Mixed prairie",
+  0.6,
+  3,
+  0.5,
+  6,
+  "Feb–Dec",
+  "Pollinator & wildlife"
+ ],
+ [
+  "southeast",
+  "Southeast Recovery Mix",
+  "southeast-recovery-mix",
+  2500,
+  9,
+  "1817",
+  "Mixed prairie",
+  0.65,
+  3,
+  0.5,
+  6,
+  "Mar–Dec",
+  "Other ecoregions"
+ ],
+ [
+  "dam",
+  "Dam Slope Mix",
+  "dam-slope-mix",
+  1500,
+  18,
+  "2808",
+  "Grass only",
+  1,
+  3,
+  0.5,
+  6,
+  "Apr–Dec",
+  "Recovery & erosion"
+ ],
+ [
+  "hummers",
+  "Hummers & Singers Mix",
+  "hummers-singers-mix",
+  1500,
+  15,
+  "4503",
+  "Wildflower only",
+  0,
+  2.5,
+  0.5,
+  6,
+  "Feb–Dec",
+  "Pollinator & wildlife"
+ ],
+ [
+  "eastern",
+  "Eastern Savannah Mix",
+  "eastern-savannah-mix",
+  2000,
+  10,
+  "2805",
+  "Grass only",
+  1,
+  3,
+  1,
+  6,
+  "Mar–Dec",
+  "Other ecoregions"
+ ],
+ [
+  "wetland",
+  "Wetland Fringe Mix",
+  "wetland-fringe-mix",
+  2500,
+  9,
+  "1807",
+  "Wildflower only",
+  0,
+  3,
+  1,
+  6,
+  "Feb–Nov",
+  "Wet areas & drainage"
+ ],
+ [
+  "upperSlope",
+  "Upper Slope WF Mix",
+  "upper-slope-wf-mix",
+  1500,
+  15,
+  "1815",
+  "Wildflower only",
+  0,
+  2.5,
+  0.5,
+  6,
+  "Mar–Nov",
+  "Recovery & erosion"
  ]
 ];
-const presets=Object.fromEntries(presetRows.map(([id,name,slug,gardenSqft,open,item,category,grass,height,minHeight,maxHeight,bloom])=>[id,{name:'Native American Seed — '+name,url:'https://seedsource.com/'+slug+'/',item,category,gardenSqft,rates:{garden:ACRE/gardenSqft,open},basis:'product',heightRange:[minHeight,maxHeight],bloom,visual:{grass,height},checked:'2026-12-02'}]));
+const presets=Object.fromEntries(presetRows.map(([id,name,slug,gardenSqft,open,item,category,grass,height,minHeight,maxHeight,bloom,group])=>[id,{name:'Native American Seed — '+name,url:'https://seedsource.com/'+slug+'/',item,category,group,gardenSqft,rates:{garden:ACRE/gardenSqft,open},basis:'product',heightRange:[minHeight,maxHeight],bloom,visual:{grass,height},checked:'2026-12-02'}]));
+const caveats={shadeGrass:'Supplier ingredient list includes cereal rye grain (non-native).',drainfield:'Supplier ingredient list includes cereal rye grain (non-native).',dam:'Supplier ingredient list includes cereal rye grain (non-native); seasonal extra rye guidance is also published. Confirm the actual lot and rate before ordering.',scorched:'Supplier suggests optional cereal rye nurse crop for fall sowing. Not included in calculated seed quantity or added automatically.',western:'Supplier targets arid western ecoregions; local suitability and county nativity unverified.',coastal:'Supplier targets coastal prairie; local suitability and county nativity unverified.',caddo:'Supplier targets eastern woodland and savanna regions; local suitability and county nativity unverified.',eastern:'Eastern savanna reference; local suitability and county nativity unverified.',southeast:'Supplier targets southeast recovery; local suitability and county nativity unverified.',apache:'Regional wildflower reference; local suitability and county nativity unverified.'};
+for(const [id,p] of Object.entries(presets)){p.caution=caveats[id]||'';p.nativity='unverified';}
 function visualProfile(key){const p=presets[key];return p?{...p.visual}:null;}
 const defaults={name:'Custom native seed mix',preset:'custom',method:'broadcast',basis:'bulk',rate:null,area:null,rows:[]};
 const eligible=s=>s&&['grass','forb','ground'].includes(s.kind);
