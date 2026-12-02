@@ -5,6 +5,7 @@ import './growth-publication.mjs';
 import './parking-builder.mjs';
 import './meadow.mjs';
 import './seed-mix.mjs';
+import './meadow-assets.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -78,6 +79,17 @@ async function run(name,fn){
   finally{item.elapsedMs=Math.round(performance.now()-started);await context.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));console.log((item.passed?'PASS ':'FAIL ')+name+' '+item.elapsedMs+' ms'+(item.failure?'\n'+item.failure:''));}
 }
 try{
+
+await run('seeded-meadow-shared-mesh-toggle',async p=>{
+ const meadow={density:.8,grass:.7,height:2.5,patchiness:.55,seed:1220,savedStage:'3'};
+ const seedMix={name:'Native American Seed — Pocket Prairie Mix',preset:'pocket',method:'hydroseed',basis:'product',rate:null,area:3600,rows:[]};
+ const m={version:1,width:100,depth:100,objects:[{id:'seeded',type:'bed',material:'grass',points:[[10,10],[70,10],[70,70],[10,70]],meadow,seedMix}]};await load(p,m);await enter3(p,0);
+ await button(p,'studioPrototypes').check();
+ await until(p,()=>/[1-9]\\d* shared meadow accents/.test(document.getElementById('studioStatus')?.textContent||''));
+ const on=await button(p,'studioStatus').innerText();await screenshot(p,'shared-meadow-on');
+ await button(p,'studioPrototypes').uncheck();await until(p,()=>!document.getElementById('studioStatus')?.textContent.includes('shared meadow accents'));
+ assert.deepEqual((await project(p)).objects,m.objects);return {on};
+});
 
 await run('parking-builder-insert-and-undo',async p=>{
  const m={version:1,width:240,depth:180,objects:[]};await load(p,m);

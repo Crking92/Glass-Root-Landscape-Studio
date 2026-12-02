@@ -88,3 +88,7 @@ assert(!M.sharedPlanner({...fakeRegistry,buildPlantModel:()=>{throw Error('asset
 assert(!M.sharedPlanner({...fakeRegistry,buildPlantModel:()=>({positions:new Float32Array(90009),normals:new Float32Array(90009),colors:new Float32Array(90009)})},pilotLookup,5).take(point,'1'));
 assert(!M.sharedPlanner(fakeRegistry,pilotLookup,5).take({...point,seed:3},'1'));
 console.log('PASS shared meadow accent opt-in, exact species matching, fallback and triangle/instance caps');
+
+const fair=M.sharedPlanner(fakeRegistry,pilotLookup,5,true),groups=[0,1,2,3,4].map(area=>({age:'3',points:Array.from({length:50},(_,j)=>({species:pilotId,seed:j*5,months:[5],area}))}));const chosen=M.selectShared(fair,groups);assert.equal(chosen.size,24);assert.equal(new Set([...chosen].map(p=>p.area)).size,5);assert.equal(fair.stats().ageAware,0);
+let ageArg;const growthPlan=M.sharedPlanner({...fakeRegistry,findPlantModel:id=>({id,scientific:'Bouteloua gracilis',growthArchitecture:true}),buildPlantModel:(id,options)=>{ageArg=options.development;return fakeRegistry.buildPlantModel();}},pilotLookup,5);assert(growthPlan.take(point,'1'));assert.equal(ageArg,.25);assert.equal(growthPlan.stats().ageAware,1);
+console.log('PASS shared meadow round-robin allocation and age capability checks');
