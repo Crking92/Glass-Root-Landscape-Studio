@@ -64,3 +64,15 @@ assert.equal(M.headForm({species:'seed-sporobolus-cryptandrus',grass:true}),'pan
 for(const [key,count] of Object.entries({pocket:40,trail:40,starter:14,nativeTexas:10,caliche:21,midway:22}))assert.equal(S.presets[key].previewCount,count,key);
 for(const key of ['pocket','trail','starter','nativeTexas'])assert.equal(S.presets[key].previewCount,S.presets[key].ingredientCoverage.taxa);
 assert.equal(S.presets.pocket.ingredientCoverage.listed,41);
+
+// Annual growth is visual only; the same stable sample identities remain in each stage.
+assert(M.development('tz-lupinus-texensis','1').height>M.development('p0','1').height);
+assert.equal(M.development('tz-lupinus-texensis','10').height,1);
+assert.equal(M.development('p0','0').height,0);
+const annual={annual:true,months:[2,3,4]};assert.equal(M.seasonalScale(annual,3),1);assert.equal(M.seasonalScale(annual,0),.42);assert.equal(M.seasonalScale(annual,8),.12);assert.equal(M.seasonalScale(annual,-1),1);
+const rat={species:'tz-ratibida-columnifera',dualRatibida:true,seed:2,months:[4,5],bloomColor:'#d9c25e'};
+assert.deepEqual(Array.from(M.petalColors(rat,rat.bloomColor)),['#a33e30','#e5bf39']);
+assert.deepEqual(Array.from(M.petalColors({...rat,seed:3},rat.bloomColor)),['#e5bf39','#e5bf39']);
+assert.equal(M.bloom(rat,0),null);
+assert.equal(M.headForm({species:'seed-chloris-cucullata',grass:true}),'windmill');assert.equal(M.headForm({species:'tz-bouteloua-gracilis',grass:true}),'eyebrow');
+console.log('PASS annual development, seasonal cover, flower color forms and distinct grass heads');
