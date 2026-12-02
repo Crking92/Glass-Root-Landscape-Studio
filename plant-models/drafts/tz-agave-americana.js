@@ -57,7 +57,13 @@ export const metadata = {
     "repeatability": true,
     "finite": true,
     "bounds": true,
-    "colors": true
+    "colors": true,
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureComparisonCases": 75,
+    "matureComparisonFailures": 0,
+    "validationErrors": [],
+    "budgetWarnings": []
   },
   "stageLabels": {
     "leafy": "Vegetative rosette",
@@ -70,34 +76,34 @@ export const metadata = {
   "growthArchitecture": true,
   "architectureNote": "Installation begins with fewer, shorter, more erect spiral leaves; additional outer leaves and recurvature develop as the rosette expands. Reproductive stalk and terminal senescence are restricted to mature development because this is monocarpic. Offsets are omitted to preserve the original mature asset; leaf counts and transition thresholds are artistic estimates. At development 1 the original arithmetic and geometry are retained.",
   "growthProfile": {
-  "scientific": "Agave americana",
-  "habit": "Slow-growing evergreen succulent with a basal spiral rosette; monocarpic, capable of offsets",
-  "reference": {
-    "height": [
-      6,
-      10
+    "scientific": "Agave americana",
+    "habit": "Slow-growing evergreen succulent with a basal spiral rosette; monocarpic, capable of offsets",
+    "reference": {
+      "height": [
+        6,
+        10
+      ],
+      "spread": [
+        6,
+        10
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 6,
+      "spread": 8,
+      "initialHeight": 1,
+      "initialSpread": 1.5,
+      "heightYears": 10,
+      "spreadYears": 10
+    },
+    "sources": [
+      [
+        "NC State Extension",
+        "https://plants.ces.ncsu.edu/plants/agave-americana/"
+      ]
     ],
-    "spread": [
-      6,
-      10
-    ],
-    "foliage": null
+    "note": "Extension lists 6–10 ft height and width and a separate 15–30 ft or taller reproductive stalk. Design dimensions describe vegetative landscape form; installation dimensions and ten-year size targets are estimates, not flowering predictions. Wildflower Center link retained in primary but not independently verified in this run."
   },
-  "design": {
-    "height": 6,
-    "spread": 8,
-    "initialHeight": 1,
-    "initialSpread": 1.5,
-    "heightYears": 10,
-    "spreadYears": 10
-  },
-  "sources": [
-    [
-      "NC State Extension",
-      "https://plants.ces.ncsu.edu/plants/agave-americana/"
-    ]
-  ],
-  "note": "Extension lists 6–10 ft height and width and a separate 15–30 ft or taller reproductive stalk. Design dimensions describe vegetative landscape form; installation dimensions and ten-year size targets are estimates, not flowering predictions. Wildflower Center link retained in primary but not independently verified in this run."
-},
-  "ready": false
+  "ready": true
 };
