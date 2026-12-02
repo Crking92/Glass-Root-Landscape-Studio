@@ -1,6 +1,7 @@
 // Browser QA for the real editor and exported client HTML. No application test hooks.
 import './project-recovery.mjs';
 import './growth-preview.mjs';
+import './parking-builder.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -74,6 +75,18 @@ async function run(name,fn){
   finally{item.elapsedMs=Math.round(performance.now()-started);await context.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));console.log((item.passed?'PASS ':'FAIL ')+name+' '+item.elapsedMs+' ms'+(item.failure?'\n'+item.failure:''));}
 }
 try{
+
+await run('parking-builder-insert-and-undo',async p=>{
+ const m={version:1,width:240,depth:180,objects:[]};await load(p,m);
+ await openDetails(p,'toolsSurfaces');await button(p,'parkingTool').click();
+ const dialog=p.getByRole('dialog').filter({hasText:'Parking Lot Builder'});
+ await dialog.getByRole('button',{name:'Insert editable lot'}).click();
+ await until(p,()=>JSON.parse(localStorage.getItem('glassroot-studio-v1')).objects.some(o=>o.material==='roadpaintblue'));
+ const saved=await project(p);assert.equal(saved.objects.filter(o=>o.material==='roadpaintblue').length,2);assert.equal(saved.objects.filter(o=>o.material==='hardwoodmulch'&&!o.walkway).length,4);
+ assert(saved.objects.every(o=>o.type==='bed'));await screenshot(p,'parking-builder-inserted');
+ await button(p,'undo').click();await until(p,()=>JSON.parse(localStorage.getItem('glassroot-studio-v1')).objects.length===0);
+ return {objects:saved.objects.length};
+});
 
 await run('growth-timeline-and-saved-project-safety',async p=>{
  const m={version:1,width:100,depth:100,objects:[
