@@ -6,7 +6,7 @@ function envelope(o,p=profile(o)){if(p.roof==='compoundhip')return compoundEnvel
  roof=[[A,B,F,E],[D,L,V,E],[R,C,F,V],[E,V,F],[L,K,V],[K,R,V]];
  walls=[[A,D,E],[B,F,C],[L,R,K]];
  if((p.x&&p.front==='north')||(!p.x&&p.front==='west')){const flip=pts=>pts.map(([x,y,z])=>[x,y,-z]);roof=roof.map(flip);walls=walls.map(flip);}
- }else if(p.roof==='gable'){roof=[[A,B,F,E],[D,E,F,C]];walls=[[A,D,E],[B,F,C]];}else if(p.roof==='hip'){const U=[-r,H,0],V=[r,H,0];roof=r>0?[[A,B,V,U],[D,U,V,C],[A,U,D],[B,C,V]]:[[A,B,U],[B,C,U],[C,D,U],[D,A,U]];}else{const U=[-a,H,b],V=[a,H,b];roof=[[A,B,V,U]];walls=[[A,D,U],[B,V,C],[D,C,V,U]];}const front=o.architecture?.frontGables==='double'&&p.roof==='gable'&&p.rise>.1&&((p.x&&['north','south'].includes(p.front))||(!p.x&&['east','west'].includes(p.front)));if(front){const sign=['north','west'].includes(p.front)?-1:1,mirror=['north','east'].includes(p.front)?-1:1;for(const [lo,hi,ratio] of [[-.48,.085,.56],[.16,.48,.43]]){const l=lo*2*a*mirror,r=hi*2*a*mirror,c=(l+r)/2,R=p.rise*ratio,frontZ=sign*b,joinZ=sign*b*(1-ratio),L=[l,h,frontZ],U=[r,h,frontZ],P=[c,h+R,frontZ],J=[c,h+R,joinZ];roof.push([L,P,J],[P,U,J]);walls.push([L,U,P]);}}return {roof:roof.map(q),walls:walls.map(q)};}
+ }else if(p.roof==='gable'){roof=[[A,B,F,E],[D,E,F,C]];walls=[[A,D,E],[B,F,C]];}else if(p.roof==='hip'){const U=[-r,H,0],V=[r,H,0];roof=r>0?[[A,B,V,U],[D,U,V,C],[A,U,D],[B,C,V]]:[[A,B,U],[B,C,U],[C,D,U],[D,A,U]];}else{const U=[-a,H,b],V=[a,H,b];roof=[[A,B,V,U]];walls=[[A,D,U],[B,V,C],[D,C,V,U]];}const front=o.architecture?.frontGables==='double'&&p.roof==='gable'&&p.rise>.1&&((p.x&&['north','south'].includes(p.front))||(!p.x&&['east','west'].includes(p.front)));if(front){const sign=['north','west'].includes(p.front)?-1:1,mirror=['north','east'].includes(p.front)?-1:1;for(const [lo,hi,ratio] of [[-.48,.085,.56],[.16,.48,.43]]){const l=lo*2*a*mirror,r=hi*2*a*mirror,c=(l+r)/2,R=p.rise*ratio,frontZ=sign*b,joinZ=sign*b*(1-ratio),L=[l,h,frontZ],U=[r,h,frontZ],P=[c,h+R,frontZ],J=[c,h+R,joinZ];roof.push([L,P,J],[P,U,J]);walls.push([L,U,P]);}}const result={roof:roof.map(q),walls:walls.map(q)};return p.roof==='hip'?joinedHipEnvelope(o,p,result):result;}
 
 
 // Piecewise planar hip roof plus optional adjustable gables. Overlay the upper
@@ -78,12 +78,36 @@ function roofDrainage(o,p=profile(o),rr=envelope(o,p),e=eaves(o,p,rr)){
 }
 
 const wingRoofs=['gable','hip','shed','flat'],wingFinishes=['match','brick','limestone','siding','verticalsiding','stucco'],wingRoofFinishes=['match','metal','charcoal','brown','terracotta'];
-function validWings(a){return Array.isArray(a)&&a.length<=4&&new Set(a.map(v=>v?.side)).size===a.length&&a.every(v=>v&&typeof v==='object'&&Object.keys(v).every(k=>['side','offset','width','depth','height','roof','pitch','finish','roofFinish','windows','door'].includes(k))&&sides.includes(v.side)&&Number.isFinite(v.offset)&&Math.abs(v.offset)<=.5&&Number.isFinite(v.width)&&v.width>=2&&v.width<=100&&Number.isFinite(v.depth)&&v.depth>=2&&v.depth<=80&&Number.isFinite(v.height)&&v.height>=4&&v.height<=40&&wingRoofs.includes(v.roof)&&Number.isFinite(v.pitch)&&v.pitch>=0&&v.pitch<=12&&wingFinishes.includes(v.finish)&&wingRoofFinishes.includes(v.roofFinish)&&typeof v.windows==='boolean'&&typeof v.door==='boolean');}
+function validWings(a){return Array.isArray(a)&&a.length<=4&&new Set(a.map(v=>v?.side)).size===a.length&&a.every(v=>v&&typeof v==='object'&&Object.keys(v).every(k=>['side','offset','width','depth','height','roof','pitch','finish','roofFinish','windows','door','joinRoof'].includes(k))&&sides.includes(v.side)&&Number.isFinite(v.offset)&&Math.abs(v.offset)<=.5&&Number.isFinite(v.width)&&v.width>=2&&v.width<=100&&Number.isFinite(v.depth)&&v.depth>=2&&v.depth<=80&&Number.isFinite(v.height)&&v.height>=4&&v.height<=40&&wingRoofs.includes(v.roof)&&Number.isFinite(v.pitch)&&v.pitch>=0&&v.pitch<=12&&wingFinishes.includes(v.finish)&&wingRoofFinishes.includes(v.roofFinish)&&typeof v.windows==='boolean'&&typeof v.door==='boolean'&&(v.joinRoof===undefined||typeof v.joinRoof==='boolean'));}
+
+// Opt-in gable intersections with a conventional long-axis hip roof.
+// The wing eave matches the parent. Its ridge is limited so it meets the
+// parent roof before the halfway line, avoiding unwanted opposite gables.
+function joinInfo(o,p,v,width,u){
+ const a=o.architecture||{},ns=v.side==='north'||v.side==='south',span=ns?o.w:o.h;
+ if(!v.joinRoof||v.roof!=='gable'||p.roof!=='hip'||p.rise<.01||a.gutters||Number(a.overhang)>0||p.x&&o.w<o.h||!p.x&&o.h<o.w)return null;
+ const slope=p.rise/(Math.min(o.w,o.h)/2),rise=Math.min(width/2*v.pitch/12,p.rise*.95,slope*(span/2-Math.abs(u))*.95,p.eave*.9);
+ return rise>.01?{rise,height:p.eave+rise,pitch:24*rise/width,center:u,width,side:v.side}:null;
+}
+function joinedHipEnvelope(o,p,original){
+ const joins=wings(o).filter(w=>w.joinedRoof).map(w=>w.joinedRoof);if(!joins.length)return original;
+ const X=o.w/2,Z=o.h/2,h=p.eave,s=p.rise/Math.min(X,Z),eps=1e-8,base=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]],val=(f,v)=>f[0]*v[0]+f[1]*v[1]+f[2],sub=(a,b)=>a.map((v,i)=>v-b[i]),neg=a=>a.map(v=>-v);
+ const area=a=>Math.abs(a.reduce((n,v,i)=>n+v[0]*a[(i+1)%a.length][1]-v[1]*a[(i+1)%a.length][0],0))/2,good=a=>a.length>=3&&area(a)>1e-7;
+ function clip(poly,f){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],A=val(f,a),B=val(f,b);if(A>=-eps)out.push(a);if((A>eps&&B< -eps)||(A< -eps&&B>eps)){const t=A/(A-B);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}return out.filter((v,i)=>!i||Math.hypot(v[0]-out[i-1][0],v[1]-out[i-1][1])>eps);}
+ const hip=[[s,0,h+s*X],[-s,0,h+s*X],[0,s,h+s*Z],[0,-s,h+s*Z]];
+ let cells=hip.map(f=>({f,poly:hip.reduce((a,g)=>g===f?a:clip(a,sub(g,f)),base)})).filter(c=>good(c.poly));
+ for(const j of joins){const ns=j.side==='north'||j.side==='south',sign=j.side==='north'||j.side==='west'?-1:1,k=2*j.rise/j.width,top=h+j.rise,c=j.center,domain=ns?[0,sign,0]:[sign,0,0],planes=ns?[[k,0,top-k*c],[-k,0,top+k*c]]:[[0,k,top-k*c],[0,-k,top+k*c]],next=[];
+ for(const cell of cells){let rem=clip(cell.poly,domain);const outside=clip(cell.poly,neg(domain));if(good(outside))next.push({f:cell.f,poly:outside});for(const f of planes){if(!good(rem))break;const d=sub(f,cell.f);if(d.every(v=>Math.abs(v)<eps))continue;const old=clip(rem,neg(d));if(good(old))next.push({f:cell.f,poly:old});rem=clip(rem,d);}
+ if(good(rem))for(const f of planes){const poly=planes.reduce((a,g)=>g===f?a:clip(a,sub(g,f)),rem);if(good(poly))next.push({f,poly});}
+ }cells=next;
+ }
+ return {roof:cells.map(c=>c.poly.map(v=>[v[0],val(c.f,v),v[1]])),walls:original.walls};
+}
 function wings(o){const a=o.architecture||{},p=profile(o),out=[];if(!validWings(a.wings||[]))return out;
- for(const v of a.wings||[]){const ns=v.side==='north'||v.side==='south',span=ns?o.w:o.h;if(span<2||p.eave<4.2)continue;const width=Math.min(span,v.width),u=Math.max(-(span-width)/2,Math.min((span-width)/2,v.offset*span)),w=ns?width:v.depth,h=ns?v.depth:width,x=ns?o.x+o.w/2+u-w/2:v.side==='west'?o.x-w:o.x+o.w,y=ns?v.side==='north'?o.y-h:o.y+o.h:o.y+o.h/2+u-h/2,opposite={north:'south',south:'north',east:'west',west:'east'}[v.side],height=Math.min(v.height,p.eave-.15),openings={[opposite]:[]};
+ for(const v of a.wings||[]){const ns=v.side==='north'||v.side==='south',span=ns?o.w:o.h;if(span<2||p.eave<4.2)continue;const width=Math.min(span,v.width),u=Math.max(-(span-width)/2,Math.min((span-width)/2,v.offset*span)),w=ns?width:v.depth,h=ns?v.depth:width,x=ns?o.x+o.w/2+u-w/2:v.side==='west'?o.x-w:o.x+o.w,y=ns?v.side==='north'?o.y-h:o.y+o.h:o.y+o.h/2+u-h/2,opposite={north:'south',south:'north',east:'west',west:'east'}[v.side],joinedRoof=joinInfo(o,p,v,width,u),height=joinedRoof?joinedRoof.height:Math.min(v.height,p.eave-.15),openings={[opposite]:[]};
  // A lower, abutting roof volume, not a Boolean union or a structural connection.
  if(!v.door)openings[v.side]=v.windows?[-.25,.25].map(offset=>({kind:'window',offset,width:Math.min(3,width*.18),height:3,sill:2.5})):[];
- out.push({id:o.id+'-wing-'+v.side,type:'house',x,y,w,h,height,architecture:{roof:v.roof,ridge:ns?'z':'x',pitch:v.pitch,front:v.side,finish:v.finish==='match'?p.finish:v.finish,roofFinish:v.roofFinish==='match'?p.roofFinish:v.roofFinish,floorHeight:0,windows:v.windows,rearDoor:false,garage:false,porch:false,openings},wingSide:v.side});
+ out.push({id:o.id+'-wing-'+v.side,type:'house',x,y,w,h,height,architecture:{roof:v.roof,ridge:ns?'z':'x',pitch:joinedRoof?joinedRoof.pitch:v.pitch,front:v.side,finish:v.finish==='match'?p.finish:v.finish,roofFinish:v.roofFinish==='match'?p.roofFinish:v.roofFinish,floorHeight:0,windows:v.windows,rearDoor:false,garage:false,porch:false,openings},wingSide:v.side,...(joinedRoof?{joinedRoof}:{})});
  }return out;
 }
 g.StudioHouseShape=Object.freeze({profile,envelope,wings,validWings,wingRoofs,wingFinishes,wingRoofFinishes,eaves,roofDrainage,validDownspouts,validOpenings,openings,openingKinds,sides});})(globalThis);
