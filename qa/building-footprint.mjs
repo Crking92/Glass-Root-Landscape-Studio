@@ -35,3 +35,7 @@ console.log('Custom entrance volume passed');
 // V26: exact rectangle apron area, fitted concave projection and no changes to wall geometry.
 {const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:12,architecture:{footprint:a.footprint,customEaves:{depth:2,pitch:0}}},e=H.customEaves(o);assert.equal(e.depth,2);assert.ok(Math.abs(e.area-256)<1e-6);assert.ok(Math.abs(e.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-e.area)<1e-6);assert.equal(H.mesh(o).walls.length,4);}
 console.log('Custom roof apron passed');
+
+// V27: fascia and closed soffit follow the same joined apron.
+{const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:12,architecture:{footprint:a.footprint,customEaves:{depth:2,pitch:3,fasciaDepth:.5,fasciaFinish:'dark',soffit:'wood'}}},e=H.customEaves(o);assert.equal(e.fascia.length,e.edges.length);assert.equal(e.soffit.length,e.roof.length);assert.equal(e.trimDepth,.5);assert.equal(e.soffitFinish,'wood');assert.ok(e.soffit.every((f,i)=>f.every((v,j)=>Math.abs(e.roof[i][2-j][1]-v[1]-.5)<1e-8)));}
+console.log('Custom fascia and soffit passed');

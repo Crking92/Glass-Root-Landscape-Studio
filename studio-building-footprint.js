@@ -157,9 +157,10 @@ function footprintAPI(){
 
  // A joined polygonal roof apron. It does not change the canonical wall
  // footprint or regenerate the main roof; its pitch is separately editable.
- function validEaves(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===2&&Number.isFinite(v.depth)&&v.depth>=0&&v.depth<=4&&Number.isFinite(v.pitch)&&v.pitch>=0&&v.pitch<=12;}
+ const trimFinishes=['white','dark','wood','match'];
+ function validEaves(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>['depth','pitch','fasciaDepth','fasciaFinish','soffit'].includes(k))&&Number.isFinite(v.depth)&&v.depth>=0&&v.depth<=4&&Number.isFinite(v.pitch)&&v.pitch>=0&&v.pitch<=12&&(v.fasciaDepth===undefined||Number.isFinite(v.fasciaDepth)&&v.fasciaDepth>=0&&v.fasciaDepth<=1.5)&&(v.fasciaFinish===undefined||trimFinishes.includes(v.fasciaFinish))&&(v.soffit===undefined||['none',...trimFinishes].includes(v.soffit));}
  function customEaves(o,m=mesh(o),structures=null){
-  const spec=o.architecture?.customEaves,empty=(reason='',depth=0)=>({depth,requested:spec?.depth||0,reason,roof:[],outline:[],strips:[],edges:[],area:0});if(!validEaves(spec)||spec.depth<eps)return empty();
+  const spec=o.architecture?.customEaves,empty=(reason='',depth=0)=>({depth,requested:spec?.depth||0,reason,roof:[],outline:[],strips:[],edges:[],fascia:[],soffit:[],trimDepth:0,area:0});if(!validEaves(spec)||spec.depth<eps)return empty();
   let p=local(o);if(signed(p)<0)p=p.slice().reverse();const n=p.length;
   const vec=(a,b)=>[b[0]-a[0],b[1]-a[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],det=(a,b)=>a[0]*b[1]-a[1]*b[0],unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l);},lerp=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),outside=(q,v)=>!contains(q,v)||q.some((a,i)=>on(a,q[(i+1)%q.length],v)),proper=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<-eps&&cross(c,d,a)*cross(c,d,b)<-eps;
   const overlap=(a,b)=>a.some(v=>!outside(b,v))||b.some(v=>!outside(a,v))||a.some((v,i)=>b.some((q,j)=>proper(v,a[(i+1)%a.length],q,b[(j+1)%b.length])))||!outside(a,b.reduce((s,v)=>[s[0]+v[0]/b.length,s[1]+v[1]/b.length],[0,0]))||!outside(b,a.reduce((s,v)=>[s[0]+v[0]/a.length,s[1]+v[1]/a.length],[0,0]));
@@ -179,10 +180,11 @@ function footprintAPI(){
     for(let tri of [[f[0],f[1],f[2]],[f[0],f[2],f[3]]]){if(signed(tri.map(v=>[v[0],v[2]]))>0)tri=tri.reverse();roof.push(tri);}edges.push([b0,b1]);
    }
   }
-  const st=structures||wallStructures(o,m);for(const s of st){if(s.reason)continue;for(const part of s.parts){if(!part.plan.length)continue;const ymax=Math.max(...part.faces.flat().map(v=>v[1])),ymin=Math.min(...part.faces.flat().map(v=>v[1]));for(const f of roof){const q=f.map(v=>[v[0],v[2]]),lo=Math.min(...f.map(v=>v[1])),hi=Math.max(...f.map(v=>v[1]));if(ymax>=lo-.06&&ymin<=hi+.06&&overlap(q,part.plan))return empty('overhang conflicts with an exterior feature');}}}
-  return {depth,requested:spec.depth,reason:depth<spec.depth-eps?'projection reduced to fit outline':'',roof,outline:C.q,strips:C.strips,edges,area:C.strips.reduce((s,v)=>s+Math.abs(signed(v)),0),drop};
+  const fasciaRequested=spec.fasciaDepth||0,soffitFinish=spec.soffit||'none',minY=Math.min(...roof.flat().map(v=>v[1])),trimDepth=Math.min(Math.max(fasciaRequested,soffitFinish!=='none'?.08:0),Math.max(0,minY-.05)),lower=v=>[v[0],v[1]-trimDepth,v[2]],fascia=trimDepth>eps?edges.map(([a,b])=>[a,b,lower(b),lower(a)]):[],soffit=trimDepth>eps&&soffitFinish!=='none'?roof.map(f=>f.map(lower).reverse()):[];
+  const st=structures||wallStructures(o,m);for(const s of st){if(s.reason)continue;for(const part of s.parts){if(!part.plan.length)continue;const ymax=Math.max(...part.faces.flat().map(v=>v[1])),ymin=Math.min(...part.faces.flat().map(v=>v[1]));for(const f of roof){const q=f.map(v=>[v[0],v[2]]),lo=Math.min(...f.map(v=>v[1])),hi=Math.max(...f.map(v=>v[1]));if(ymax>=lo-trimDepth-.06&&ymin<=hi+.06&&overlap(q,part.plan))return empty('overhang conflicts with an exterior feature');}}}
+  return {depth,requested:spec.depth,reason:depth<spec.depth-eps?'projection reduced to fit outline':'',roof,outline:C.q,strips:C.strips,edges,fascia,soffit,trimDepth,fasciaFinish:spec.fasciaFinish||'white',soffitFinish,area:C.strips.reduce((s,v)=>s+Math.abs(signed(v)),0),drop};
  }
 
- return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,validEaves,customEaves,area:p=>Math.abs(signed(p))});
+ return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,validEaves,customEaves,trimFinishes,area:p=>Math.abs(signed(p))});
 }
 g.StudioBuildingFootprint=footprintAPI();})(globalThis);
