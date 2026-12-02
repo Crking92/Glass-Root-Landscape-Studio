@@ -6,3 +6,7 @@ for(const q of [p,[...p].reverse()]){const a=H.normalize(q);assert.ok(a);const o
 assert.equal(H.normalize([[0,0],[5,5],[0,5],[5,0]]),null);
 assert.equal(H.normalize([[0,0],[5,0],[3,0],[5,5],[0,5]]),null);
 console.log('Custom footprint geometry passed');
+
+// V20: independent pitch bands, continuous eave and exact concave coverage.
+for(const axis of ['x','z'])for(const w of [12,35,90]){const a=H.normalize(p),o={...a,w,height:14,architecture:{footprint:a.footprint,customRoof:{axis,bands:[{style:'gable',pitch:5,end:.4},{style:'flat',pitch:0,end:.7},{style:'gable',pitch:8,end:1}]}}},m=H.mesh(o),r=H.roofProfile(o);assert.ok(Math.abs(m.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-H.area(H.local(o)))<1e-6);assert.ok(Math.abs(Math.max(...m.roof.flat().map(v=>v[1]))-14)<1e-6);for(const f of m.walls)for(const v of f.slice(2))assert.ok(Math.abs(v[1]-r.height([v[0],v[2]]))<1e-7);assert.ok(m.seams.length);}
+console.log('Custom roof band geometry passed');

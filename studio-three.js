@@ -124,7 +124,7 @@ const optionalModule=(path,label)=>import(path).catch(e=>{console.warn(label,e);
 const [T,terrainModule,buildingModule,groundModule,hardscapeModule,structureModule,aoModule,motionModule,performanceModule,waterModule,sceneryModule,detailModule,sharedRegistry,edgingModule]=await Promise.all([
 import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),
 import('./studio-terrain.js?v=3'),
-optionalModule('./studio-buildings.js?v=17-footprints',"Building module unavailable; using basic building models."),
+optionalModule('./studio-buildings.js?v=18-roof-bands',"Building module unavailable; using basic building models."),
 optionalModule('./studio-materials.js?v=1450-ground',"Ground texture module unavailable; using flat materials."),
 optionalModule('./studio-hardscape.js?v=1491-utilities',"Hardscape module unavailable; using basic objects."),
 optionalModule('./studio-structure-materials.js?v=2',"Structure texture module unavailable"),
