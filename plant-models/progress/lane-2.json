@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 16,
+  "nextIndex": 17,
   "next": {
-    "id": "tz-celtis-ehrenbergiana",
-    "scientific": "Celtis ehrenbergiana",
-    "common": "Desert (Spiny) Hackberry",
-    "kind": "shrub",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CEEH"
+    "id": "tz-chaetopappa-ericoides",
+    "scientific": "Chaetopappa ericoides",
+    "common": "Rose Heath",
+    "kind": "forb",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CHER2"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
