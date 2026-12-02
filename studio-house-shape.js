@@ -76,4 +76,14 @@ function roofDrainage(o,p=profile(o),rr=envelope(o,p),e=eaves(o,p,rr)){
  }
  return out;
 }
-g.StudioHouseShape=Object.freeze({profile,envelope,eaves,roofDrainage,validDownspouts,validOpenings,openings,openingKinds,sides});})(globalThis);
+
+const wingRoofs=['gable','hip','shed','flat'],wingFinishes=['match','brick','limestone','siding','verticalsiding','stucco'],wingRoofFinishes=['match','metal','charcoal','brown','terracotta'];
+function validWings(a){return Array.isArray(a)&&a.length<=4&&new Set(a.map(v=>v?.side)).size===a.length&&a.every(v=>v&&typeof v==='object'&&Object.keys(v).every(k=>['side','offset','width','depth','height','roof','pitch','finish','roofFinish','windows','door'].includes(k))&&sides.includes(v.side)&&Number.isFinite(v.offset)&&Math.abs(v.offset)<=.5&&Number.isFinite(v.width)&&v.width>=2&&v.width<=100&&Number.isFinite(v.depth)&&v.depth>=2&&v.depth<=80&&Number.isFinite(v.height)&&v.height>=4&&v.height<=40&&wingRoofs.includes(v.roof)&&Number.isFinite(v.pitch)&&v.pitch>=0&&v.pitch<=12&&wingFinishes.includes(v.finish)&&wingRoofFinishes.includes(v.roofFinish)&&typeof v.windows==='boolean'&&typeof v.door==='boolean');}
+function wings(o){const a=o.architecture||{},p=profile(o),out=[];if(!validWings(a.wings||[]))return out;
+ for(const v of a.wings||[]){const ns=v.side==='north'||v.side==='south',span=ns?o.w:o.h;if(span<2||p.eave<4.2)continue;const width=Math.min(span,v.width),u=Math.max(-(span-width)/2,Math.min((span-width)/2,v.offset*span)),w=ns?width:v.depth,h=ns?v.depth:width,x=ns?o.x+o.w/2+u-w/2:v.side==='west'?o.x-w:o.x+o.w,y=ns?v.side==='north'?o.y-h:o.y+o.h:o.y+o.h/2+u-h/2,opposite={north:'south',south:'north',east:'west',west:'east'}[v.side],height=Math.min(v.height,p.eave-.15),openings={[opposite]:[]};
+ // A lower, abutting roof volume, not a Boolean union or a structural connection.
+ if(!v.door)openings[v.side]=v.windows?[-.25,.25].map(offset=>({kind:'window',offset,width:Math.min(3,width*.18),height:3,sill:2.5})):[];
+ out.push({id:o.id+'-wing-'+v.side,type:'house',x,y,w,h,height,architecture:{roof:v.roof,ridge:ns?'z':'x',pitch:v.pitch,front:v.side,finish:v.finish==='match'?p.finish:v.finish,roofFinish:v.roofFinish==='match'?p.roofFinish:v.roofFinish,floorHeight:0,windows:v.windows,rearDoor:false,garage:false,porch:false,openings},wingSide:v.side});
+ }return out;
+}
+g.StudioHouseShape=Object.freeze({profile,envelope,wings,validWings,wingRoofs,wingFinishes,wingRoofFinishes,eaves,roofDrainage,validDownspouts,validOpenings,openings,openingKinds,sides});})(globalThis);
