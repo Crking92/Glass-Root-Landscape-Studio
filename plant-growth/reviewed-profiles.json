@@ -976,6 +976,71 @@
         ]
       ],
       "note": "Both sources describe 4–8 ft height; NC State gives 2–3 ft width and slow establishment. Overall height includes flowering stems. Six-ft design target, nursery dimensions and timing are editable estimates; no rhizome, fire, grazing or recruitment simulation."
+    },
+    "tz-bothriochloa-laguroides": {
+      "scientific": "Bothriochloa laguroides",
+      "habit": "Warm-season tufted grass with narrow silvery hairy panicles; intended regional native subspecies torreyana",
+      "reference": {
+        "height": [
+          0,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 1.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=BOLA2"
+        ],
+        [
+          "Texas A&M Plants of Texas Rangelands, native subspecies torreyana",
+          "https://rangeplants.tamu.edu/plant/silver-bluestem/"
+        ]
+      ],
+      "note": "Wildflower Center reports up to about 4 ft, often shorter. Texas A&M describes native subspecies torreyana stems reaching about a meter or slightly more. Native and introduced subspecies exist; stable species-level palette ID/name retained, morphology intended for native torreyana only; county/subspecies nativity not reverified. Width and timing are design estimates, not measured limits or growth rates. No verified separate foliage height."
+    },
+    "tz-bouteloua-rigidiseta": {
+      "scientific": "Bouteloua rigidiseta",
+      "habit": "Small tufted warm-season perennial with curling basal blades and short unilateral bell-like branches",
+      "reference": {
+        "height": [
+          1.25,
+          1.6666666666666667
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1,
+        "initialHeight": 0.25,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Texas A&M Plants of Texas Rangelands",
+          "https://rangeplants.tamu.edu/plant/texas-grama/"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/bouteloua-rigidiseta/"
+        ]
+      ],
+      "note": "Texas A&M reports 15–20 inches overall height and small distinct clumps; NPSOT lists 1–2 ft spread. Target is the lower end of landscape spread range. Separate vertical foliage height is unverified (blade length does not establish foliage height). Stock sizes and time to target are editable estimates."
     }
   }
 }

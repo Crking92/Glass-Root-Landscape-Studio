@@ -275,3 +275,7 @@ Buffalograss develops additional stolons, nodes and blades per tuft, retaining s
 ## Canada wildrye and big bluestem growth migration
 
 Both develop additional culms and leaf sites, preserving the nodding awned wildrye spikes and branched big bluestem racemes. Each passed 75 base and 150 developmental cases plus 75 exact original mature buffer comparisons with zero warnings. Size references independently checked at Wildflower Center and NC State Extension. Height includes reproductive culms; nursery sizes and timing remain editable estimates. No recruitment, grazing, fire or rhizome dynamics. Previous approvals and production defaults unchanged; live browser review pending.
+
+## Silver bluestem and Texas grama growth migration
+
+Both develop more basal blades and reproductive culms as clumps establish, preserving mature seedhead forms. Each passed 75 base and 150 development cases plus 75 exact original mature buffer comparisons, with zero warnings. Size sources: Wildflower Center, Texas A&M Plants of Texas Rangelands, Native Plant Society of Texas. Silver bluestem uses the existing species ID; intended native subspecies torreyana is distinguished in its growth profile from introduced subspecies; county and subspecies nativity not independently reverified. Width for silver bluestem and stock sizes/timing for both are design estimates. Previous mature approvals and production defaults unchanged; live browser verification pending.
