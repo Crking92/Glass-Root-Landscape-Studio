@@ -3,6 +3,7 @@ import './project-recovery.mjs';
 import './growth-preview.mjs';
 import './parking-builder.mjs';
 import './meadow.mjs';
+import './seed-mix.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
