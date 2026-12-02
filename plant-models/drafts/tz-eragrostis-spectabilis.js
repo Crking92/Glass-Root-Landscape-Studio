@@ -22,9 +22,39 @@ export const metadata = {
   "common": "Purple Lovegrass",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=ERSP",
   "morphology": "Low tuft of narrow arching blades, erect culms with diffuse branching purple panicles and small awnless spikelets.",
-  "notes": "Wildflower Center listing verified; detailed species description not retrieved. Branch counts, spikelet diamonds, colors and retained dry panicles are artistic approximations; no imported assets.",
-  "triangleCounts": {},
-  "tests": {},
+  "notes": "Wildflower Center listing verified; detailed species description not retrieved. Branch counts, spikelet diamonds, colors and retained dry panicles are artistic approximations; no imported assets. Static topology counts recorded; runtime verification pending.",
+  "triangleCounts": {
+    "leafy": {
+      "high": 3888,
+      "medium": 1536,
+      "low": 576
+    },
+    "young": {
+      "high": 12744,
+      "medium": 5296,
+      "low": 1896
+    },
+    "mature": {
+      "high": 12744,
+      "medium": 5296,
+      "low": 1896
+    },
+    "fall": {
+      "high": 12744,
+      "medium": 5296,
+      "low": 1896
+    },
+    "dry": {
+      "high": 12744,
+      "medium": 5296,
+      "low": 1896
+    }
+  },
+  "tests": {
+    "staticTopologyCounts": true,
+    "runtimeSmokeTest": "pending",
+    "note": "Counts derived from emitted nondegenerate primitive topology; runtime verification required."
+  },
   "stageLabels": {
     "leafy": "Green tuft",
     "young": "Emerging panicles",
