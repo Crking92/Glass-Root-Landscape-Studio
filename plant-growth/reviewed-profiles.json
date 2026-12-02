@@ -106,6 +106,40 @@
         ]
       ],
       "note": "Wildflower Center describes a typical 2–5-ft height and reports 4–6-ft width, occasionally to 10 ft tall. NC State gives a larger 6–12-ft height and equal spread. Use a 5-ft design target rather than a maximum. Installation size and times to target are editable estimates; clipped forms can use explicit size overrides."
+    },
+    "p7": {
+      "scientific": "Dermatophyllum secundiflorum",
+      "habit": "Slow-growing, commonly multi-trunk evergreen shrub or small tree",
+      "reference": {
+        "height": [
+          10,
+          15
+        ],
+        "spread": [
+          15,
+          15
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 12,
+        "spread": 10,
+        "initialHeight": 2,
+        "initialSpread": 1.5,
+        "heightYears": 20,
+        "spreadYears": 25
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=DESE5"
+        ],
+        [
+          "West Texas Urban Forestry Council",
+          "https://wtufc.org/index.php/wiki/texas-mtn-laurel-sophora-secundiflora/"
+        ]
+      ],
+      "note": "Wildflower Center gives usual mature height 10–15 ft, occasionally over 30 ft. West Texas Urban Forestry Council gives a mature 15-ft spread, a single representative estimate rather than a range. Chosen 12-by-10-ft design target, installation dimensions and slow growth durations are editable illustrations, not measured growth curves."
     }
   }
 }
