@@ -215,3 +215,7 @@ Mealy blue sage and blackfoot daisy now have independent developmental architect
 ## Woody growth migration — flame acanthus and autumn sage
 
 Both existing approved species now have independent stem/lateral/leaf development and source-linked size profiles in plant-growth/reviewed-profiles.json. Each passed 75 base and 150 development cases, zero warnings, and 75 exact mature-buffer comparisons. Flame acanthus retains the owner-selected 5.5-ft design target, above the usual reference height range. Installation dimensions and times are illustrative estimates. No production default or prior visual approval changed; browser QA pending.
+
+## Texas sage growth migration
+
+Natural and optional clipped forms both independently develop stems and foliage sprays. Each passed 75 base and 150 development cases, zero warnings and 75 exact mature-buffer comparisons. Shared size profile added from Wildflower Center and NC State Extension, with separate illustrative installation dimensions and growth timing. Existing form approvals retained; younger variants and live browser validation pending.
