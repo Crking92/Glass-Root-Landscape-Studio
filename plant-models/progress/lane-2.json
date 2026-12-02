@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 23,
+  "nextIndex": 24,
   "next": {
-    "id": "tz-delphinium-carolinianum",
-    "scientific": "Delphinium carolinianum",
-    "common": "Larkspur",
+    "id": "tz-dracopis-amplexicaulis",
+    "scientific": "Dracopis amplexicaulis",
+    "common": "Clasping Coneflower",
     "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DECA3"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DRAM"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
