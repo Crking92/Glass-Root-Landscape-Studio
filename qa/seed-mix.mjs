@@ -60,3 +60,7 @@ assert.equal(S.presets.sunTurf.previewCount,2);
 assert.equal(M.plantHabit('seed-hilaria-belangeri'),'sod');
 assert.equal(M.headForm({species:'seed-elymus-virginicus',grass:true}),'spikegrass');
 assert.equal(M.headForm({species:'seed-sporobolus-cryptandrus',grass:true}),'panicle');
+
+for(const [key,count] of Object.entries({pocket:40,trail:40,starter:14,nativeTexas:10,caliche:21,midway:22}))assert.equal(S.presets[key].previewCount,count,key);
+for(const key of ['pocket','trail','starter','nativeTexas'])assert.equal(S.presets[key].previewCount,S.presets[key].ingredientCoverage.taxa);
+assert.equal(S.presets.pocket.ingredientCoverage.listed,41);

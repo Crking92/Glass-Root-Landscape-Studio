@@ -20,13 +20,13 @@ function points(o,pts,limit=1000,lookup){if(!active(o)||pts.length<3||limit<=0)r
  for(let i=0;i<attempts&&out.length<n;i++){const x=x0+r()*w,y=y0+r()*h,gate=r(),form=r(),size=r(),spread=r(),phase=r();if(!inside(x,y,pts))continue;const edge=distance(x,y,pts),patch=.5+.5*Math.sin(x*.17+Math.sin(y*.21)*2)*Math.cos(y*.13-x*.08);if(edge<.15||gate>1-a.patchiness*.68*(1-patch))continue;const species=mix.length?g.StudioSeedMix.pick(mix,form):null,grass=species?species.kind==='grass':form<a.grass,established=stageFactor[stage(o)]??0,automatic=species&&o.seedMix?.preset!=='custom'&&!o.seedMix?.rows?.length,habit=species?plantHabit(species.id):'generic',low=habit==='sod',rad=Math.min(edge*.84,((grass?.20:.14)+spread*(grass?.68:.38))*(automatic?(.30+.70*established):1)*(low?1.25:1)),height=species?Math.min(a.visualHeight*1.6,Math.max(.12,(species.h||a.height)*a.visualHeight/a.height)):a.visualHeight;out.push({x,y,grass,habit,rad,h:height*(.45+size*.75)*clamp(edge/.85,.25,1),phase,seed:Math.floor(phase*1e7),...(species?{species:species.id,bloomColor:species.color,months:species.eco?.months||[]}:{})});}return out;}
 // Low-poly flowering and grass head silhouettes, not individual botanical meshes.
 const headGroups={
- spike:['tz-monarda-citriodora','tz-ipomopsis-rubra','tz-lupinus-texensis','tz-salvia-farinacea'],
+ spike:['seed-baptisia-australis','tz-monarda-citriodora','tz-ipomopsis-rubra','tz-lupinus-texensis','tz-salvia-farinacea'],
  clover:['tz-dalea-purpurea','tz-dalea-multiflora'],
  cone:['tz-ratibida-columnifera','tz-echinacea-purpurea','tz-rudbeckia-hirta','tz-dracopis-amplexicaulis'],
  brush:['tz-plectocephalus-americanus'],
- gram:['p2','tz-bouteloua-gracilis','tz-bouteloua-rigidiseta'],
- spikegrass:['seed-elymus-virginicus','seed-hilaria-belangeri'],
- panicle:['seed-sporobolus-cryptandrus','tz-eragrostis-trichodes','tz-panicum-virgatum'],
+ gram:['seed-bouteloua-pectinata','seed-chloris-cucullata','p2','tz-bouteloua-gracilis','tz-bouteloua-rigidiseta'],
+ spikegrass:['seed-setaria-vulpiseta','seed-tridens-muticus','seed-sporobolus-compositus','seed-elymus-virginicus','seed-hilaria-belangeri'],
+ panicle:['seed-eragrostis-secundiflora','seed-tridens-texanus','seed-digitaria-californica','seed-sporobolus-cryptandrus','tz-eragrostis-trichodes','tz-panicum-virgatum'],
  plume:['p0','tz-andropogon-gerardii','tz-sorghastrum-nutans','tz-andropogon-virginicus']
 };
 function plantHabit(id){if(['seed-hilaria-belangeri','tz-bouteloua-dactyloides'].includes(id))return 'sod';if(['tz-bouteloua-gracilis','tz-bouteloua-rigidiseta','p2'].includes(id))return 'arching';if(['seed-elymus-virginicus','tz-elymus-canadensis','tz-panicum-virgatum','tz-sorghastrum-nutans','tz-andropogon-gerardii'].includes(id))return 'upright';if(id==='seed-sporobolus-cryptandrus')return 'fine';return 'generic';}

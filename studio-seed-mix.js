@@ -559,7 +559,20 @@ const previewIds={
     "tz-dalea-multiflora",
     "tz-tridens-albescens",
     "seed-sporobolus-cryptandrus",
-    "seed-elymus-virginicus"
+    "seed-elymus-virginicus",
+    "tz-elymus-canadensis",
+    "seed-digitaria-californica",
+    "seed-baptisia-australis",
+    "seed-thelesperma-filifolium",
+    "seed-chloris-cucullata",
+    "seed-aphanostephus-skirrhobasis",
+    "seed-setaria-vulpiseta",
+    "seed-coreopsis-tinctoria",
+    "seed-eragrostis-secundiflora",
+    "seed-tridens-muticus",
+    "seed-sporobolus-compositus",
+    "seed-bouteloua-pectinata",
+    "seed-tridens-texanus"
   ],
   "blackland": [
     "tz-plectocephalus-americanus",
@@ -610,7 +623,9 @@ const previewIds={
     "p2",
     "tz-panicum-virgatum",
     "seed-sporobolus-cryptandrus",
-    "seed-elymus-virginicus"
+    "seed-elymus-virginicus",
+    "tz-elymus-canadensis",
+    "seed-sporobolus-compositus"
   ],
   "nativeTexas": [
     "tz-rudbeckia-hirta",
@@ -619,7 +634,10 @@ const previewIds={
     "tz-coreopsis-lanceolata",
     "tz-monarda-citriodora",
     "tz-ratibida-columnifera",
-    "tz-lupinus-texensis"
+    "tz-lupinus-texensis",
+    "tz-dalea-purpurea",
+    "tz-amblyolepis-setigera",
+    "seed-coreopsis-tinctoria"
   ],
   "trail": [
     "tz-plectocephalus-americanus",
@@ -627,6 +645,7 @@ const previewIds={
     "tz-bouteloua-gracilis",
     "tz-bouteloua-dactyloides",
     "tz-simsia-calva",
+    "tz-engelmannia-peristenia",
     "tz-coreopsis-basalis",
     "tz-leptochloa-dubia",
     "tz-amblyolepis-setigera",
@@ -645,7 +664,22 @@ const previewIds={
     "tz-eriochloa-sericea",
     "tz-bouteloua-rigidiseta",
     "tz-dalea-multiflora",
-    "tz-tridens-albescens"
+    "tz-tridens-albescens",
+    "seed-sporobolus-cryptandrus",
+    "seed-elymus-virginicus",
+    "tz-elymus-canadensis",
+    "seed-digitaria-californica",
+    "seed-baptisia-australis",
+    "seed-thelesperma-filifolium",
+    "seed-chloris-cucullata",
+    "seed-aphanostephus-skirrhobasis",
+    "seed-setaria-vulpiseta",
+    "seed-coreopsis-tinctoria",
+    "seed-eragrostis-secundiflora",
+    "seed-tridens-muticus",
+    "seed-sporobolus-compositus",
+    "seed-bouteloua-pectinata",
+    "seed-tridens-texanus"
   ],
   "caliche": [
     "tz-bouteloua-gracilis",
@@ -659,7 +693,16 @@ const previewIds={
     "tz-panicum-virgatum",
     "tz-eriochloa-sericea",
     "seed-hilaria-belangeri",
-    "seed-sporobolus-cryptandrus"
+    "seed-sporobolus-cryptandrus",
+    "tz-elymus-canadensis",
+    "seed-digitaria-californica",
+    "seed-chloris-cucullata",
+    "seed-setaria-vulpiseta",
+    "seed-eragrostis-secundiflora",
+    "seed-tridens-muticus",
+    "seed-sporobolus-compositus",
+    "seed-bouteloua-pectinata",
+    "seed-tridens-texanus"
   ],
   "thunder": [
     "tz-bouteloua-dactyloides",
@@ -684,7 +727,15 @@ const previewIds={
     "tz-dalea-multiflora",
     "tz-tridens-albescens",
     "seed-sporobolus-cryptandrus",
-    "seed-elymus-virginicus"
+    "seed-elymus-virginicus",
+    "tz-elymus-canadensis",
+    "seed-chloris-cucullata",
+    "seed-setaria-vulpiseta",
+    "seed-eragrostis-secundiflora",
+    "seed-tridens-muticus",
+    "seed-sporobolus-compositus",
+    "seed-bouteloua-pectinata",
+    "seed-tridens-texanus"
   ],
   "coastal": [
     "tz-plectocephalus-americanus",
@@ -1124,6 +1175,9 @@ const previewIds={
   ]
 };
 for(const [key,ids] of Object.entries(previewIds))presets[key].previewCount=ids.length;
+// Coverage is botanical taxa, not commercial ingredient percentages or color forms.
+const coverage={pocket:{listed:41,taxa:40},trail:{listed:41,taxa:40},starter:{listed:14,taxa:14},nativeTexas:{listed:11,taxa:10},caliche:{listed:24,taxa:24},midway:{listed:23,taxa:23}};
+for(const [key,value] of Object.entries(coverage))presets[key].ingredientCoverage=value;
 function previewRows(key,lookup,grassFraction){if(!lookup)return [];const p=presets[key],ids=previewIds[key]||[],plants=ids.map(lookup).filter(eligible),grasses=plants.filter(v=>v.kind==='grass'),flowers=plants.filter(v=>v.kind!=='grass'),fraction=Math.max(0,Math.min(1,grassFraction??p?.visual.grass??.5));return plants.map(s=>({s,weight:s.kind==='grass'?(flowers.length?fraction:1)/Math.max(1,grasses.length):(grasses.length?1-fraction:1)/Math.max(1,flowers.length)})).filter(v=>v.weight>0);}
 function visualRows(o,lookup){if(!lookup||!o.seedMix)return [];const a=style(o);if(a.rows.length)return a.rows.filter(v=>v.visual>0).map(v=>({weight:v.visual,s:lookup(v.species)})).filter(v=>eligible(v.s));return previewRows(a.preset,lookup,o.meadow?.grass);}
 
