@@ -18,7 +18,7 @@ for(const s of palette){
   assert(p.height>=v.initialHeight&&p.height<=v.targetHeight+1e-10);
   assert.equal(p.x,o.x);assert.equal(p.y,o.y);assert.equal(p.angle,o.angle);assert.equal(p.species,o.species);
   if(last){assert(p.w>=last.w);assert(p.height>=last.height);}last=p;
-  if(stage==='mature'){assert.equal(p.w,o.w);assert.equal(p.height,o.height);}
+  if(stage==='mature'){assert.equal(p.w,v.targetSpread);assert.equal(p.height,v.targetHeight);}
   cases++;
  }
  assert.equal(JSON.stringify(o),before);
@@ -52,4 +52,31 @@ vm.runInContext(html.slice(html.indexOf('function setGrowthStage('),html.indexOf
 context.setGrowthStage('3');assert.equal(context.growthStage,'3');assert.equal(elements.growthStage.value,'3');assert.equal(elements.studioGrowthStage.value,'3');assert.equal(elements.growthNote.hidden,false);assert.deepEqual(calls,['selection','render','studio']);
 context.setGrowthStage('saved');assert.equal(elements.growthNote.hidden,true);
 assert.equal(JSON.stringify(model),saved);
+// Reviewed sizes override an unconfigured small saved target only in the viewing snapshot.
+assert.equal(Object.keys(G.profiles).length,8);
+for(const [id,profile] of Object.entries(G.profiles)){
+ const species=palette.find(s=>s.id===id);assert(species);assert.equal(species.latin,profile.scientific);
+ assert(profile.sources.every(([name,url])=>name&&url.startsWith('https://')));
+ const plant={id:'review-'+id,type:'plant',species:id,x:7,y:8,w:.5,h:.5,height:.25};
+ const saved=JSON.stringify(plant),v=G.sizes(plant,species);
+ assert.equal(v.basis,'profile');assert.equal(v.targetHeight,profile.design.height);
+ assert.equal(G.plant(plant,species,'mature').w,profile.design.spread);
+ assert.equal(JSON.stringify(plant),saved);
+ assert.strictEqual(G.plant(plant,species,'saved'),plant);
+ const manual={...plant,growth:{basis:'target'}};
+ assert.equal(G.plant(manual,species,'mature').w,.5,'An explicit saved target remains authoritative');
+ assert.strictEqual(G.plant({...plant,growth:{basis:'existing'}},species,'10').growth.basis,'existing');
+ assert(G.valid({...plant,growth:{basis:'profile',years:5,heightYears:2}}));
+ assert.equal(G.profile(plant,{...species,latin:species.latin+" 'Cultivar'"}),null);
+}
+const frog=palette.find(s=>s.id==='p4'),plug={id:'frog',type:'plant',species:'p4',x:1,y:2,w:.5,h:.5,height:.25};
+const year1=G.plant(plug,frog,'1'),year3=G.plant(plug,frog,'3'),year10=G.plant(plug,frog,'10');
+assert.equal(year1.height,.5);assert.equal(year3.height,.5);assert(year3.w>year1.w);assert(year10.w>year3.w);
+assert.equal(year10.w,5);assert.equal(year10.x,plug.x);
+assert.equal(G.paletteSize(frog).h,.5);
+assert.equal(G.paletteSize(palette.find(s=>s.id==='tz-melampodium-leucanthum')).h,.75);
+assert.deepEqual(clone(G.profiles.p0.reference.foliage),[1.5,2]);
+assert(!G.valid({...plug,growth:{basis:'profile',heightYears:0}}));
+assert.equal(G.paletteSize({id:'unreviewed',latin:'Unknown',kind:'forb'}),null);
 console.log('PASS growth preview: '+cases+' palette/stage cases, custom rates, fixed existing plants, validation and non-mutating editor controls');
+

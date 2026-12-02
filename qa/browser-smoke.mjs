@@ -133,6 +133,33 @@ await run('growth-timeline-and-saved-project-safety',async p=>{
  return {stages:7,fixedExisting:true,unchangedProject:true,cameraRetained:true};
 });
 
+await run('growth-reviewed-small-plants',async p=>{
+ const ids=['p4','p0','p1','tz-salvia-farinacea','tz-melampodium-leucanthum','tz-asclepias-tuberosa','tz-asclepias-asperula','tz-asclepias-viridis'];
+ const m={version:1,width:100,depth:100,objects:ids.map((species,i)=>({id:'reviewed-'+i,type:'plant',species,x:20+(i%4)*20,y:30+Math.floor(i/4)*30,w:.5,h:.5,height:.25,angle:0}))};
+ await load(p,m);const saved=await project(p),shots=[];
+ for(const stage of ['0','1','3','5','10','mature']){await button(p,'growthStage').selectOption(stage);shots.push(await p.evaluate(()=>viewLayerSnapshot()));assert.deepEqual(await project(p),saved);}
+ assert.equal(shots[1].objects[0].height,.5);
+ assert.equal(shots[2].objects[0].height,.5);
+ assert(shots[2].objects[0].w>shots[1].objects[0].w);
+ assert.equal(shots[4].objects[0].w,5);
+ assert.equal(shots[5].objects[2].w,3.5);
+ assert.equal(shots[5].objects[4].height,.75);
+ await clickWorld(p,20,30);await p.locator('#selection details').filter({hasText:'Plant growth'}).locator('summary').click();
+ assert.equal(await button(p,'growthBasis').inputValue(),'profile');
+ assert.match(await p.locator('#selection').innerText(),/Spreading mat/);
+ assert.match(await p.locator('#selection').innerText(),/design allowance/);
+ await button(p,'growthBasis').selectOption('target');
+ assert.equal((await p.evaluate(()=>viewLayerSnapshot())).objects[0].w,.5);
+ await button(p,'undo').click();assert.deepEqual(await project(p),saved);
+ await button(p,'growthStage').selectOption('3');await enter3(p,8);
+ const camera=await p.evaluate(()=>studioSession.getCamera());
+ await button(p,'studioGrowthStage').selectOption('10');await ready3(p,8);
+ assert.deepEqual(await p.evaluate(()=>studioSession.getCamera()),camera);
+ await png(p,'#export','growth-reviewed-year10.png');
+ const path=await download(p,'#save','growth-reviewed-project.json');assert.deepEqual(JSON.parse(await readFile(path,'utf8')),saved);
+ await screenshot(p,'growth-reviewed-year10');return {reviewedSpecies:8,independentHeightSpread:true,preservedSavedGeometry:true};
+});
+
 await run('growth-mobile-controls',async p=>{
  await p.setViewportSize({width:390,height:844});await p.reload();
  await button(p,'growthStage').selectOption('1');
@@ -826,4 +853,5 @@ for(const [name,n,w,h] of [['one-acre',1000,220,198],['restoration',5000,660,660
 }
 }finally{await browser.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));}
 if(results.some(r=>!r.passed))process.exitCode=1;
+
 
