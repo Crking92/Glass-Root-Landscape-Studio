@@ -56,7 +56,11 @@
     "tz-aristida-purpurea",
     "tz-baptisia-bracteata"
   ],
-  "publishedPending": [],
+  "publishedPending": [
+    "tz-engelmannia-peristenia",
+    "tz-dyschoriste-linearis",
+    "tz-dracopis-amplexicaulis"
+  ],
   "needsRevision": [
     "tz-bernardia-myricifolia",
     "tz-carya-illinoinensis",
