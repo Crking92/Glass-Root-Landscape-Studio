@@ -6,6 +6,8 @@ Joined gable wings now support conventional hip parents and the eave sides of si
 
 ## Shared growth workflow for all project chats and new plants
 
+Growth sizing controls retain their expanded panel when changing basis, numeric assumptions or resetting; explicit interaction state is captured before the inspector redraws.
+
 The canonical handoff is [docs/STUDIO-HANDOFF.md](docs/STUDIO-HANDOFF.md), linked from root and plant-model instructions. New drafts carry a source-linked `metadata.growthProfile` under the existing unified developmental-geometry contract; the publisher validates complete assets and merges them into [plant-growth/reviewed-profiles.json](plant-growth/reviewed-profiles.json). The original eight core profiles remain protected. Size publication is independent of mesh production approval; incomplete legacy meshes remain resumable, while new registry publication requires both size and developmental-geometry validation.
 
 Studio loads additional profiles with cache bypass at startup and refreshes the palette/view without changing saved geometry. Reviewed profiles apply automatically to new individual, 3D and mass placements; exact ID/name matching and explicit user overrides remain intact. Unknown species retain editable estimates until reviewed. The [publisher helper and contract](plant-growth/README.md) support both checkout and connector-only workflows. Unit coverage includes validation, late-loaded profiles, failure fallback, new-plant metadata, exact matching, publication and idempotency; focused browser coverage verifies automatic placement and reload behavior. Calendar rates and installation stock remain estimates.
