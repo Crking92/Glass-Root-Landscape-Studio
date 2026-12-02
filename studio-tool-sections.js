@@ -3,17 +3,17 @@
 const sections=[['plants','Plants',true],['beds','Beds & mulch',true],['patios','Concrete & patios',true],['stone','Rock, walls & edging',true],['wood','Wood & structures',true],['water','Water features',false],['furniture','Outdoor furniture',false],['lights','Landscape lighting',false],['terrain','Terrain & drainage',true],['irrigation','Irrigation',true],['eco','Ecological habitat',false],['utility','Garden & utility',true],['growing','Growing & Nursery',true]];
 const groups=[
  ['Outdoor furniture','furniture','adirondack loungechair outdoorsofa outdoorarmchair diningchair diningtable coffeetable patioumbrella firepit fireplace grill gardenpot tropicalpot bench table'],
- ['Landscape lighting','lights','pathlight uplight welllight downlight steplight bollardlight wallwasher decklight lanternlight'],
+ ['Landscape lighting','lights','pathlight uplight welllight downlight steplight bollardlight wallwasher decklight lanternlight pedestrianlantern basketlantern'],
  ['Wood & structures','wood','deck crossing pergola pavilion gazebo shadesail rusticlogborder woodfence slatscreen splitrail cedarposts ranchwire hogpanel wovenbranch shed trellis planter modernplanter wirearch boxtrellis'],
  ['Stone & walls','stone','segmentalwall smoothwall tumbledwall largeblockwall buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
  ['Patios & paving','patios','flagstonepaving stepping'],
  ['Steps & ramps','patios','concretestairs limestonestairs blockstairs timberstairs floatingstairs concreteramp paverramp'],
- ['Water features','water','caststonefountain modernfountain birdbath rainbarrel'],
+ ['Water features','water','caststonefountain parkfountain modernfountain birdbath rainbarrel'],
  ['Irrigation components','irrigation','irspray irrotor irbubbler iremitter irdrip irmain irlateral irvalve irbackflow ircontroller irfilter'],
  ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
  ['Growing & Nursery','growing','greenhouse hoophouse shadehouse nurserybench pottingbench metalraisedbed coldframe lowtunnel diyshade outdoorsink compoststation ibctank plugtray nurserypot mistbench propagationrack containerpad hardeningpad'],
- ['Municipal & commercial','utility','waterTower utilitypole overheadspan parkinglight monumentsign hvaccabinet coirlog ironpicketfence darkpicketfence brickcapcolumn commercialbench bikerack'],
+ ['Municipal & commercial','utility','waterTower utilitypole overheadspan parkinglight monumentsign hvaccabinet coirlog ironpicketfence darkpicketfence brickcapcolumn commercialbench bikerack parktrash parkrecycle playtower playclimber'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol trashcart recyclingcart roundtrashcan wheelbarrow gardenwagon hosereel wateringcan gardenbucket deckbox']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
 const surfaceSection=k=>g.StudioGroundCatalog?.info(k)?.section||(k==='concrete'?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds');
 const hardSection=k=>groups.find(v=>v[2].includes(k))?.[1]||'utility';
