@@ -74,14 +74,29 @@ function siteTreeForm(form,quality){
  }
  return normalized(b.finish());
 }
-function meshData(s,style,seed,quality,ap,month){if(quality==='proxy')return proxyPlant(s,ap,seed);if(quality==='mass')return massPlant(s,ap,seed);if(s.latin==='Muhlenbergia lindheimeri')return normalized(buildMuhly(seed,month===11||month===0||month===1?'dry':ap.bloom||month===-1?'mature':'leafy',quality));const green=s.kind==='tree'?'#587942':s.kind==='grass'?(month===11||month===0||month===1?'#ab9563':'#789659'):s.kind==='succulent'?'#769e82':'#71934d';return normalized(genericPlant(style,seed,quality,{green,color:ap.colors[0],leafless:ap.leafless,bloom:ap.bloom}));}
+// Cover-preserving broadleaf LOD: broad leaves rather than grass blades.
+// Retain woody leafless silhouettes, species-specific high-detail models and size normalization.
+function broadleafLOD(s,style,seed,quality,ap){
+ const b=builder(),r=rngFor(seed),proxy=quality==='proxy',ground=style==='ground'||s.kind==='ground'||s.latin.startsWith('Calyptocarpus '),shrub=s.kind==='shrub',green=rgb(ground?'#648646':'#71934d'),wood=rgb('#80694e');
+ const spike=style==='spike',flower=ap.bloom&&ap.colors?.[0]?rgb(ap.colors[0]):null;
+ if(shrub&&(ap.leafless||proxy))return null;
+ const rings=proxy?2:3,n=proxy?8:10;
+ for(let k=0;k<rings;k++){const u=k/(rings-1),reach=.46-.24*u,y=ground?.15+.45*u:spike?.10+.36*u:.18+.52*u;
+  for(let j=0;j<n;j++){const a=(j+.5*k)*TAU/n+(r()-.5)*.12,base=radial(a,.035+.025*u,Math.max(.02,y-.13)),tip=radial(a,reach,y+(r()-.5)*.10);b.leaf(base,tip,(proxy?.14:.125)*(1-.20*u),tone(green,.79+r()*.36));}
+ }
+ if(!proxy||spike){for(let j=0;j<(proxy?3:5);j++){const a=j*GOLD,tip=radial(a,spike?.10:.23,spike?1:.88);b.tube([0,.08,0],tip,.009,.003,shrub?wood:green,3);
+ if(flower){const count=spike?3:1;for(let k=0;k<count;k++){const p=add(tip,[0,-k*.075,0]);for(let l=0;l<4;l++)b.leaf(p,add(p,radial(l*TAU/4+a,spike?.045:.075,.012)),.025,flower);}}else b.leaf(add(tip,[0,-.13,0]),tip,.05,green);}}
+ return normalized(b.finish());
+}
+function broadleafStyle(s,style){return ['ground','forb','shrub'].includes(s.kind)&&!['fern','clipped','burgundy','strap-grass'].includes(style);}
+function meshData(s,style,seed,quality,ap,month){if((quality==='proxy'||quality==='mass')&&broadleafStyle(s,style)){const cover=broadleafLOD(s,style,seed,quality,ap);if(cover)return cover;}if(quality==='proxy')return proxyPlant(s,ap,seed);if(quality==='mass')return massPlant(s,ap,seed);if(s.latin==='Muhlenbergia lindheimeri')return normalized(buildMuhly(seed,month===11||month===0||month===1?'dry':ap.bloom||month===-1?'mature':'leafy',quality));const green=s.kind==='tree'?'#587942':s.kind==='grass'?(month===11||month===0||month===1?'#ab9563':'#789659'):s.kind==='succulent'?'#769e82':'#71934d';return normalized(genericPlant(style,seed,quality,{green,color:ap.colors[0],leafless:ap.leafless,bloom:ap.bloom}));}
 // Screen-size LOD with hysteresis and a bounded per-scene triangle budget.
 function screenQuality(mode,pixels,count,previous){const high=previous==='high'?70:95,medium=previous==='medium'||previous==='high'?25:34,low=previous==='mass'?11:8;if(pixels<low)return 'mass';if(mode!=='simple'&&pixels>=medium){if(mode==='detailed'&&pixels>=high)return 'high';return 'medium';}return 'low';}
 const qualityOrder=['proxy','mass','low','medium','high'];
 function modelStage(month,ap){return [11,0,1].includes(month)?'dry':month===-1||ap.bloom?'mature':'leafy';}
 function triangleEstimate(q,shared,style){if(q==='proxy')return 30;if(q==='mass')return 138;if(shared)return {low:10000,medium:40000,high:130000}[q];if(['canopy','airy','upright-tree','conifer','shrub'].includes(style))return {low:800,medium:4200,high:14000}[q];return {low:1400,medium:10000,high:45000}[q];}
 function plantListKey(objects){return JSON.stringify(objects.map(o=>[o.id,o.species,o.x,o.y,o.w,o.height,o.angle||0,o.treeForm||'',o.development??1]));}
-function plantAssetKey(e,month){if(['leaningSpread','lowBranched'].includes(e.o?.treeForm))return JSON.stringify(['individual-tree',e.o.treeForm,e.q]);const {s,ap,style,q,shared}=e,variant=q==='high'?hash(e.id)%2:0,form=s.latin==='Muhlenbergia lindheimeri'?'legacy-muhly':style;if(q==='mass'||q==='proxy')return JSON.stringify([q,s.kind,form,['tree','shrub'].includes(s.kind)&&ap.leafless]);return JSON.stringify([q,s.kind,shared?'shared:'+shared.id:form,ap.leafless,ap.bloom,ap.colors[0]||'',variant,month,shared?.growthArchitecture?e.o?.development??1:1]);}
+function plantAssetKey(e,month){if(['leaningSpread','lowBranched'].includes(e.o?.treeForm))return JSON.stringify(['individual-tree',e.o.treeForm,e.q]);const {s,ap,style,q,shared}=e,variant=q==='high'?hash(e.id)%2:0,form=s.latin==='Muhlenbergia lindheimeri'?'legacy-muhly':style;if(q==='mass'||q==='proxy')return JSON.stringify([q,s.kind,form,['tree','shrub'].includes(s.kind)&&ap.leafless,broadleafStyle(s,style)&&ap.bloom?ap.colors?.[0]||'':'',s.latin.startsWith('Calyptocarpus ')]);return JSON.stringify([q,s.kind,shared?'shared:'+shared.id:form,ap.leafless,ap.bloom,ap.colors[0]||'',variant,month,shared?.growthArchitecture?e.o?.development??1:1]);}
 function cacheTrim(cache,active,dispose,maxBytes=96*1024*1024,maxEntries=160){let bytes=0,evicted=0;for(const a of cache.values())bytes+=a.bytes;for(const [key,a] of cache){if(bytes<=maxBytes&&cache.size<=maxEntries)break;if(active.has(key))continue;dispose(a);cache.delete(key);bytes-=a.bytes;evicted++;}return {bytes,evicted};}
 function rememberCost(map,key,a,limit=2048){const cost={tri:a.tri,shared:a.shared};map.delete(key);map.set(key,cost);while(map.size>limit)map.delete(map.keys().next().value);return cost;}
 function memoCost(get,keyOf){const local=new Map();return e=>{const key=keyOf(e);if(!local.has(key))local.set(key,get(key,e));return local.get(key);};}
