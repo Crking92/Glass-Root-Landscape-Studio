@@ -1,6 +1,10 @@
 /* MIT original generic everyday outdoor objects; dimensions in feet. */
 (function(g){'use strict';
 const rows=[
+['ironpicketfence','Decorative iron picket fence',8,.35,4,'#343b38'],
+['brickcapcolumn','Brick column with limestone cap',2.5,2.5,5,'#a56c55'],
+['commercialbench','Commercial slatted park bench',6,2.3,3,'#343b38'],
+['bikerack','Commercial inverted-U bicycle rack',2.8,0.55,2.8,'#515c5b'],
 ['waterTower','Elevated municipal water tower',38,38,100,'#b9c5c9'],
 ['utilitypole','Wood utility pole with crossarm',10,3,35,'#806449'],
 ['overheadspan','Overhead utility wire span',60,2,30,'#424849'],
@@ -26,10 +30,39 @@ const rows=[
 ['slatscreen','Horizontal slat privacy screen',6,.45,6,'#8b7157'],
 ['tropicalpot','Tropical foliage in decorative pot (generic)',3.4,3.4,4.5,'#b77b5e']
 ];
-const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e'}])),kinds=Object.keys(catalog);
+const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e',...(k==='ironpicketfence'?{linear:true}:{})}])),kinds=Object.keys(catalog);
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
 const p=(shape,color,x,y,z,w,h,d,turn=0)=>out.push({shape,color,x,y,z,w,h,d,turn}),b=(...a)=>p('box',...a),cy=(...a)=>p('cylinder',...a),wheel=(x,y,z,w,h,d)=>{p('yardwheel',dark,x,y,z,w,h,d);p('yardwheel',metal,x,y,z,w*1.08,h*.43,d*.43);};
 if(k==='trashcart'||k==='recyclingcart'){b(c,0,.46,0,.82,.74,.80);b(c,0,.82,0,.92,.14,.86);b(dark,0,.925,0,.98,.07,.93);b(c,0,.975,0,.94,.035,.90);for(const x of [-.42,.42]){wheel(x,.12,.34,.11,.22,.31);b(dark,x,.77,.38,.065,.18,.08);}b(dark,0,.88,.46,.78,.045,.075);if(detail)for(const x of [-.29,-.15,.15,.29])b(c,x,.44,-.41,.035,.59,.035);b('#a3b1a3',0,.63,-.421,.23,.12,.02);}
+else if(k==='ironpicketfence'){
+ const post=Math.min(.15/o.w,.09),rail=Math.min(.09/o.height,.07),pick=Math.min(.055/o.w,.045),depth=Math.min(1,.09/o.h),n=Math.min(180,Math.max(2,Math.ceil(o.w/.43)));
+ for(const x of [-.5+post/2,.5-post/2]){b(c,x,.47,0,post,.94,1);b(c,x,.955,0,post*1.35,.05,1.1);}
+ for(const y of [.18,.79])b(c,0,y,0,1-post,rail,depth);
+ for(let j=1;j<n;j++){const x=-.5+j/n;b(c,x,.53,0,pick,.89,depth*.72);b(c,x,.975,0,pick*1.55,.035,depth);}
+}
+else if(k==='brickcapcolumn'){
+ const colors=['#9e5b47','#ac6c54','#b77c62','#965844'],cap='#d2c8ae',n=Math.min(60,Math.max(2,Math.ceil((o.height-.28)/.24))),base=.045,top=.91,step=(top-base)/n;
+ b('#b4a995',0,base/2,0,.94,base,.94);
+ b('#a49a89',0,(base+top)/2,0,.82,top-base,.82);
+ for(let j=0;j<n;j++){const y=base+(j+.5)*step,num=Math.min(10,Math.max(2,Math.round(o.w/.69))),width=.86/num;
+ for(let i=0;i<num;i++){const x=-.43+(i+.5)*width,shade=colors[(i+j*3)%4];for(const z of [-.42,.42])b(shade,x,y,z,width*.94,step*.91,.07);}
+ const numZ=Math.min(10,Math.max(2,Math.round(o.h/.69))),dz=.78/numZ;
+ for(let i=0;i<numZ;i++)for(const x of [-.42,.42])b(colors[(i+j+1)%4],x,y,-.39+(i+.5)*dz,.07,step*.91,dz*.94);
+ }
+ b(cap,0,.935,0,.98,.05,.98);b('#e0d6bd',0,.98,0,.90,.04,.90);
+}
+else if(k==='commercialbench'){
+ const frame='#343d3b',slat='#78634d',n=detail?7:4;
+ for(const x of [-.39,.39]){b(frame,x,.24,-.27,.055,.48,.09);b(frame,x,.24,.28,.055,.48,.09);b(frame,x,.71,-.34,.055,.58,.07);b(frame,x,.48,0,.065,.075,.88);b(frame,x,.72,.05,.07,.06,.70);b(frame,x,.60,.30,.05,.24,.06);}
+ for(let i=0;i<n;i++)b(slat,0,.50,-.36+(i+.5)*.78/n,.96,.055,.72/n);
+ for(let i=0;i<5;i++)b(i%2?slat:'#8b7358',0,.61+i*.085,-.36,.96,.07,.08);
+}
+else if(k==='bikerack'){
+ const tube=Math.min(.12/o.w,.12/o.height,.18),d=Math.min(.8,.13/o.h);
+ for(const x of [-.42,.42]){b(c,x,.43,0,tube,.86,d);b('#777e79',x,.015,0,tube*2,.03,1);}
+ b(c,0,.94,0,.84,.12,d);
+ for(const x of [-.40,.40])b(c,x,.87,0,tube*1.5,.14,d);
+}
 else if(k==='waterTower'){
  const steel='#bac6ca',shade='#879ba4',white='#dbe4e5';
  // Four-legged elevated tank with cylindrical shell, rounded shoulders and braces.
