@@ -529,7 +529,80 @@ function style(o){return {...defaults,...o.seedMix};}
 function preset(key){if(key==='custom')return {...defaults,rows:[]};const p=presets[key];if(!p)throw Error('Unknown seed mix');return {...defaults,name:p.name,preset:key,basis:p.basis,method:'unspecified',rows:[]};}
 function factor(row){if(row.purity===null||row.germination===null)return null;return row.purity/100*(row.germination+(row.dormant??0))/100;}
 function quantities(a,drawnArea){const sqft=a.area??drawnArea,acres=sqft/ACRE,total=a.rate===null?null:acres*a.rate,complete=a.rows.length>0&&a.rows.every(v=>v.weight!==null)&&Math.abs(a.rows.reduce((n,v)=>n+v.weight,0)-100)<1e-6,rows=a.rows.map(v=>{const amount=total!==null&&complete&&a.basis!=='product'?total*v.weight/100:null,f=factor(v);return {...v,amount,bulk:a.basis==='bulk'?amount:amount!==null&&f>0?amount/f:null,pls:a.basis==='pls'?amount:amount!==null&&f!==null?amount*f:null};});return {sqft,acres,total,complete,rows,bulk:a.basis==='bulk'?total:a.basis==='pls'&&complete&&rows.every(v=>v.bulk!==null)?rows.reduce((n,v)=>n+v.bulk,0):null,pls:a.basis==='pls'?total:a.basis==='bulk'&&complete&&rows.every(v=>v.pls!==null)?rows.reduce((n,v)=>n+v.pls,0):null};}
-function visualRows(o,lookup){if(!lookup||!o.seedMix)return [];return o.seedMix.rows.filter(v=>v.visual>0).map(v=>({weight:v.visual,s:lookup(v.species)})).filter(v=>eligible(v.s));}
+// Independently selected partial preview subsets of ingredients listed on each linked NAS product page.
+// No supplier percentages, substitutions for missing taxa, or actual seed lot guarantees.
+const previewIds={
+  "pocket": [
+    "tz-plectocephalus-americanus",
+    "tz-rudbeckia-hirta",
+    "tz-bouteloua-gracilis",
+    "tz-bouteloua-dactyloides",
+    "tz-simsia-calva",
+    "tz-engelmannia-peristenia",
+    "tz-coreopsis-basalis",
+    "tz-leptochloa-dubia",
+    "tz-amblyolepis-setigera",
+    "tz-gaillardia-pulchella",
+    "tz-coreopsis-lanceolata",
+    "tz-monarda-citriodora",
+    "p0",
+    "tz-ratibida-columnifera",
+    "tz-echinacea-purpurea",
+    "tz-dalea-purpurea",
+    "tz-eragrostis-trichodes",
+    "p2",
+    "tz-setaria-scheelei",
+    "tz-ipomopsis-rubra",
+    "tz-lupinus-texensis",
+    "tz-eriochloa-sericea",
+    "tz-bouteloua-rigidiseta",
+    "tz-tridens-albescens"
+  ],
+  "starter": [
+    "tz-andropogon-gerardii",
+    "tz-bouteloua-gracilis",
+    "tz-bouteloua-dactyloides",
+    "tz-tripsacum-dactyloides",
+    "tz-leptochloa-dubia",
+    "tz-sorghastrum-nutans",
+    "p0",
+    "tz-eragrostis-trichodes",
+    "p2",
+    "tz-panicum-virgatum"
+  ],
+  "nativeTexas": [
+    "tz-rudbeckia-hirta",
+    "tz-dracopis-amplexicaulis",
+    "tz-gaillardia-pulchella",
+    "tz-coreopsis-lanceolata",
+    "tz-monarda-citriodora",
+    "tz-ratibida-columnifera",
+    "tz-lupinus-texensis",
+    "tz-dalea-purpurea",
+    "tz-amblyolepis-setigera"
+  ],
+  "blackland": [
+    "tz-plectocephalus-americanus",
+    "tz-andropogon-gerardii",
+    "tz-rudbeckia-hirta",
+    "tz-andropogon-virginicus",
+    "tz-bouteloua-dactyloides",
+    "tz-dracopis-amplexicaulis",
+    "tz-tripsacum-dactyloides",
+    "tz-engelmannia-peristenia",
+    "tz-leptochloa-dubia",
+    "tz-gaillardia-pulchella",
+    "tz-sorghastrum-nutans",
+    "tz-chasmanthium-latifolium",
+    "tz-coreopsis-lanceolata",
+    "tz-monarda-citriodora",
+    "p0",
+    "tz-helianthus-maximiliani"
+  ]
+};
+function previewRows(key,lookup,grassFraction){if(!lookup)return [];const p=presets[key],ids=previewIds[key]||[],plants=ids.map(lookup).filter(eligible),grasses=plants.filter(v=>v.kind==='grass'),flowers=plants.filter(v=>v.kind!=='grass'),fraction=Math.max(0,Math.min(1,grassFraction??p?.visual.grass??.5));return plants.map(s=>({s,weight:s.kind==='grass'?(flowers.length?fraction:1)/Math.max(1,grasses.length):(grasses.length?1-fraction:1)/Math.max(1,flowers.length)})).filter(v=>v.weight>0);}
+function visualRows(o,lookup){if(!lookup||!o.seedMix)return [];const a=style(o);if(a.rows.length)return a.rows.filter(v=>v.visual>0).map(v=>({weight:v.visual,s:lookup(v.species)})).filter(v=>eligible(v.s));return previewRows(a.preset,lookup,o.meadow?.grass);}
+
 function pick(rows,t){const total=rows.reduce((n,v)=>n+v.weight,0);let p=t*total;for(const v of rows){p-=v.weight;if(p<0)return v.s;}return rows.at(-1)?.s;}
-g.StudioSeedMix={ACRE,presets,visualProfile,defaults,eligible,valid,style,preset,factor,quantities,visualRows,pick};
+g.StudioSeedMix={ACRE,presets,visualProfile,defaults,eligible,valid,style,preset,factor,quantities,previewRows,visualRows,pick};
 })(globalThis);

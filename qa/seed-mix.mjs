@@ -31,3 +31,18 @@ assert.equal(new Set(Object.values(S.presets).map(p=>p.item)).size,34);
 assert.equal(new Set(Object.values(S.presets).map(p=>p.group)).size,9);
 assert(Object.values(S.presets).every(p=>p.nativity==='unverified'));
 for(const id of ['shadeGrass','drainfield','dam'])assert(S.presets[id].caution.includes('non-native'));
+
+// Source-linked preview subsets do not populate or modify the commercial recipe.
+const sampleIds=["tz-plectocephalus-americanus","tz-rudbeckia-hirta","tz-bouteloua-gracilis","tz-bouteloua-dactyloides","tz-simsia-calva","tz-engelmannia-peristenia","tz-coreopsis-basalis","tz-leptochloa-dubia","tz-amblyolepis-setigera","tz-gaillardia-pulchella","tz-coreopsis-lanceolata","tz-monarda-citriodora","p0","tz-ratibida-columnifera","tz-echinacea-purpurea","tz-dalea-purpurea","tz-eragrostis-trichodes","p2","tz-setaria-scheelei","tz-ipomopsis-rubra","tz-lupinus-texensis","tz-eriochloa-sericea","tz-bouteloua-rigidiseta","tz-tridens-albescens"];
+const sampleLookup=id=>sampleIds.includes(id)?{id,kind:['p0','p2','tz-bouteloua-gracilis','tz-bouteloua-dactyloides','tz-leptochloa-dubia','tz-eragrostis-trichodes','tz-setaria-scheelei','tz-eriochloa-sericea','tz-bouteloua-rigidiseta','tz-tridens-albescens'].includes(id)?'grass':'forb',h:2,color:'#ccaa44',eco:{months:[3,4]}}:null;
+const pocket={id:'pocket-qa',type:'bed',material:'grass',meadow:{...M.defaults,grass:.7,savedStage:'3'},seedMix:S.preset('pocket')};
+const saved=JSON.stringify(pocket),fallback=S.visualRows(pocket,sampleLookup);
+assert.equal(fallback.length,24);
+assert(Math.abs(fallback.filter(v=>v.s.kind==='grass').reduce((a,v)=>a+v.weight,0)-.7)<1e-9);
+assert.equal(S.visualRows({...pocket,seedMix:{...pocket.seedMix,rows:[{species:'p0',visual:0}]}},sampleLookup).length,0);
+assert.equal(S.visualRows(pocket,()=>null).length,0);
+assert.equal(S.quantities(pocket.seedMix,13872).rows.length,0);
+let prev=0;
+for(const stage of M.stages){const v=M.snapshot(pocket,stage),samples=M.points(v,pts,1000,sampleLookup);assert(samples.length>=prev);assert(samples.every(p=>sampleIds.includes(p.species)));assert.equal(JSON.stringify(samples),JSON.stringify(M.points(v,pts,1000,sampleLookup)));prev=samples.length;}
+assert.equal(JSON.stringify(pocket),saved);
+console.log('PASS source-linked preview subsets and establishment stages');
