@@ -81,5 +81,33 @@ export const metadata = {
     ],
     "note": "Austin landscape ranges 50–75 ft height and 25–35 ft spread. USDA reports mature heights from 20 ft on Edwards Plateau to about 98 ft elsewhere. Existing editable 40 x 25 ft palette target intentionally conservative, not a maximum. Installation sizes and 25/30-year growth times are estimates."
   },
-  "ready": false
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 151952,
+      "medium": 43376,
+      "low": 14768
+    },
+    "young": {
+      "high": 151952,
+      "medium": 43376,
+      "low": 14768
+    },
+    "mature": {
+      "high": 151952,
+      "medium": 43376,
+      "low": 14768
+    },
+    "fall": {
+      "high": 131702,
+      "medium": 39528,
+      "low": 14992
+    },
+    "dry": {
+      "high": 9152,
+      "medium": 3392,
+      "low": 3344
+    }
+  },
+  "tests": "75 base and 150 development cases passed using actual repository validator functions; shared profile valid; visual review pending."
 };
