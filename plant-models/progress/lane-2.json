@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 24,
+  "nextIndex": 25,
   "next": {
-    "id": "tz-dracopis-amplexicaulis",
-    "scientific": "Dracopis amplexicaulis",
-    "common": "Clasping Coneflower",
-    "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DRAM"
+    "id": "tz-elymus-canadensis",
+    "scientific": "Elymus canadensis",
+    "common": "Canada Wildrye",
+    "kind": "grass",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ELCA4"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
