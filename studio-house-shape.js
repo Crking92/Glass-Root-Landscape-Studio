@@ -1,11 +1,36 @@
 // Original shared building geometry; feet, local center, Y up. No image assets.
 (function(g){'use strict';
-function profile(o){const a=o.architecture||{},pick=(v,allowed,d)=>allowed.includes(v)?v:d,roof=pick(a.roof,['gable','crossgable','hip','shed','flat'],'gable'),pitch=Number.isFinite(a.pitch)?Math.max(0,Math.min(12,a.pitch)):5,x=roof==='crossgable'?!(a.front==='east'||a.front==='west'):a.ridge==='x'||a.ridge!=='z'&&o.w>=o.h,span=x?o.h:o.w,floor=Number.isFinite(a.floorHeight)?Math.min(Math.max(0,a.floorHeight),o.height*.65):0,rise=roof==='flat'?0:Math.min((o.height-floor)*.48,span*(roof==='shed'?1:.5)*pitch/12);return {roof,pitch,x,rise,floor,eave:o.height-rise,rearDoor:a.rearDoor===true,finish:pick(a.finish,['limestone','brick','siding','verticalsiding','stucco'],'limestone'),roofFinish:pick(a.roofFinish,['charcoal','metal','brown','terracotta'],'charcoal'),front:pick(a.front,['south','north','east','west'],'south'),windows:a.windows!==false,garage:a.garage===true,porch:a.porch===true};}
-function envelope(o,p=profile(o)){const a=(p.x?o.w:o.h)/2,b=(p.x?o.h:o.w)/2,h=p.eave,H=o.height,r=Math.max(0,a-b),q=pts=>pts.map(([x,y,z])=>p.x?[x,y,z]:[z,y,x]),A=[-a,h,-b],B=[a,h,-b],C=[a,h,b],D=[-a,h,b],E=[-a,H,0],F=[a,H,0];let roof=[],walls=[];if(p.rise<.001)roof=[[A,B,C,D]];else if(p.roof==='crossgable'){
+function profile(o){const a=o.architecture||{},pick=(v,allowed,d)=>allowed.includes(v)?v:d,roof=pick(a.roof,['gable','crossgable','hip','compoundhip','shed','flat'],'gable'),pitch=Number.isFinite(a.pitch)?Math.max(0,Math.min(12,a.pitch)):5,x=roof==='crossgable'?!(a.front==='east'||a.front==='west'):a.ridge==='x'||a.ridge!=='z'&&o.w>=o.h,span=roof==='compoundhip'?Math.min(o.w,o.h):x?o.h:o.w,floor=Number.isFinite(a.floorHeight)?Math.min(Math.max(0,a.floorHeight),o.height*.65):0,rise=roof==='flat'?0:Math.min((o.height-floor)*.48,span*(roof==='shed'?1:.5)*pitch/12);return {roof,pitch,x,rise,floor,eave:o.height-rise,rearDoor:a.rearDoor===true,finish:pick(a.finish,['limestone','brick','siding','verticalsiding','stucco'],'limestone'),roofFinish:pick(a.roofFinish,['charcoal','metal','brown','terracotta'],'charcoal'),front:pick(a.front,['south','north','east','west'],'south'),windows:a.windows!==false,garage:a.garage===true,porch:a.porch===true};}
+function envelope(o,p=profile(o)){if(p.roof==='compoundhip')return compoundEnvelope(o,p);const a=(p.x?o.w:o.h)/2,b=(p.x?o.h:o.w)/2,h=p.eave,H=o.height,r=Math.max(0,a-b),q=pts=>pts.map(([x,y,z])=>p.x?[x,y,z]:[z,y,x]),A=[-a,h,-b],B=[a,h,-b],C=[a,h,b],D=[-a,h,b],E=[-a,H,0],F=[a,H,0];let roof=[],walls=[];if(p.rise<.001)roof=[[A,B,C,D]];else if(p.roof==='crossgable'){
  const u=Math.min(a*.32,b*.70),v=b-u,M=[0,h,b],L=[-u,h,b],R=[u,h,b],K=[0,h+p.rise*u/b,b],V=[0,h+p.rise*u/b,v];
  roof=[[A,B,F,E],[D,L,V,E],[R,C,F,V],[E,V,F],[L,K,V],[K,R,V]];
  walls=[[A,D,E],[B,F,C],[L,R,K]];
  if((p.x&&p.front==='north')||(!p.x&&p.front==='west')){const flip=pts=>pts.map(([x,y,z])=>[x,y,-z]);roof=roof.map(flip);walls=walls.map(flip);}
  }else if(p.roof==='gable'){roof=[[A,B,F,E],[D,E,F,C]];walls=[[A,D,E],[B,F,C]];}else if(p.roof==='hip'){const U=[-r,H,0],V=[r,H,0];roof=r>0?[[A,B,V,U],[D,U,V,C],[A,U,D],[B,C,V]]:[[A,B,U],[B,C,U],[C,D,U],[D,A,U]];}else{const U=[-a,H,b],V=[a,H,b];roof=[[A,B,V,U]];walls=[[A,D,U],[B,V,C],[D,C,V,U]];}const front=o.architecture?.frontGables==='double'&&p.roof==='gable'&&p.rise>.1&&((p.x&&['north','south'].includes(p.front))||(!p.x&&['east','west'].includes(p.front)));if(front){const sign=['north','west'].includes(p.front)?-1:1,mirror=['north','east'].includes(p.front)?-1:1;for(const [lo,hi,ratio] of [[-.48,.085,.56],[.16,.48,.43]]){const l=lo*2*a*mirror,r=hi*2*a*mirror,c=(l+r)/2,R=p.rise*ratio,frontZ=sign*b,joinZ=sign*b*(1-ratio),L=[l,h,frontZ],U=[r,h,frontZ],P=[c,h+R,frontZ],J=[c,h+R,joinZ];roof.push([L,P,J],[P,U,J]);walls.push([L,U,P]);}}return {roof:roof.map(q),walls:walls.map(q)};}
+
+
+// Piecewise planar hip roof plus optional centered gables. Overlay the upper
+// envelope of each gable without overlapping roof faces or hidden intersections.
+function compoundEnvelope(o,p){
+ const X=o.w/2,Z=o.h/2,h=p.eave,H=o.height,eps=1e-8,base=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]],s=p.rise/Math.min(X,Z),val=(f,v)=>f[0]*v[0]+f[1]*v[1]+f[2],sub=(a,b)=>a.map((v,i)=>v-b[i]),area=a=>Math.abs(a.reduce((n,v,i)=>n+v[0]*a[(i+1)%a.length][1]-v[1]*a[(i+1)%a.length][0],0))/2;
+ function clip(poly,f){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],A=val(f,a),B=val(f,b);if(A>=-eps)out.push(a);if((A>eps&&B< -eps)||(A< -eps&&B>eps)){const t=A/(A-B);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}return out.filter((v,i)=>!i||Math.hypot(v[0]-out[i-1][0],v[1]-out[i-1][1])>eps);}
+ const good=a=>a.length>=3&&area(a)>1e-7;
+ const hip=[[s,0,h+s*X],[-s,0,h+s*X],[0,s,h+s*Z],[0,-s,h+s*Z]];
+ let cells=hip.map(f=>({f,poly:hip.reduce((a,g)=>g===f?a:clip(a,sub(g,f)),base)})).filter(c=>good(c.poly));
+ const a=o.architecture||{};
+ for(const [side,key] of [['north','gableNorth'],['east','gableEast'],['south','gableSouth'],['west','gableWest']]){
+  const ratio=Number.isFinite(a[key])?Math.max(0,Math.min(.8,a[key])):0;if(ratio<.01||p.rise<eps)continue;
+  const ns=side==='north'||side==='south',span=ns?X:Z,across=ns?Z:X,w=span*ratio,sign=side==='north'||side==='west'?-1:1,sl=Math.min(s,p.rise*.83/w),top=h+sl*w;
+  // Opposite edge cap confines this wing to its own half of the roof.
+  const wing=ns?[[sl,0,top],[-sl,0,top],[0,sign*s,h+p.rise*.28]]:[[0,sl,top],[0,-sl,top],[sign*s,0,h+p.rise*.28]];
+  const next=[];
+  for(const c of cells){let remaining=c.poly;for(const f of wing){if(!good(remaining))break;const d=sub(f,c.f);if(d.every(v=>Math.abs(v)<eps))continue;const outside=clip(remaining,d.map(v=>-v));if(good(outside))next.push({f:c.f,poly:outside});remaining=clip(remaining,d);}
+   if(good(remaining)){for(const f of wing){const poly=wing.reduce((v,g)=>g===f?v:clip(v,sub(g,f)),remaining);if(good(poly))next.push({f,poly});}}
+  }cells=next;
+ }
+ const roof=cells.map(c=>c.poly.map(v=>[v[0],Math.min(H,val(c.f,v)),v[1]])),walls=[];
+ for(const poly of roof)for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length],edge=(Math.abs(Math.abs(A[0])-X)<eps&&Math.abs(A[0]-B[0])<eps)||(Math.abs(Math.abs(A[2])-Z)<eps&&Math.abs(A[2]-B[2])<eps);if(edge&&Math.max(A[1],B[1])>h+eps){const q=[[A[0],h,A[2]],[B[0],h,B[2]]];if(B[1]>h+eps)q.push(B);if(A[1]>h+eps)q.push(A);if(q.length>=3)walls.push(q);}}
+ return {roof,walls};
+}
 
 g.StudioHouseShape=Object.freeze({profile,envelope});})(globalThis);
