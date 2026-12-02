@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 3,
-  "nextIndex": 24,
+  "nextIndex": 25,
   "next": {
-    "id": "tz-dyschoriste-linearis",
-    "scientific": "Dyschoriste linearis",
-    "common": "Snake Herb",
+    "id": "tz-engelmannia-peristenia",
+    "scientific": "Engelmannia peristenia",
+    "common": "Engelmann's Daisy",
     "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=DYLI"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=ENPE4"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
