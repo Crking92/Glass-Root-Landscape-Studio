@@ -12,6 +12,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { performance } from 'node:perf_hooks';
 
+import './building-footprint.mjs';
 const base = process.env.STUDIO_URL || 'http://127.0.0.1:8765/';
 const dir = resolve(process.env.QA_OUTPUT || 'qa-results');
 await mkdir(dir,{recursive:true});
@@ -875,8 +876,13 @@ await run('rustic-log-edging-and-habitat',async p=>{
 for(const [name,n,w,h] of [['one-acre',1000,220,198],['restoration',5000,660,660],...(process.env.QA_STRESS==='1'?[['stress',19990,1320,660]]:[])]){
   await run(name,async p=>{await load(p,fixture(name,n,w,h));const metrics=await enter3(p,n);await button(p,'studioMode').selectOption('walk');await waitText(p,'studioStatus',/Walkthrough/);metrics.walk=await ready3(p,n);await screenshot(p,name+'-walk');await button(p,'studioMode').selectOption('orbit');await waitText(p,'studioStatus',/Three\.js/);metrics.orbit=await ready3(p,n);await screenshot(p,name+'-orbit');return metrics;});
 }
-}finally{await browser.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));}
+}finally{await buildingStudioSmoke();await browser.close();await writeFile(resolve(dir,'results.json'),JSON.stringify(results,null,2));}
 if(results.some(r=>!r.passed))process.exitCode=1;
 
 
+
+
+
+// Building Studio: verify real modal draft isolation and canonical project round-trip.
+async function buildingStudioSmoke(){const page=await browser.newPage({viewport:{width:1280,height:900}});try{await start(page);const initial={version:1,width:100,depth:100,objects:[{id:'qa-building',type:'house',x:20,y:20,w:30,h:24,height:14,architecture:{roof:'gable',finish:'limestone'}}]};await load(page,initial);await clickWorld(page,35,32);await page.getByRole('button',{name:'Open Building Studio',exact:true}).click();const d=page.locator('#buildingBuilderDialog');await d.waitFor({state:'visible'});await d.getByLabel('Building width (ft)',{exact:true}).fill('35');await d.getByLabel('Building width (ft)',{exact:true}).press('Tab');assert.equal((await project(page)).objects[0].w,30);await d.getByRole('button',{name:'Cancel',exact:true}).click();await d.waitFor({state:'detached'});assert.equal((await project(page)).objects[0].w,30);await page.getByRole('button',{name:'Open Building Studio',exact:true}).click();await d.getByLabel('Building width (ft)',{exact:true}).fill('35');await d.getByLabel('Building width (ft)',{exact:true}).press('Tab');await d.getByRole('button',{name:'Enable custom building outline',exact:true}).click();await d.getByRole('button',{name:'Apply to landscape',exact:true}).click();await d.waitFor({state:'detached'});const saved=await project(page);assert.equal(saved.objects[0].w,35);assert.equal(saved.objects[0].architecture.footprint.length,4);await load(page,saved);assert.equal((await project(page)).objects[0].architecture.footprint.length,4);console.log('Building Studio draft/cancel/apply/round-trip passed');}finally{await page.close();}}
 
