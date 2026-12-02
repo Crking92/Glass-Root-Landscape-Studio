@@ -5,13 +5,13 @@ import {buildSpecies as auto_tz_chilopsis_linearis} from './drafts/tz-chilopsis-
 import {buildSpecies as auto_tz_clematis_texensis} from './drafts/tz-clematis-texensis.js?v=14ae3e7b3c3d';
 import {buildSpecies as auto_tz_carya_illinoinensis} from './drafts/tz-carya-illinoinensis.js?v=a59dc4d2d7ef';
 import {buildSpecies as auto_tz_bernardia_myricifolia} from './drafts/tz-bernardia-myricifolia.js?v=f2e50627dfe3';
-import {buildSpecies as auto_tz_cercis_canadensis_var_texensis} from './drafts/tz-cercis-canadensis-var-texensis.js?v=21ec0cd0d45f';
+import {buildSpecies as auto_tz_cercis_canadensis_var_texensis} from './drafts/tz-cercis-canadensis-var-texensis.js?v=151a4dc8d3b8';
 import {buildSpecies as auto_tz_calyptocarpus_vialis} from './drafts/tz-calyptocarpus-vialis.js?v=2d4b761aa486';
 import {buildSpecies as auto_tz_bouteloua_rigidiseta} from './drafts/tz-bouteloua-rigidiseta.js?v=6f14eec9fd0c';
 import {buildSpecies as auto_tz_asclepias_oenotheroides} from './drafts/tz-asclepias-oenotheroides.js?v=53f3620414ee';
 import {buildSpecies as auto_tz_argemone_sanguinea} from './drafts/tz-argemone-sanguinea.js?v=de955b86174f';
 import {buildSpecies as auto_tz_amsonia_ciliata} from './drafts/tz-amsonia-ciliata.js?v=8a73033f6daa';
-import {buildSpecies as manualBatch0} from './drafts/tz-ilex-vomitoria.js?v=revision02';
+import {buildSpecies as manualBatch0} from './drafts/tz-ilex-vomitoria.js?v=861cc13848f8';
 import {buildSpecies as manualBatch1} from './drafts/tz-abutilon-fruticosum.js';
 import {buildSpecies as manualBatch2} from './drafts/tz-acleisanthes-obtusa.js';
 import {buildSpecies as manualBatch3} from './drafts/tz-adiantum-pedatum.js?v=revision02';
@@ -21,7 +21,7 @@ import {buildSpecies as greenMilkweed} from './drafts/tz-asclepias-viridis.js?v=
 import {buildGrass} from './grasses.js?v=realism03';
 import {buildAutumnSage} from './autumn-sage.js?v=realism01';
 import {buildMistflower} from './fragrant-mistflower.js?v=realism01';
-import {buildMountainLaurel} from './texas-mountain-laurel.js?v=realism01';
+import {buildMountainLaurel} from './texas-mountain-laurel.js?v=d6f6f5c56b1d';
 import {buildRedYucca} from './red-yucca.js?v=prototype01';
 import {buildFrogfruit} from './frogfruit.js?v=prototype01';
 
@@ -41,7 +41,7 @@ import {buildSpecies as commonNext1} from './drafts/tz-callicarpa-americana.js?v
 import {buildSpecies as batch17_0} from './drafts/tz-asclepias-asperula.js?v=prototype01';
 import {buildSpecies as batch17_1} from './drafts/tz-asclepias-tuberosa.js?v=prototype01';
 import {buildSpecies as batch17_2} from './drafts/p2.js?v=prototype01';
-import {buildSpecies as batch17_3} from './drafts/p8.js?v=prototype01';
+import {buildSpecies as batch17_3} from './drafts/p8.js?v=b499656ea01f';
 
 export const appearanceStates=Object.freeze(['leafy','young','mature','fall','dry']);
 export const detailLevels=Object.freeze(['high','medium','low']);
