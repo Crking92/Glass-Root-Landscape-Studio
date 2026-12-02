@@ -10,3 +10,8 @@ console.log('Custom footprint geometry passed');
 // V20: independent pitch bands, continuous eave and exact concave coverage.
 for(const axis of ['x','z'])for(const w of [12,35,90]){const a=H.normalize(p),o={...a,w,height:14,architecture:{footprint:a.footprint,customRoof:{axis,bands:[{style:'gable',pitch:5,end:.4},{style:'flat',pitch:0,end:.7},{style:'gable',pitch:8,end:1}]}}},m=H.mesh(o),r=H.roofProfile(o);assert.ok(Math.abs(m.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-H.area(H.local(o)))<1e-6);assert.ok(Math.abs(Math.max(...m.roof.flat().map(v=>v[1]))-14)<1e-6);for(const f of m.walls)for(const v of f.slice(2))assert.ok(Math.abs(v[1]-r.height([v[0],v[2]]))<1e-7);assert.ok(m.seams.length);}
 console.log('Custom roof band geometry passed');
+
+// V21: clipped crossing ridges, including oblique and perpendicular sections.
+for(const angle of [0,35,45,90,135,175]){const a=H.normalize(p),o={...a,height:14,architecture:{footprint:a.footprint,customRoof:{axis:'z',bands:[{style:'gable',pitch:5,end:1}],cross:[{angle,center:.5,width:.7,pitch:8}]}}},m=H.mesh(o),r=H.crossProfile(o);assert.ok(Math.abs(m.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-H.area(H.local(o)))<1e-6);assert.ok(Math.abs(Math.max(...m.roof.flat().map(v=>v[1]))-14)<1e-6);assert.ok(m.seams.length);for(const f of m.roof)for(const v of f)assert.ok(Math.abs(v[1]-r.height([v[0],v[2]]))<1e-6);}
+assert.equal(H.validCross([{angle:90,center:.1,width:.8,pitch:5}]),false);
+console.log('Crossing roof geometry passed');
