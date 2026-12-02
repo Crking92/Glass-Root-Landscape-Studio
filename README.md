@@ -1239,3 +1239,5 @@ Added the reusable `asphalt` ground material for road and parking reconstruction
 - Checked 34 preset schemas, unique product IDs, 68 rate conversions and 34 compatible visual defaults. Editor script syntax checked. Added regression checks; deployment/browser QA pending. Existing project JSONs require no changes.
 
 - 2026-12-02: Added a growth-aware Zexmenia draft (75 base + 150 development validator cases passed); source-linked size range and illustrative maturity defaults, pending publisher integration and visual review. See [Studio handoff](docs/STUDIO-HANDOFF.md) for next mass-planting asset priorities.
+
+- 2026-12-02: Added a growth-aware Twistleaf Yucca candidate with twisted evergreen foliage, increasing rosette count and flowering/fruiting stages. Passed 75 base and 150 developmental cases plus shared growth-profile validation; pending publication and visual review. Single-height normalization of flowering stalks remains a Studio limitation.
