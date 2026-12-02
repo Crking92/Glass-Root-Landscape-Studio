@@ -424,6 +424,74 @@
         ]
       ],
       "note": "Austin lists 12–20 ft height and 10–15 ft spread. Wildflower Center reports larger specimens and usually up to 25 ft. Chosen target applies to straight species, not dwarf cultivars. Nursery size and timing are editable estimates; fruit requires a pollinated female."
+    },
+    "tz-pavonia-lasiopetala": {
+      "scientific": "Pavonia lasiopetala",
+      "habit": "Low spreading to ascending shrub, usually woody only near the base",
+      "reference": {
+        "height": [
+          0,
+          4
+        ],
+        "spread": [
+          3,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 3,
+        "initialHeight": 0.6,
+        "initialSpread": 0.6,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=pala13"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/rock-rose"
+        ]
+      ],
+      "note": "Wildflower Center reports stems up to 4 ft (lower limit not reported); Austin gives representative 3-by-3-ft dimensions. Design target uses Austin dimensions. Installation sizes and timing are editable design estimates, not measured rates. No reseeding, recruitment or pruning simulation."
+    },
+    "tz-ageratina-havanensis": {
+      "scientific": "Ageratina havanensis",
+      "habit": "Rounded, multistem deciduous shrub with terminal clusters of discoid flowers",
+      "reference": {
+        "height": [
+          3,
+          5
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2.5,
+        "initialHeight": 0.75,
+        "initialSpread": 0.65,
+        "heightYears": 4,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/mistflower-white"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=AGHA4"
+        ]
+      ],
+      "note": "Austin reports height 3–5 ft and spread 2–3 ft. Chosen midpoint target, initial nursery size and time to target are editable estimates, not measured growth. No pruning or frost recovery model."
     }
   }
 }

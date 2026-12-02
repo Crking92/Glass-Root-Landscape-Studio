@@ -1,5 +1,5 @@
 // Ageratina havanensis realism review 01: compact terminal bouquets. Prior mesh blob 59211b1ee52048cc8ef25705c25c783e0f67b925. Meters, Y-up, display RGB. See registry and README for sources.
-export function buildMistflower(seed=42,stage="mature",detail="high"){
+export function buildMistflower(seed=42,stage="mature",detail="high",development=1){
  const hi=detail==="high",md=detail==="medium",v=[],n=[],c=[],TAU=2*Math.PI;
  let state=seed>>>0;const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand(),reset=(i,s)=>{state=(Math.imul(seed+s,2654435761)^Math.imul(i+1,1597334677))>>>0;rand()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t),tone=(a,t)=>a.map(x=>Math.max(0,Math.min(1,x*t))),rad=(a,s,y=0)=>[Math.cos(a)*s,y,Math.sin(a)*s];
@@ -56,7 +56,7 @@ function connected(pts,radius,col,sides=6){let prev;for(let k=0;k<pts.length;k++
   if(dry){tube(terminal,add(terminal,mul(axis,.006)),.0019,.0011,[.51,.40,.27],4);}
   else head(terminal,phi,id*100+99,early);
  }
- reset(0,17);const scale=r(.90,1.14),height=r(.88,1.14),main=hi?12:md?9:6,branches=hi?5:md?4:3,shoots=hi?3:md?2:2;
+ reset(0,17);const scale=r(.90,1.14),height=r(.88,1.14),main=Math.max(2,Math.round((hi?12:md?9:6)*(.28+.72*development))),branches=Math.max(2,Math.round((hi?5:md?4:3)*(.55+.45*development))),shoots=Math.max(2,Math.round((hi?3:md?2:2)*(.65+.35*development)));
  for(let i=0;i<main;i++){
   reset(i,31);const a=i*2.399+r(-.38,.38),base=rad(a,r(.015,.08),.006),reach=r(.25,.48)*scale,h=r(.48,.88)*height,thick=r(.012,.022),pts=[];
   for(let k=0;k<=7;k++){const t=k/7;pts.push(add(base,rad(a+.22*Math.sin(t*3),reach*t**.88,h*t)));}connected(pts,t=>thick*(1-.85*t),wood,hi?8:5);
@@ -66,7 +66,7 @@ function connected(pts,radius,col,sides=6){let prev;for(let k=0;k<pts.length;k++
    for(let l=0;l<(hi?3:md?2:1);l++){const id=700000+i*100+j*10+l;reset(id,71);if(!dry||rand()>.32)pair(on((l+.5)/(hi?3:md?2:1)),phi+l*Math.PI/2,id,true)}
    for(let k=0;k<shoots;k++){
     reset(i*100+j*10+k,57);const t=.24+k*.71/(shoots-1),p0=on(t),pa=phi+(k%2?1:-1)*r(.35,1.2),len=r(.09,.19),end=add(p0,rad(pa,len*.60,len*.78)),m=add(p0,mul(sub(end,p0),.46));tube(p0,m,.0018,.0011,twig,4);tube(m,end,.0011,.00065,twig,4);
-    const nodes=hi?4:md?4:3;for(let z=0;z<nodes;z++){const id=i*10000+j*1000+k*100+z;reset(id,71);if(!dry||rand()>.32)pair(add(p0,mul(sub(end,p0),(z+.38)/nodes)),pa+z*Math.PI/2,id)}
+    const nodes=Math.max(2,Math.round((hi?4:md?4:3)*(.65+.35*development)));for(let z=0;z<nodes;z++){const id=i*10000+j*1000+k*100+z;reset(id,71);if(!dry||rand()>.32)pair(add(p0,mul(sub(end,p0),(z+.38)/nodes)),pa+z*Math.PI/2,id)}
     const id=i*100+j*10+k;reset(id,93);
     // Prioritize the outward/distal shoots, with a few upper secondary sprays.
     // Leave interior shoots vegetative so the canopy reads green between bouquets.
@@ -78,3 +78,90 @@ function connected(pts,radius,col,sides=6){let prev;for(let k=0;k<pts.length;k++
  }
  return {positions:new Float32Array(v),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
+
+export const metadata = {
+  "id": "tz-ageratina-havanensis",
+  "scientific": "Ageratina havanensis",
+  "common": "Fragrant mistflower",
+  "primary": "https://www.wildflower.org/plants/result.php?id_plant=AGHA4",
+  "morphology": "https://www.texaswildbuds.com/ageratina-havanensis.html",
+  "notes": "Retains previously approved compact terminal flower bouquets and opposite toothed leaves.",
+  "growthArchitecture": true,
+  "architectureNote": "Development adds basal stems, lateral branches, shoots and paired foliage nodes; flower clusters retain seasonal behavior. Counts illustrative.",
+  "growthProfile": {
+    "scientific": "Ageratina havanensis",
+    "habit": "Rounded, multistem deciduous shrub with terminal clusters of discoid flowers",
+    "reference": {
+      "height": [
+        3,
+        5
+      ],
+      "spread": [
+        2,
+        3
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 4,
+      "spread": 2.5,
+      "initialHeight": 0.75,
+      "initialSpread": 0.65,
+      "heightYears": 4,
+      "spreadYears": 4
+    },
+    "sources": [
+      [
+        "Austin Watershed Protection",
+        "https://www.austintexas.gov/watershed-protection/plant-guide/mistflower-white"
+      ],
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=AGHA4"
+      ]
+    ],
+    "note": "Austin reports height 3–5 ft and spread 2–3 ft. Chosen midpoint target, initial nursery size and time to target are editable estimates, not measured growth. No pruning or frost recovery model."
+  },
+  "stageLabels": {
+    "leafy": "Leafy",
+    "young": "Early bloom",
+    "mature": "Flowering",
+    "fall": "Fall bloom",
+    "dry": "Dry heads and foliage"
+  },
+  "framing": "bounds",
+  "triangleCounts": {
+    "leafy": {
+      "high": 91704,
+      "medium": 21150,
+      "low": 5856
+    },
+    "young": {
+      "high": 153398,
+      "medium": 37278,
+      "low": 11938
+    },
+    "mature": {
+      "high": 252764,
+      "medium": 59088,
+      "low": 17958
+    },
+    "fall": {
+      "high": 285924,
+      "medium": 70550,
+      "low": 20674
+    },
+    "dry": {
+      "high": 83154,
+      "medium": 21450,
+      "low": 7332
+    }
+  },
+  "tests": {
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75,
+    "warnings": 0
+  },
+  "ready": true
+};

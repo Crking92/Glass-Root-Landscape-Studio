@@ -243,3 +243,7 @@ Red yucca develops rosette offsets, individual leaves and scapes; Texas lantana 
 ## Texas redbud and yaupon growth migration
 
 Added independently developing trunk count, stem/limb thickness, branching and foliage. Redbud: 75 base and 150 development cases; yaupon: 75 base and 120 additional juvenile cases (mature subset covers remaining development cases). Each matched all 75 prior mature buffers, no warnings or errors. Source-linked size profiles use Austin and Wildflower Center references; installation and times are design estimates. Yaupon retains legacy young-stage proportions and female-fruit appearance for compatibility, not age or sex predictions. Mature approvals and production defaults unchanged; visual/browser verification pending.
+
+## Fragrant mistflower and rock rose growth migration
+
+Added developmental basal stem count, lateral branching, shoots and leaf nodes. Each passed 75 base and 150 development cases and 75 exact mature-buffer comparisons, with zero warnings or errors. Added source-linked profiles from Austin Watershed Protection and Wildflower Center. Chosen stock sizes and timing are editable design estimates. Existing approval and production defaults unchanged; live browser and visual QA pending.
