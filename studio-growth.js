@@ -129,9 +129,21 @@
   if(stage==='saved')return model;
   return {...model,objects:model.objects.map(o=>plant(o,typeof lookup==='function'?lookup(o.species):lookup?.[o.species],stage))};
  }
+ // Colony fill is a view-only assumption, independent of architectural maturity.
+ // Fractions refer to the additional mat layer's capacity, not field-measured cover.
+ const colonyProfiles=Object.freeze({
+  p4:Object.freeze({scientific:'Phyla nodiflora',mechanism:'rooting creeping stems',fill:Object.freeze([0,.30,.72,.92,1,1])}),
+  'tz-calyptocarpus-vialis':Object.freeze({scientific:'Calyptocarpus vialis',mechanism:'spreading mat and recruitment',fill:Object.freeze([0,.25,.68,.90,1,1])}),
+  'tz-bouteloua-dactyloides':Object.freeze({scientific:'Bouteloua dactyloides',mechanism:'stolons and recruitment',fill:Object.freeze([0,.40,.80,.96,1,1])})
+ });
+ function colonyFill(o,s,stage='saved'){
+  if(o.type!=='plant'||stage==='saved'||o.growth?.basis==='existing')return 0;
+  const p=colonyProfiles[o.species];if(!p||p.scientific!==s?.latin)return 0;
+  const i=stages.findIndex(v=>v[0]===stage)-1;return i>=0?p.fill[i]:0;
+ }
  function label(stage){return stages.find(v=>v[0]===stage)?.[1]||'Saved sizes';}
  function caption(stage){return stage==='saved'?'':'Estimated growth · '+label(stage);}
- root.StudioGrowth=Object.freeze({stages,assumptions,coreIds,get profiles(){return profiles;},profile,paletteSize,preparePlant,validProfile,validPublished,applyPublishedProfiles,loadPublishedProfiles,valid,sizes,plant,development,snapshot,label,caption});
+ root.StudioGrowth=Object.freeze({stages,assumptions,coreIds,get profiles(){return profiles;},profile,paletteSize,preparePlant,validProfile,validPublished,applyPublishedProfiles,loadPublishedProfiles,valid,sizes,plant,development,colonyFill,colonyProfiles,snapshot,label,caption});
 })(typeof window==='undefined'?globalThis:window);
 
 
