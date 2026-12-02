@@ -13,12 +13,12 @@ import './studio-sail.js?v=1';
 import './studio-crossing.js?v=2';
 import './studio-assembly.js?v=1';
 import './studio-furniture.js?v=2';
-import './studio-retaining.js?v=1';
+import './studio-retaining.js?v=2-brick';
 import './studio-access.js?v=1';
 import './studio-drainage.js?v=1';
 import './studio-irrigation.js?v=1';
 import './studio-landscape-lights.js?v=1';
-import './studio-yard-objects.js?v=6-municipal';
+import './studio-yard-objects.js?v=7-park';
 import './studio-growing.js?v=3';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
