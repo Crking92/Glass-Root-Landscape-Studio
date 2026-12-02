@@ -1255,3 +1255,6 @@ Each saved footprint edge can have its own wall finish and up to 24 visual openi
 
 ### V23 integration checkpoint
 Merged current main (945362c22304) into the architecture branch, retaining the shared meadow preview, expanded seed palette and growth inspector controls. Existing focused footprint/roof/wall QA executed in isolated JavaScript: 926 assertions. Merged editor scripts parsed. No live browser or deployment verification.
+
+### V24 decorative facade details (development branch)
+Custom wall details support optional lower accent material and height, per-opening white/stone/dark surrounds, and wood/dark window shutters. Visual panels fit accepted openings; decoration is omitted if it conflicts with another opening, wall boundary, eave or previous decoration, with inspector feedback. No structural cutouts, columns, covered entrances or projecting roof trim in this pass. Isolated checks: 10718 new assertions across 72 configurations (3408 decorative panels), plus 926 prior focused QA assertions; scripts parsed. No live browser or deployment verification.

@@ -23,3 +23,7 @@ console.log('Custom hip roof geometry passed');
 // V23: per-edge wall details independent of winding and roof subdivisions.
 for(const q of [p,[...p].reverse()]){const a=H.normalize(q),customWalls=q.map((_,edge)=>({edge,finish:'brick',openings:[{kind:'window',center:.5,width:3,height:4,sill:2},{kind:'window',center:.5,width:3,height:4,sill:2}]})),o={...a,height:16,architecture:{footprint:a.footprint,customWalls,customRoof:{axis:'z',bands:[{style:'flat',pitch:0,end:1}],hipPitch:5}}},m=H.mesh(o),d=H.wallDetails(o,m);assert.ok(H.validWalls(customWalls,a.footprint));assert.ok(m.walls.every(f=>H.wallFaceEdge(o,f,d)>=0));for(const w of d){assert.equal(w.openings.length,1);assert.equal(w.skipped.length,1);assert.ok(w.panels.every(p=>p.face.every(v=>v.every(Number.isFinite))));}}
 console.log('Custom wall details passed');
+
+// V24: decorative openings and lower wall accent.
+{const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),customWalls=[{edge:0,finish:'siding',accent:{finish:'limestone',height:3},openings:[{kind:'window',center:.5,width:4,height:4,sill:3,surround:'stone',shutters:'wood'}]}],o={...a,height:16,architecture:{footprint:a.footprint,customWalls}},d=H.wallDetails(o)[0];assert.ok(H.validWalls(customWalls,a.footprint));assert.equal(d.panels.filter(p=>p.kind==='accent').length,1);assert.equal(d.panels.filter(p=>p.kind==='surroundStone').length,4);assert.equal(d.panels.filter(p=>p.kind==='shutterWood').length,2);assert.equal(d.openings[0].decorOmitted,0);}
+console.log('Decorative wall detail passed');

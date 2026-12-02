@@ -91,11 +91,12 @@ function footprintAPI(){
 
  // Wall indices follow the saved corner order, independent of mesh winding.
  const wallFinishes=['match','limestone','brick','siding','verticalsiding','stucco'],wallKinds=['window','doublewindow','door','doubledoor','glassdoor','garage'];
- function validWalls(v,p){return Array.isArray(v)&&valid(p)&&v.length<=p.length&&new Set(v.map(w=>w?.edge)).size===v.length&&v.every(w=>w&&typeof w==='object'&&Object.keys(w).length===3&&Number.isInteger(w.edge)&&w.edge>=0&&w.edge<p.length&&wallFinishes.includes(w.finish)&&Array.isArray(w.openings)&&w.openings.length<=24&&w.openings.every(a=>a&&typeof a==='object'&&Object.keys(a).length===5&&wallKinds.includes(a.kind)&&Number.isFinite(a.center)&&a.center>=0&&a.center<=1&&Number.isFinite(a.width)&&a.width>=.25&&a.width<=40&&Number.isFinite(a.height)&&a.height>=.25&&a.height<=30&&Number.isFinite(a.sill)&&a.sill>=0&&a.sill<=30));}
+ function validWalls(v,p){return Array.isArray(v)&&valid(p)&&v.length<=p.length&&new Set(v.map(w=>w?.edge)).size===v.length&&v.every(w=>w&&typeof w==='object'&&Object.keys(w).every(k=>['edge','finish','openings','accent'].includes(k))&&(w.accent===undefined||w.accent&&Object.keys(w.accent).length===2&&wallFinishes.slice(1).includes(w.accent.finish)&&Number.isFinite(w.accent.height)&&w.accent.height>=.25&&w.accent.height<=20)&&Number.isInteger(w.edge)&&w.edge>=0&&w.edge<p.length&&wallFinishes.includes(w.finish)&&Array.isArray(w.openings)&&w.openings.length<=24&&w.openings.every(a=>a&&typeof a==='object'&&Object.keys(a).every(k=>['kind','center','width','height','sill','surround','shutters'].includes(k))&&(a.surround===undefined||['none','white','stone','dark'].includes(a.surround))&&(a.shutters===undefined||['none','wood','dark'].includes(a.shutters))&&wallKinds.includes(a.kind)&&Number.isFinite(a.center)&&a.center>=0&&a.center<=1&&Number.isFinite(a.width)&&a.width>=.25&&a.width<=40&&Number.isFinite(a.height)&&a.height>=.25&&a.height<=30&&Number.isFinite(a.sill)&&a.sill>=0&&a.sill<=30));}
  function wallEdges(o){const p=local(o),sign=signed(p)>0?1:-1;return p.map((a,i)=>{const b=p[(i+1)%p.length],length=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/length,(b[1]-a[1])/length],n=[u[1]*sign,-u[0]*sign];return {edge:i,a,b,length,u,n};});}
  function wallDetails(o,m=mesh(o)){
   const edges=wallEdges(o),spec=validWalls(o.architecture?.customWalls,o.architecture?.footprint)?o.architecture.customWalls:[],floor=Math.min(Math.max(0,Number(o.architecture?.floorHeight)||0),o.height*.65),available=m.eave-floor,details=[];
   for(const e of edges){const w=spec.find(w=>w.edge===e.edge),finish=w?.finish||'match',panels=[],openings=[],skipped=[];const at=(t,y,d)=>[e.a[0]+e.u[0]*t+e.n[0]*d,y,e.a[1]+e.u[1]*t+e.n[1]*d],quad=(l,r,b,t,d)=>{const f=[at(l,b,d),at(r,b,d),at(r,t,d),at(l,t,d)];return signed(local(o))>0?f.slice().reverse():f;};
+   if(w?.accent&&available>.1){const top=floor+Math.min(w.accent.height,available-.05);if(top>floor)panels.push({kind:'accent',finish:w.accent.finish,face:quad(0,e.length,floor,top,.008),index:-1});}
    for(const [i,s] of (w?.openings||[]).entries()){
     const margin=Math.min(.25,e.length*.03),width=Math.min(s.width,e.length-2*margin),height=Math.min(s.height,available-.1),window=s.kind.endsWith('window'),sill=window?Math.max(0,Math.min(s.sill,available-height-.1)):0;
     if(width<.25||height<.25){skipped.push({index:i,reason:'wall too small'});continue;}
@@ -107,6 +108,15 @@ function footprintAPI(){
     if(window){put('trim',left+frame,right-frame,(bottom+top)/2-frame*.28,(bottom+top)/2+frame*.28,.065);if(s.kind==='doublewindow')for(const x of [left+width*.25,left+width*.75])put('trim',x-frame*.28,x+frame*.28,bottom+frame,top-frame,.065);}
     if(s.kind==='garage')for(let j=1;j<4;j++)put('trim',left+frame,right-frame,bottom+height*j/4-.025,bottom+height*j/4+.025,.065);
     openings.push({index:i,kind:s.kind,left,right,bottom,top,center,width,height,adjusted:Math.abs(width-s.width)>eps||Math.abs(height-s.height)>eps||Math.abs(center-s.center*e.length)>eps||Math.abs(sill-s.sill)>eps,plan:[at(left,0,.05),at(right,0,.05)]});
+   }
+   // Decorative overlays fit actual, accepted openings only. Never obscure
+   // neighbouring openings or spill past the wall / conservative shared eave.
+   const decor=[];
+   for(const v of openings){const s=w.openings[v.index],add=(kind,l,r,b,t,d)=>{if(r-l<.015||t-b<.015)return false;if(l<-.000001||r>e.length+.000001||b<floor-.000001||t>m.eave+.000001)return false;if(openings.some(q=>q!==v&&l<q.right+.025&&r>q.left-.025&&b<q.top+.025&&t>q.bottom-.025))return false;if(decor.some(q=>l<q.r-.001&&r>q.l+.001&&b<q.t-.001&&t>q.b+.001))return false;decor.push({l,r,b,t});panels.push({kind,face:quad(l,r,b,t,d),index:v.index});return true;};
+    let omitted=0;const trim=s.surround&&s.surround!=='none',shut=s.kind.endsWith('window')&&s.shutters&&s.shutters!=='none',gap=trim?.20:.04;
+    if(trim){const k={white:'surroundWhite',stone:'surroundStone',dark:'surroundDark'}[s.surround],t=Math.min(.18,v.width*.12,v.height*.12);for(const box of [[v.left-t,v.left,v.bottom,v.top],[v.right,v.right+t,v.bottom,v.top],[v.left-t,v.right+t,v.top,v.top+t],...(s.kind.endsWith('window')?[[v.left-t,v.right+t,v.bottom-t,v.bottom]]:[])])if(!add(k,...box,.075))omitted++;}
+    if(shut){const k=s.shutters==='wood'?'shutterWood':'shutterDark',width=Math.min(v.width*.42,1.75);for(const box of [[v.left-gap-width,v.left-gap,v.bottom,v.top],[v.right+gap,v.right+gap+width,v.bottom,v.top]])if(!add(k,...box,.08))omitted++;}
+    v.decorOmitted=omitted;
    }
    details.push({...e,finish,panels,openings,skipped});
   }
