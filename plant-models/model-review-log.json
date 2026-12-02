@@ -41,9 +41,7 @@
     "tz-coreopsis-lanceolata",
     "tz-dalea-purpurea",
     "tz-dichondra-carolinensis",
-    "tz-cornus-drummondii"
-  ],
-  "publishedPending": [
+    "tz-cornus-drummondii",
     "tz-chloracantha-spinosa",
     "tz-condalia-hookeri",
     "tz-elymus-canadensis",
@@ -53,19 +51,20 @@
     "tz-bouteloua-dactyloides",
     "tz-chasmanthium-latifolium",
     "tz-callirhoe-involucrata",
-    "tz-cephalanthus-occidentalis",
     "tz-conoclinium-coelestinum",
-    "tz-arbutus-xalapensis",
-    "tz-aesculus-pavia",
     "tz-bothriochloa-laguroides",
     "tz-aristida-purpurea",
     "tz-baptisia-bracteata"
   ],
+  "publishedPending": [],
   "needsRevision": [
     "tz-bernardia-myricifolia",
     "tz-carya-illinoinensis",
     "tz-chilopsis-linearis",
-    "tz-diospyros-texana"
+    "tz-diospyros-texana",
+    "tz-cephalanthus-occidentalis",
+    "tz-arbutus-xalapensis",
+    "tz-aesculus-pavia"
   ],
   "note": "Owner approved three models and flagged four for revision; specific visual feedback pending.",
   "approvedForms": {
