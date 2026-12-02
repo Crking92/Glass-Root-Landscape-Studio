@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 3,
-  "nextIndex": 18,
+  "nextIndex": 19,
   "next": {
-    "id": "tz-clematis-drummondii",
-    "scientific": "Clematis drummondii",
-    "common": "Old Man's Beard",
-    "kind": "vine",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CLDR"
+    "id": "tz-colubrina-texensis",
+    "scientific": "Colubrina texensis",
+    "common": "Texas Hogplum",
+    "kind": "shrub",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COTE6"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
