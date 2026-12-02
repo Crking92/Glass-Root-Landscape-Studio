@@ -1,5 +1,9 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Architecture — optional two-story Craftsman preset
+
+Building inspector adds a two-story façade with paneled garage, shuttered windows and limestone base; optional twin front gables on compatible parallel-ridge gable roofs are integrated in the shared envelope instead of duplicate building boxes. East wall finish is individually configurable. Existing projects retain standard defaults. Door recess is optical; roof and windows are procedural approximations, and classic view retains simplified façade details. Saved JSON and presentation serialization retain the new options. Added standalone geometry regression; browser and export visual QA pending. No private project data or photos included.
+
 ## Performance — adaptive navigation hold and tiered pixel scaling
 
 Adaptive/fast navigation remains active while a real camera drag is held, including slow event delivery, and restores selected detail after release/settle. Temporary pixel-ratio caps scale with plant/triangle/hardscape load and CPU frame time; mobile coarse-pointer devices use lower caps. Ground micro-detail is temporarily hidden during heavier/mobile reduced navigation. Full-quality mode, stationary view and exports restore the original ratio/detail. Added pure policy and editor drag-hold/restore checks. Browser verification and repeat benchmarks pending; no measured speedup claim. No saved project changes.
