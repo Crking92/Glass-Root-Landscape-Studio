@@ -2387,7 +2387,14 @@
       "tz-symphyotrichum-oblongifolium"
     ],
     "ageReady": [
-      "p4"
+      "p1",
+      "p0",
+      "p4",
+      "tz-salvia-farinacea",
+      "tz-melampodium-leucanthum",
+      "tz-asclepias-asperula",
+      "tz-asclepias-tuberosa",
+      "tz-asclepias-viridis"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }
