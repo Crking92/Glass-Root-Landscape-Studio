@@ -2,6 +2,10 @@
 
 Owners: botanical-model chat owns this directory and species-mesh-lab/. Studio chat owns studio-three.js and main editor. Coordinate before replacing the working Studio muhly generator.
 
+## Backlog publication — 2026-12-02, additional regional species
+
+- Published Leadplant (75 validator cases, zero warnings), Indigo Bush (75 validator cases, zero warnings), Bushy Bluestem (75 validator cases, zero warnings), Broomsedge Bluestem (75 validator cases, zero warnings), Eastern Red Columbine (75 validator cases, zero warnings), White Prickly Poppy (75 validator cases, zero warnings), Swanflower (75 validator cases, zero warnings). No palette or main renderer changes; live visual and deployment checks pending. Texas indigo bush held for species-specific morphology confirmation; oversized box elder and Ohio buckeye require LOD optimization before publication.
+
 ## Owner approvals and backlog publication — 2026-12-02
 
 - Recorded owner approval of black dalea, Texas hogplum, spiny hackberry and American smoke tree foliage revisions.
