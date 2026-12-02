@@ -10,7 +10,7 @@ const rows=[
 ['utilitypole','Wood utility pole with crossarm',10,3,35,'#806449'],
 ['overheadspan','Overhead utility wire span',60,2,30,'#424849'],
 ['parkinglight','Commercial parking lot light',6,3,24,'#515957'],
-['monumentsign','Limestone monument sign (blank panel)',8,2.5,5,'#c8bea8'],
+['monumentsign','Limestone monument sign',8,2.5,5,'#c8bea8'],
 ['hvaccabinet','Commercial mechanical cabinet',5,3.5,4,'#929c9b'],
 ['coirlog','Coir erosion-control log',10,1,1,'#967549'],
 ['trashcart','Wheeled trash can',2.2,2.6,3.7,'#414a42'],
@@ -32,6 +32,11 @@ const rows=[
 ['tropicalpot','Tropical foliage in decorative pot (generic)',3.4,3.4,4.5,'#b77b5e']
 ];
 const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,w,h,height,color,side:'#42463e',...(['ironpicketfence','darkpicketfence'].includes(k)?{linear:true}:{})}])),kinds=Object.keys(catalog);
+const signGlyphs={"0":"01110 10001 10011 10101 11001 10001 01110","1":"00100 01100 00100 00100 00100 00100 01110","2":"01110 10001 00001 00010 00100 01000 11111","3":"11110 00001 00001 01110 00001 00001 11110","4":"00010 00110 01010 10010 11111 00010 00010","5":"11111 10000 10000 11110 00001 00001 11110","6":"01110 10000 10000 11110 10001 10001 01110","7":"11111 00001 00010 00100 01000 01000 01000","8":"01110 10001 10001 01110 10001 10001 01110","9":"01110 10001 10001 01111 00001 00001 01110","A":"01110 10001 10001 11111 10001 10001 10001","B":"11110 10001 10001 11110 10001 10001 11110","C":"01111 10000 10000 10000 10000 10000 01111","D":"11110 10001 10001 10001 10001 10001 11110","E":"11111 10000 10000 11110 10000 10000 11111","F":"11111 10000 10000 11110 10000 10000 10000","G":"01111 10000 10000 10111 10001 10001 01111","H":"10001 10001 10001 11111 10001 10001 10001","I":"11111 00100 00100 00100 00100 00100 11111","J":"00111 00010 00010 00010 10010 10010 01100","K":"10001 10010 10100 11000 10100 10010 10001","L":"10000 10000 10000 10000 10000 10000 11111","M":"10001 11011 10101 10101 10001 10001 10001","N":"10001 11001 10101 10011 10001 10001 10001","O":"01110 10001 10001 10001 10001 10001 01110","P":"11110 10001 10001 11110 10000 10000 10000","Q":"01110 10001 10001 10001 10101 10010 01101","R":"11110 10001 10001 11110 10100 10010 10001","S":"01111 10000 10000 01110 00001 00001 11110","T":"11111 00100 00100 00100 00100 00100 00100","U":"10001 10001 10001 10001 10001 10001 01110","V":"10001 10001 10001 10001 10001 01010 00100","W":"10001 10001 10001 10101 10101 11011 10001","X":"10001 10001 01010 00100 01010 10001 10001","Y":"10001 10001 01010 00100 00100 00100 00100","Z":"11111 00001 00010 00100 01000 10000 11111","-":"00000 00000 00000 11111 00000 00000 00000","&":"01100 10010 10100 01000 10101 10010 01101",".":"00000 00000 00000 00000 00000 00110 00110","'":"00100 00100 01000 00000 00000 00000 00000"};
+const signPanels={charcoal:'#48544e',bronze:'#70533e',green:'#344e42',cream:'#e3d9c4'},signLetters={ivory:'#f5edda',white:'#ffffff',black:'#303632',gold:'#d2b476'};
+function signStyle(o){return {title:'',subtitle:'',panel:'charcoal',letters:'ivory',...o.sign};}
+function valid(o){const a=o.sign;return a===undefined||o.type==='hard'&&o.kind==='monumentsign'&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='title'||k==='subtitle'?typeof a[k]==='string'&&a[k].length<=32&&/^[A-Za-z0-9 &.'-]*$/.test(a[k]):k==='panel'?Object.hasOwn(signPanels,a[k]):k==='letters'&&Object.hasOwn(signLetters,a[k]));}
+function signText(o,b){const a=signStyle(o),lines=[a.title,a.subtitle].filter(Boolean);for(const [j,raw] of lines.entries()){const label=raw.toUpperCase(),n=label.length*6-1;if(n<1)continue;const unit=Math.min(.58*o.w/n,.16*o.height/7),cy=lines.length===1?.56:j===0?.65:.47;for(const [i,ch] of [...label].entries()){const rows=signGlyphs[ch]?.split(' ')||[];for(const [y,row] of rows.entries()){for(let x=0;x<5;){if(row[x]!=='1'){x++;continue;}let end=x+1;while(end<5&&row[end]==='1')end++;const mid=(i*6+(x+end-1)/2-(n-1)/2)*unit/o.w;for(const side of [-1,1])b(signLetters[a.letters],side*mid,cy+(3-y)*unit/o.height,side*.471,(end-x)*unit/o.w*.96,unit/o.height*.94,.006);x=end;}}}}}
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
 const p=(shape,color,x,y,z,w,h,d,turn=0)=>out.push({shape,color,x,y,z,w,h,d,turn}),b=(...a)=>p('box',...a),cy=(...a)=>p('cylinder',...a),wheel=(x,y,z,w,h,d)=>{p('yardwheel',dark,x,y,z,w,h,d);p('yardwheel',metal,x,y,z,w*1.08,h*.43,d*.43);};
 if(k==='trashcart'||k==='recyclingcart'){b(c,0,.46,0,.82,.74,.80);b(c,0,.82,0,.92,.14,.86);b(dark,0,.925,0,.98,.07,.93);b(c,0,.975,0,.94,.035,.90);for(const x of [-.42,.42]){wheel(x,.12,.34,.11,.22,.31);b(dark,x,.77,.38,.065,.18,.08);}b(dark,0,.88,.46,.78,.045,.075);if(detail)for(const x of [-.29,-.15,.15,.29])b(c,x,.44,-.41,.035,.59,.035);b('#a3b1a3',0,.63,-.421,.23,.12,.02);}
@@ -89,7 +94,8 @@ else if(k==='parkinglight'){
 else if(k==='monumentsign'){
  b('#b8ad97',0,.075,0,1,.15,1);b(c,0,.49,0,.91,.70,.87);b('#dbd1bb',0,.90,0,1,.10,1);
  for(const x of [-.40,.40])b('#d0c4ad',x,.52,0,.13,.74,.97);
- for(const z of [-.445,.445])b('#48544e',0,.56,z,.65,.42,.04);
+ for(const z of [-.445,.445])b(signPanels[signStyle(o).panel],0,.56,z,.65,.42,.04);
+ if(detail||o.sign?.title||o.sign?.subtitle)signText(o,b);
 }
 else if(k==='hvaccabinet'){
  b(c,0,.46,0,.96,.90,.96);b('#b4bdbb',0,.94,0,1,.08,1);
@@ -187,4 +193,4 @@ else if(k==='caststonefountain'){
 }
 return out;}
 function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
-g.StudioYardObjects={catalog,kinds,parts,draw};})(globalThis);
+g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid};})(globalThis);
