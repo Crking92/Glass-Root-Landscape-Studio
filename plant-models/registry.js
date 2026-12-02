@@ -1,10 +1,10 @@
 import {buildSpecies as auto_tz_baptisia_bracteata} from './drafts/tz-baptisia-bracteata.js?v=85d205e797ea';
 import {buildSpecies as auto_tz_aristida_purpurea} from './drafts/tz-aristida-purpurea.js?v=629509aadcec';
 import {buildSpecies as auto_tz_bothriochloa_laguroides} from './drafts/tz-bothriochloa-laguroides.js?v=c32e4714cac2';
-import {buildSpecies as auto_tz_aesculus_pavia} from './drafts/tz-aesculus-pavia.js?v=3e04e3bdf189';
-import {buildSpecies as auto_tz_arbutus_xalapensis} from './drafts/tz-arbutus-xalapensis.js?v=57cf9aaed821';
+import {buildSpecies as auto_tz_aesculus_pavia} from './drafts/tz-aesculus-pavia.js?v=b26e24f0df68';
+import {buildSpecies as auto_tz_arbutus_xalapensis} from './drafts/tz-arbutus-xalapensis.js?v=0ddc1abb71ac';
 import {buildSpecies as auto_tz_conoclinium_coelestinum} from './drafts/tz-conoclinium-coelestinum.js?v=e19644ee6ac0';
-import {buildSpecies as auto_tz_cephalanthus_occidentalis} from './drafts/tz-cephalanthus-occidentalis.js?v=c7e4dc0f8fe9';
+import {buildSpecies as auto_tz_cephalanthus_occidentalis} from './drafts/tz-cephalanthus-occidentalis.js?v=2dd3a87eca31';
 import {buildSpecies as auto_tz_callirhoe_involucrata} from './drafts/tz-callirhoe-involucrata.js?v=f6489235a111';
 import {buildSpecies as auto_tz_chasmanthium_latifolium} from './drafts/tz-chasmanthium-latifolium.js?v=fa26f93b93a8';
 import {buildSpecies as auto_tz_bouteloua_dactyloides} from './drafts/tz-bouteloua-dactyloides.js?v=d67802d3ca86';
