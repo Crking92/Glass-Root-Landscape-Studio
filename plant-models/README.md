@@ -263,3 +263,7 @@ Coreopsis develops basal foliage and flowering stems; ponyfoot develops creeping
 ## Horseherb and aromatic aster growth migration
 
 Horseherb adds creeping stems, nodes and lateral shoots; aromatic aster develops additional basal stems, branches and leaf sites. Each passed 75 base and 150 developmental cases and 75 exact original mature buffer comparisons with zero warnings. Size profiles reference regional Wildflower Center evidence, Austin Watershed Protection, AgriLife and NC State Extension. Horseherb's 2-ft patch is a design allowance, not a biological maximum. Timing and nursery dimensions remain estimates; mowing, recruitment and competition are not dynamically simulated. Existing approvals and production defaults unchanged; live browser verification pending.
+
+## Cherokee sedge and blue grama growth migration
+
+Both develop additional blades and reproductive culms as the clump establishes. Each passed 75 base and 150 development cases, plus 75 exact original mature buffer comparisons, with no warnings. Sources: Wildflower Center and NC State Extension. Cherokee sedge distinguishes foliage height and flowering height in its reference data; blue grama spread is a design allowance. Timing and stock dimensions are estimates. Single-height normalization and live browser review remain outstanding. Existing approvals and production defaults unchanged.
