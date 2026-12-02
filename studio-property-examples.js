@@ -128,5 +128,27 @@ function country(deps){
  line('ranchwire',[1,289],[drive-1,289],.65,4);line('ranchwire',[drive+21,289],[149,289],.65,4);
  return model();
 }
-g.StudioPropertyExamples=Object.freeze({modern,country});
+// Workshop-inspired 100 sq ft starter, not a mature-spacing prescription.
+function monarch(deps){
+ const {bed,surface,hard,plant,model}=setup(deps,20,20);
+ // Unlike the residential examples, there is no road or house.
+ surface(0,0,20,20,'buffalograss');
+ const plot=[[5,5],[15,5],[15,15],[5,15]];
+ bed(plot,'arboristchips',{edging:g.StudioEdging.defaults('fieldlimestone')});
+ // North/back anchor plants, mid-height nectar and host plants, low front edge.
+ // 40 establishment-size plants; groundcover intentionally spreads and mature
+ // shrub/perennial spacing needs review and thinning as the planting develops.
+ const F='p4',S='p2',L='p0',R='p3',W='tz-ageratina-havanensis',A='tz-symphyotrichum-oblongifolium',
+       G='tz-asclepias-viridis',B='tz-asclepias-tuberosa';
+ const rows=[[W,L,L,L,L,W],[L,A,G,S,B,A,L],[S,G,R,B,R,G,S],[S,B,R,G,R,B,S],[A,R,G,S,B,R,A],[F,F,F,F,F,F]];
+ const scale={[F]:.50,[S]:.80,[L]:.80,[R]:.80,[W]:.43,[A]:.50,[G]:.80,[B]:.80};
+ for(const [j,row] of rows.entries())for(const [i,id] of row.entries()){
+  const x=5.9+8.2*i/(row.length-1),y=5.9+8.2*j/(rows.length-1);
+  plant(id,x,y,scale[id],(i*47+j*71)%360);
+ }
+ // Generic editable interpretive sign, no implied registration or logo.
+ hard('gardensign',13.8,16.4,2,.6,2.7,0);
+ const m=model();m.depth=20;return m;
+}
+g.StudioPropertyExamples=Object.freeze({modern,country,monarch});
 })(globalThis);
