@@ -5,15 +5,16 @@ const p=[],n=[],c=[], add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v
 function tri(a,b,d,col){const norm=unit(cross(sub(b,a),sub(d,a)));if(!Math.hypot(...norm))return;for(const v of [a,b,d]){p.push(...v);n.push(...norm);c.push(...col)}}
 const q=detail==='high'? 2:detail==='medium'?1:0;
 function tube(a,b,r,t,col,k=6){const w=unit(sub(b,a)),u=unit(cross(w,Math.abs(w[1])>.9?[1,0,0]:[0,1,0])),v=cross(w,u);const ring=(x,h,i)=>add(x,add(mul(u,h*Math.cos(i*6.283185307/k)),mul(v,h*Math.sin(i*6.283185307/k))));for(let i=0;i<k;i++){let A=ring(a,r,i),B=ring(a,r,i+1),C=ring(b,t,i),D=ring(b,t,i+1);let f=.78+.22*R(),cc=mul(col,f);tri(A,B,C,cc);tri(B,D,C,cc)}}
+function continuous(points,radii,col,k=12){let prev;for(let j=0;j<points.length;j++){const w=unit(sub(points[Math.min(j+1,points.length-1)],points[Math.max(0,j-1)])),u=unit(cross(w,Math.abs(w[1])>.9?[1,0,0]:[0,1,0])),v=cross(w,u);const ring=Array.from({length:k},(_,i)=>add(points[j],add(mul(u,radii[j]*Math.cos(i*6.283185307/k)),mul(v,radii[j]*Math.sin(i*6.283185307/k)))));if(prev)for(let i=0;i<k;i++){const next=(i+1)%k,cc=mul(col,.82+.18*Math.cos(i*6.283185307/k)**2);tri(prev[i],prev[next],ring[i],cc);tri(prev[next],ring[next],ring[i],cc)}prev=ring;}}
 const bark=[.31,.25,.19], green=stage==='young'?[.43,.56,.22]:stage==='dry'?[.33,.36,.19]:[.22,.36,.15];
 function leaf(a){let ang=R()*6.283, w=unit([Math.cos(ang),R()-.55,Math.sin(ang)]),u=unit(cross(w,[0,1,0])),v=cross(u,w),len=.045+R()*.035; // modest visual enlargement at lower LOD
-len*=q===0?2.5:q===1?1.7:1.2;let tip=add(a,mul(w,len)),mid=add(a,mul(w,len*.5)),ridge=add(mid,mul(v,len*.07)),col=mul(green,.8+R()*.4);let left=add(mid,mul(u,len*.24)),right=add(mid,mul(u,-len*.24));for(const [A,B] of [[a,left],[left,tip],[tip,right],[right,a]]){tri(A,B,ridge,col);tri(B,A,ridge,mul([.46,.53,.37],.85+R()*.15))}}
+len*=q===0?4.8:q===1?3.5:2.7;let tip=add(a,mul(w,len)),mid=add(a,mul(w,len*.5)),ridge=add(mid,mul(v,len*.07)),col=mul(green,.8+R()*.4);let left=add(mid,mul(u,len*.24)),right=add(mid,mul(u,-len*.24));for(const [A,B] of [[a,left],[left,tip],[tip,right],[right,a]]){tri(A,B,ridge,col);tri(B,A,ridge,mul([.46,.53,.37],.85+R()*.15))}}
 function fruit(a){let b=add(a,[0,-.009,0]),d=add(b,[0,-.017,0]);tube(a,b,.004,.007,[.43,.42,.33],6);tube(b,d,.006,.001,[.36,.20,.10],6)}
-let root=[0,0,0], fork=[.15,2.0,.1];{const saved=s;for(let k=0;k<7;k++){let a=k*6.283/7,reach=.65+R()*.35;tube([Math.cos(a)*reach,0,Math.sin(a)*reach],[.03,.42,0],.10,.25,bark,8);}tube(root,[.03,.6,0],.64,.39,bark,12);tube([.03,.6,0],[-.13,1.25,.08],.39,.31,bark,10);tube([-.13,1.25,.08],fork,.31,.25,bark,10);s=saved;}
-for(let i=0;i<9;i++){let angle=i*2.399+R()*.35,dx=Math.cos(angle),dz=Math.sin(angle),reach=2.5+R()*2.0;let a=add(fork,[0,R()*.8,0]),b=[dx*reach*.55,3.1+R(),dz*reach*.55],d=[dx*reach,4.1+R()*1.8,dz*reach];{const saved=s;let elbow=add(a,[dx*reach*.28,.35,dz*reach*.28]);tube(a,elbow,.23,.16,bark,9);tube(elbow,b,.16,.105,bark,8);let bend=add(b,mul(sub(d,b),.55));bend[1]-=.32;tube(b,bend,.105,.073,bark,8);tube(bend,d,.073,.045,bark,7);s=saved;}
+let root=[0,0,0], fork=[.15,2.0,.1];{const saved=s;for(let k=0;k<7;k++){let a=k*6.283/7,reach=.65+R()*.35;tube([Math.cos(a)*reach,0,Math.sin(a)*reach],[.03,.42,0],.10,.25,bark,8);}continuous([root,[.03,.35,0],[.02,.65,.02],[-.07,1.05,.05],[-.06,1.45,.08],fork,[.15,2.55,.1]],[.64,.48,.40,.35,.31,.29,.18],bark,16);s=saved;}
+for(let i=0;i<9;i++){let angle=i*2.399+R()*.35,dx=Math.cos(angle),dz=Math.sin(angle),reach=2.5+R()*2.0;let a=add(fork,[0,R()*.8,0]),b=[dx*reach*.55,3.1+R(),dz*reach*.55],d=[dx*reach,4.1+R()*1.8,dz*reach];{const saved=s;let elbow=add(a,[dx*reach*.28,.35,dz*reach*.28]);let bend=add(b,mul(sub(d,b),.55));bend[1]-=.32;continuous([a,elbow,b,bend,d],[.23,.16,.105,.073,.045],bark,10);s=saved;}
 for(let j=0;j<8;j++){let theta=angle+(j-3.5)*.36, h=R(),base=add(b,mul(sub(d,b),.3+h*.7)),end=add(base,[Math.cos(theta)*(1+R()),.5+R()*1.7,Math.sin(theta)*(1+R())]);tube(base,end,.04,.009,bark,5);
 for(let k=0;k<5;k++){let t=k/5, twig=add(base,mul(sub(end,base),t)),a2=R()*6.283,tip=add(twig,[Math.cos(a2)*.6,.25+R()*.55,Math.sin(a2)*.6]);tube(twig,tip,.009,.002,bark,4);
-let count=[16,36,80][q];if(stage==='dry')count=Math.floor(count*.65);for(let l=0;l<count;l++){let a3=R()*6.283,rr=Math.sqrt(R())*.48, y=(R()-.5)*.65;leaf(add(tip,[Math.cos(a3)*rr,y,Math.sin(a3)*rr]))}
+let count=[24,48,110][q];if(stage==='dry')count=Math.floor(count*.65);for(let l=0;l<count;l++){let a3=R()*6.283,rr=Math.sqrt(R())*.48, y=(R()-.5)*.65;leaf(add(tip,[Math.cos(a3)*rr,y,Math.sin(a3)*rr]))}
 if(stage==='fall'&&R()<.3)fruit(tip);if(stage==='young'&&R()<.25){let z=tip;for(let m=0;m<5;m++){let next=add(z,[.004,-.014,.002]);tube(z,next,.003,.002,[.66,.62,.27],4);z=next;}}
 }}}
 return {positions:new Float32Array(p),normals:new Float32Array(n),colors:new Float32Array(c)};
@@ -28,36 +29,37 @@ export const metadata={
     "Supplement: https://www.worldfloraonline.org/taxon/wfo-0000290856"
   ],
   "notes": [
-    "Original stylized open-grown tree; branch arrangement, leaf density, LOD enlargement and colors are artistic approximations. Dry stage retains foliage; young represents spring flush, not tree age."
+    "Original stylized open-grown tree; branch arrangement, leaf density, LOD enlargement and colors are artistic approximations. Dry stage retains foliage; young represents spring flush, not tree age.",
+    "Continuous shared-ring trunk and scaffold mesh; enlarged display foliage for canopy readability."
   ],
   "triangleCounts": {
     "leafy": {
-      "high": 234752,
-      "medium": 108032,
-      "low": 50432
+      "high": 321424,
+      "medium": 142864,
+      "low": 73744
     },
     "young": {
-      "high": 238792,
-      "medium": 111312,
-      "low": 53512
+      "high": 324664,
+      "medium": 146784,
+      "low": 77104
     },
     "mature": {
-      "high": 234752,
-      "medium": 108032,
-      "low": 50432
+      "high": 321424,
+      "medium": 142864,
+      "low": 73744
     },
     "fall": {
-      "high": 237488,
-      "medium": 110552,
-      "low": 52568
+      "high": 324040,
+      "medium": 145000,
+      "low": 76168
     },
     "dry": {
-      "high": 154112,
-      "medium": 70592,
-      "low": 33152
+      "high": 209104,
+      "medium": 93904,
+      "low": 47824
     }
   },
-  "tests": "75 independent cases passed",
+  "tests": "75 independent validation cases passed",
   "stageLabels": {
     "leafy": "Green foliage",
     "young": "Spring flush and catkins",
