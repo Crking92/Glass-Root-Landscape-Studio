@@ -154,6 +154,35 @@ function footprintAPI(){
   }return result;
  }
 
- return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,area:p=>Math.abs(signed(p))});
+
+ // A joined polygonal roof apron. It does not change the canonical wall
+ // footprint or regenerate the main roof; its pitch is separately editable.
+ function validEaves(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===2&&Number.isFinite(v.depth)&&v.depth>=0&&v.depth<=4&&Number.isFinite(v.pitch)&&v.pitch>=0&&v.pitch<=12;}
+ function customEaves(o,m=mesh(o),structures=null){
+  const spec=o.architecture?.customEaves,empty=(reason='',depth=0)=>({depth,requested:spec?.depth||0,reason,roof:[],outline:[],strips:[],edges:[],area:0});if(!validEaves(spec)||spec.depth<eps)return empty();
+  let p=local(o);if(signed(p)<0)p=p.slice().reverse();const n=p.length;
+  const vec=(a,b)=>[b[0]-a[0],b[1]-a[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],det=(a,b)=>a[0]*b[1]-a[1]*b[0],unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l);},lerp=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),outside=(q,v)=>!contains(q,v)||q.some((a,i)=>on(a,q[(i+1)%q.length],v)),proper=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<-eps&&cross(c,d,a)*cross(c,d,b)<-eps;
+  const overlap=(a,b)=>a.some(v=>!outside(b,v))||b.some(v=>!outside(a,v))||a.some((v,i)=>b.some((q,j)=>proper(v,a[(i+1)%a.length],q,b[(j+1)%b.length])))||!outside(a,b.reduce((s,v)=>[s[0]+v[0]/b.length,s[1]+v[1]/b.length],[0,0]))||!outside(b,a.reduce((s,v)=>[s[0]+v[0]/a.length,s[1]+v[1]/a.length],[0,0]));
+  const normals=p.map((a,i)=>{const u=unit(vec(a,p[(i+1)%n]));return [u[1],-u[0]];});
+  const candidate=d=>{const q=p.map((a,i)=>{const A=normals[(i+n-1)%n],B=normals[i],den=1+dot(A,B);if(den<.125)return null;return a.map((v,k)=>v+d*(A[k]+B[k])/den);});if(q.some(v=>!v)||!simple(q)||signed(q)<=signed(p)+eps||!p.every(v=>contains(q,v)))return null;
+   const strips=p.map((a,i)=>[a,p[(i+1)%n],q[(i+1)%n],q[i]]);if(strips.some(s=>!simple(s)||!s.every(v=>outside(p,v))||overlap(s,p)))return null;
+   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(overlap(strips[i],strips[j]))return null;
+   if(Math.abs(strips.reduce((s,v)=>s+Math.abs(signed(v)),0)-(signed(q)-signed(p)))>Math.max(1e-5,Math.abs(signed(q))*1e-8))return null;
+   return {q,strips};
+  };
+  let depth=spec.depth,C=null;for(let i=0;i<12&&depth>=.025;i++,depth/=2){C=candidate(depth);if(C)break;}if(!C)return empty('outline too tight or acute for a joined overhang');
+  const drop=Math.min(depth*spec.pitch/12,Math.max(0,m.eave-.1)),roof=[],edges=[],heightAt=(a,b,t)=>{const v=lerp(a,b,t);let result=-Infinity;for(const f of m.walls){const A=[f[2][0],f[2][2]],B=[f[3][0],f[3][2]];if(on(A,B,v)){const d=vec(A,B),u=dot(vec(A,v),d)/Math.max(eps,dot(d,d));result=Math.max(result,f[2][1]+(f[3][1]-f[2][1])*u);}}return Number.isFinite(result)?result:m.eave;};
+  for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],A=C.q[i],B=C.q[(i+1)%n],v=vec(a,b),vv=dot(v,v),cuts=[0,1];for(const f of m.walls)for(const w of f.slice(2)){const q=[w[0],w[2]],t=dot(vec(a,q),v)/vv;if(t>eps&&t<1-eps&&on(a,b,q))cuts.push(t);}cuts.sort((a,b)=>a-b);const ts=cuts.filter((v,i)=>!i||v-cuts[i-1]>eps),at=(q,h)=>[q[0],h,q[1]];
+   for(let j=1;j<ts.length;j++){const s=ts[j-1],t=ts[j],h0=heightAt(a,b,s),h1=heightAt(a,b,t),a0=at(lerp(a,b,s),h0),a1=at(lerp(a,b,t),h1),b0=at(lerp(A,B,s),h0-drop),b1=at(lerp(A,B,t),h1-drop),f=[a0,a1,b1,b0];
+    // Both triangles have upward normals. Triangulation also handles
+    // noncoplanar rake transitions at sloped gable ends.
+    for(let tri of [[f[0],f[1],f[2]],[f[0],f[2],f[3]]]){if(signed(tri.map(v=>[v[0],v[2]]))>0)tri=tri.reverse();roof.push(tri);}edges.push([b0,b1]);
+   }
+  }
+  const st=structures||wallStructures(o,m);for(const s of st){if(s.reason)continue;for(const part of s.parts){if(!part.plan.length)continue;const ymax=Math.max(...part.faces.flat().map(v=>v[1])),ymin=Math.min(...part.faces.flat().map(v=>v[1]));for(const f of roof){const q=f.map(v=>[v[0],v[2]]),lo=Math.min(...f.map(v=>v[1])),hi=Math.max(...f.map(v=>v[1]));if(ymax>=lo-.06&&ymin<=hi+.06&&overlap(q,part.plan))return empty('overhang conflicts with an exterior feature');}}}
+  return {depth,requested:spec.depth,reason:depth<spec.depth-eps?'projection reduced to fit outline':'',roof,outline:C.q,strips:C.strips,edges,area:C.strips.reduce((s,v)=>s+Math.abs(signed(v)),0),drop};
+ }
+
+ return Object.freeze({valid,normalize,rectangle,plan,local,triangles,contains,mesh,validRoof,validCross,roofProfile,crossProfile,hipProfile,validWalls,wallFinishes,wallKinds,wallEdges,wallDetails,wallFaceEdge,wallStructures,validStructures,columnFinishes,canopyFinishes,validEaves,customEaves,area:p=>Math.abs(signed(p))});
 }
 g.StudioBuildingFootprint=footprintAPI();})(globalThis);

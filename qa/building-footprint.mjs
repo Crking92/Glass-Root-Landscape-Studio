@@ -31,3 +31,7 @@ console.log('Decorative wall detail passed');
 // V25: wall-attached volumetric entrance and supports.
 {const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:16,architecture:{footprint:a.footprint,customWalls:[{edge:0,finish:'match',openings:[{kind:'door',center:.5,width:3,height:7,sill:0}],structures:[{kind:'canopy',center:.5,width:8,depth:5,height:8,finish:'metal',posts:2,postFinish:'limestone'}]}]}},s=H.wallStructures(o)[0];assert.ok(!s.reason);assert.equal(s.parts.length,3);assert.ok(s.parts.every(p=>p.faces.length===6));assert.equal(s.depth,5);}
 console.log('Custom entrance volume passed');
+
+// V26: exact rectangle apron area, fitted concave projection and no changes to wall geometry.
+{const a=H.normalize([[0,0],[40,0],[40,20],[0,20]]),o={...a,height:12,architecture:{footprint:a.footprint,customEaves:{depth:2,pitch:0}}},e=H.customEaves(o);assert.equal(e.depth,2);assert.ok(Math.abs(e.area-256)<1e-6);assert.ok(Math.abs(e.roof.reduce((s,f)=>s+H.area(f.map(v=>[v[0],v[2]])),0)-e.area)<1e-6);assert.equal(H.mesh(o).walls.length,4);}
+console.log('Custom roof apron passed');
