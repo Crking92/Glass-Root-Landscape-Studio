@@ -227,3 +227,7 @@ Adds progressive basal trunk thickness/count, crown branching, twigs and compoun
 ## Turk's cap growth migration
 
 Adds independent basal stems, lateral branching and foliage-node development. Passed 75 base and 150 development cases, zero warnings, and 75 exact mature-buffer comparisons. Shared size profile uses Austin's 2–6-ft height and 3–5-ft spread ranges; 4-by-4-ft target and growth timing are editable estimates. Existing mature approval retained; younger forms and live browser verification pending.
+
+## Escarpment live oak growth migration
+
+Adds independently increasing trunk/scaffold radii, primary and secondary limbs, twigs and foliage density. Passed 75 base cases, 120 additional juvenile cases, 75 exact mature buffer comparisons and 30 default/explicit mature comparisons; mature developmental cases are covered by the base checks. No warnings or errors. Source profile: Wildflower Center 20–40 ft height, UC Davis 30–40 ft spread, OSU slow growth. 35-by-40-ft target, installation size and growth durations are editable estimates. Mature geometry and existing approval unchanged. Browser verification pending.
