@@ -1,6 +1,11 @@
 /* MIT original generic everyday outdoor objects; dimensions in feet. */
 (function(g){'use strict';
 const rows=[
+['parktrash','Commercial slatted trash receptacle',2.2,2.2,3.2,'#343b38'],
+['parkrecycle','Commercial dome-top recycling receptacle',2.2,2.2,3.4,'#35658d'],
+['parkfountain','Large circular formal fountain',17,17,7,'#c3b59a'],
+['playtower','Play tower with slide (concept)',16,12,11,'#bd945e'],
+['playclimber','Freestanding climbing frame (concept)',9,8,7,'#9d7952'],
 ['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
 ['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
 ['brickcapcolumn','Brick column with limestone cap',2.5,2.5,5,'#a56c55'],
@@ -68,6 +73,37 @@ else if(k==='bikerack'){
  for(const x of [-.42,.42]){b(c,x,.43,0,tube,.86,d);b('#777e79',x,.015,0,tube*2,.03,1);}
  b(c,0,.94,0,.84,.12,d);
  for(const x of [-.40,.40])b(c,x,.87,0,tube*1.5,.14,d);
+}
+else if(k==='parktrash'||k==='parkrecycle'){
+ const shell='#343d3b',n=detail?24:14;cy(shell,0,.06,0,.88,.12,.88);cy('#252a29',0,.46,0,.78,.75,.78);
+ for(let j=0;j<n;j++){const t=j*2*Math.PI/n;b(shell,.43*Math.cos(t),.47,.43*Math.sin(t),.09,.75,.045,t+Math.PI/2);}
+ for(const y of [.15,.82])cy('#505957',0,y,0,.95,.055,.95);
+ if(k==='parkrecycle'){cy(c,0,.86,0,.97,.07,.97);cy(c,0,.93,0,.84,.10,.84);cy(c,0,.985,0,.50,.03,.50);b('#242b2d',0,.91,.415,.36,.10,.025);}
+ else{cy(shell,0,.91,0,.98,.12,.98);cy('#151918',0,.975,0,.47,.025,.47);}
+}
+else if(k==='parkfountain'){
+ const stone='#c5b79c',water='#79a3aa',rim='#ded3ba';
+ cy('#aaa08b',0,.045,0,1,.09,1);p('bowl',stone,0,.17,0,.98,.25,.98);
+ cy(water,0,.215,0,.80,.018,.80);p('pedestal',stone,0,.38,0,.22,.32,.22);
+ p('bowl',rim,0,.58,0,.38,.20,.38);cy(water,0,.625,0,.29,.012,.29);
+ p('pedestal',stone,0,.77,0,.10,.21,.10);cy(rim,0,.90,0,.065,.07,.065);
+ for(let j=0;j<(detail?12:6);j++){const t=j*2*Math.PI/(detail?12:6);cy('#a8c9cb',.155*Math.cos(t),.42,.155*Math.sin(t),.009,.40,.009);out.at(-1).opacity=.75;}
+ cy('#b8d2d0',0,.965,0,.012,.07,.012);out.at(-1).opacity=.75;
+}
+else if(k==='playtower'){
+ const wood='#aa8059',steel='#5b6764',deck='#b98d59',slide='#a5b3a0',roof='#817052';
+ for(const x of [-.32,.02])for(const z of [-.25,.25])b(wood,x,.41,z,.045,.82,.055);
+ b(deck,-.15,.42,0,.42,.055,.60);
+ for(const z of [-.27,.27]){b(steel,-.15,.61,z,.43,.035,.035);for(let j=0;j<6;j++)b(steel,-.34+j*.075,.52,z,.016,.18,.025);}
+ b(roof,-.15,.88,0,.48,.055,.67);b(roof,-.15,.95,0,.34,.08,.47);
+ // Stepped smooth-appearance slide approximation, descending along X; no engineering claims.
+ for(let i=0;i<14;i++){const t=(i+.5)/14,x=.06+t*.41,y=.43*(1-t)*(1-t)+.035;b(slide,x,y,0,.043,.035,.22);for(const z of [-.115,.115])b(slide,x,y+.035,z,.043,.065,.028);}
+ for(let i=0;i<7;i++){const t=(i+.5)/7;b(deck,-.37-.10*t,.42*(1-t),-.39,.10,.035,.18);}
+}
+else if(k==='playclimber'){
+ const steel='#6b7772',wood='#ae8a5d';for(const x of [-.43,.43])for(const z of [-.40,.40])b(wood,x,.5,z,.065,1,.07);
+ for(const z of [-.40,.40]){b(steel,0,.96,z,.91,.05,.045);for(let j=0;j<7;j++)b(steel,0,.15+j*.115,z,.85,.027,.035);}
+ for(let j=0;j<7;j++)b(steel,-.42+j*.14,.96,0,.03,.035,.83);
 }
 else if(k==='waterTower'){
  const steel='#bac6ca',shade='#879ba4',white='#dbe4e5';
