@@ -23,11 +23,37 @@ export const metadata = {
   "notes": [
     "Unsupported sprawling habit, flower clusters and plume density are artistic approximations. Primary profile URL supplied by queue; live retrieval returned 403. Male and female flowers not separately modeled."
   ],
-  "triangleCounts": {},
+  "triangleCounts": {
+    "leafy": {
+      "high": 283992,
+      "medium": 171000,
+      "low": 85296
+    },
+    "young": {
+      "high": 283998,
+      "medium": 171008,
+      "low": 85298
+    },
+    "mature": {
+      "high": 507368,
+      "medium": 285000,
+      "low": 132360
+    },
+    "fall": {
+      "high": 1581408,
+      "medium": 646862,
+      "low": 105170
+    },
+    "dry": {
+      "high": 364680,
+      "medium": 122580,
+      "low": 14448
+    }
+  },
   "tests": {
-    "smokeCases": 0,
-    "seedRepeatability": false,
-    "seedVariation": false
+    "smokeCases": 15,
+    "seedRepeatability": true,
+    "seedVariation": true
   },
   "stageLabels": {
     "leafy": "Leafy",
@@ -37,5 +63,5 @@ export const metadata = {
     "dry": "Dry vine"
   },
   "framing": "bounds",
-  "ready": false
+  "ready": true
 };
