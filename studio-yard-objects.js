@@ -44,6 +44,20 @@ const signGlyphs={"0":"01110 10001 10011 10101 11001 10001 01110","1":"00100 011
 const signPanels={charcoal:'#48544e',bronze:'#70533e',green:'#344e42',cream:'#e3d9c4'},signLetters={ivory:'#f5edda',white:'#ffffff',black:'#303632',gold:'#d2b476'};
 function signStyle(o){return {title:'',subtitle:'',panel:'charcoal',letters:'ivory',...o.sign};}
 function valid(o){const a=o.sign;return a===undefined||o.type==='hard'&&o.kind==='monumentsign'&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='title'||k==='subtitle'?typeof a[k]==='string'&&a[k].length<=32&&/^[A-Za-z0-9 &.'-]*$/.test(a[k]):k==='panel'?Object.hasOwn(signPanels,a[k]):k==='letters'&&Object.hasOwn(signLetters,a[k]));}
+// Linked spans are visualization-only; the pole positions and heights are design inputs.
+function validUtility(o){const a=o.utilityLink,p=o.wireProfile;
+ if(a===undefined&&p===undefined)return true;
+ return o.type==='hard'&&o.kind==='overheadspan'&&!!a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>['from','to','sag'].includes(k))&&typeof a.from==='string'&&typeof a.to==='string'&&a.from!==a.to&&Number.isFinite(a.sag)&&a.sag>=0&&a.sag<=20&&(p===undefined||Array.isArray(p)&&p.length===3&&p.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(v=>Array.isArray(v)&&v.length===3&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<=5000))));
+}
+function siteZ(m,x,y){let z=(x-m.width/2)*(m.grade?.x||0)/100+(y-m.depth/2)*(m.grade?.y||0)/100;for(const o of m.objects){if(o.type!=='terrain')continue;const q=((x-o.x)/(o.w/2))**2+((y-o.y)/(o.h/2))**2;if(q<1)z+=(o.kind==='berm'?1:-1)*o.height*(1-q)**2;}return z;}
+function reconcileUtilities(m){const poles=new Map(m.objects.filter(o=>o.type==='hard'&&o.kind==='utilitypole').map(o=>[o.id,o]));for(const o of m.objects){if(o.kind!=='overheadspan'||!o.utilityLink)continue;const {from,to}=o.utilityLink,a=poles.get(from),b=poles.get(to),len=a&&b?Math.hypot(b.x-a.x,b.y-a.y):0;
+ if(!a||!b||len<.25){delete o.utilityLink;delete o.wireProfile;continue;}
+ const angle=Math.atan2(b.y-a.y,b.x-a.x),co=Math.cos(angle),si=Math.sin(angle);o.x=(a.x+b.x)/2;o.y=(a.y+b.y)/2;o.w=len;o.h=Math.max(.5,a.w,b.w);o.angle=angle*180/Math.PI;const base=siteZ(m,o.x,o.y);
+ // Keep wire order consistent even when a pole is rotated by 180 degrees.
+ const terminal=(p,k)=>{const ang=(p.angle||0)*Math.PI/180,flip=Math.cos(ang)*(-si)+Math.sin(ang)*co<0?-1:1,dx=k*.42*p.w*Math.cos(ang)*flip,dy=k*.42*p.w*Math.sin(ang)*flip,x=p.x+dx-o.x,y=p.y+dy-o.y;return [co*x+si*y,siteZ(m,p.x,p.y)+.944*p.height-base,-si*x+co*y];};
+ o.wireProfile=[-1,0,1].map(k=>[terminal(a,k),terminal(b,k)]);o.height=Math.max(1,...o.wireProfile.flat().map(v=>v[1]));
+ }}
+function utilityParts(o,detail){const out=[],n=detail?24:12;for(const [a,b] of o.wireProfile){const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-(o.utilityLink.sag||0)*4*t*(1-t),a[2]+(b[2]-a[2])*t];for(let i=0;i<n;i++){const p=at(i/n),q=at((i+1)/n),dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],d=Math.hypot(dx,dy,dz);if(d<.00001)continue;out.push({shape:'box',color:'#424849',x:(p[0]+q[0])/2/o.w,y:(p[1]+q[1])/2/o.height,z:(p[2]+q[2])/2/o.h,w:(d+.018)/o.w,h:.055/o.height,d:.055/o.h,turn:Math.atan2(dz,dx),pitch:Math.atan2(dy,Math.hypot(dx,dz))});}}return out;}
 function signText(o,b){const a=signStyle(o),lines=[a.title,a.subtitle].filter(Boolean);for(const [j,raw] of lines.entries()){const label=raw.toUpperCase(),n=label.length*6-1;if(n<1)continue;const unit=Math.min(.58*o.w/n,.16*o.height/7),cy=lines.length===1?.56:j===0?.65:.47;for(const [i,ch] of [...label].entries()){const rows=signGlyphs[ch]?.split(' ')||[];for(const [y,row] of rows.entries()){for(let x=0;x<5;){if(row[x]!=='1'){x++;continue;}let end=x+1;while(end<5&&row[end]==='1')end++;const mid=(i*6+(x+end-1)/2-(n-1)/2)*unit/o.w;for(const side of [-1,1])b(signLetters[a.letters],side*mid,cy+(3-y)*unit/o.height,side*.471,(end-x)*unit/o.w*.96,unit/o.height*.94,.006);x=end;}}}}}
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
 const p=(shape,color,x,y,z,w,h,d,turn=0)=>out.push({shape,color,x,y,z,w,h,d,turn}),b=(...a)=>p('box',...a),cy=(...a)=>p('cylinder',...a),wheel=(x,y,z,w,h,d)=>{p('yardwheel',dark,x,y,z,w,h,d);p('yardwheel',metal,x,y,z,w*1.08,h*.43,d*.43);};
@@ -128,13 +142,13 @@ else if(k==='petwastestation'){
 }
 else if(k==='waterTower'){
  const steel='#bac6ca',shade='#879ba4',white='#dbe4e5';
- // Four-legged elevated tank with cylindrical shell, rounded shoulders and braces.
- for(const x of [-.25,.25])for(const z of [-.25,.25]){cy(shade,x,.335,z,.055,.67,.055);b(shade,x,.018,z,.12,.036,.12);}
- for(const y of [.18,.36,.54]){for(const x of [-.25,.25])b(shade,x,y,0,.025,.012,.52);for(const z of [-.25,.25])b(shade,0,y,z,.52,.012,.025);}
- cy(shade,0,.36,0,.075,.72,.075);
- cy(steel,0,.70,0,.62,.08,.62);cy(steel,0,.76,0,.86,.055,.86);
- cy(white,0,.845,0,1,.13,1);cy(white,0,.925,0,.9,.035,.9);cy(white,0,.955,0,.65,.025,.65);cy(steel,0,.975,0,.31,.018,.31);
- cy(shade,0,.99,0,.04,.02,.04);
+ const beam=(a,b,t=.021)=>{const dx=(b[0]-a[0])*o.w,dy=(b[1]-a[1])*o.height,dz=(b[2]-a[2])*o.h; p('box',shade,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,Math.hypot(dx,dy,dz)/o.w,t*o.w/o.height,t*o.w/o.h,Math.atan2(dz,dx));out.at(-1).pitch=Math.atan2(dy,Math.hypot(dx,dz));};
+ for(const x of [-.28,.28])for(const z of [-.28,.28]){beam([x,0,z],[x*.77,.73,z*.77],.045);b(shade,x,.013,z,.11,.026,.11);}
+ for(const y of [.18,.36,.54]){const k=.28*(1-.23*y/.73);for(const x of [-k,k])b(shade,x,y,0,.022,.012,2*k);for(const z of [-k,k])b(shade,0,y,z,2*k,.012,.022);}
+ if(detail)for(const [lo,hi] of [[.02,.18],[.18,.36],[.36,.54],[.54,.72]]){const l=.28*(1-.23*lo/.73),h=.28*(1-.23*hi/.73);for(const side of [-1,1]){beam([side*l,lo,-l],[side*h,hi,h]);beam([side*l,lo,l],[side*h,hi,-h]);beam([-l,lo,side*l],[h,hi,side*h]);beam([l,lo,side*l],[-h,hi,side*h]);}}
+ cy(shade,0,.355,0,.055,.71,.055);
+ p('water-tank',white,0,.84,0,1,.30,1);cy(steel,0,.71,0,.38,.025,.38);cy(steel,0,.993,0,.10,.014,.10);
+ if(detail){for(const x of [-.035,.035])b(shade,x,.39,.26,.012,.77,.012);for(let j=0;j<26;j++)b(shade,0,.025+j*.027,.26,.077,.005,.012);}
 }
 else if(k==='utilitypole'){
  cy(c,0,.475,0,.085,.95,.27);b(c,0,.86,0,.94,.025,.28);
@@ -142,6 +156,7 @@ else if(k==='utilitypole'){
  cy('#b3b9b6',0,.78,.16,.20,.13,.40);
 }
 else if(k==='overheadspan'){
+ if(o.utilityLink&&o.wireProfile&&validUtility(o))return utilityParts(o,detail);
  for(const z of [-.34,0,.34]){const n=detail?12:6;for(let i=0;i<n;i++){const t=(i+.5)/n; b(c,t-.5,.98-.055*4*t*(1-t),z,1/n+.002,.0015,.035);}}
 }
 else if(k==='parkinglight'){
@@ -250,5 +265,5 @@ else if(k==='caststonefountain'){
  p('cylinder','#b2cdd0',0,.982,0,.016,.036,.016);out.at(-1).opacity=.78;
 }
 return out;}
-function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
-g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid};})(globalThis);
+function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell','water-tank'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
+g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid,validUtility,reconcileUtilities};})(globalThis);
