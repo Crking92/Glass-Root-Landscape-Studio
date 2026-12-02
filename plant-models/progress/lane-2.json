@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 2,
-  "nextIndex": 17,
+  "nextIndex": 18,
   "next": {
-    "id": "tz-chaetopappa-ericoides",
-    "scientific": "Chaetopappa ericoides",
-    "common": "Rose Heath",
-    "kind": "forb",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CHER2"
+    "id": "tz-chrysactinia-mexicana",
+    "scientific": "Chrysactinia mexicana",
+    "common": "Damianita",
+    "kind": "shrub",
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CHME3"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
