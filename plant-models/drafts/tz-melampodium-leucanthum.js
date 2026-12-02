@@ -1,5 +1,5 @@
 // Original species-specific botanical mesh. Meters, Y-up, display RGB.
-function build(seed=42,stage="mature",detail="high",daisy=true){
+function build(seed=42,stage="mature",detail="high",daisy=true,development=1){
  const hi=detail==="high",md=detail==="medium",v=[],n=[],c=[],T=2*Math.PI;let state=seed>>>0;
  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand(),reset=(i,s)=>{state=(Math.imul(seed+s,2654435761)^Math.imul(i+1,1597334677))>>>0;rand()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t),tone=(a,t)=>a.map(x=>Math.max(0,Math.min(1,x*t))),rad=(a,s,y=0)=>[Math.cos(a)*s,y,Math.sin(a)*s];
@@ -26,9 +26,9 @@ function build(seed=42,stage="mature",detail="high",daisy=true){
  else {const col=early?[.82,.70,.79]:[.86,.67,.80],end=add(q,mul(dir,.0045));tube(q,end,.0008,.0013,col,4);if(!early||j%2===0){const [s,t]=frame(dir);for(let l=0;l<4;l++){const a=l*T/4,side=add(mul(s,Math.cos(a)),mul(t,Math.sin(a))),ortho=add(mul(s,-Math.sin(a)),mul(t,Math.cos(a))),tip=add(end,mul(side,.0027));tri(end,add(tip,mul(ortho,.001)),tip,col);tri(end,tip,sub(tip,mul(ortho,.001)),col);}}}
  }}
  }
- reset(0,17);const scale=r(.88,1.12),stems=daisy?(hi?24:md?16:11):(hi?12:md?9:6);
+ reset(0,17);const scale=r(.88,1.12),stems=daisy?Math.max(3,Math.round((hi?24:md?16:11)*(.25+.75*development))):(hi?12:md?9:6);
  for(let i=0;i<stems;i++){reset(i,43);const phi=i*2.399+r(-.26,.26),base=rad(phi,r(.015,daisy?.07:.11),0),H=r(daisy?.16:.75,daisy?.30:1.5)*scale,R=r(daisy?.12:.35,daisy?.33:.75)*scale,at=t=>add(base,rad(phi+.13*Math.sin(t*3),R*t**1.35,H*t*(1-(daisy?.13:.22)*t*t)));let prev=at(0);for(let j=1;j<=8;j++){const p=at(j/8);tube(prev,p,(daisy?.0025:.013)*(1-.85*(j-1)/8),(daisy?.0025:.013)*(1-.85*j/8),j<3?bark:twig,daisy?4:6);prev=p;}
- const branches=daisy?(hi?4:md?3:2):(hi?5:md?4:3),nodes=daisy?(hi?5:md?4:3):(hi?7:md?5:4);
+ const branches=daisy?Math.max(2,Math.round((hi?4:md?3:2)*(.55+.45*development))):(hi?5:md?4:3),nodes=daisy?(hi?5:md?4:3):(hi?7:md?5:4);
  for(let j=0;j<branches;j++){reset(i*30+j,53);const t=.17+.79*j/(branches-1),p=at(t),a=phi+(j%2?1:-1)*r(.5,1.6),L=r(daisy?.06:.15,daisy?.15:.34),U=r(daisy?.025:.04,daisy?.13:.22),point=f=>add(p,rad(a,L*f,U*f*(1-.12*f)));tube(p,point(1),daisy?.0015:.004,daisy?.00055:.0012,twig,4);
  for(let l=0;l<nodes;l++){const id=i*1000+j*100+l,node=point(.15+.77*l/(nodes-1));reset(id,83);const a3=a+l*Math.PI/2+r(-.2,.2);if(!winter||daisy&&rand()<.23)for(let k=0;k<2;k++){const a4=a3+k*Math.PI,b=add(node,rad(a4,daisy?.0015:r(.018,.035),.002));tube(node,b,.0008,.0004,twig,3);blade(b,a4,id*2+k)}
  if(!daisy&&!leafy&&l>=1&&(!winter||id%3===0)&&rand()<(early?.38:fall?.91:winter?.5:.68))beautyCluster(node,unit(rad(a,.7,.5)),a3,id);
@@ -39,8 +39,8 @@ function build(seed=42,stage="mature",detail="high",daisy=true){
  }
  return {positions:new Float32Array(v),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
-export function buildSpecies(seed=42,stage='mature',detail='high'){return build(seed,stage,detail,true);}
-export const metadata={
+export function buildSpecies(seed=42,stage='mature',detail='high',development=1){return build(seed,stage,detail,true,development);}
+export const metadata = {
   "id": "tz-melampodium-leucanthum",
   "scientific": "Melampodium leucanthum",
   "common": "Blackfoot daisy",
@@ -49,14 +49,73 @@ export const metadata={
   "notes": "Low branching mound, opposite narrow gray-green leaves, occasional lobing, individual terminal heads with 8–12 cream-white rays and yellow disk florets. Buds, dry heads and partial winter foliage stylized; hairs and mature fruit structure simplified.",
   "daisy": true,
   "triangleCounts": {
-    "high": 86322,
-    "medium": 27132,
-    "low": 8287
+    "leafy": {
+      "high": 50304,
+      "medium": 14464,
+      "low": 3784
+    },
+    "young": {
+      "high": 76896,
+      "medium": 23690,
+      "low": 7229
+    },
+    "mature": {
+      "high": 86322,
+      "medium": 27132,
+      "low": 8287
+    },
+    "fall": {
+      "high": 82410,
+      "medium": 25782,
+      "low": 7759
+    },
+    "dry": {
+      "high": 21704,
+      "medium": 7628,
+      "low": 3399
+    }
   },
-  "tests": 75,
+  "tests": {
+    "baseCases": 75,
+    "developmentCases": 150,
+    "matureEquality": 75
+  },
   "stageLabels": {
     "fall": "Fall flowering",
     "dry": "Winter / dry heads"
   },
-  "framing": "bounds"
+  "framing": "bounds",
+  "growthArchitecture": true,
+  "architectureNote": "Establishing plants have fewer basal stems and fewer lateral branches, developing the low branching mound over time. Mature architecture is unchanged.",
+  "growthProfile": {
+    "scientific": "Melampodium leucanthum",
+    "habit": "Low flowering mound",
+    "reference": {
+      "height": [
+        0.5,
+        1
+      ],
+      "spread": [
+        1,
+        2
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 0.75,
+      "spread": 1.5,
+      "initialHeight": 0.25,
+      "initialSpread": 0.4,
+      "heightYears": 2,
+      "spreadYears": 4
+    },
+    "sources": [
+      [
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=MELE2"
+      ]
+    ],
+    "note": "Source descriptions differ: commonly 6–12 inches tall, one size note nearer 6 inches, with occasional 1–2-ft plants. The design target uses the low mound, not the occasional upper extreme."
+  },
+  "ready": true
 };
