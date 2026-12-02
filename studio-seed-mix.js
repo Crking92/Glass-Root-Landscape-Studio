@@ -600,6 +600,15 @@ const previewIds={
     "tz-helianthus-maximiliani"
   ]
 };
+// Further source-linked subsets: missing curly mesquite is intentionally not substituted.
+Object.assign(previewIds,{
+ trail:previewIds.pocket.filter(id=>id!=='tz-engelmannia-peristenia'),
+ caliche:['tz-bouteloua-gracilis','tz-bouteloua-dactyloides','tz-leptochloa-dubia','tz-sorghastrum-nutans','p0','tz-aristida-purpurea','tz-eragrostis-trichodes','p2','tz-panicum-virgatum','tz-eriochloa-sericea'],
+ thunder:['tz-bouteloua-dactyloides','tz-bouteloua-gracilis'],
+ sunTurf:['tz-bouteloua-dactyloides','tz-bouteloua-gracilis']
+});
+previewIds.blackland.push('tz-asclepias-tuberosa','tz-desmanthus-illinoensis','tz-salvia-farinacea','tz-chamaecrista-fasciculata','tz-oenothera-speciosa','tz-glandularia-bipinnatifida','tz-dalea-purpurea','tz-tridens-flavus','tz-eryngium-yuccifolium','tz-eragrostis-trichodes','p2','tz-ipomopsis-rubra','tz-asclepias-incarnata','tz-panicum-virgatum','tz-solidago-altissima','tz-lupinus-texensis','tz-eriochloa-sericea','tz-lindheimera-texana','tz-callirhoe-involucrata');
+for(const [key,ids] of Object.entries(previewIds))presets[key].previewCount=ids.length;
 function previewRows(key,lookup,grassFraction){if(!lookup)return [];const p=presets[key],ids=previewIds[key]||[],plants=ids.map(lookup).filter(eligible),grasses=plants.filter(v=>v.kind==='grass'),flowers=plants.filter(v=>v.kind!=='grass'),fraction=Math.max(0,Math.min(1,grassFraction??p?.visual.grass??.5));return plants.map(s=>({s,weight:s.kind==='grass'?(flowers.length?fraction:1)/Math.max(1,grasses.length):(grasses.length?1-fraction:1)/Math.max(1,flowers.length)})).filter(v=>v.weight>0);}
 function visualRows(o,lookup){if(!lookup||!o.seedMix)return [];const a=style(o);if(a.rows.length)return a.rows.filter(v=>v.visual>0).map(v=>({weight:v.visual,s:lookup(v.species)})).filter(v=>eligible(v.s));return previewRows(a.preset,lookup,o.meadow?.grass);}
 

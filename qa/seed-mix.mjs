@@ -46,3 +46,12 @@ let prev=0;
 for(const stage of M.stages){const v=M.snapshot(pocket,stage),samples=M.points(v,pts,1000,sampleLookup);assert(samples.length>=prev);assert(samples.every(p=>sampleIds.includes(p.species)));assert.equal(JSON.stringify(samples),JSON.stringify(M.points(v,pts,1000,sampleLookup)));prev=samples.length;}
 assert.equal(JSON.stringify(pocket),saved);
 console.log('PASS source-linked preview subsets and establishment stages');
+
+assert.equal(S.presets.trail.previewCount,23);
+assert.equal(S.presets.caliche.previewCount,10);
+assert.equal(S.presets.thunder.previewCount,2);
+assert.equal(S.presets.sunTurf.previewCount,2);
+assert.equal(S.presets.blackland.previewCount,35);
+assert.equal(M.headForm({species:'tz-lupinus-texensis',grass:false}),'spike');
+assert.equal(M.headForm({species:'p2',grass:true}),'gram');
+assert.equal(M.headForm({species:'tz-ratibida-columnifera',grass:false}),'cone');

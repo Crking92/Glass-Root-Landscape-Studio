@@ -18,11 +18,21 @@ function area(pts){return Math.abs(pts.reduce((n,p,i)=>{const q=pts[(i+1)%pts.le
 function points(o,pts,limit=1000,lookup){if(!active(o)||pts.length<3||limit<=0)return [];const a=state(o);if(!a.cover)return [];const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,A=area(pts);if(A<=0)return [];
  const mix=g.StudioSeedMix?.visualRows(o,lookup)||[],n=Math.min(limit,Math.ceil(A*a.cover*.38)),r=rng(o.id+'-meadow-'+a.seed),out=[],attempts=Math.min(26000,Math.max(n*8,Math.ceil(n*w*h/A*3)));
  for(let i=0;i<attempts&&out.length<n;i++){const x=x0+r()*w,y=y0+r()*h,gate=r(),form=r(),size=r(),spread=r(),phase=r();if(!inside(x,y,pts))continue;const edge=distance(x,y,pts),patch=.5+.5*Math.sin(x*.17+Math.sin(y*.21)*2)*Math.cos(y*.13-x*.08);if(edge<.15||gate>1-a.patchiness*.68*(1-patch))continue;const species=mix.length?g.StudioSeedMix.pick(mix,form):null,grass=species?species.kind==='grass':form<a.grass,established=stageFactor[stage(o)]??0,automatic=species&&o.seedMix?.preset!=='custom'&&!o.seedMix?.rows?.length,rad=Math.min(edge*.84,((grass?.20:.14)+spread*(grass?.68:.38))*(automatic?(.30+.70*established):1)),height=species?Math.min(a.visualHeight*1.6,Math.max(.12,(species.h||a.height)*a.visualHeight/a.height)):a.visualHeight;out.push({x,y,grass,rad,h:height*(.45+size*.75)*clamp(edge/.85,.25,1),phase,seed:Math.floor(phase*1e7),...(species?{species:species.id,bloomColor:species.color,months:species.eco?.months||[]}:{})});}return out;}
+// Low-poly flowering and grass head silhouettes, not individual botanical meshes.
+const headGroups={
+ spike:['tz-monarda-citriodora','tz-ipomopsis-rubra','tz-lupinus-texensis','tz-salvia-farinacea'],
+ clover:['tz-dalea-purpurea'],
+ cone:['tz-ratibida-columnifera','tz-echinacea-purpurea','tz-rudbeckia-hirta','tz-dracopis-amplexicaulis'],
+ brush:['tz-plectocephalus-americanus'],
+ gram:['p2','tz-bouteloua-gracilis','tz-bouteloua-rigidiseta'],
+ plume:['p0','tz-andropogon-gerardii','tz-sorghastrum-nutans','tz-andropogon-virginicus']
+};
+function headForm(p){for(const [kind,ids] of Object.entries(headGroups))if(ids.includes(p.species))return kind;return p.grass?'grass':'daisy';}
 function season(month){return month<0?'mixed':month===11||month<=1?'winter':month<=4?'spring':month<=7?'summer':'fall';}
 function color(p,month){const s=season(month),i=p.seed%4;return (s==='winter'?['#a99b70','#b5a17b','#867d59','#c1aa82']:s==='fall'?['#a89057','#8e8951','#b49b69','#747e4e']:s==='spring'?['#72884a','#849c56','#647d43','#93a663']:['#7d8a4d','#899459','#697e48','#a5a66c'])[i];}
 function bloom(p,month){if(p.grass)return null;if(p.species)return (month<0||p.months.includes(month))&&/^#[0-9a-f]{6}$/i.test(p.bloomColor||'')?p.bloomColor:null;const s=season(month),n=p.seed%12;if(s==='winter'||s==='spring'&&n>8||s==='summer'&&n>6||s==='fall'&&n>4)return null;return ['#dbb94b','#e4d7ad','#a58bc5','#d49558'][p.seed%4];}
 const cache=new Map();
 function planPoints(o,pts,lookup){const key=JSON.stringify([o.id,o.meadow,o.seedMix,pts]);if(cache.has(key))return cache.get(key);const p=points(o,pts,Math.min(850,Math.max(80,Math.ceil(area(pts)*.4))),lookup);if(cache.size>=48)cache.delete(cache.keys().next().value);cache.set(key,p);return p;}
 function draw(ctx,o,pts,project,preview,month,scale,lookup){const s=snapshot(o,preview);if(!active(s))return;ctx.save();const outline=pts.map(p=>project(...p));ctx.beginPath();outline.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.clip();ctx.fillStyle='#a18a67';ctx.fill();for(const p of planPoints(s,pts,lookup)){const [x,y]=project(p.x,p.y),radius=clamp(p.rad*scale,.8,8);ctx.fillStyle=color(p,month);ctx.beginPath();ctx.ellipse(x,y,radius,radius*.72,p.phase*Math.PI,0,Math.PI*2);ctx.fill();const b=bloom(p,month);if(b){ctx.fillStyle=b;ctx.beginPath();ctx.arc(x,y,Math.max(.7,radius*.32),0,Math.PI*2);ctx.fill();}}ctx.restore();}
-g.StudioMeadow={defaults,ranges,stages,valid,active,style,state,snapshot,points,season,color,bloom,draw,area,inside};
+g.StudioMeadow={defaults,ranges,stages,valid,active,style,state,snapshot,points,headForm,season,color,bloom,draw,area,inside};
 })(globalThis);
