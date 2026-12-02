@@ -1,13 +1,13 @@
 {
   "schema": "glass-root-lane-progress-v1",
   "lane": 1,
-  "nextIndex": 20,
+  "nextIndex": 21,
   "next": {
-    "id": "tz-condalia-hookeri",
-    "scientific": "Condalia hookeri",
-    "common": "Brasil",
+    "id": "tz-cornus-drummondii",
+    "scientific": "Cornus drummondii",
+    "common": "Roughleaf Dogwood",
     "kind": "shrub",
-    "primary": "https://www.wildflower.org/plants/result.php?id_plant=COHO"
+    "primary": "https://www.wildflower.org/plants/result.php?id_plant=CODR"
   },
   "total": 77,
   "rule": "Advance only after verifying current draft ready or registered; never skip incomplete drafts. Queue remains authoritative."
