@@ -25,7 +25,7 @@ import {buildMountainLaurel} from './texas-mountain-laurel.js?v=d6f6f5c56b1d';
 import {buildRedYucca} from './red-yucca.js?v=prototype01';
 import {buildFrogfruit} from './frogfruit.js?v=prototype01';
 
-import {buildSpecies as spotlight0} from './drafts/p9.js?v=8b28a3cc0d04';
+import {buildSpecies as spotlight0} from './drafts/p9.js?v=943315c57c8b';
 import {buildSpecies as spotlight1,buildPruned as cenizoPruned} from './drafts/tz-leucophyllum-frutescens.js?v=f8ee6f44bec2';
 import {buildSpecies as spotlight2} from './drafts/tz-opuntia-engelmannii.js?v=spotlight02';
 
