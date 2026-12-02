@@ -2,6 +2,10 @@
 
 Owners: botanical-model chat owns this directory and species-mesh-lab/. Studio chat owns studio-three.js and main editor. Coordinate before replacing the working Studio muhly generator.
 
+## Manual publication backlog — third batch, 2026-12-02
+
+- Registered Black Dalea (validation run 46838277172), Texas Hogplum (validation run 46837512472), American Smoke Tree (validation run 46829198979), Carolina Snailseed (validation run 46813921438), Old Man's Beard (validation run 46807347865), Rose Heath (validation run 46807258917), Desert (Spiny) Hackberry (validation run 46800248521) as review-pending prototypes. Exact draft blobs matched successful 75-case validation runs. No geometry, palette or production defaults changed. Live rendering and deployment not verified.
+
 ## Manual publication backlog — second batch, 2026-12-02
 
 - Registered Dayflower (validation run 46868015392), Texas Croton (validation run 46866912029), Goldenmane Tickseed (validation run 46857405442), Larkspur (validation run 46846856462) as review-pending prototypes. All four exact draft blobs matched successful 75-case validation runs. No geometry, palette or production defaults changed. Live rendering and deployment not verified.
