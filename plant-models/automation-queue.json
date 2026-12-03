@@ -2474,7 +2474,15 @@
       "tz-teucrium-canadense",
       "tz-tinantia-anomala",
       "tz-tridens-albescens",
-      "tz-verbesina-encelioides"
+      "tz-verbesina-encelioides",
+      "tz-vernonia-lindheimeri",
+      "tz-vitis-mustangensis",
+      "tz-styphnolobium-affine",
+      "tz-taxodium-distichum",
+      "tz-teucrium-cubense",
+      "tz-tradescantia-gigantea",
+      "tz-tridens-flavus",
+      "tz-ungnadia-speciosa"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }

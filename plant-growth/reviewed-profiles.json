@@ -2908,6 +2908,249 @@
         ]
       ],
       "note": "Wildflower Center up to 4 ft; retain palette midpoint. Later years represent replacement annuals. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-vernonia-lindheimeri": {
+      "scientific": "Vernonia lindheimeri",
+      "habit": "Gray-woolly upright clump, narrow leaves with pale undersides and terminal purple disc-only heads.",
+      "reference": {
+        "height": [
+          0.833,
+          2.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.25,
+        "spread": 2.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VELI3"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/vernonia-lindheimeri/"
+        ]
+      ],
+      "note": "Wildflower Center 10–30 in; 2.25 ft target within range. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-vitis-mustangensis": {
+      "scientific": "Vitis mustangensis",
+      "habit": "Deciduous high-climbing vine with broad shallowly lobed leaves, pale woolly undersides, tendrils and dark grapes.",
+      "reference": {
+        "height": [
+          0,
+          40
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 35,
+        "spread": 25,
+        "initialHeight": 2,
+        "initialSpread": 1,
+        "heightYears": 8,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VIMU2"
+        ],
+        [
+          "Garden Style San Antonio",
+          "https://www.gardenstylesanantonio.com/plants/mustang-grape/"
+        ],
+        [
+          "Trees and Shrubs Online",
+          "https://www.treesandshrubsonline.org/articles/vitis/vitis-mustangensis/"
+        ]
+      ],
+      "note": "San Antonio guide maximum climbing height 40 ft; Wildflower Center stems to 50 ft, not vertical height. Retain 35 x 25 ft design envelope; actual support and management determine dimensions. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-styphnolobium-affine": {
+      "scientific": "Styphnolobium affine",
+      "habit": "Open rounded deciduous small tree",
+      "reference": {
+        "height": [
+          0,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 22.5,
+        "spread": 15,
+        "initialHeight": 8,
+        "initialSpread": 4,
+        "heightYears": 18,
+        "spreadYears": 20
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=STAF4"
+        ]
+      ],
+      "note": "Published height from Wildflower Center; zero denotes unknown lower bound for stated upper limit. Spread range unverified. Existing palette targets retained; installation stock and timing are estimates, not measured rates."
+    },
+    "tz-taxodium-distichum": {
+      "scientific": "Taxodium distichum",
+      "habit": "Tapering deciduous conifer",
+      "reference": {
+        "height": [
+          50,
+          75
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 60,
+        "spread": 25,
+        "initialHeight": 10,
+        "initialSpread": 4,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TADI2"
+        ]
+      ],
+      "note": "Published height from Wildflower Center; zero denotes unknown lower bound for stated upper limit. Spread range unverified. Existing palette targets retained; installation stock and timing are estimates, not measured rates."
+    },
+    "tz-teucrium-cubense": {
+      "scientific": "Teucrium cubense",
+      "habit": "Branched upright herb",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1.5,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/teucrium-cubense/"
+        ]
+      ],
+      "note": "Height range from cited source; zero means unknown lower bound of explicit upper limit. Spread null where not sourced. Palette targets retained. Stock and time assumptions editable estimates, not measured growth."
+    },
+    "tz-tradescantia-gigantea": {
+      "scientific": "Tradescantia gigantea",
+      "habit": "Upright leafy clumping perennial",
+      "reference": {
+        "height": [
+          0,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TRGI"
+        ],
+        [
+          "Regional botanical reference",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Tradescantia%20gigantea.html"
+        ]
+      ],
+      "note": "Height range from cited source; zero means unknown lower bound of explicit upper limit. Spread null where not sourced. Palette targets retained. Stock and time assumptions editable estimates, not measured growth."
+    },
+    "tz-tridens-flavus": {
+      "scientific": "Tridens flavus",
+      "habit": "Perennial warm-season bunchgrass",
+      "reference": {
+        "height": [
+          2.5,
+          7
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 2.5,
+        "initialHeight": 0.6,
+        "initialSpread": 0.6,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TRFL2"
+        ],
+        [
+          "Regional botanical reference",
+          "https://rangeplants.tamu.edu/plant/purpletop/"
+        ],
+        [
+          "USDA NRCS plant guide",
+          "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_trfl2.pdf"
+        ]
+      ],
+      "note": "Height range from cited source; zero means unknown lower bound of explicit upper limit. Spread null where not sourced. Palette targets retained. Stock and time assumptions editable estimates, not measured growth."
+    },
+    "tz-ungnadia-speciosa": {
+      "scientific": "Ungnadia speciosa",
+      "habit": "Rounded multi-trunk deciduous tree",
+      "reference": {
+        "height": [
+          0,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 12.5,
+        "initialHeight": 4,
+        "initialSpread": 2,
+        "heightYears": 12,
+        "spreadYears": 15
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=UNSP"
+        ]
+      ],
+      "note": "Published height from Wildflower Center; zero denotes unknown lower bound for stated upper limit. Spread range unverified. Existing palette targets retained; installation stock and timing are estimates, not measured rates."
     }
   }
 }
