@@ -68,7 +68,33 @@ export const metadata={
     ],
     "note": "WFC stems 6–18 inches, upper plant height 60 cm. Annual with taproot; annual renewal from seed, not perennial growth or clonal spread. Timing .25-year illustrative minimum for a single growing season, not prediction of annual stand persistence. White terminal buds and pea-like florets; dry pods. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 6228,
+      "medium": 3564,
+      "low": 2326
+    },
+    "young": {
+      "high": 28628,
+      "medium": 13292,
+      "low": 6550
+    },
+    "mature": {
+      "high": 28628,
+      "medium": 13292,
+      "low": 6550
+    },
+    "fall": {
+      "high": 9428,
+      "medium": 6124,
+      "low": 4246
+    },
+    "dry": {
+      "high": 4096,
+      "medium": 3456,
+      "low": 2816
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };

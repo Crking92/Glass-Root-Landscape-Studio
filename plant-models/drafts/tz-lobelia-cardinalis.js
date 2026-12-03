@@ -68,7 +68,33 @@ export const metadata={
     ],
     "note": "UMD 2–4 ft; Wildflower Center upper 6 ft. Basal offsets replace spent flowering rosettes, increasing clump width; TPWD confirms winter rosette. Bright red asymmetric flowers with three lower and two upper lobes, capsules simplified. Candidate for separate wetland clump fill: 0/.15/.45/.7/.9/1 visual additional capacity only, not measured rate. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 2780,
+      "medium": 1780,
+      "low": 1200
+    },
+    "young": {
+      "high": 6540,
+      "medium": 3940,
+      "low": 2560
+    },
+    "mature": {
+      "high": 6540,
+      "medium": 3940,
+      "low": 2560
+    },
+    "fall": {
+      "high": 3500,
+      "medium": 2500,
+      "low": 1920
+    },
+    "dry": {
+      "high": 960,
+      "medium": 320,
+      "low": 100
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };

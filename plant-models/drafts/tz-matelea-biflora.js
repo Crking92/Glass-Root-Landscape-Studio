@@ -72,7 +72,33 @@ export const metadata={
     ],
     "note": "WFC prostrate stems to 2 ft, FNA non-twining habit and dark maroon flowers. PlantNative 2–6 inches tall; width unverified, 4 ft estimated maximum envelope from opposite 2 ft stems. Existing palette 8 ft height is inconsistent with exact taxon; recommend 0.35 ft height and 4 ft spread for new placements only. No palette edit. Branch count and length develop; no evidence of node rooting. No continuous mat. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 5340,
+      "medium": 3660,
+      "low": 2820
+    },
+    "young": {
+      "high": 6660,
+      "medium": 4980,
+      "low": 4140
+    },
+    "mature": {
+      "high": 6660,
+      "medium": 4980,
+      "low": 4140
+    },
+    "fall": {
+      "high": 5940,
+      "medium": 4260,
+      "low": 3420
+    },
+    "dry": {
+      "high": 900,
+      "medium": 900,
+      "low": 900
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };
