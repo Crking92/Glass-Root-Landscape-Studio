@@ -12,12 +12,12 @@ function mesh(seed,detail,development){
 }
 export function buildSpecies(seed=42,stage='mature',detail='high',development=1){
  const {L,d,T,rnd,jitter,count,add,mix,rad,tri,tube,gem,done}=mesh(seed,detail,development);
- const young=stage==='young',dry=stage==='dry',fall=stage==='fall',H=.9144*(young?.74:1),W=.4572*(young?.74:1),stemCount=count(3,L===1?21:L===2?33:49),segments=L===1?8:L===2?11:14,green=dry?[.35,.43,.25]:fall?[.29,.44,.23]:[.24,.46,.22],band=[.16,.19,.13],sheath=dry?[.47,.43,.30]:[.61,.64,.51];
+ const young=stage==='young',dry=stage==='dry',fall=stage==='fall',H=.9144*(young?.74:1),W=.4572*(young?.74:1),stemCount=count(3,L===1?17:L===2?29:45),segments=L===1?8:L===2?11:14,green=dry?[.35,.43,.25]:fall?[.29,.44,.23]:[.24,.46,.22],band=[.16,.19,.13],sheath=dry?[.47,.43,.30]:[.61,.64,.51];
  for(let i=0;i<stemCount;i++){
-  const az=i*2.399+rnd()*.25,radius=W*.42*Math.sqrt((i+.5)/stemCount)*(.72+.25*rnd()),o=rad(az,.006,radius),h=jitter(H,.23)*(i<3?.88:1),lean=W*(.018+.06*rnd()),a=az+rnd()*.6,w=jitter(.0046,.25),point=t=>add(o,rad(a,h*t,lean*t*t)),k=L===1?8:L===2?12:20,n=count(4,segments);
+  const az=i*2.399+rnd()*.25,radius=W*.42*Math.sqrt((i+.5)/stemCount)*(.72+.25*rnd()),o=rad(az,.006,radius),h=jitter(H,.23)*(i<3?.88:1),lean=W*(.018+.06*rnd()),a=az+rnd()*.6,w=jitter(.0046,.25),point=t=>add(o,rad(a,h*t,lean*t*t)),k=L===1?6:L===2?12:20,n=count(4,segments);
   for(let j=0;j<n;j++){
    const t=j/n,u=(j+1)/n,base=point(t),top=point(u),width=w*(1-.27*t),sheathLen=Math.min(.009,h/n*.16),f=sheathLen/(h/n),b=point(t+(u-t)*f*.38),c=point(t+(u-t)*f),e=point(u-(u-t)*f*.20),col=green.map(v=>Math.min(1,v*(.88+.18*rnd())));
-   tube(base,b,width*1.1,band,k,1.04,.055);tube(b,c,width*1.12,sheath,k,.96,.055);tube(c,e,width,col,k,.97,.12);tube(e,top,width*.97,band,k,1,.04);
+   tube(base,b,width*1.1,band,k,1.04,.055);tube(b,c,width*1.12,sheath,k,.96,.055);if(L===1){tube(c,top,width,col,k,.97,.12)}else{tube(c,e,width,col,k,.97,.12);tube(e,top,width*.97,band,k,1,.04)}
    if(L>1&&young){for(let l=0;l<k/2;l++){let angle=l*T/(k/2),x=add(c,rad(angle,0,width*1.08)),y=add(c,rad(angle+.15,0,width*1.05)),z=add(c,rad(angle,.003,width*.98));tri(x,y,z,band)}}
   }
   const top=point(1);
@@ -41,32 +41,32 @@ export const metadata={
   ],
   "triangleCounts": {
     "leafy": {
-      "high": 110152,
-      "medium": 35112,
-      "low": 10920
+      "high": 101160,
+      "medium": 30856,
+      "low": 5032
     },
     "young": {
-      "high": 117012,
-      "medium": 37290,
-      "low": 10920
+      "high": 107460,
+      "medium": 32770,
+      "low": 5032
     },
     "mature": {
-      "high": 116288,
-      "medium": 37632,
-      "low": 11640
+      "high": 106824,
+      "medium": 33096,
+      "low": 5472
     },
     "fall": {
-      "high": 116288,
-      "medium": 37632,
-      "low": 11640
+      "high": 106824,
+      "medium": 33096,
+      "low": 5472
     },
     "dry": {
-      "high": 110152,
-      "medium": 35112,
-      "low": 10920
+      "high": 101160,
+      "medium": 30856,
+      "low": 5032
     }
   },
-  "tests": "Actual repository functions in connector evaluator: 75 base and 150 development cases; shared profile fail. HOLD: [[],[],[],[]]",
+  "tests": "Actual repository functions in connector evaluator: 75 base and 150 development cases; shared profile pass. Numerical checks passed; visual review pending.",
   "stageLabels": {
     "leafy": "Vegetative stems",
     "young": "Young shoots",
@@ -75,12 +75,12 @@ export const metadata={
     "dry": "Evergreen / stress"
   },
   "framing": "bounds",
-  "ready": false,
+  "ready": true,
   "growthArchitecture": true,
   "architectureNote": "Increasing independently emerging ramets and node counts; evergreen remains green in dry state, no flowers or seeds. Strobili on subset of stems. Aggressive branching rhizomes produce dense stands and are difficult to eradicate; recommend separate upright fill only with explicit containment, visual capacity estimates 0/.2/.55/.8/1/1 at installation/Y1/Y3/Y5/Y10/mature; no automatic off-footprint expansion. Hollow stems approximated by exterior ridges and dark apices.",
   "growthProfile": {
     "scientific": "Equisetum hyemale",
-    "habit": "Evergreen rhizomatous scouring rush: unbranched ridged stems, dark joint bands, fused leaf sheaths and terminal strobili.",
+    "habit": "Evergreen rhizomatous rush with unbranched ridged stems, dark nodes, fused leaf sheaths and terminal strobili.",
     "reference": {
       "height": [
         0,
