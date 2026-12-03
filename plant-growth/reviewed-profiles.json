@@ -1594,6 +1594,86 @@
         ]
       ],
       "note": "NC State lists 3–5 ft height and 1–2 ft width; Wildflower Center up to 5 ft tall. Existing 3.5 x 4 ft palette envelope retained as a wider ornamental design footprint, not a verified biological spread. Installation sizes and 2/3-year timing are editable estimates. BONAP distribution map https://bonap.net/TDC/Image/Map?taxonType=Species&taxonId=15760&locationType=County&mapType=Normal located; Hays County color not verified."
+    },
+    "supp-lippia-graveolens": {
+      "scientific": "Lippia graveolens",
+      "habit": "Upright to spreading aromatic woody shrub with slender branches",
+      "reference": {
+        "height": [
+          3,
+          9
+        ],
+        "spread": [
+          3,
+          6
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 4,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ligr6"
+        ],
+        [
+          "Texas Wildbuds (citing regional floras)",
+          "https://www.texaswildbuds.com/lippia-graveolens.html"
+        ],
+        [
+          "University of Arizona Campus Arboretum",
+          "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=1292"
+        ],
+        [
+          "Cypress Basin Master Gardeners / AgriLife",
+          "https://cbmga.org/oregano-mexican-2/"
+        ]
+      ],
+      "note": "Height 3–9 ft from Texas Wildbuds; Wildflower Center up to about 8 ft. Spread range combines 3–4 ft garden report and 6 ft arboretum maximum, not a single population measurement. Retain existing palette 5 x 4 ft design. Initial size and timing are editable estimates, not measured local rates; freeze and regrowth depend on site."
+    },
+    "supp-nassella-tenuissima": {
+      "scientific": "Nassella tenuissima",
+      "habit": "Fine-textured perennial bunchgrass with arching leaves and slender awned inflorescences",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.45,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=NATE3"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/nassella-tenuissima/"
+        ],
+        [
+          "Texas Tech Plant Database",
+          "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/herbaceous-info/Nassella_tenuissima.php"
+        ]
+      ],
+      "note": "NC State height and width 1–2 ft; TTU reports 1–3 ft height. Chosen 2 x 1.5 ft design and installation stock/two-year timing are illustrative. BONAP county map https://bonap.net/TDC/Image/Map?locationType=County&mapType=Normal&taxonId=18615&taxonType=Species identified; individual county colors not verified, owner excludes species regardless."
     }
   }
 }
