@@ -14,6 +14,9 @@ const rows=[
 ['playroundabout','Inclusive playground roundabout (concept)',8.8,8.8,3.4,'#657f78'],
 ['playhexlarge','Multi-pod geometric climbing structure (ages 5–12 concept)',24,21,13,'#ba9450'],
 ['playhexjunior','Junior geometric climbing structure (ages 2–5 concept)',19.5,16.5,9,'#ba9450'],
+['playdoublerocker','Double spring playground rocker (concept)',3.8,2.4,2.7,'#63877c'],
+['playmetallophone','Outdoor metallophone (concept)',3.6,1.8,3.4,'#527e91'],
+['playdrum','Outdoor standing drum (concept)',2.4,1.7,2.8,'#628c70'],
 ['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
 ['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
 ['brickcapcolumn','Brick column with limestone cap',2.5,2.5,5,'#a56c55'],
@@ -111,6 +114,33 @@ else if(k==='parkfountain'){
  p('pedestal',stone,0,.77,0,.10,.21,.10);cy(rim,0,.90,0,.065,.07,.065);
  for(let j=0;j<(detail?12:6);j++){const t=j*2*Math.PI/(detail?12:6);cy('#a8c9cb',.155*Math.cos(t),.42,.155*Math.sin(t),.009,.40,.009);out.at(-1).opacity=.75;}
  cy('#b8d2d0',0,.965,0,.012,.07,.012);out.at(-1).opacity=.75;
+}
+else if(k==='playdoublerocker'||k==='playmetallophone'||k==='playdrum'){
+ // Original static concepts, no proprietary geometry, play dynamics or safety specification.
+ const teal='#4d8783',yellow='#d1ad4f',blue='#507e94',steel='#687573',rubber='#394341';
+ const beam=(A,B,t,col,wide=t)=>{const dx=(B[0]-A[0])*o.w,dy=(B[1]-A[1])*o.height,dz=(B[2]-A[2])*o.h,L=Math.hypot(dx,dy,dz);if(L<1e-7)return;b(col,(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2,L/o.w,t/o.height,wide/o.h,Math.atan2(dz,dx));out.at(-1).pitch=Math.atan2(dy,Math.hypot(dx,dz));};
+ const tube=Math.min(.14,o.w*.06,o.h*.07,o.height*.06);
+ if(k==='playdoublerocker'){
+  cy(steel,0,.035,0,.34,.07,.49);cy(steel,0,.52,0,.24,.10,.37);
+  const n=detail?36:18,at=t=>[.10*Math.cos(t*Math.PI*8),.08+.40*t,.15*Math.sin(t*Math.PI*8)];for(let j=0;j<n;j++)beam(at(j/n),at((j+1)/n),tube*.68,steel);
+  b(teal,0,.55,0,.88,.10,.20);
+  for(const s of [-1,1]){const x=s*.34;cy(yellow,x,.65,0,.29,.14,.60);cy(teal,x,.73,0,.24,.035,.51);beam([s*.11,.57,0],[s*.10,.94,0],tube,teal);b(rubber,s*.10,.95,0,.075,.06,.65);b(rubber,s*.25,.44,0,.075,.07,.78);}
+ }else if(k==='playmetallophone'){
+  for(const x of [-.33,.33]){cy(teal,x,.39,0,.075,.78,.15);cy(steel,x,.035,0,.17,.07,.28);}
+  const y=z=>.83-z*.24;
+  for(const z of [-.38,.38])b(blue,0,y(z),z,.95,.10,.12);
+  for(const x of [-.43,.43])beam([x,y(-.40),-.40],[x,y(.40),.40],tube,blue);
+  const n=detail?12:8;
+  for(let j=0;j<n;j++){const x=-.38+j*.76/(n-1),d=.70-j*.31/(n-1);beam([x,y(-d/2)+.045,-d/2],[x,y(d/2)+.045,d/2],tube*.65,j%3===0?'#b0b6ad':'#d0c8a0',o.w*.062);}
+  for(const s of [-1,1]){const x=s*.32;beam([x,.84,.35],[x,.63,.43],tube*.28,steel);beam([x,.63,.43],[x,.48,.40],tube*.40,steel);cy(rubber,x,.46,.40,.07,.09,.13);}
+ }else{
+  const A=[-.25,.05,0],B=[.07,.68,0];cy(steel,-.25,.03,0,.28,.06,.43);beam(A,B,tube*1.7,teal);
+  cy(steel,.06,.64,0,.38,.06,.40);cy(teal,.06,.68,0,.43,.065,.46);
+  const levels=detail?10:7;
+  for(let j=0;j<levels;j++){const t=(j+.5)/levels,d=.36+.30*t*t;cy(j%2?teal:'#528378',.06,.68+t*.24,0,d,.25/levels,d*1.25);}
+  cy(yellow,.06,.936,0,.70,.055,.88);
+  cy('#dce4c2',.06,.975,0,.63,.04,.79);
+ }
 }
 else if(k==='playhexlarge'||k==='playhexjunior'){
  // Original abstract hex-pod playground; no manufacturer geometry or safety specifications.

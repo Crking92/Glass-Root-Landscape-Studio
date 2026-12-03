@@ -1259,3 +1259,6 @@ The hardscape palette has a Playground equipment group with original static four
 
 ### Geometric playground pods
 Two original editable multi-pod climbing concepts (larger and junior) add hexagonal decks, open rail and cable grids, connecting walkways, slides, ladders and support frames. Approximate visual geometry only; no manufacturer replicas, fall zones or safety certification. See `qa/playground-equipment.mjs`. Live browser verification remains pending.
+
+### Smaller playground equipment
+The Playground equipment catalog now includes an original double spring rocker, outdoor metallophone and standing drum. All are editable static concepts with reusable plan/thumbnail/3D representations; they do not reproduce manufacturer geometry, play motion, audio, or certified safety clearances. See `qa/playground-equipment.mjs`. Browser verification remains pending.
