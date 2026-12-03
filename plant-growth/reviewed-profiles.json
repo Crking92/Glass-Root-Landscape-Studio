@@ -1716,6 +1716,215 @@
         ]
       ],
       "note": "Height and spread reference from NPSOT; Austin lists a larger 4–6 ft spread. The design target matches existing 3 ft concept palette dimensions; installation size and growth years are estimates. County nativity remains unverified. BONAP county map linked by NPSOT: https://bonap.net/TDC/Image/Map?taxonType=Species&taxonId=4764&locationType=County&mapType=Normal ; county colors not independently verified, owner excludes taxon regardless."
+    },
+    "tz-eragrostis-spectabilis": {
+      "scientific": "Eragrostis spectabilis",
+      "habit": "Warm-season tufted grass spreading slowly by short rhizomes, with diffuse purple panicles",
+      "reference": {
+        "height": [
+          0,
+          2
+        ],
+        "spread": [
+          0,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Mt. Cuba Center",
+          "https://mtcubacenter.org/plants/purple-lovegrass/"
+        ],
+        [
+          "University of Missouri WeedID",
+          "https://weedid.missouri.edu/weedinfo.cfm?weed_id=111"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/eragrostis-spectabilis/common-name/purple-lovegrass/"
+        ]
+      ],
+      "note": "Mt. Cuba reports flowering height to 24 inches and eventual width about 3 ft; lower bounds unknown. Existing 1.5 x 2.5 ft target retained. Stock and timing estimated. Regional eligibility unchanged; BONAP county map not rechecked."
+    },
+    "tz-dalea-aurea": {
+      "scientific": "Dalea aurea",
+      "habit": "Erect perennial herb from woody caudex above taproot",
+      "reference": {
+        "height": [
+          0.6561679790026247,
+          2.4606299212598426
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "South Dakota State University native plant research",
+          "https://openprairie.sdstate.edu/nativeplant/91/"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/dalea-aurea/"
+        ]
+      ],
+      "note": "SDSU describes 20–75 cm height, equivalent to about 0.66–2.46 ft. Spread not independently verified. Existing 1.5 x 1.5 ft design retained. Installation stock and timing estimated. BONAP exact map linked by NPSOT (taxon 10926); county colors not independently checked; existing regional eligibility unchanged."
+    },
+    "tz-berlandiera-lyrata": {
+      "scientific": "Berlandiera lyrata",
+      "habit": "Taprooted perennial with lobed foliage and elevated yellow flower heads",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?cv=7&index=2&isprofile=0&mobile=0&taxonid=242272"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/berlandiera-lyrata/common-name/chocolate-flower/"
+        ]
+      ],
+      "note": "Missouri Botanical Garden reports 1–2 ft height and spread, existing 1.5 x 1.5 ft target retained. Installation and timing estimates; existing county eligibility unchanged, BONAP not rechecked."
+    },
+    "tz-eragrostis-trichodes": {
+      "scientific": "Eragrostis trichodes",
+      "habit": "Warm-season tufted perennial bunchgrass, arching culms and open purple-tinted panicles",
+      "reference": {
+        "height": [
+          2,
+          5
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/sand-lovegrass/"
+        ],
+        [
+          "Missouri Botanical Garden",
+          "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?isprofile=0&n=1&taxonid=285275"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ERTR3"
+        ]
+      ],
+      "note": "AgriLife gives 2–5 ft height; Missouri Botanical Garden 2–3 ft spread. Existing 3 x 2 ft design retained. Stock and growth duration estimated. Existing native eligibility retained; county-level BONAP not rechecked."
+    },
+    "tz-asclepias-texana": {
+      "scientific": "Asclepias texana",
+      "habit": "Erect deciduous perennial herb, opposite leaves and small white umbels",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/asclepias-texana/"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ASTE"
+        ]
+      ],
+      "note": "NPSOT gives 1–3 ft height and spread. Retain existing 2 x 2 ft design; stock and timing editable estimates. BONAP map linked by NPSOT taxon 1406, county colors not checked; existing regional eligibility unchanged."
+    },
+    "tz-carex-emoryi": {
+      "scientific": "Carex emoryi",
+      "habit": "Rhizomatous perennial wetland sedge with dispersed shoots",
+      "reference": {
+        "height": [
+          1,
+          4
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2.5,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/carex-emoryi/"
+        ],
+        [
+          "Mt. Cuba Center trial",
+          "https://mtcubacenter.org/trials/carex-for-the-mid-atlantic-region/carex-emoryi-emorys-sedge/"
+        ]
+      ],
+      "note": "NPSOT lists 1–4 ft height and 1–3 ft spread; spread is a design footprint, not a biological maximum (Mt. Cuba observed indeterminate spread). Retain 2.5 x 2.5 ft target; stock/timing estimates. BONAP map linked by NPSOT taxon 8490; county colors not independently checked."
     }
   }
 }
