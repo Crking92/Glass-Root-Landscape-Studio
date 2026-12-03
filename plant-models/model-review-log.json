@@ -149,7 +149,15 @@
     "tz-ruellia-nudiflora",
     "tz-rhynchospora-colorata"
   ],
-  "publishedPending": [],
+  "publishedPending": [
+    "tz-vernonia-baldwinii",
+    "tz-viola-missouriensis",
+    "tz-yucca-constricta",
+    "tz-silphium-albiflorum",
+    "tz-solidago-altissima",
+    "tz-symphoricarpos-orbiculatus",
+    "tz-tecoma-stans"
+  ],
   "needsRevision": [
     "tz-diospyros-texana",
     "tz-cephalanthus-occidentalis",

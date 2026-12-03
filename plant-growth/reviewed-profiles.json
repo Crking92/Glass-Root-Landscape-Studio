@@ -4168,6 +4168,228 @@
         ]
       ],
       "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. NPSOT documents rhizomes and self-seeding; candidate for upright stand fill, not flat mat. Original exact palette height and width retained as design targets; source range remains independent."
+    },
+    "tz-vernonia-baldwinii": {
+      "scientific": "Vernonia baldwinii",
+      "habit": "Stout leafy upright shoots, alternate narrow toothed blades and flat-topped purple disk heads with reflexed bracts.",
+      "reference": {
+        "height": [
+          2,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2.5,
+        "initialHeight": 0.25,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Missouri Department of Conservation",
+          "https://mdc.mo.gov/discover-nature/field-guide/western-ironweed-baldwins-ironweed"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=veba"
+        ]
+      ],
+      "note": "Existing palette design targets retained; stock and timing editable estimates. Spreading roots documented by WFC; aboveground clonal recruitment unconfirmed; no overlay."
+    },
+    "tz-viola-missouriensis": {
+      "scientific": "Viola missouriensis",
+      "habit": "Stemless crowns with triangular, shallow-heart-based toothed leaves and solitary violet flowers near leaf height.",
+      "reference": {
+        "height": [
+          0,
+          0.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 1.5,
+        "initialHeight": 0.25,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=vimi3"
+        ],
+        [
+          "Ohio University",
+          "https://people.ohio.edu/ballardh/vgpena/taxa/violamissouriensis.htm"
+        ]
+      ],
+      "note": "Existing palette design targets retained; stock and timing editable estimates. WFC Texas profile up to 6 in; Ohio University treatment includes taller plants. Rhizomatous colonies documented by WFC; recommend low leafy patch fill, not solid polygons."
+    },
+    "tz-yucca-constricta": {
+      "scientific": "Yucca constricta",
+      "habit": "Stemless globose rosettes of narrow filament-edged leaves; tall open panicle of cream bells.",
+      "reference": {
+        "height": [
+          6,
+          8
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 3,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 7,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/buckleys-yucca-a-nice-ball-with-points/"
+        ],
+        [
+          "Flora of North America",
+          "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=242102059"
+        ]
+      ],
+      "note": "Existing palette design targets retained; stock and timing editable estimates. Height reference is tall bloom scape, spread globe diameter; seasonal height normalization requires review. Single or clustered crowns; local clumping only, no off-footprint expansion. Foliage height is not directly measured by cited diameter; foliage range remains null."
+    },
+    "tz-silphium-albiflorum": {
+      "scientific": "Silphium albiflorum",
+      "habit": "Taprooted perennial with basal foliage and ascending flowering stems",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/silphium-albiflorum/"
+        ]
+      ],
+      "note": "Taprooted, no continuous mat. Broad basal leaves, reduced upper foliage, white rays and cream disc. NPSOT height/spread 1–3 ft; palette target retained. Installation and calendar timing are estimates; unknown dimensions null."
+    },
+    "tz-solidago-altissima": {
+      "scientific": "Solidago altissima",
+      "habit": "Rhizomatous upright perennial forming shoot colonies",
+      "reference": {
+        "height": [
+          2,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/solidago-altissima/common-name/tall-goldenrod/"
+        ]
+      ],
+      "note": "Rhizomes produce upright colonies; candidate bounded upright fill estimate 0/.2/.55/.8/1/1, not observed; not suitable for unrestricted small beds. Dense conical panicles, narrow alternate leaves. Installation and calendar timing are estimates; unknown dimensions null."
+    },
+    "tz-symphoricarpos-orbiculatus": {
+      "scientific": "Symphoricarpos orbiculatus",
+      "habit": "Arching deciduous shrub with rooting runners",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": [
+          3,
+          6
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 6,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 4,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SYOR"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/symphoricarpos-orbiculatus/"
+        ],
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/coralberry"
+        ]
+      ],
+      "note": "Rooting arching stems form colonies; candidate upright ramet fill 0/.1/.4/.7/1/1 illustrative, not measured. Fruit display may require distinct genotypes. No mat. Installation and calendar timing are estimates; unknown dimensions null."
+    },
+    "tz-tecoma-stans": {
+      "scientific": "Tecoma stans",
+      "habit": "Irregular multistem deciduous shrub with pinnate leaves",
+      "reference": {
+        "height": [
+          3,
+          9
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 8,
+        "spread": 5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 5,
+        "spreadYears": 6
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TEST"
+        ],
+        [
+          "Texas A&M Rangelands",
+          "https://rangeplants.tamu.edu/plant/yellow-bells/"
+        ]
+      ],
+      "note": "Native southwestern forms usually shorter than retained 8 ft design target; do not infer cultivar identity or county status. Long slender pods, yellow trumpets, opposite pinnate foliage. Seed and frost resprouting, no verified mat mechanism. Installation and calendar timing estimates; unknown dimensions null."
     }
   }
 }
