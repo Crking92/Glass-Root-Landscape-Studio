@@ -2626,6 +2626,44 @@
         ]
       ],
       "note": "Central Texas Gardener reports the Wrights' observed upper height and spread about 2.5 ft; zeros indicate unknown lower bounds, not a species-wide range. Wildflower Center gives stems up to about 6 ft long, not six feet of unsupported height. Preserve existing 6 x 3 ft editable design target for compatibility, interpreting 6 ft as possible supported vine extent; unsupported plant may be much lower and current renderer does not attach it to supports. Installation stock and three-year timing estimates. Existing native eligibility unchanged. BONAP map located at https://bonap.net/Napa/TaxonMaps/Genus/County/Acleisanthes ; county colors not independently verified."
+    },
+    "tz-opuntia-engelmannii": {
+      "scientific": "Opuntia engelmannii",
+      "habit": "Spreading shrubby cactus of branched flattened pads",
+      "reference": {
+        "height": [
+          4,
+          6
+        ],
+        "spread": [
+          0,
+          15
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 3,
+        "initialHeight": 0.7,
+        "initialSpread": 0.5,
+        "heightYears": 5,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "University of Arizona Campus Arboretum",
+          "https://arboretum.arizona.edu/dunbar-spring-neighborhood-opuntia-engelmannii"
+        ],
+        [
+          "University of Arizona pad propagation",
+          "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=890"
+        ],
+        [
+          "Wildflower Center regional variety morphology",
+          "https://www.wildflower.org/plants/result.php?id_plant=OPENL"
+        ]
+      ],
+      "note": "Species-level Arizona arboretum gives 4–6 ft height and spread up to 15 ft; lower spread bound unknown (0). Wildflower Center variety lindheimeri informs existing morphology, not separate ID. Retain narrow 4.5 x 3 ft editable palette envelope, not a maximum; stock and timing estimates. Regional classification unchanged; BONAP county colors not independently rechecked."
     }
   }
 }
