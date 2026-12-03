@@ -1244,3 +1244,6 @@ Added the reusable `asphalt` ground material for road and parking reconstruction
 
 ### Age-dependent colony fill (pilot)
 Frogfruit, horseherb and buffalograss have independent visual patch-fill estimates in year previews, with a bounded foliage surface in Three.js. Saved editable geometry and plant counts do not change. See [the colony-fill contract](docs/COLONY-FILL-CONTRACT.md) for assumptions, model-builder coordination and `qa/colony-fill.mjs`. Focused pure geometry checks passed; actual live browser and GPU performance remain unverified.
+
+### Bed-constrained colony gap closure
+The age-preview pilot now adds bounded terrain-draped recruitment cells for frogfruit, horseherb and buffalograss inside mapped compatible beds, avoiding modeled barriers and other plant footprints. The layer is visual only, limited to 1.5 ft beyond the projected footprint, with a separate cell cap and its triangle cost reserved from the plant budget. See [colony-fill contract](docs/COLONY-FILL-CONTRACT.md) and `qa/colony-gaps.mjs`. Synthetic geometry regressions passed; live site and GPU checks remain outstanding.
