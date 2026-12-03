@@ -18,6 +18,7 @@ const rows=[
 ['playdoublerocker','Double spring playground rocker (concept)',3.8,2.4,2.7,'#63877c'],
 ['playmetallophone','Outdoor metallophone (concept)',3.6,1.8,3.4,'#527e91'],
 ['playdrum','Outdoor standing drum (concept)',2.4,1.7,2.8,'#628c70'],
+['playmoundtunnel','Synthetic turf play mound with crawl tunnel (concept)',10,10,3.2,'#d9b329'],
 ['parkrestroom','Park restroom / storage masonry enclosure (concept)',16,12,9,'#b9aa87'],
 ['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
 ['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
@@ -73,6 +74,19 @@ function reconcileUtilities(m){const poles=new Map(m.objects.filter(o=>o.type===
  }}
 function utilityParts(o,detail){const out=[],n=detail?24:12;for(const [a,b] of o.wireProfile){const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-(o.utilityLink.sag||0)*4*t*(1-t),a[2]+(b[2]-a[2])*t];for(let i=0;i<n;i++){const p=at(i/n),q=at((i+1)/n),dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],d=Math.hypot(dx,dy,dz);if(d<.00001)continue;out.push({shape:'box',color:'#424849',x:(p[0]+q[0])/2/o.w,y:(p[1]+q[1])/2/o.height,z:(p[2]+q[2])/2/o.h,w:(d+.018)/o.w,h:.055/o.height,d:.055/o.h,turn:Math.atan2(dz,dx),pitch:Math.atan2(dy,Math.hypot(dx,dz))});}}return out;}
 function signText(o,b){const a=signStyle(o),lines=[a.title,a.subtitle].filter(Boolean);for(const [j,raw] of lines.entries()){const label=raw.toUpperCase(),n=label.length*6-1;if(n<1)continue;const unit=Math.min(.58*o.w/n,.16*o.height/7),cy=lines.length===1?.56:j===0?.65:.47;for(const [i,ch] of [...label].entries()){const rows=signGlyphs[ch]?.split(' ')||[];for(const [y,row] of rows.entries()){for(let x=0;x<5;){if(row[x]!=='1'){x++;continue;}let end=x+1;while(end<5&&row[end]==='1')end++;const mid=(i*6+(x+end-1)/2-(n-1)/2)*unit/o.w;for(const side of [-1,1])b(signLetters[a.letters],side*mid,cy+(3-y)*unit/o.height,side*.471,(end-x)*unit/o.w*.96,unit/o.height*.94,.006);x=end;}}}}}
+// Normalized open-ended shell, along local Z. Outer hill, end faces and separate tunnel lining.
+function moundVertices(section,detail=true){
+ const n=detail?32:16,m=detail?16:8,vertices=[];
+ const q=(a,b,c,d)=>vertices.push(...a,...b,...c,...a,...c,...d);
+ const at=(j,i,inside)=>{const t=j/m,z=t-.5,theta=Math.PI*i/n,s=Math.sin(Math.PI*t),r=inside?.16:.23+.27*s,h=inside?.67:.79+.21*s;return [r*Math.cos(theta),-.5+h*Math.sin(theta),z];};
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+  if(section==='lining')q(at(j,i,true),at(j,i+1,true),at(j+1,i+1,true),at(j+1,i,true));
+  else q(at(j,i,false),at(j+1,i,false),at(j+1,i+1,false),at(j,i+1,false));
+ }
+ if(section==='shell'){for(const j of [0,m])for(let i=0;i<n;i++)q(at(j,i,false),at(j,i+1,false),at(j,i+1,true),at(j,i,true));
+ for(const i of [0,n])for(let j=0;j<m;j++)q(at(j,i,false),at(j,i,true),at(j+1,i,true),at(j+1,i,false));}
+ return vertices;
+}
 function parts(o,detail=true){const k=o.kind,a=catalog[k];if(!a)return [];const c=a.color,dark='#303632',metal='#89908b',out=[];
 const p=(shape,color,x,y,z,w,h,d,turn=0)=>out.push({shape,color,x,y,z,w,h,d,turn}),b=(...a)=>p('box',...a),cy=(...a)=>p('cylinder',...a),wheel=(x,y,z,w,h,d)=>{p('yardwheel',dark,x,y,z,w,h,d);p('yardwheel',metal,x,y,z,w*1.08,h*.43,d*.43);};
 if(k==='trashcart'||k==='recyclingcart'){b(c,0,.46,0,.82,.74,.80);b(c,0,.82,0,.92,.14,.86);b(dark,0,.925,0,.98,.07,.93);b(c,0,.975,0,.94,.035,.90);for(const x of [-.42,.42]){wheel(x,.12,.34,.11,.22,.31);b(dark,x,.77,.38,.065,.18,.08);}b(dark,0,.88,.46,.78,.045,.075);if(detail)for(const x of [-.29,-.15,.15,.29])b(c,x,.44,-.41,.035,.59,.035);b('#a3b1a3',0,.63,-.421,.23,.12,.02);}
@@ -120,6 +134,10 @@ else if(k==='parkfountain'){
  p('pedestal',stone,0,.77,0,.10,.21,.10);cy(rim,0,.90,0,.065,.07,.065);
  for(let j=0;j<(detail?12:6);j++){const t=j*2*Math.PI/(detail?12:6);cy('#a8c9cb',.155*Math.cos(t),.42,.155*Math.sin(t),.009,.40,.009);out.at(-1).opacity=.75;}
  cy('#b8d2d0',0,.965,0,.012,.07,.012);out.at(-1).opacity=.75;
+}
+else if(k==='playmoundtunnel'){
+ p(detail?'play-mound-shell-high':'play-mound-shell-low','#d9b329',0,.5,0,1,1,1);
+ p(detail?'play-mound-lining-high':'play-mound-lining-low','#536465',0,.5,0,1,1,1);
 }
 else if(k==='parkrestroom'){
  // Reusable exterior-only masonry room module, designed to sit under a separate pavilion.
@@ -390,5 +408,12 @@ else if(k==='caststonefountain'){
  p('cylinder','#b2cdd0',0,.982,0,.016,.036,.016);out.at(-1).opacity=.78;
 }
 const theme=themeKinds.includes(k)?roleColors[o.playTheme]:null;if(theme)for(const v of out){const role=sourceRoles[v.color];if(role)v.color=theme[role];}return out;}
-function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell','water-tank'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
-g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid,validUtility,reconcileUtilities,playThemes,themeKinds};})(globalThis);
+function draw(ctx,o,project,is3d=false){ctx.save();
+ if(o.kind==='playmoundtunnel'){
+  const pts=Array.from({length:33},(_,i)=>{const t=i/32;return [.23+.27*Math.sin(Math.PI*t),t-.5];});
+  const ring=[...pts,...pts.slice().reverse().map(([x,z])=>[-x,z])];ctx.beginPath();ring.forEach(([x,z],i)=>{const q=project(x*o.w,z*o.h,0);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#d9b329';ctx.fill();ctx.strokeStyle='#8b7927';ctx.stroke();
+  if(is3d){const mesh=moundVertices('shell',false);for(let i=0;i<mesh.length;i+=9){ctx.beginPath();for(let j=0;j<3;j++){const [x,y,z]=mesh.slice(i+j*3,i+j*3+3),q=project(x*o.w,z*o.h,(y+.5)*o.height);j?ctx.lineTo(...q):ctx.moveTo(...q);}ctx.closePath();ctx.fill();}}
+  ctx.setLineDash([3,3]);ctx.strokeStyle='#526261';for(const x of [-.16,.16]){ctx.beginPath();ctx.moveTo(...project(x*o.w,-o.h/2,0));ctx.lineTo(...project(x*o.w,o.h/2,0));ctx.stroke();}ctx.restore();return;
+ }
+for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell','water-tank'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
+g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid,validUtility,reconcileUtilities,playThemes,themeKinds,moundVertices};})(globalThis);

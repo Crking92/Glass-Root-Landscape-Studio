@@ -8,7 +8,7 @@ import './studio-rustic.js?v=1';
 import './studio-deck.js?v=5';
 import './studio-pergola.js?v=2';
 import './studio-gazebo.js?v=1';
-import './studio-pavilion.js?v=2-colors';
+import './studio-pavilion.js?v=3-fabric';
 import './studio-sail.js?v=1';
 import './studio-crossing.js?v=2';
 import './studio-assembly.js?v=1';
@@ -18,7 +18,7 @@ import './studio-access.js?v=2-curbramp';
 import './studio-drainage.js?v=1';
 import './studio-irrigation.js?v=2-municipal-irrigation';
 import './studio-landscape-lights.js?v=4-commercial';
-import './studio-yard-objects.js?v=15-playthemes';
+import './studio-yard-objects.js?v=16-mound';
 import './studio-growing.js?v=3';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};
@@ -246,6 +246,7 @@ export function makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadow
  function finishFields(){for(const list of fieldBuckets.values())for(const b of list){let g;if(b.geometries.length===1)g=b.geometries[0];else{g=new T.BufferGeometry();for(const name of ['position','normal','color','uv']){const itemSize=b.geometries[0].attributes[name].itemSize,arr=new Float32Array(b.n*itemSize);let offset=0;for(const source of b.geometries){const a=source.attributes[name].array;arr.set(a,offset);offset+=a.length;}g.setAttribute(name,new T.BufferAttribute(arr,itemSize));}g.computeBoundingSphere();for(const source of b.geometries)source.dispose();}const mesh=new T.Mesh(geo(g),b.m);mesh.castShadow=shadowOn;mesh.receiveShadow=true;scene.add(mesh);fieldBatches++;}fieldBuckets.clear();}
  function geometry(shape){if(geos.has(shape))return geos.get(shape);let g;
  if(shape.startsWith('grow-')){g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(globalThis.StudioGrowing.vertices(shape),3));g.computeVertexNormals();}
+ else if(shape.startsWith('play-mound-')){const [, ,section,quality]=shape.split('-');g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(globalThis.StudioYardObjects.moundVertices(section,quality==='high'),3));g.computeVertexNormals();}
  else if(shape==='yardwheel'){g=new T.CylinderGeometry(.5,.5,1,16);g.rotateZ(Math.PI/2);}
  else if(shape.startsWith('rustic-')){const [,wild,v]=shape.split('-');g=rusticLogGeometry(T,+v,+wild);}
  else if(shape.startsWith('stone-')){const [,finish,variant]=shape.split('-');g=naturalStoneGeometry(T,Number(variant),finish);}
