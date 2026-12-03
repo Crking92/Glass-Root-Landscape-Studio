@@ -1256,3 +1256,6 @@ Colony-fill and gap-recruitment overlays now use individual leaf/blade silhouett
 
 ### Playground equipment concepts
 The hardscape palette has a Playground equipment group with original static four-belt and mixed-seat commercial swing sets and an inclusive roundabout. Existing play towers and climbing frames remain unchanged. These are editable concept models, not manufacturer replicas, engineered equipment or safety/use-zone specifications. Geometry and catalog tests are in `qa/playground-equipment.mjs`; live browser verification is pending.
+
+### Geometric playground pods
+Two original editable multi-pod climbing concepts (larger and junior) add hexagonal decks, open rail and cable grids, connecting walkways, slides, ladders and support frames. Approximate visual geometry only; no manufacturer replicas, fall zones or safety certification. See `qa/playground-equipment.mjs`. Live browser verification remains pending.

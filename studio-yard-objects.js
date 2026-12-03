@@ -12,6 +12,8 @@ const rows=[
 ['playswingbelt','Commercial swing set — four belt seats (concept)',32,9,9,'#59696b'],
 ['playswingmixed','Commercial swing set — two belt and two adaptive seats (concept)',24,10,9,'#59696b'],
 ['playroundabout','Inclusive playground roundabout (concept)',8.8,8.8,3.4,'#657f78'],
+['playhexlarge','Multi-pod geometric climbing structure (ages 5–12 concept)',24,21,13,'#ba9450'],
+['playhexjunior','Junior geometric climbing structure (ages 2–5 concept)',19.5,16.5,9,'#ba9450'],
 ['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
 ['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
 ['brickcapcolumn','Brick column with limestone cap',2.5,2.5,5,'#a56c55'],
@@ -109,6 +111,39 @@ else if(k==='parkfountain'){
  p('pedestal',stone,0,.77,0,.10,.21,.10);cy(rim,0,.90,0,.065,.07,.065);
  for(let j=0;j<(detail?12:6);j++){const t=j*2*Math.PI/(detail?12:6);cy('#a8c9cb',.155*Math.cos(t),.42,.155*Math.sin(t),.009,.40,.009);out.at(-1).opacity=.75;}
  cy('#b8d2d0',0,.965,0,.012,.07,.012);out.at(-1).opacity=.75;
+}
+else if(k==='playhexlarge'||k==='playhexjunior'){
+ // Original abstract hex-pod playground; no manufacturer geometry or safety specifications.
+ const junior=k==='playhexjunior',frame='#586964',gold='#c9a44c',deck='#4e5957',slide='#7e9691',net='#555c57',panel='#bba348';
+ const beam=(A,B,t,color,wide=t)=>{const dx=(B[0]-A[0])*o.w,dy=(B[1]-A[1])*o.height,dz=(B[2]-A[2])*o.h,L=Math.hypot(dx,dy,dz);if(L<1e-7)return;b(color,(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2,L/o.w,t/o.height,wide/o.h,Math.atan2(dz,dx));out.at(-1).pitch=Math.atan2(dy,Math.hypot(dx,dz));};
+ const tube=Math.min(.20,o.w*.018,o.h*.018,o.height*.03),pods=junior?[[-.20,-.08,.27,.145],[.12,.12,.43,.15]]:[[-.23,-.12,.33,.145],[.10,-.16,.50,.15],[.10,.19,.40,.145]];
+ function ring(cx,cz,r,y){return Array.from({length:6},(_,j)=>{const a=j*Math.PI/3;return [cx+r*Math.cos(a),y,cz+r*Math.sin(a)];});}
+ for(const [i,[cx,cz,y,r]] of pods.entries()){
+  const base=ring(cx,cz,r,y),top=ring(cx,cz,r*.98,Math.min(.96,y+.36));
+  // Hexagonal floor filled by narrow clipped strips rather than a circular disk.
+  const strips=detail?9:5;for(let j=0;j<strips;j++){const z=-r*.866+(j+.5)*r*1.732/strips,half=r-Math.abs(z)/Math.sqrt(3);b(deck,cx,y,cz+z,half*2,.032,r*1.732/strips+.001);}
+  for(let j=0;j<6;j++){
+   const A=base[j],B=base[(j+1)%6],C=top[j],D=top[(j+1)%6];
+   beam([A[0],.025,A[2]],C,tube,frame);beam(A,B,tube,frame);beam(C,D,tube*1.25,gold);
+   // Keep alternating open entries; other sides feature geometric rails or cable grids.
+   if((j+i)%3===0){beam([A[0],y+.045,A[2]],D,tube*.57,gold);beam([B[0],y+.045,B[2]],C,tube*.57,gold);}
+   else if((j+i)%3===1){const mid=(U,V,t)=>U.map((v,a)=>v+(V[a]-v)*t);for(const f of [.25,.5,.75])beam(mid(A,B,f),mid(C,D,f),tube*.36,net);for(const f of [.33,.66])beam(mid(A,C,f),mid(B,D,f),tube*.34,net);}
+  }
+  if((!junior&&i===1)||(junior&&i===1)){const peak=[cx,.98,cz];for(const j of [0,2,4])beam(top[j],peak,tube*1.15,gold);for(let j=0;j<6;j++)beam(top[j],top[(j+1)%6],tube,gold);}
+ }
+ // Inter-pod elevated walkways.
+ for(let j=1;j<pods.length;j++){
+  const [x,z,y,r]=pods[j-1],[X,Z,Y,R]=pods[j],dx=X-x,dz=Z-z,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;
+  const A=[x+dx/L*r*.7,y,z+dz/L*r*.7],B=[X-dx/L*R*.7,Y,Z-dz/L*R*.7],ww=Math.min(o.w,o.h)*.14;
+  beam(A,B,.16,deck,ww);for(const s of [-1,1]){const shift=(v,h)=>[v[0]+nx*s*.055,v[1]+h,v[2]+nz*s*.055];beam(shift(A,.15),shift(B,.15),tube,gold);for(const t of [0,.5,1]){const V=A.map((v,k)=>v+t*(B[k]-v));beam(shift(V,0),shift(V,.15),tube*.6,frame);}}
+ }
+ function chute(A,B){const n=detail?12:7,at=t=>[A[0]+(B[0]-A[0])*t,.045+(A[1]-.045)*(1-t)*(1-t),A[2]+(B[2]-A[2])*t];const dx=(B[0]-A[0])*o.w,dz=(B[2]-A[2])*o.h,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L,width=Math.min(2.5,o.w*.13,o.h*.15);for(let j=0;j<n;j++){const U=at(j/n),V=at((j+1)/n);beam(U,V,.15,slide,width);for(const sign of [-1,1]){const q=P=>[P[0]+sign*nx*width*.49/o.w,P[1]+.18/o.height,P[2]+sign*nz*width*.49/o.h];beam(q(U),q(V),.32,slide,.15);}}}
+ chute([-.33,pods[0][2],-.15],[-.46,.045,-.37]);
+ const last=pods.at(-1);chute([last[0]+.10,last[2],last[1]+.04],[.46,.045,.35]);
+ // Inclined rung ladder and open climbing net on different sides.
+ const ladderA=[-.25,.05,.43],ladderB=[-.16,pods[0][2],.03];
+ for(const sign of [-1,1]){const shift=v=>[v[0]+sign*.046,v[1],v[2]];beam(shift(ladderA),shift(ladderB),tube,frame);}
+ for(let j=0;j<7;j++){const t=j/6,V=ladderA.map((v,i)=>v+t*(ladderB[i]-v));beam([V[0]-.046,V[1],V[2]],[V[0]+.046,V[1],V[2]],tube*.65,gold);}
 }
 else if(k==='playswingbelt'||k==='playswingmixed'){
  // Original static visualization; not a manufacturer model, fall-zone or safety specification.
