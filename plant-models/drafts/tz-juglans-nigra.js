@@ -9,15 +9,16 @@ function fruit(p,r,col,bumpy=false){let n=5+2*D,rows=3+D,ring=[];for(let j=0;j<=
 const wood=walnut?[.29,.26,.23]:[.41,.32,.22],twig=walnut?[.43,.37,.28]:[.44,.36,.22];
 function tone(){let c=fall?(walnut?[.66,.60,.22]:[.72,.63,.21]):spring?[.40,.54,.22]:walnut?[.21,.40,.15]:[.24,.45,.16];return mul(c,.86+.22*rnd())}
 function blade(p,z,len,w,col,serrate=false){let u=dir(z),v=dir(z+Math.PI/2),tip=add(p,add(mul(u,len),[0,len*.12,0])),mid=add(mix(p,tip,.43),[0,w*.16,0]),n=serrate&&D>1?6:3;for(let sign of [-1,1]){let prev=p;for(let i=1;i<=n;i++){let t=i/n,b=Math.sin(Math.PI*t)**.75;if(serrate&&D>1)b*=i%2?1:.78;let pt=i===n?tip:add(mix(p,tip,t),mul(v,sign*w*b));tri(prev,pt,mid,col);tri(pt,prev,mid,mul(col,.82));prev=pt}}}
-function foliage(p,z){let col=tone(),scale=D===1?2.65:D===2?1.85:1.45;if(walnut){let u=dir(z),end=add(p,add(mul(u,.36*scale),[0,.04,0]));tube(p,end,.0025,.0008,twig,3);let pairs=D===1?4:D===2?6:8;for(let i=0;i<pairs;i++){let q=mix(p,end,(i+.65)/pairs),len=(.075+.065*Math.sin(Math.PI*(i+1)/(pairs+1)))*scale;for(let side of [-1,1])blade(q,z+side*(.88+.18*rnd()),len,.026*scale,col,true)}if(seed%3===0)blade(end,z,.08*scale,.022*scale,col,true)}else blade(p,z,.105*scale,.049*scale,col,false)}
+function foliage(p,z){let col=tone(),scale=D===1?3.0:D===2?2.15:1.65;if(walnut){let u=dir(z),end=add(p,add(mul(u,.36*scale),[0,.04,0]));tube(p,end,.0025,.0008,twig,3);let pairs=D===1?4:D===2?6:8;for(let i=0;i<pairs;i++){let q=mix(p,end,(i+.65)/pairs),len=(.075+.065*Math.sin(Math.PI*(i+1)/(pairs+1)))*scale;for(let side of [-1,1])blade(q,z+side*(.88+.18*rnd()),len,.026*scale,col,true)}if(seed%3===0)blade(end,z,.08*scale,.022*scale,col,true)}else blade(p,z,.105*scale,.049*scale,col,false)}
 function reproduce(p,z,j){if(spring&&j%3===0){if(walnut||!female){let e=add(p,[.018,-(walnut?.10:.035),.012]);tube(p,e,.002,.001,[.60,.59,.29],3);for(let k=0;k<4+D;k++){let q=mix(p,e,(k+.6)/(4+D));fruit(q,walnut?.003:.0026,[.58,.59,.28])}}else fruit(p,.010,[.43,.54,.20],true)}
 if(fall&&j%4===0&&(walnut||female)){let q=add(p,[.015,-.026,0]);tube(p,q,.003,.0018,twig,3);fruit(q,walnut?.024:.054,walnut?[.39,.50,.19]:[.64,.72,.19],!walnut);if(walnut&&j%8===0)fruit(add(q,[.043,.007,0]),.023,[.41,.50,.19])}}
 const rootR=H*(walnut?.019:.024),steps=dc(8,4),trunk=[[0,0,0]],lean=dir(rnd()*TAU);for(let i=1;i<=steps;i++){let t=i/steps,p=add(mul(lean,W*.034*t*t),[0,H*t,0]);tube(trunk[i-1],p,rootR*(1-.95*(i-1)/steps),rootR*(1-.95*t),wood,5+D);trunk.push(p)}for(let i=0;i<5;i++){let a=i*TAU/5;tube(mul(dir(a),rootR*1.9),[0,rootR*2.4,0],rootR*.29,rootR*.68,wood,5)}
 const branches=dc(walnut?12:14,3);
 for(let i=0;i<branches;i++){let t=(walnut?.35:.19)+(walnut?.54:.69)*(i+.4)/branches,z=i*2.399+rnd()*.46,p=add(mul(lean,W*.034*t*t),[0,H*t,0]),width=Math.sin(Math.PI*(.13+.76*i/branches)),reach=W*(walnut?.39:.41)*width*(.84+.22*rnd()),lift=H*(walnut?.105:.09)*(.82+.25*rnd()),mid=add(p,add(mul(dir(z),reach*.48),[0,lift*.3,0])),q=add(p,add(mul(dir(z),reach),[0,lift,0]));tube(p,mid,rootR*.30*(1-.55*t),rootR*.14,wood);tube(mid,q,rootR*.14,rootR*.047,wood);
-let ns=dc(2+D,2);for(let j=0;j<ns;j++){let b=mix(mid,q,(j+.3)/ns),a=z+(j%2?1:-1)*(.65+.60*rnd()),e=add(b,add(mul(dir(a),W*.11*(.7+.5*rnd())),[0,H*.06*(.65+.7*rnd()),0]));tube(b,e,rootR*.043,rootR*.012,twig,4);let nt=dc(1+D,1);for(let k=0;k<nt;k++){let c=mix(b,e,(k+.6)/nt),az=a+(k%2?1:-1)*(.8+.4*rnd()),tip=add(c,add(mul(dir(az),W*.065*(.7+.5*rnd())),[0,H*.024*(.4+rnd()),0]));tube(c,tip,rootR*.012,rootR*.003,twig,3);if(!walnut&&k%2===0){let thorn=add(c,add(mul(dir(az+1),.035),[0,.017,0]));tube(c,thorn,.003,.0002,twig,3)}if(!dry){let n=dc(walnut?2+D:4+2*D,1);for(let l=0;l<n;l++)foliage(mix(c,tip,(l+.5)/n),az+l*2.399)}reproduce(tip,az,k+j)}}}
+let ns=dc(2+Math.min(D,2),2);for(let j=0;j<ns;j++){let b=mix(mid,q,(j+.3)/ns),a=z+(j%2?1:-1)*(.65+.60*rnd()),e=add(b,add(mul(dir(a),W*.11*(.7+.5*rnd())),[0,H*.06*(.65+.7*rnd()),0]));tube(b,e,rootR*.043,rootR*.012,twig,4);let nt=dc(D,1);for(let k=0;k<nt;k++){let c=mix(b,e,(k+.6)/nt),az=a+(k%2?1:-1)*(.8+.4*rnd()),tip=add(c,add(mul(dir(az),W*.065*(.7+.5*rnd())),[0,H*.024*(.4+rnd()),0]));tube(c,tip,rootR*.012,rootR*.003,twig,3);if(!walnut&&k%2===0){let thorn=add(c,add(mul(dir(az+1),.035),[0,.017,0]));tube(c,thorn,.003,.0002,twig,3)}if(!dry){let n=dc(walnut?2+Math.min(D,2):4+2*D,1);for(let l=0;l<n;l++)foliage(mix(c,tip,(l+.5)/n),az+l*2.399)}reproduce(tip,az,k+j)}}}
 return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
+
 
 export const metadata={
   "id": "tz-juglans-nigra",
@@ -25,35 +26,35 @@ export const metadata={
   "common": "Black Walnut",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=JUNI",
   "morphology": "https://plants.ces.ncsu.edu/plants/juglans-nigra/",
-  "notes": "Cornell reports 50–75 ft height and equal spread. Elevated scaffold limbs, dark bark, alternate compound foliage with many serrate lanceolate leaflets, spring catkins, round green-husked walnuts and yellow autumn leaves. Lower LOD reduces leaflet pairs; enlarged foliage approximates canopy coverage, not botanical leaf dimensions. Seed-based recruitment; no automatic clonal overlay. Original geometry; bark texture and fine reproductive morphology simplified. Visual review pending.",
+  "notes": "Cornell reports 50–75 ft height and equal spread. Elevated scaffold limbs, dark bark, alternate compound foliage with many serrate lanceolate leaflets, spring catkins, round green-husked walnuts and yellow autumn leaves. Lower LOD reduces leaflet pairs; enlarged foliage approximates canopy coverage, not botanical leaf dimensions. Seed-based recruitment; no automatic clonal overlay. Original geometry; bark texture and fine reproductive morphology simplified. Visual review pending. Geometry cost optimized by reducing selected twig, leaf, shoot or floral repetition; actual silhouette density needs browser comparison.",
   "triangleCounts": {
     "leafy": {
-      "high": 499186,
-      "medium": 184818,
-      "low": 25682
+      "high": 240178,
+      "medium": 123474,
+      "low": 13154
     },
     "young": {
-      "high": 564370,
-      "medium": 205842,
-      "low": 30866
+      "high": 277426,
+      "medium": 139242,
+      "low": 15746
     },
     "mature": {
-      "high": 499186,
-      "medium": 184818,
-      "low": 25682
+      "high": 240178,
+      "medium": 123474,
+      "low": 13154
     },
     "fall": {
-      "high": 507466,
-      "medium": 188490,
-      "low": 26762
+      "high": 245674,
+      "medium": 126210,
+      "low": 14234
     },
     "dry": {
-      "high": 2386,
-      "medium": 1650,
-      "low": 1058
+      "high": 1714,
+      "medium": 1362,
+      "low": 842
     }
   },
-  "tests": "Actual repository validator functions evaluated: 75 base, 150 developmental, 0 profile errors, 0 warnings. Visual review pending.",
+  "tests": "Actual repository validator functions rerun after LOD optimization: 75 base, 150 developmental; profile errors 0; warnings 0. Visual review pending.",
   "stageLabels": {
     "leafy": "Summer canopy",
     "young": "Spring flush and flowers",
