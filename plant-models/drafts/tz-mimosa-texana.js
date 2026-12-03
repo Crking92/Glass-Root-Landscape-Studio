@@ -8,12 +8,12 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function tri(p,q,v,c){const n=u(cross(sub(q,p),sub(v,p)));if(Math.hypot(...n)<.5)return;for(const z of [p,q,v]){P.push(...z);N.push(...n);C.push(...c);}}
  function quad(p,q,v,w,c){tri(p,q,v,c);tri(p,v,w,c);}
  function tube(p,q,w,v,c,k=4){const f=u(sub(q,p)),x=u(cross(f,Math.abs(f[1])>.9?[1,0,0]:[0,1,0])),z=cross(f,x);for(let i=0;i<k;i++){const off=t=>a(m(x,Math.cos(t*T/k)),m(z,Math.sin(t*T/k))),cc=tone(c,i%2?.84:1.08);quad(a(p,m(off(i),w)),a(q,m(off(i),v)),a(q,m(off(i+1),v)),a(p,m(off(i+1),w)),cc);}}
- function leaf(p,q,len,w,shape='oval',rise=.24){const f=rad(q,1,rise),x=rad(q+T/4,1,0),n=shape==='holly'? [6,8,10][L]:[2,4,6][L],c=tone(green,j(.79,1.18));let prev=[p,p,p];for(let i=1;i<=n;i++){const t=i/n;let k=Math.sin(Math.PI*t)**.66;if(shape==='holly')k*=i%2?1.23:.62;if(shape==='serrate')k*=i%2?1:.83;if(shape==='lobed')k*=.58+.42*Math.abs(Math.sin(t*3*Math.PI));const z=a(p,a(m(f,len*t),[0,len*.10*Math.sin(Math.PI*t),0])),edges=[a(z,a(m(x,-w*k),[0,-w*k*.3,0])),z,a(z,a(m(x,w*k),[0,-w*k*.3,0]))];quad(prev[0],edges[0],edges[1],prev[1],c);quad(prev[1],edges[1],edges[2],prev[2],tone(c,.88));prev=edges;}}
+ function leaf(p,q,len,w,shape='oval',rise=.24){const f=rad(q,1,rise),x=rad(q+T/4,1,0),n=shape==='holly'? [6,8,10][L]:M==='mim'?[2,2,3][L]:[2,4,6][L],c=tone(green,j(.79,1.18));let prev=[p,p,p];for(let i=1;i<=n;i++){const t=i/n;let k=Math.sin(Math.PI*t)**.66;if(shape==='holly')k*=i%2?1.23:.62;if(shape==='serrate')k*=i%2?1:.83;if(shape==='lobed')k*=.58+.42*Math.abs(Math.sin(t*3*Math.PI));const z=a(p,a(m(f,len*t),[0,len*.10*Math.sin(Math.PI*t),0])),edges=[a(z,a(m(x,-w*k),[0,-w*k*.3,0])),z,a(z,a(m(x,w*k),[0,-w*k*.3,0]))];quad(prev[0],edges[0],edges[1],prev[1],c);quad(prev[1],edges[1],edges[2],prev[2],tone(c,.88));prev=edges;}}
  function ball(p,x,y,c){const n=6+L*2;for(let i=0;i<n;i++){const q=a(p,rad(i*T/n,x,0)),v=a(p,rad((i+1)*T/n,x,0));tri(a(p,[0,y,0]),q,v,c);tri(a(p,[0,-y,0]),v,q,tone(c,.83));}}
  function spray(p,q,len){
   if(M==='jun'){const end=a(p,rad(q,len,len*.28));tube(p,end,len*.017,len*.006,green,3);const branches=[5,6,7][L];for(let i=0;i<branches;i++){const t=(i+.5)/branches,z=q+(i%2?1:-1)*j(.55,1.05),at=a(p,m(sub(end,p),t)),tip=a(at,rad(z,len*(.36*(1-.6*t)),len*.13)),side=rad(z+T/4,len*.045*(1-.5*t),0),mid=a(at,m(sub(tip,at),.52)),c=tone(green,j(.78,1.18));quad(at,a(mid,side),tip,sub(mid,side),c);const up=[0,len*.046,0];quad(at,a(mid,up),tip,sub(mid,up),tone(c,.88));if(L===2){for(let n=1;n<=1;n++){const x=a(at,m(sub(tip,at),n/4));leaf(x,z+(n%2?1:-1)*.9,len*.085,len*.017,'oval');}}}}
   else if(M==='aga'){const at=a(p,rad(q,len*.20,.018));tube(p,at,.0016,.0008,wood,3);leaf(at,q,len,len*.28,'holly',.30);leaf(at,q+1.05,len*.84,len*.25,'holly',.20);leaf(at,q-1.05,len*.84,len*.25,'holly',.20);}
-  else if(M==='mim'){const end=a(p,rad(q,len,len*.18));tube(p,end,.001,.0004,green,3);for(let i=0;i<2+(L===2?1:0);i++){const t=(i+.7)/(3+(L===2?1:0)),root=a(p,m(sub(end,p),t));for(const sign of [-1,1]){const z=q+sign*.92,tip=a(root,rad(z,len*.48,.013));tube(root,tip,.0006,.0002,green,3);for(let k=0;k<3+L;k++){const at=a(root,m(sub(tip,root),(k+.5)/(3+L)));leaf(at,z+1.2,len*.13,len*.046);leaf(at,z-1.2,len*.13,len*.046);}}}}
+  else if(M==='mim'){const end=a(p,rad(q,len,len*.18));tube(p,end,.001,.0004,green,3);for(let i=0;i<2;i++){const t=(i+.7)/(3+(L===2?1:0)),root=a(p,m(sub(end,p),t));for(const sign of [-1,1]){const z=q+sign*.92,tip=a(root,rad(z,len*.48,.013));tube(root,tip,.0006,.0002,green,3);for(let k=0;k<3+L;k++){const at=a(root,m(sub(tip,root),(k+.5)/(3+L)));leaf(at,z+1.2,len*.13,len*.046);leaf(at,z-1.2,len*.13,len*.046);}}}}
   else leaf(p,q,len,len*.40,r()<.24?'lobed':'serrate',j(-.15,.42));
  }
  function repro(p,q){
@@ -26,7 +26,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  const branches=Math.round((M==='jun'?17:M==='mul'?14:M==='aga'?16:12)*(.30+.70*d)),nodes=Math.round(3+3*d),twigs=[1,2,3][L];
  for(let b=0;b<branches;b++){const q=b*2.399963+j(-.42,.42),root=a(main,rad(q,W*j(.012,.07),tree?-main[1]*j(.05,.5):0)),height=H*j(.48,.84)*(.62+.38*d),width=W*j(.45,.9)*(.65+.35*d);let prev=root;
  for(let k=1;k<=nodes;k++){const t=k/nodes,p=a(root,rad(q+j(-.20,.20),width*Math.sin(t*1.48),height*(M==='aga'?Math.sin(t*1.7):t**.85)));tube(prev,p,H*(tree?.013:.009)*(1-.87*t),H*(tree?.009:.006)*(1-.9*t),wood,5+L);if(k>1)for(let v=0;v<twigs;v++){const z=q+(v%2?1:-1)*j(.6,1.8),tip=a(p,rad(z,W*j(.10,.19)*(1-.26*t),H*j(.035,.12)));tube(p,tip,H*.0021,H*.0005,wood,4);if(M==='mim'){const base=a(p,m(sub(tip,p),.35)),end=a(base,rad(z+1.4,.009,-.005)),back=a(end,rad(z+3,.006,-.002));tube(base,end,.0011,.0006,wood,3);tube(end,back,.0006,.00015,wood,3);}
- if(!dry||ever){const n=[3,4,5][L];for(let i=0;i<n;i++){const at=a(p,m(sub(tip,p),(i+.5)/n)),angle=z+(i%2?1:-1)*j(.65,1.3),len=(M==='jun'?.21:M==='aga'?.065:M==='mim'?.075:.10)*(L===0?1.55:1);spray(at,angle,len*j(.82,1.15));}}
+ if(!dry||ever){const n=[2,3,4][L];for(let i=0;i<n;i++){const at=a(p,m(sub(tip,p),(i+.5)/n)),angle=z+(i%2?1:-1)*j(.65,1.3),len=(M==='jun'?.21:M==='aga'?.065:M==='mim'?.075:.10)*(L===0?1.55:1);spray(at,angle,len*j(.82,1.15));}}
  if((bloom||fall||M==='jun'&&dry)&&r()<.55)repro(tip,z);
  }prev=p;}}
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
@@ -38,7 +38,7 @@ export const metadata={
   "common": "Texas Mimosa",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=MITE6",
   "morphology": "https://www.npsot.org/posts/native-plant/mimosa-texana/",
-  "notes": "Zigzag slender branches with backward-curved prickles, bipinnate foliage, spherical pink-white stamen clusters and flattened reddish brown pods. No clonal spread assumed. Scale sprays and leaf panels simplified at low detail. Original geometry; visual density and large-scene performance require review. Reduced woody twig/spray counts for bounded validation and large-scene geometry cost; enlarged simplified foliage at low detail.",
+  "notes": "Zigzag slender branches with backward-curved prickles, bipinnate foliage, spherical pink-white stamen clusters and flattened reddish brown pods. No clonal spread assumed. Scale sprays and leaf panels simplified at low detail. Original geometry; visual density and large-scene performance require review. Reduced woody twig/spray counts for bounded validation and large-scene geometry cost; enlarged simplified foliage at low detail. Mimosa-specific leaflet and spray tessellation reduced further; verify canopy density in browser.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early reproductive",
@@ -85,5 +85,5 @@ export const metadata={
   },
   "ready": false,
   "triangleCounts": {},
-  "tests": "RESUMABLE: full repository base/development/profile checks pending."
+  "tests": "Pending complete rerun after optimization."
 };
