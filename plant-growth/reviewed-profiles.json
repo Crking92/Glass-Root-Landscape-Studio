@@ -2184,6 +2184,102 @@
         ]
       ],
       "note": "Wildflower Center reports upper height about 2 ft (zero means unknown lower bound); FNPS describes 3 x 2.5 ft in Florida, not local typical size. Retain existing 2.5 x 2 ft design pending review; stock/timing estimated, no survival prediction. Native variety only; BONAP county verification not repeated."
+    },
+    "tz-aristolochia-erecta": {
+      "scientific": "Aristolochia erecta",
+      "habit": "Low erect to sprawling deciduous perennial herb",
+      "reference": {
+        "height": [
+          0.5,
+          0.75
+        ],
+        "spread": [
+          0.25,
+          0.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.2,
+        "initialSpread": 0.2,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ARER"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/aristolochia-erecta/"
+        ]
+      ],
+      "note": "NPSOT reports 6–9 inches height and 3–6 inches spread; WFC upper height about 10 inches. Preserve editable legacy 1.5 x 1.5 ft design for compatibility; recommend coordinator review smaller default for new plants. Installation/timing estimates. NPSOT links BONAP map taxon 1802; county colors not independently verified."
+    },
+    "tz-acourtia-runcinata": {
+      "scientific": "Acourtia runcinata",
+      "habit": "Low perennial basal rosette, pink-purple heads on slender stalks, fleshy clustered roots",
+      "reference": {
+        "height": [
+          0,
+          1
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.2,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ACRU3"
+        ],
+        [
+          "FNA indexed species description (full page inaccessible)",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=250066007"
+        ]
+      ],
+      "note": "WFC upper height about one foot; zero means unknown lower bound, spread unknown. Retain editable legacy 1.5 x 1.5 ft envelope, recommend lower default review for new placements. Stock and timing estimates; BONAP county eligibility not independently rechecked."
+    },
+    "tz-acourtia-wrightii": {
+      "scientific": "Acourtia wrightii",
+      "habit": "Branched perennial herb with alternate toothed leaves and rose-pink terminal heads",
+      "reference": {
+        "height": [
+          1.5,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ACWR5"
+        ],
+        [
+          "University of Arizona Extension",
+          "https://yavapaiplants.extension.arizona.edu/acourtia-wrightii"
+        ]
+      ],
+      "note": "WFC typical height 1.5–2 ft, occasionally up to about 4 ft; spread unverified. Existing editable 1.5 x 1.5 ft target retained. Stock/timing estimates; BONAP county verification not repeated."
     }
   }
 }
