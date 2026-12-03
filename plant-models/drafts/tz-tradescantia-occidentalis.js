@@ -51,8 +51,8 @@ export const metadata={
       "foliage": null
     },
     "design": {
-      "height": 2,
-      "spread": 1,
+      "height": 1.5,
+      "spread": 1.5,
       "initialHeight": 0.35,
       "initialSpread": 0.35,
       "heightYears": 2,
@@ -68,7 +68,7 @@ export const metadata={
         "https://openprairie.sdstate.edu/nativeplant/121/"
       ]
     ],
-    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Clump architecture; no confirmed spreading mechanism used in this model."
+    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Clump architecture; no confirmed spreading mechanism used in this model. Original exact palette height and width retained as design targets; source range remains independent."
   },
   "triangleCounts": {
     "leafy": {
@@ -98,5 +98,5 @@ export const metadata={
     }
   },
   "ready": true,
-  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. "
+  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. ; corrected exact palette design targets and rechecked strict profile publication."
 };

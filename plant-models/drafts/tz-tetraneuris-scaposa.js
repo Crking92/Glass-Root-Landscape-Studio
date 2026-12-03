@@ -48,8 +48,8 @@ export const metadata={
       "foliage": null
     },
     "design": {
-      "height": 1,
-      "spread": 1,
+      "height": 1.5,
+      "spread": 1.5,
       "initialHeight": 0.35,
       "initialSpread": 0.35,
       "heightYears": 2,
@@ -65,7 +65,7 @@ export const metadata={
         "https://txmg.org/hendersonmg/plant-library/four-nerve-daisy/"
       ]
     ],
-    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Crown clumping, seed propagation; no verified creeping colony mechanism."
+    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Crown clumping, seed propagation; no verified creeping colony mechanism. Original exact palette height and width retained as design targets; source range remains independent."
   },
   "triangleCounts": {
     "leafy": {
@@ -95,5 +95,5 @@ export const metadata={
     }
   },
   "ready": true,
-  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. "
+  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. ; corrected exact palette design targets and rechecked strict profile publication."
 };

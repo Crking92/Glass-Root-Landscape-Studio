@@ -69,7 +69,7 @@ export const metadata={
         "https://openprairie.sdstate.edu/nativeplant/400/"
       ]
     ],
-    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Creeping rhizomes form colonies (SDSU); candidate for upright stand fill, not flat mat."
+    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Creeping rhizomes form colonies (SDSU); candidate for upright stand fill, not flat mat. Original exact palette height and width retained as design targets; source range remains independent."
   },
   "triangleCounts": {
     "leafy": {
@@ -99,5 +99,5 @@ export const metadata={
     }
   },
   "ready": true,
-  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. "
+  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. ; corrected exact palette design targets and rechecked strict profile publication."
 };

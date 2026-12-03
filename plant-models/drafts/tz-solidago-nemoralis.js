@@ -49,8 +49,8 @@ export const metadata={
       "foliage": null
     },
     "design": {
-      "height": 1.5,
-      "spread": 1.5,
+      "height": 2,
+      "spread": 2.5,
       "initialHeight": 0.35,
       "initialSpread": 0.35,
       "heightYears": 2,
@@ -66,7 +66,7 @@ export const metadata={
         "https://www.wildflower.org/herbaria/show.php?id=667"
       ]
     ],
-    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Rhizomes and seed recruitment documented by Missouri Botanical Garden; candidate for upright stand fill, not flat mat."
+    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Rhizomes and seed recruitment documented by Missouri Botanical Garden; candidate for upright stand fill, not flat mat. Original exact palette height and width retained as design targets; source range remains independent."
   },
   "triangleCounts": {
     "leafy": {
@@ -96,5 +96,5 @@ export const metadata={
     }
   },
   "ready": true,
-  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. "
+  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. ; corrected exact palette design targets and rechecked strict profile publication."
 };

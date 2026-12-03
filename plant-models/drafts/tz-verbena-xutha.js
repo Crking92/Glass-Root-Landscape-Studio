@@ -51,7 +51,7 @@ export const metadata={
       "foliage": null
     },
     "design": {
-      "height": 4,
+      "height": 5,
       "spread": 1.5,
       "initialHeight": 0.35,
       "initialSpread": 0.35,
@@ -64,7 +64,7 @@ export const metadata={
         "https://www.npsot.org/posts/native-plant/verbena-xutha/"
       ]
     ],
-    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. NPSOT documents rhizomes and self-seeding; candidate for upright stand fill, not flat mat."
+    "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. NPSOT documents rhizomes and self-seeding; candidate for upright stand fill, not flat mat. Original exact palette height and width retained as design targets; source range remains independent."
   },
   "triangleCounts": {
     "leafy": {
@@ -94,5 +94,5 @@ export const metadata={
     }
   },
   "ready": true,
-  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. "
+  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. ; corrected exact palette design targets and rechecked strict profile publication."
 };

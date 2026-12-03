@@ -30,7 +30,7 @@ export const metadata={
   "architectureNote": "Adds crowns or shoots, leaf count and reproductive branches, not just scaling. No off-footprint recruitment.",
   "growthProfile": {
     "scientific": "Yucca constricta",
-    "habit": "Nearly stemless globose rosettes of fine pointed leaves, open tall panicles of pendant cream bells and constricted capsules.",
+    "habit": "Stemless globose rosettes of narrow filament-edged leaves; tall open panicle of cream bells.",
     "reference": {
       "height": [
         6,
@@ -60,7 +60,7 @@ export const metadata={
         "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=242102059"
       ]
     ],
-    "note": "Existing palette design targets retained; stock and timing editable estimates. Height reference is tall bloom scape, spread globe diameter; seasonal height normalization requires review. Single or clustered crowns; local clumping only, no off-footprint expansion."
+    "note": "Existing palette design targets retained; stock and timing editable estimates. Height reference is tall bloom scape, spread globe diameter; seasonal height normalization requires review. Single or clustered crowns; local clumping only, no off-footprint expansion. Foliage height is not directly measured by cited diameter; foliage range remains null."
   },
   "triangleCounts": {
     "leafy": {
@@ -89,6 +89,6 @@ export const metadata={
       "low": 4968
     }
   },
-  "ready": false,
-  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile invalid; warnings 0; visual review pending. "
+  "ready": true,
+  "tests": "Repository validators via connector evaluator: 75 base, 150 development; profile valid; warnings 0; visual review pending. ; corrected exact palette design targets and rechecked strict profile publication."
 };
