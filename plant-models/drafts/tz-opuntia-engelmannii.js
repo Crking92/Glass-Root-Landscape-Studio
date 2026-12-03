@@ -1,5 +1,6 @@
 // Original species-specific mesh, meters Y-up, display RGB.
-export function buildSpecies(seed=42,stage="mature",detail="high"){
+export function buildSpecies(seed=42,stage="mature",detail="high",development=1){
+ const age=Math.max(0,Math.min(1,Number.isFinite(development)?development:1)),dc=(m,start)=>age===1?m:Math.max(start,Math.round(start+(m-start)*age));
  const hi=detail==="high",md=detail==="medium",v=[],n=[],c=[],TAU=2*Math.PI;let state=seed>>>0;
  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand(),reset=(i,s)=>{state=(Math.imul(seed+s,2654435761)^Math.imul(i+1,1597334677))>>>0;rand()};
  const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x*(1-t)+b[i]*t),tone=(a,t)=>a.map(x=>Math.max(0,Math.min(1,x*t))),rad=(a,s,y=0)=>[Math.cos(a)*s,y,Math.sin(a)*s];
@@ -24,7 +25,7 @@ export function buildSpecies(seed=42,stage="mature",detail="high"){
  if(children){for(let j=0;j<children;j++){reset(id*13+j,101);const edge=j%2?1:-1,a=children===1?r(.16,.55):edge*r(.35,.77),node=add(base,add(mul(d,length*(.86+r(-.045,.065))),mul(side,width*a*.60))),angle=phi+(children===1?r(-1,1):edge*r(.80,1.65));pad(node,angle,r(.25,.85),level+1,max);}}
  else if(bloom||fruit){reset(id,107);const count=rand()<.60?2:1;for(let j=0;j<count;j++){const p=add(base,add(mul(d,length*.91),mul(side,width*(j===0?-.30:.31))));if(fruit)tuna(p,id*3+j);else flower(p,id*3+j);}}
  }
- reset(0,17);const roots=hi?5:md?4:3;for(let i=0;i<roots;i++){reset(i,29);const phi=i*TAU/roots+r(-.35,.35);pad(rad(phi,r(.10,.29),0),phi,r(.32,.85),0,hi?3:md?3:2);}
+ reset(0,17);const roots=dc(hi?5:md?4:3,1);for(let i=0;i<roots;i++){reset(i,29);const phi=i*TAU/roots+r(-.35,.35);pad(rad(phi,r(.10,.29),0),phi,r(.32,.85),0,dc(hi?3:md?3:2,0));}
  return {positions:new Float32Array(v),normals:new Float32Array(n),colors:new Float32Array(c)};
 }
 export const metadata={
@@ -33,17 +34,80 @@ export const metadata={
   "common": "Texas prickly pear",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=OPENL",
   "morphology": "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=242415194",
-  "notes": "More open spreading clump with fewer basal and branching pads, reduced overlap; flattened green pads, staggered areoles, yellowish spines, yellow flowers and red-purple tunas. Central Texas variety informs appearance without changing species ID; glochids and seasons stylized.",
+  "notes": "More open spreading clump with fewer basal and branching pads, reduced overlap; flattened green pads, staggered areoles, yellowish spines, yellow flowers and red-purple tunas. Central Texas variety informs appearance without changing species ID; glochids and seasons stylized. Species reproduces by seed and readily rooting detached/lateral pads (University of Arizona Campus Arboretum); no stolons/rhizome mat. Natural colonies may form, but pad-form architecture rather than flat leaf overlay is necessary. No automatic spread due to spines and safety around paths. Coordinator may consider strictly bounded cactus-specific pad fill only after suitable geometry and constraints exist; not a current overlay recommendation. Evergreen pads, seasonal flowers and fruits illustrative.",
   "triangleCounts": {
-    "high": 58860,
-    "medium": 23894,
-    "low": 5166
+    "leafy": {
+      "high": 55770,
+      "medium": 22464,
+      "low": 4464
+    },
+    "young": {
+      "high": 56130,
+      "medium": 22776,
+      "low": 4680
+    },
+    "mature": {
+      "high": 58860,
+      "medium": 23894,
+      "low": 5166
+    },
+    "fall": {
+      "high": 56730,
+      "medium": 23296,
+      "low": 5040
+    },
+    "dry": {
+      "high": 55770,
+      "medium": 22464,
+      "low": 4464
+    }
   },
-  "tests": 75,
+  "tests": "75 base + 150 developmental cases and 75 exact mature-buffer comparisons passed; profile valid. Connector evaluator, visual/browser pending.",
   "stageLabels": {
     "fall": "Fall / red tunas",
     "dry": "Winter / green pads"
   },
   "framing": "bounds",
-  "revision": "owner review 01"
+  "revision": "owner review 01",
+  "growthArchitecture": true,
+  "architectureNote": "Increases number of basal pads and recursive branch depth independently of size; preserves mature approved geometry. No automatic detached pad recruitment.",
+  "growthProfile": {
+    "scientific": "Opuntia engelmannii",
+    "habit": "Spreading shrubby cactus of branched flattened pads",
+    "reference": {
+      "height": [
+        4,
+        6
+      ],
+      "spread": [
+        0,
+        15
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 4.5,
+      "spread": 3,
+      "initialHeight": 0.7,
+      "initialSpread": 0.5,
+      "heightYears": 5,
+      "spreadYears": 5
+    },
+    "sources": [
+      [
+        "University of Arizona Campus Arboretum",
+        "https://arboretum.arizona.edu/dunbar-spring-neighborhood-opuntia-engelmannii"
+      ],
+      [
+        "University of Arizona pad propagation",
+        "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=890"
+      ],
+      [
+        "Wildflower Center regional variety morphology",
+        "https://www.wildflower.org/plants/result.php?id_plant=OPENL"
+      ]
+    ],
+    "note": "Species-level Arizona arboretum gives 4–6 ft height and spread up to 15 ft; lower spread bound unknown (0). Wildflower Center variety lindheimeri informs existing morphology, not separate ID. Retain narrow 4.5 x 3 ft editable palette envelope, not a maximum; stock and timing estimates. Regional classification unchanged; BONAP county colors not independently rechecked."
+  },
+  "ready": true
 };
