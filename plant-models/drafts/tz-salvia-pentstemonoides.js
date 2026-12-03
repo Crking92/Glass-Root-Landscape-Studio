@@ -18,7 +18,7 @@ export const metadata={
   "common": "Big Red Sage",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SAPE15",
   "morphology": "https://www.fws.gov/species/big-red-sage-salvia-pentstemonoides",
-  "notes": "FWS stalks to 5 ft; Missouri Botanical Garden 3–5 ft. Preserve existing orthographic spelling. Rootstock clump with increasing basal rosettes and upright flower stalks, not a continuous mat. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "FWS stalks to 5 ft; Missouri Botanical Garden 3–5 ft. Preserve existing orthographic spelling. Rootstock clump with increasing basal rosettes and upright flower stalks, not a continuous mat. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -64,7 +64,33 @@ export const metadata={
     ],
     "note": "FWS stalks to 5 ft; Missouri Botanical Garden 3–5 ft. Preserve existing orthographic spelling. Rootstock clump with increasing basal rosettes and upright flower stalks, not a continuous mat. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 7632,
+      "medium": 5408,
+      "low": 3552
+    },
+    "young": {
+      "high": 13392,
+      "medium": 8864,
+      "low": 5856
+    },
+    "mature": {
+      "high": 13392,
+      "medium": 8864,
+      "low": 5856
+    },
+    "fall": {
+      "high": 9360,
+      "medium": 7136,
+      "low": 5280
+    },
+    "dry": {
+      "high": 3336,
+      "medium": 3216,
+      "low": 3120
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

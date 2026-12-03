@@ -18,7 +18,7 @@ export const metadata={
   "common": "Wright's Skullcap",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SCWR2",
   "morphology": "https://www.npsot.org/posts/native-plant/scutellaria-wrightii/",
-  "notes": "NPSOT 0.5–0.75 ft height and 0.5–1 ft spread; evergreen. Wildflower Center lists synonym Scutellaria resinosa; exact palette name retained. Branching, paired blades and hooded flowers change; no verified stolons. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "NPSOT 0.5–0.75 ft height and 0.5–1 ft spread; evergreen. Wildflower Center lists synonym Scutellaria resinosa; exact palette name retained. Branching, paired blades and hooded flowers change; no verified stolons. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -63,7 +63,33 @@ export const metadata={
     ],
     "note": "NPSOT 0.5–0.75 ft height and 0.5–1 ft spread; evergreen. Wildflower Center lists synonym Scutellaria resinosa; exact palette name retained. Branching, paired blades and hooded flowers change; no verified stolons. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 8512,
+      "medium": 5168,
+      "low": 3496
+    },
+    "young": {
+      "high": 14112,
+      "medium": 8528,
+      "low": 5736
+    },
+    "mature": {
+      "high": 14112,
+      "medium": 8528,
+      "low": 5736
+    },
+    "fall": {
+      "high": 9652,
+      "medium": 6308,
+      "low": 4636
+    },
+    "dry": {
+      "high": 9652,
+      "medium": 6308,
+      "low": 4636
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

@@ -18,7 +18,7 @@ export const metadata={
   "common": "Common Elderberry",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SANIC4",
   "morphology": "https://plants.ces.ncsu.edu/plants/sambucus-canadensis/",
-  "notes": "NC State 5–12 ft tall and 6–12 ft wide. Root suckers form thickets; peripheral canes modeled within footprint. Candidate for separately bounded shrub colony fill. White cymes and dark fruit simplified. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "NC State 5–12 ft tall and 6–12 ft wide. Root suckers form thickets; peripheral canes modeled within footprint. Candidate for separately bounded shrub colony fill. White cymes and dark fruit simplified. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked. Low-detail geometry is relatively costly; prioritize LOD/performance refinement before large mass placements. Suckering thicket pilot recommendation: 0/.10/.35/.60/.90/1 illustrative additional shoot capacity, not measured cover; constrain to suitable beds, avoid paths and structures.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -63,7 +63,33 @@ export const metadata={
     ],
     "note": "NC State 5–12 ft tall and 6–12 ft wide. Root suckers form thickets; peripheral canes modeled within footprint. Candidate for separately bounded shrub colony fill. White cymes and dark fruit simplified. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 137236,
+      "medium": 60116,
+      "low": 26024
+    },
+    "young": {
+      "high": 177988,
+      "medium": 87164,
+      "low": 36992
+    },
+    "mature": {
+      "high": 177988,
+      "medium": 87164,
+      "low": 36992
+    },
+    "fall": {
+      "high": 179388,
+      "medium": 88204,
+      "low": 37328
+    },
+    "dry": {
+      "high": 2024,
+      "medium": 2024,
+      "low": 2024
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

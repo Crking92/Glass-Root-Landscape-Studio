@@ -18,7 +18,7 @@ export const metadata={
   "common": "Awnless Bushsunflower",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SICA7",
   "morphology": "https://www.npsot.org/posts/native-plant/simsia-calva/",
-  "notes": "NPSOT 1–3 ft height and spread. Rough foliage, radiate yellow flowerheads and spent disks. Independent shoot and branch development; seed recruitment not simulated. No verified creeping mechanism. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "NPSOT 1–3 ft height and spread. Rough foliage, radiate yellow flowerheads and spent disks. Independent shoot and branch development; seed recruitment not simulated. No verified creeping mechanism. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -63,7 +63,33 @@ export const metadata={
     ],
     "note": "NPSOT 1–3 ft height and spread. Rough foliage, radiate yellow flowerheads and spent disks. Independent shoot and branch development; seed recruitment not simulated. No verified creeping mechanism. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 9888,
+      "medium": 7600,
+      "low": 5312
+    },
+    "young": {
+      "high": 13452,
+      "medium": 11164,
+      "low": 8876
+    },
+    "mature": {
+      "high": 13452,
+      "medium": 11164,
+      "low": 8876
+    },
+    "fall": {
+      "high": 11076,
+      "medium": 8788,
+      "low": 6500
+    },
+    "dry": {
+      "high": 3068,
+      "medium": 3068,
+      "low": 3068
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

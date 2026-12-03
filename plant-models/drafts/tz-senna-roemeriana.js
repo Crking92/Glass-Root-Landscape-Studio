@@ -18,7 +18,7 @@ export const metadata={
   "common": "Twoleaf Senna",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SERO8",
   "morphology": "https://www.npsot.org/posts/native-plant/senna-roemeriana/",
-  "notes": "NPSOT 1–3 ft tall, 1–2 ft spread; colonies and large taproot reported, seed recruitment plausible, clonal mechanism unverified. Paired leaflets and yellow axillary flowers, elongated pods; no creeping mat. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "NPSOT 1–3 ft tall, 1–2 ft spread; colonies and large taproot reported, seed recruitment plausible, clonal mechanism unverified. Paired leaflets and yellow axillary flowers, elongated pods; no creeping mat. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -63,7 +63,33 @@ export const metadata={
     ],
     "note": "NPSOT 1–3 ft tall, 1–2 ft spread; colonies and large taproot reported, seed recruitment plausible, clonal mechanism unverified. Paired leaflets and yellow axillary flowers, elongated pods; no creeping mat. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 7924,
+      "medium": 5012,
+      "low": 3556
+    },
+    "young": {
+      "high": 9408,
+      "medium": 6496,
+      "low": 5040
+    },
+    "mature": {
+      "high": 9408,
+      "medium": 6496,
+      "low": 5040
+    },
+    "fall": {
+      "high": 8344,
+      "medium": 5432,
+      "low": 3976
+    },
+    "dry": {
+      "high": 2520,
+      "medium": 2520,
+      "low": 2520
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };
