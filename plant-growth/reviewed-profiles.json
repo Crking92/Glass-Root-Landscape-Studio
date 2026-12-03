@@ -2386,6 +2386,109 @@
         ]
       ],
       "note": "NPSOT gives 0.75–1 ft height, 0.5–1 ft spread; existing 0.75 x 0.75 ft design retained. Timing and stock estimates, not field observations. BONAP exact map linked in NPSOT (taxon 1964); county colors not independently checked."
+    },
+    "tz-argemone-sanguinea": {
+      "scientific": "Argemone sanguinea",
+      "habit": "Erect herb, annual or perennial, one or few branching prickly stems",
+      "reference": {
+        "height": [
+          1.3333333333333333,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Texas Wildbuds",
+          "https://texaswildbuds.com/argemone-sanguinea.html"
+        ],
+        [
+          "Kew POWO",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:18865-2/general-information"
+        ],
+        [
+          "South Texas Flora",
+          "https://stxflora.org/prickly-poppy/"
+        ]
+      ],
+      "note": "Texas Wildbuds reports 16–48 inch stems; spread unverified. Existing 2.5 x 1.5 ft design retained. Stock size and half-year establishment are estimates within a growing cycle; not multiyear survival predictions. Existing regional eligibility unchanged; BONAP not rechecked."
+    },
+    "tz-asclepias-oenotheroides": {
+      "scientific": "Asclepias oenotheroides",
+      "habit": "Low ascending or spreading perennial with basally branched shoots",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/asclepias-oenotheroides/"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://texaswildbuds.com/asclepias-oenotheroides.html"
+        ]
+      ],
+      "note": "NPSOT lists 1–3 ft height and spread; retain 1.5 x 1.5 ft palette target. Installation size and growth timing estimated. BONAP map linked by NPSOT, taxon 1429; county colors not checked."
+    },
+    "tz-cornus-drummondii": {
+      "scientific": "Cornus drummondii",
+      "habit": "Suckering, clumping deciduous shrub or small tree",
+      "reference": {
+        "height": [
+          12,
+          20
+        ],
+        "spread": [
+          15,
+          20
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 12.5,
+        "spread": 12.5,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 10,
+        "spreadYears": 12
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=CODR"
+        ],
+        [
+          "City of Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/roughleaf-dogwood"
+        ]
+      ],
+      "note": "Austin lists 12–20 ft tall and 15–20 ft wide; Wildflower Center describes a clumping shrub or small tree usually to 15 ft. Retain existing 12.5 x 12.5 ft managed design target; unconstrained suckering colonies can exceed this spread. Stock dimensions and 10/12-year timing are editable design estimates, not measured growth rates."
     }
   }
 }

@@ -2458,7 +2458,10 @@
       "tz-acourtia-wrightii",
       "tz-amsonia-ciliata",
       "tz-clematis-texensis",
-      "tz-acmella-oppositifolia-var-repens"
+      "tz-acmella-oppositifolia-var-repens",
+      "tz-argemone-sanguinea",
+      "tz-asclepias-oenotheroides",
+      "tz-cornus-drummondii"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }
