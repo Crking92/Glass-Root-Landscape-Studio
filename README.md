@@ -1241,3 +1241,6 @@ Added the reusable `asphalt` ground material for road and parking reconstruction
 - 2026-12-02: Added a growth-aware Zexmenia draft (75 base + 150 development validator cases passed); source-linked size range and illustrative maturity defaults, pending publisher integration and visual review. See [Studio handoff](docs/STUDIO-HANDOFF.md) for next mass-planting asset priorities.
 
 - 2026-12-02: Added a growth-aware Twistleaf Yucca candidate with twisted evergreen foliage, increasing rosette count and flowering/fruiting stages. Passed 75 base and 150 developmental cases plus shared growth-profile validation; pending publication and visual review. Single-height normalization of flowering stalks remains a Studio limitation.
+
+### Age-dependent colony fill (pilot)
+Frogfruit, horseherb and buffalograss have independent visual patch-fill estimates in year previews, with a bounded foliage surface in Three.js. Saved editable geometry and plant counts do not change. See [the colony-fill contract](docs/COLONY-FILL-CONTRACT.md) for assumptions, model-builder coordination and `qa/colony-fill.mjs`. Focused pure geometry checks passed; actual live browser and GPU performance remain unverified.
