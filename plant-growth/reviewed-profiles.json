@@ -4555,6 +4555,4343 @@
         ]
       ],
       "note": "Readily reseeds; colony of separate upright plants rather than continuous mat. No automatic recruitment. Exact existing palette identity preserved, distinct from skeleton-leaf goldeneye. Narrow toothed leaves, open branching and long flower peduncles. Installation and calendar timing estimates; unknown dimensions null."
+    },
+    "tz-agave-americana": {
+      "scientific": "Agave americana",
+      "habit": "Slow-growing evergreen succulent with a basal spiral rosette; monocarpic, capable of offsets",
+      "reference": {
+        "height": [
+          6,
+          10
+        ],
+        "spread": [
+          6,
+          10
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 6,
+        "spread": 8,
+        "initialHeight": 1,
+        "initialSpread": 1.5,
+        "heightYears": 10,
+        "spreadYears": 10
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/agave-americana/"
+        ]
+      ],
+      "note": "Extension lists 6–10 ft height and width and a separate 15–30 ft or taller reproductive stalk. Design dimensions describe vegetative landscape form; installation dimensions and ten-year size targets are estimates, not flowering predictions. Wildflower Center link retained in primary but not independently verified in this run."
+    },
+    "tz-datura-wrightii": {
+      "scientific": "Datura wrightii",
+      "habit": "Spreading branching herbaceous perennial",
+      "reference": {
+        "height": [
+          4,
+          5
+        ],
+        "spread": [
+          4,
+          5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.7,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "City of Austin plant guide",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/datura-or-jimson-weed"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/datura-wrightii/"
+        ]
+      ],
+      "note": "Austin landscape reference gives 4–5 ft height and spread; variable with site. Chosen stock and timing are illustrative estimates, not field measurements."
+    },
+    "tz-diospyros-virginiana": {
+      "scientific": "Diospyros virginiana",
+      "habit": "Deciduous tree, upright to rounded crown, capable of root sucker thickets",
+      "reference": {
+        "height": [
+          30,
+          60
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 35,
+        "spread": 23,
+        "initialHeight": 4,
+        "initialSpread": 2.5,
+        "heightYears": 30,
+        "spreadYears": 35
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=DIVI5"
+        ],
+        [
+          "US Forest Service Silvics",
+          "https://research.fs.usda.gov/silvics/common-persimmon"
+        ],
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/common-persimmon-eastern-persimmon/"
+        ],
+        [
+          "USFS FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/diovir"
+        ]
+      ],
+      "note": "Upright bole and tapered rounded crown, checkered dark bark approximation, simple ovate foliage, pale four-lobed flowers, orange fruit with persistent four-lobed calyx on deterministic female trees only. Root suckering documented by USFS; limited basal sprouts represented, no continuous mat or off-footprint recruitment. Typical 30–60 ft USDA Silvics (exceptional 70–80 ft); AgriLife reports 15–20 ft in older field sites. Spread not verified. Design, installation stock and growth timing are estimates, not observed rates."
+    },
+    "tz-echinacea-angustifolia": {
+      "scientific": "Echinacea angustifolia",
+      "habit": "Taprooted perennial with narrow rough foliage, mostly unbranched stems and drooping pink rays around dark spiny cones.",
+      "reference": {
+        "height": [
+          1.5,
+          2.333
+        ],
+        "spread": [
+          0.75,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ECAN2"
+        ],
+        [
+          "Missouri Botanical Garden indexed profile",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?cv=7&isprofile=0&taxonid=277183"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/echinacea-angustifolia/common-name/narrow-leaf-coneflower/"
+        ]
+      ],
+      "note": "Wildflower Center describes 18–24+ in stems and about 28 in upper height; Missouri Botanical Garden indexed profile gives 0.75–1.5 ft width. Choose 2 ft height instead of the 2.5 ft palette midpoint; saved explicit sizes remain intact. Stock and growth years are estimates."
+    },
+    "tz-ehretia-anacua": {
+      "scientific": "Ehretia anacua",
+      "habit": "Rounded dense semi-evergreen tree with fluted multi-stem bole",
+      "reference": {
+        "height": [
+          0,
+          50
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 32,
+        "spread": 29,
+        "initialHeight": 4,
+        "initialSpread": 3,
+        "heightYears": 25,
+        "spreadYears": 30
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=EHAN"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=35"
+        ],
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/anacua-sandpaper-tree"
+        ]
+      ],
+      "note": "WFC/TFS state upper height 50 ft; zero denotes unknown lower bound. Spread not verified. Editable targets, stock and timing are estimates. Fused-stem silhouette approximated by overlapping tapered boles, dense rounded crown, dark oval leaves, short clusters of white flowers and orange drupes. Normal winter retains foliage; severe frost not modeled. Root suckering documented by Austin; basal stems increase with development, not off-footprint colony. Austin regional label differs from broader Central Texas TFS range; preserve palette and require county BONAP verification before eligibility change."
+    },
+    "tz-equisetum-hyemale": {
+      "scientific": "Equisetum hyemale",
+      "habit": "Evergreen rhizomatous rush with unbranched ridged stems, dark nodes, fused leaf sheaths and terminal strobili.",
+      "reference": {
+        "height": [
+          0,
+          6.562
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 1.5,
+        "initialHeight": 0.65,
+        "initialSpread": 0.45,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "South Dakota State University herbarium",
+          "https://openprairie.sdstate.edu/nativeplant/224/"
+        ],
+        [
+          "Iowa State Extension",
+          "https://crops.extension.iastate.edu/encyclopedia/scouring-rush"
+        ],
+        [
+          "Wildflower Center (palette link, unavailable)",
+          "https://www.wildflower.org/plants/result.php?id_plant=EQHY"
+        ]
+      ],
+      "note": "SDSU describes shoots reaching 2 m and 5–25 mm spore cones; retain existing 3 x 1.5 ft managed patch envelope, not a biological limit. Spread unknown/unbounded by source; timing/stock estimated. Some treatments separate North American E. praealtum, formerly E. hyemale var. affine; retain exact palette taxon and flag for coordinator taxonomic review."
+    },
+    "tz-eragrostis-hirsuta": {
+      "scientific": "Eragrostis hirsuta",
+      "habit": "Perennial bunchgrass with open elevated panicles",
+      "reference": {
+        "height": [
+          1.48,
+          3.28
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Kew GrassBase",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:93109-2/general-information"
+        ],
+        [
+          "University of Georgia Extension",
+          "https://fieldreport.caes.uga.edu/publications/B987-4/native-plants-for-georgia-part-iv-grasses-and-sedges/"
+        ]
+      ],
+      "note": "Dense basal bunch, tapering 4–8 mm blades, tall airy open branched panicles with tiny laterally compressed solitary spikelets. Kew gives culms 45–100 cm (1.48–3.28 ft); Georgia Extension reports taller ornamental panicles, so design is not a universal maximum. Seeds recruit; clumping habit, no verified clonal mat. Hairy sheath and minute floret structures simplified, LOD spikelets enlarged slightly. WFC page inaccessible, Kew and UGA verified. BONAP county not rechecked. Width not verified for Texas sites. Editable design, stock and timing are estimates."
+    },
+    "tz-erigeron-philadelphicus": {
+      "scientific": "Erigeron philadelphicus",
+      "habit": "Rosetted biennial or short-lived perennial; clasping stem leaves, branched tips and many narrow white to pink rays.",
+      "reference": {
+        "height": [
+          0.984,
+          2.625
+        ],
+        "spread": [
+          1,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 1.5,
+        "initialHeight": 0.25,
+        "initialSpread": 0.3,
+        "heightYears": 1,
+        "spreadYears": 1.5
+      },
+      "sources": [
+        [
+          "UT Austin Williamson County flora, var. philadelphicus",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Erigeron%20philadelphicus%20philadelphicus.html"
+        ],
+        [
+          "Missouri Department of Conservation",
+          "https://mdc.mo.gov/discover-nature/field-guide/philadelphia-fleabane"
+        ],
+        [
+          "Missouri Botanical Garden indexed profile",
+          "https://www.missouribotanicalgarden.org/plantfinder/PlantFinderDetails.aspx?taxonid=277185"
+        ],
+        [
+          "Wildflower Center (existing palette link, unavailable)",
+          "https://www.wildflower.org/plants/result.php?id_plant=ERPH"
+        ]
+      ],
+      "note": "UT regional flora gives 30–80 cm, indexed MOBOT width 1–1.5 ft. Retain 2.5 ft height, reduce 2 ft palette spread to 1.5 ft proposed default. Existing explicit sizes unchanged. Stock and growth timing estimated; future year views may represent replacement individuals."
+    },
+    "tz-eriochloa-sericea": {
+      "scientific": "Eriochloa sericea",
+      "habit": "Dense tufted non-rhizomatous warm-season perennial grass",
+      "reference": {
+        "height": [
+          1,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 1.75,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ERSE5"
+        ],
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/texas-cupgrass/"
+        ],
+        [
+          "Kew GrassBase",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:402055-1/general-information"
+        ]
+      ],
+      "note": "Texas A&M gives 12–48 in height; width and foliage-only height not verified. Design, stock and maturation timings estimated. Dense non-rhizomatous warm-season bunch with soft narrow lax blades; compact seedhead with ascending short unilateral racemes and paired fuzzy ovate spikelets, small cup-like bases represented at medium/high LOD, fine hairs approximated at high LOD. Kew reports 4–10 racemes 1.5–3 cm long. Texas A&M reports 12–48 in height, WFC up to 4 ft. No continuous clonal mat. County BONAP not independently checked. Fine grass ID characters not suitable for diagnosis at landscape scale."
+    },
+    "tz-eriogonum-longifolium": {
+      "scientific": "Eriogonum longifolium",
+      "habit": "Basal silvery-backed rosette with tall repeatedly forked flowering stem",
+      "reference": {
+        "height": [
+          1,
+          6
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/eriogonum-longifolium-var-longifolium/"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://www.texaswildbuds.com/eriogonum-longifolium.html"
+        ],
+        [
+          "Flora of North America",
+          "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250060374"
+        ]
+      ],
+      "note": "Regional var. longifolium reference: NPSOT 1–6 ft tall and 1–2 ft wide; Texas Wildbuds reports 3–6 ft. WFC primary page inaccessible during research, regional NPSOT and flora used. Exact broad palette taxon retained; no variety/nativity reassignment. Rosette leaves narrow and woolly-backed, stem leaves reduced, terminal tiny six-part pale green-white flowers. Clump division documented, no verified creeping spread; no colony overlay. Existing palette dimensions retained; stock and timing are editable estimates, not observed rates."
+    },
+    "tz-eryngium-yuccifolium": {
+      "scientific": "Eryngium yuccifolium",
+      "habit": "Taprooted perennial with dense stiff blue-green strap leaves, bristly margins and branched globular pale flower heads.",
+      "reference": {
+        "height": [
+          4,
+          5
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.4,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ERYU"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/eryngium-yuccifolium/common-name/rattlesnake-master/"
+        ],
+        [
+          "Wisconsin Extension",
+          "https://hort.extension.wisc.edu/articles/rattlesnake-master-eryngium-yuccifolium/"
+        ]
+      ],
+      "note": "NC State descriptive range 4–5 ft height and 2–3 ft spread; Wildflower Center notes up to 6 ft with 1-inch heads. Retain existing 4 × 2.5 ft design, separate source range from stock and timing estimates."
+    },
+    "tz-erythrina-herbacea": {
+      "scientific": "Erythrina herbacea",
+      "habit": "Seasonally deciduous woody-rooted subshrub with annual shoots",
+      "reference": {
+        "height": [
+          0,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 4.5,
+        "initialHeight": 0.75,
+        "initialSpread": 0.6,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ERHE4"
+        ]
+      ],
+      "note": "WFC upper 6 ft in dieback climates, up to 25 ft in frost-free areas; retained 4.5 ft regional target. Tuberous rootstock renews shoots after frost; root division possible but no evidence for unbounded clonal mat. Leafless spring flowers, red seeds in black constricted pods, prickles and trifoliolate leaves. Seeds toxic if ingested; no automated recruitment. Installation sizes and times are editable estimates, not field rates; zero lower bound means unknown; unknown spread/foliage null."
+    },
+    "tz-eustoma-exaltatum": {
+      "scientific": "Eustoma exaltatum",
+      "habit": "Erect annual with opposite waxy clasping leaves and large purple bell flowers",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.2,
+        "initialSpread": 0.25,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=EUEX5"
+        ],
+        [
+          "University of Arizona Extension",
+          "https://yavapaiplants.extension.arizona.edu/eustoma-exaltatum"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/eustoma-exaltatum/"
+        ]
+      ],
+      "note": "WFC 1–3 ft height, large bell-shaped corollas and dark throat; width unverified. Broad species identity retained, inland russellianum phenotype not a new subspecies record. Annual seed recruitment, no clonal fill or multi-year individual survival implied. Development changes upper forks, leaves and buds, not uniform scaling. Existing palette dimensions retained; stock and timing are editable estimates, not observed rates."
+    },
+    "tz-fleischmannia-incarnata": {
+      "scientific": "Fleischmannia incarnata",
+      "habit": "Loosely spreading or scandent perennial with opposite leaves and airy flower arrays",
+      "reference": {
+        "height": [
+          1,
+          5
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.8,
+        "spread": 2.5,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "San Antonio Water System",
+          "https://www.gardenstylesanantonio.com/plants/pink-thoroughwort/"
+        ],
+        [
+          "USGS Plants of Louisiana",
+          "https://warcapps.usgs.gov/PlantID/Species/Details/3429"
+        ],
+        [
+          "Missouri Plants",
+          "https://www.missouriplants.com/Fleischmannia_incarnata_page.html"
+        ],
+        [
+          "World Flora Online",
+          "https://worldfloraonline.org/taxon/wfo-0000130680"
+        ]
+      ],
+      "note": "SAWS gives 1–5 ft height and 1–3 ft width; upper heights may depend on neighboring support. Free-standing design target chosen below that maximum. Original WFC primary page was inaccessible; retain link but cite checked alternative sources. No documented rooting-at-nodes mechanism in these sources. Stock, timing and design target are editable estimates."
+    },
+    "tz-forestiera-pubescens": {
+      "scientific": "Forestiera pubescens",
+      "habit": "Deciduous arching dioecious shrub with opposite elbow-like branches",
+      "reference": {
+        "height": [
+          0,
+          15
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 9,
+        "spread": 8,
+        "initialHeight": 0.75,
+        "initialSpread": 0.6,
+        "heightYears": 6,
+        "spreadYears": 7
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=FOPU2"
+        ]
+      ],
+      "note": "WFC upper height 15 ft, often smaller; retains palette design. Opposite twigs and small leaves, yellow petal-less axillary flowers before foliage, blue-black drupes on female shrubs. Seeded sex consistent across stage and detail; fruit assumes pollination and is not guaranteed. No source-supported clonal expansion in evidence reviewed; no colony overlay. Installation sizes and times are editable estimates, not field rates; zero lower bound means unknown; unknown spread/foliage null."
+    },
+    "tz-frangula-caroliniana": {
+      "scientific": "Frangula caroliniana",
+      "habit": "Deciduous understory shrub or small tree with slender open branching",
+      "reference": {
+        "height": [
+          12,
+          15
+        ],
+        "spread": [
+          10,
+          15
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 16,
+        "spread": 10,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 12,
+        "spreadYears": 13
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=FRCA13"
+        ],
+        [
+          "University of Tennessee Extension",
+          "https://tnyards.utk.edu/frangula-caroliniana-rhamnus-caroliniana/"
+        ],
+        [
+          "UF IFAS",
+          "https://ask.ifas.ufl.edu/publication/st566"
+        ],
+        [
+          "Wildflower Center herbarium",
+          "https://www.wildflower.org/herbaria/show.php?id=737"
+        ]
+      ],
+      "note": "WFC typical 12–15 ft, potential 30 ft; Tennessee Extension typical 12–15 ft tall and 10–15 ft spread. UF/IFAS notes taller shaded examples. Alternate glossy elliptic leaves, small axillary greenish flowers, red-to-black drupes. No clonal overlay assumed; wildlife disperses fruit. Increasing scaffold stems, laterals and foliage sites, independent of season. Existing palette dimensions retained; stock and timing editable estimates, not observed rates."
+    },
+    "tz-fraxinus-pennsylvanica": {
+      "scientific": "Fraxinus pennsylvanica",
+      "habit": "Large deciduous tree with opposite branching and an oval crown",
+      "reference": {
+        "height": [
+          50,
+          70
+        ],
+        "spread": [
+          35,
+          50
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 60,
+        "spread": 42,
+        "initialHeight": 6,
+        "initialSpread": 3,
+        "heightYears": 25,
+        "spreadYears": 25
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/fraxinus-pennsylvanica/"
+        ],
+        [
+          "University of Florida IFAS (indexed record)",
+          "https://ask.ifas.ufl.edu/publication/ST266"
+        ],
+        [
+          "Utah State University Forestry Extension",
+          "https://extension.usu.edu/forestry/tree-identification/ashes/green-ash"
+        ]
+      ],
+      "note": "NC State Extension reports 50–70 ft height and 35–50 ft width, 5–9 leaflets, yellow fall color, opposite compound leaves, and primarily separate male/female trees with single-winged samaras on females. UF IFAS describes younger irregular crowns becoming oval. Female phenotype is a deterministic seed variation, not a pollination or sex-ratio simulation. No automatic seedling recruitment. Emerald ash borer is a major risk; NC State advises against planting new green ash. This visualization preserves the existing palette and can represent retained specimens; it is not a recommendation to plant or a prediction of survival. Design dimensions, stock and timing are editable estimates, not observed annual rates or guaranteed longevity."
+    },
+    "tz-funastrum-cynanchoides": {
+      "scientific": "Funastrum cynanchoides",
+      "habit": "Herbaceous perennial twining vine with woody root",
+      "reference": {
+        "height": [
+          0.5,
+          1
+        ],
+        "spread": [
+          5,
+          6
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 8,
+        "initialHeight": 0.75,
+        "initialSpread": 0.6,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=FUCY"
+        ],
+        [
+          "Arizona Cooperative Extension",
+          "https://yavapaiplants.extension.arizona.edu/funastrum-cynanchoides"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/funastrum-cynanchoides/"
+        ]
+      ],
+      "note": "NPSOT lists 0.5–1 ft height and 5–6 ft spread (low sprawling habit); WFC and Arizona Extension report stems up to 10 ft long, not supported vertical height. The 15 ft legacy supported design target is an editable estimate that exceeds reported stem length; coordinator should review default supported height. Opposite triangular to heart-shaped leaves, pale five-point fringed corollas and corona, elongated follicles and wind-dispersed silky seeds. Woody root, climbing and seed recruitment; no confirmed clonal mat. No autonomous host attachment or off-footprint recruitment. Installation and timing are editable estimates."
+    },
+    "tz-gaillardia-aestivalis": {
+      "scientific": "Gaillardia aestivalis",
+      "habit": "Fine branching upright herb with narrow alternate leaves and few three-lobed yellow rays",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2,
+        "initialHeight": 0.25,
+        "initialSpread": 0.35,
+        "heightYears": 1,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=GAAE"
+        ],
+        [
+          "University of Texas, Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Gaillardia%20aestivalis%20aestivalis.html"
+        ]
+      ],
+      "note": "WFC 1–2 ft and perennial; Williamson County flora describes locally annual-appearing var. aestivalis, taproot and no persistent basal rosette. Regional yellow rays, red-purple disk and typically 5–9 rays; other color forms not substituted. Broad palette identity retained. Width unverified. Timing illustrative, not survival or recruitment model. No confirmed clonal spread. Development increases branches, leaf nodes and peduncles. Existing palette dimensions retained; stock and timing editable estimates, not observed rates."
+    },
+    "tz-gaillardia-pulchella": {
+      "scientific": "Gaillardia pulchella",
+      "habit": "Branching annual or short-lived coastal perennial; seed-recruiting, not creeping",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2,
+        "initialHeight": 0.25,
+        "initialSpread": 0.3,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=GAPU"
+        ],
+        [
+          "Texas Tech University Plant Resources",
+          "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/herbaceous-info/Gaillardia_pulchella.php"
+        ],
+        [
+          "Missouri Botanical Garden indexed entry",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=e451%22&taxonid=277194"
+        ]
+      ],
+      "note": "TTU reports 1–2 ft height and 2–3 ft spread; WFC describes annual habit except short-lived coastal perennial and reseeding. The 0.5-year editable timing represents one season, not multi-year individual growth or persistent annual plant survival. Seed-recruiting meadow coverage requires a separate recruitment model; no continuous clonal mat assumed. Stock, timing and design target are editable estimates."
+    },
+    "tz-gaillardia-suavis": {
+      "scientific": "Gaillardia suavis",
+      "habit": "Taprooted basal rosette with solitary heads on naked peduncles",
+      "reference": {
+        "height": [
+          0,
+          2.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.6000000000000001,
+        "initialSpread": 0.6,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=GASU"
+        ],
+        [
+          "Flora of North America",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=250066790"
+        ]
+      ],
+      "note": "WFC upper height 30 inches often smaller. Basal leaves vary entire to pinnatifid; flower heads typically rayless, maroon-red disc flowers, occasional short early rays. Dense stands reported, but taproot and seed recruitment are not evidence of rhizomatous mat; no colony overlay. Seedheads with awned pappus scales simplified. Installation sizes and times editable estimates; zero lower bound unknown; unknown spread/foliage null."
+    },
+    "tz-garrya-ovata-ssp-lindheimeri": {
+      "scientific": "Garrya ovata ssp. lindheimeri",
+      "habit": "Dense evergreen shrub with opposite leathery elliptic leaves, pendulous green flower clusters and blue fruit.",
+      "reference": {
+        "height": [
+          5,
+          11
+        ],
+        "spread": [
+          5,
+          11
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 9,
+        "spread": 7,
+        "initialHeight": 0.8,
+        "initialSpread": 0.8,
+        "heightYears": 8,
+        "spreadYears": 9
+      },
+      "sources": [
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/silktassel-mexican"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=gaovl"
+        ],
+        [
+          "UT Austin Hays Flora",
+          "https://w3.biosci.utexas.edu/prc/HaysFlora/uts/garrya.html"
+        ]
+      ],
+      "note": "Austin guide provides height/spread 5–11 ft; WFC notes tree form can reach 15 ft. Dioecious; seed parity selects illustrative sex, male plants do not fruit. UT Hays Flora reports bird-dispersed seed volunteers, not confirmed clonal spread. No colony overlay. Existing palette targets preserved; installation stock and timing are editable design estimates, not measured growth rates."
+    },
+    "tz-glandularia-bipinnatifida": {
+      "scientific": "Glandularia bipinnatifida",
+      "habit": "Low spreading herb with ground-contact rooting stems and dissected foliage",
+      "reference": {
+        "height": [
+          0.328,
+          1.312
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 0.9,
+        "spread": 2,
+        "initialHeight": 0.25,
+        "initialSpread": 0.4,
+        "heightYears": 1.5,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "UT Austin Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Glandularia%20bipinnatifida.html"
+        ],
+        [
+          "Texas Tech University",
+          "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/herbaceous-info/Glandularia_bipinnatifida.php"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=GLBI2"
+        ]
+      ],
+      "note": "UT Austin Williamson County flora reports 10–40 cm stature (0.328–1.312 ft), decumbent to ascending stems and adventitious roots where nodes touch the ground; Texas Tech reports 1–2 ft spread. Wildflower Center describes rounded pink-purple clusters and divided foliage. Short-lived perennial or annual behavior varies. Within-footprint runner and branch count represents spreading architecture; actual rooting is not drawn below grade. Recommend separate low foliage/flower patch fill capacity estimates 0/.25/.65/.85/.9/.9 (installation/Y1/Y3/Y5/Y10/mature) subject to climate, mortality and competition; not measured closure or implied perpetual survival. Do not change shared colony logic. Editable design stock and timing estimates."
+    },
+    "tz-gleditsia-triacanthos": {
+      "scientific": "Gleditsia triacanthos",
+      "habit": "Large deciduous thorny tree with airy pinnate and bipinnate foliage",
+      "reference": {
+        "height": [
+          30,
+          75
+        ],
+        "spread": [
+          30,
+          75
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 70,
+        "spread": 45,
+        "initialHeight": 6,
+        "initialSpread": 2,
+        "heightYears": 25,
+        "spreadYears": 30
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=gltr"
+        ],
+        [
+          "US Forest Service FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/gletri"
+        ],
+        [
+          "US Forest Service Silvics",
+          "https://research.fs.usda.gov/silvics/honeylocust"
+        ]
+      ],
+      "note": "WFC 30–75 ft height and comparable spread; existing 70 x 45 ft design retained. Wild thorny form, not thornless cultivar. Branched trunk thorns, feathery pinnate/bipinnate foliage, greenish flowers, long twisted brown pods, yellow fall color. USFS documents root suckers and seed recruitment, not a continuous lawn; no automatic thicket overlay. Leaflet clusters enlarged at low LOD; actual crown density and branch taper need visual review. Existing native eligibility unchanged, BONAP county maps not rechecked. Installation and timing estimates, not observed rates."
+    },
+    "tz-grindelia-lanceolata": {
+      "scientific": "Grindelia lanceolata",
+      "habit": "Upright short-lived herb with toothed narrow leaves, terminal yellow daisies and resinous layered green involucres.",
+      "reference": {
+        "height": [
+          0.984251968503937,
+          4.921259842519685
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 3,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 1,
+        "spreadYears": 1.5
+      },
+      "sources": [
+        [
+          "Flora of North America via World Flora Online",
+          "https://worldfloraonline.org/taxon/wfo-0000001689"
+        ],
+        [
+          "MissouriPlants",
+          "https://missouriplants.com/Grindelia_lanceolata_page.html"
+        ]
+      ],
+      "note": "FNA via World Flora Online gives 30–150 cm height, 12–36 rays, usually toothed leaves, bracts mostly appressed to weakly spreading. Missouri Botanical Garden indexed description supports biennial/short-lived perennial; full page and WFC link inaccessible. No confirmed clonal mechanism; do not imply long-term individual survival. Existing palette targets preserved; installation stock and timing are editable design estimates, not measured growth rates."
+    },
+    "tz-hedeoma-acinoides": {
+      "scientific": "Hedeoma acinoides",
+      "habit": "Slender taprooted, short-lived annual herb",
+      "reference": {
+        "height": [
+          0.25,
+          0.6666666666666666
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1,
+        "spread": 1,
+        "initialHeight": 0.15,
+        "initialSpread": 0.15,
+        "heightYears": 0.25,
+        "spreadYears": 0.25
+      },
+      "sources": [
+        [
+          "University of Texas Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pdf/Hedeoma%20acinoides"
+        ],
+        [
+          "Texas Wildbuds (cites Enquist and Correll & Johnston)",
+          "https://texaswildbuds.com/hedeoma-acinoides.html"
+        ]
+      ],
+      "note": "Texas Wildbuds describes 3–8 inch typical height. WFC species page unavailable. Keep existing 1 ft design height and spread, recommend smaller 0.5–0.75 ft height for typical new planting. Stock and 0.25-year seasonal development estimates, not perennial survival. Spread unverified."
+    },
+    "tz-hedeoma-reverchonii": {
+      "scientific": "Hedeoma reverchonii",
+      "habit": "Small taprooted herb or subshrub with opposite branching and axillary flowers",
+      "reference": {
+        "height": [
+          0,
+          1.1482939632545932
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.4,
+        "heightYears": 1.5,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "UT Austin Williamson County flora var. reverchonii",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Hedeoma%20reverchonii%20reverchonii.html"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/hedeoma-reverchonii/"
+        ]
+      ],
+      "note": "UT Austin var. reverchonii to 35 cm; NPSOT species-level 1–2 ft height and spread, indicating variation. Retain compact 0.75 x 1.5 ft palette design. Regional variety approximation within existing species ID. Taproot and root-crown branching, seed recruitment, no verified rhizomes or creeping mat. Square stems, opposite narrow obovate leaves, paired axillary cymes, pale lavender two-lipped spotted flowers and nutlets. NPSOT semi-evergreen vs flora annual/perennial; dry state retains some leaves as illustrative stress. Microscopic hairs, spots and nutlets simplified; visual/browser review pending. Existing native eligibility unchanged, BONAP county maps not individually rechecked. Installation dimensions and timing estimated; zero lower bound means unknown."
+    },
+    "tz-helenium-amarum": {
+      "scientific": "Helenium amarum",
+      "habit": "Bushy upright annual with threadlike alternate leaves, raised yellow discs and drooping three-toothed yellow rays.",
+      "reference": {
+        "height": [
+          0.8333333333333334,
+          1.6666666666666667
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2,
+        "initialHeight": 0.15,
+        "initialSpread": 0.15,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/bitter-sneezeweed/"
+        ],
+        [
+          "Kew Plants of the World Online",
+          "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A118685-2/general-information"
+        ]
+      ],
+      "note": "Texas A&M describes 10–20 in tall annuals and all-yellow or red-brown-centered forms; Kew describes taprooted annual. Palette common name Southern Wild Hyacinth is erroneous; recommend coordinator change to Bitter Sneezeweed, retaining exact ID and scientific name. Seed recruitment only; no clonal fill. Development represents one growing season, not a multi-year individual; stock and timing illustrative. Original palette targets retained; stock and timing are editable estimates, not measured rates."
+    },
+    "tz-helianthus-maximiliani": {
+      "scientific": "Helianthus maximiliani",
+      "habit": "Tall rhizomatous perennial, erect leafy stems",
+      "reference": {
+        "height": [
+          3,
+          10
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 7,
+        "spread": 3,
+        "initialHeight": 0.75,
+        "initialSpread": 0.65,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=HEMA2"
+        ],
+        [
+          "University of Texas Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Helianthus%20maximiliani.html"
+        ],
+        [
+          "USDA Forest Service FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/helmax"
+        ]
+      ],
+      "note": "WFC gives 3–10 ft height; spread unverified. Existing 7 x 3 ft design retained. Stock and timing estimated, not measured."
+    },
+    "tz-hibiscus-laevis": {
+      "scientific": "Hibiscus laevis",
+      "habit": "Erect wetland perennial with axillary cups",
+      "reference": {
+        "height": [
+          0,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 3,
+        "initialHeight": 0.6,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=HILA2"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=HILA2"
+        ]
+      ],
+      "note": "Height reference from Wildflower Center; Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
+    },
+    "tz-hibiscus-moscheutos": {
+      "scientific": "Hibiscus moscheutos",
+      "habit": "Multi-stem wetland perennial, broad alternate leaves, large white-pink five-petaled flowers with crimson eye.",
+      "reference": {
+        "height": [
+          2,
+          6
+        ],
+        "spread": [
+          2,
+          5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 4,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=HIMO"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/muenchhusia-moscheutos/"
+        ],
+        [
+          "NC State Wetland Guide",
+          "https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10625"
+        ]
+      ],
+      "note": "NC State gives 2–6 ft height and 2–5 ft width under synonym Muenchhusia moscheutos; WFC notes up to 8 ft and local western subspecies complexity. Preserve species-level palette identity without new nativity claim. Clumping and division documented, not evidence of continuous creeping mat; local crown shoot increase only. No colony overlay. Original palette targets retained; stock and timing are editable estimates, not measured rates."
+    },
+    "tz-hydrocotyle-umbellata": {
+      "scientific": "Hydrocotyle umbellata",
+      "habit": "Low rhizomatous semi-aquatic perennial, peltate leaves on upright petioles",
+      "reference": {
+        "height": [
+          0.25,
+          0.83
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 1.5,
+        "initialHeight": 0.18,
+        "initialSpread": 0.3,
+        "heightYears": 1,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Wildflower Center herbarium",
+          "https://www.wildflower.org/herbaria/show.php?id=957"
+        ],
+        [
+          "UT Austin Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Hydrocotyle%20umbellata.html"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/hydrocotyle-umbellata/"
+        ]
+      ],
+      "note": "NC State 3–10 inches; UT flora up to 25 cm and round blades 13–63 mm. Rhizomes root at nodes; nominate bounded individual peltate leaf overlay in moist sites, illustrative additional capacity 0/.35/.75/.95/1/1, not measured. No flat sheet or off-footprint recruitment. Dry leaves illustrate stress, not overwinter survival. Existing palette height/spread retained. Stock and timing are editable estimates, not measured annual rates. Existing nativity decisions unchanged."
+    },
+    "tz-ilex-decidua": {
+      "scientific": "Ilex decidua",
+      "habit": "Deciduous twiggy multi-stem shrub or small tree",
+      "reference": {
+        "height": [
+          15,
+          30
+        ],
+        "spread": [
+          10,
+          15
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 20,
+        "spread": 12.5,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 15,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ILDE"
+        ],
+        [
+          "University of Florida IFAS Extension",
+          "https://ask.ifas.ufl.edu/publication/ST302"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/ilex-decidua/"
+        ]
+      ],
+      "note": "WFC height 15–30 ft, UF IFAS cultivated spread 10–15 ft and height 10–15 ft. Existing 20 x 12.5 ft design retained. Stock and times estimated; pollinated female display conditional, not guaranteed."
+    },
+    "tz-ipomopsis-rubra": {
+      "scientific": "Ipomopsis rubra",
+      "habit": "Biennial with finely divided rosette and narrow upright bloom spike",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 1.2,
+        "initialHeight": 0.3,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 1
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=IPRU2"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ipru2"
+        ]
+      ],
+      "note": "Height reference from Wildflower Center; Typical flowering stems 2–4 ft; exceptional 6 ft; first-year rosette not a mature stalk. Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
+    },
+    "tz-juglans-microcarpa": {
+      "scientific": "Juglans microcarpa",
+      "habit": "Small irregular rounded deciduous tree with fine pinnate foliage",
+      "reference": {
+        "height": [
+          0,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 30,
+        "spread": 25,
+        "initialHeight": 7,
+        "initialSpread": 3.5,
+        "heightYears": 25,
+        "spreadYears": 30
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=JUMI"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=51"
+        ]
+      ],
+      "note": "TFS up to 30 ft; 11–25 narrow leaflets, hanging catkins, small green husked walnuts. Crown tier, secondary branches and foliage sprays develop. Low LOD simplifies leaflet count and enlarges silhouettes. No clonal colony assumed. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
+    },
+    "tz-juglans-nigra": {
+      "scientific": "Juglans nigra",
+      "habit": "Large deciduous tree with high rounded spreading crown and pinnately compound foliage",
+      "reference": {
+        "height": [
+          50,
+          75
+        ],
+        "spread": [
+          50,
+          75
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 70,
+        "spread": 50,
+        "initialHeight": 6,
+        "initialSpread": 3,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/juglans-nigra/"
+        ],
+        [
+          "Cornell woody plant database",
+          "https://woodyplants.cals.cornell.edu/plant/122"
+        ]
+      ],
+      "note": "Cornell reports 50–75 ft height and equal spread. Elevated scaffold limbs, dark bark, alternate compound foliage with many serrate lanceolate leaflets, spring catkins, round green-husked walnuts and yellow autumn leaves. Lower LOD reduces leaflet pairs; enlarged foliage approximates canopy coverage, not botanical leaf dimensions. Seed-based recruitment; no automatic clonal overlay. Existing palette design dimensions retained. Stock and timing are editable estimates; existing eligibility unchanged."
+    },
+    "tz-juncus-texanus": {
+      "scientific": "Juncus texanus",
+      "habit": "Rhizomatous aquatic perennial forming dense upright stands",
+      "reference": {
+        "height": [
+          0.8202099737532809,
+          1.804461942257218
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2,
+        "initialHeight": 0.35,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "University of Texas Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pdf/Juncus%20texanus"
+        ],
+        [
+          "Kew Plants of the World Online",
+          "https://powo.science.kew.org/taxon/132341-2"
+        ]
+      ],
+      "note": "UT regional flora gives 25–55 cm (0.82–1.80 ft), spread unverified. Existing estimated 3 x 2 ft design retained for compatibility, recommend coordinator reduce typical new-placement height to 1.5 ft. Stock and timing estimates only. Actual geometry uses regional 55 cm height scale before renderer normalization."
+    },
+    "tz-juniperus-ashei": {
+      "scientific": "Juniperus ashei",
+      "habit": "Evergreen tree with crooked radiating trunks and irregular rounded crown",
+      "reference": {
+        "height": [
+          0,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 25,
+        "spread": 22,
+        "initialHeight": 4,
+        "initialSpread": 2.5,
+        "heightYears": 30,
+        "spreadYears": 35
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=JUAS"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=juas"
+        ]
+      ],
+      "note": "Height from Wildflower Center; Rarely exceeds 30 ft. Spread unverified. Zero denotes unspecified lower bound. Targets, stock and maturation timing are illustrative editable estimates, not measured growth rates. Nativity unchanged; independent county BONAP verification outstanding."
+    },
+    "tz-juniperus-virginiana": {
+      "scientific": "Juniperus virginiana",
+      "habit": "Evergreen conifer, pyramidal juvenile and irregular columnar mature crown",
+      "reference": {
+        "height": [
+          30,
+          40
+        ],
+        "spread": [
+          10,
+          20
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 47.5,
+        "spread": 25,
+        "initialHeight": 6,
+        "initialSpread": 2.5,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=JUVI"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/juniperus-virginiana/"
+        ]
+      ],
+      "note": "NC State typical 30–40 x 10–20 ft; Wildflower Center up to 90 ft and variable mature form. Keep existing larger design target. Flattened scaly sprays approximated with narrow folded foliage, not needles; winter bronze; female blue seed cones. Seed colonization, not clonal mat. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
+    },
+    "tz-justicia-americana": {
+      "scientific": "Justicia americana",
+      "habit": "Erect rhizomatous aquatic perennial forming shoreline stands",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 3,
+        "initialHeight": 0.4,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=JUAM"
+        ],
+        [
+          "Missouri Department of Conservation",
+          "https://mdc.mo.gov/discover-nature/field-guide/american-water-willow"
+        ],
+        [
+          "Texas A&M AquaPlant",
+          "https://aquaplant.tamu.edu/plant-identification/alphabetical-index/water-willow-american-water-willow/"
+        ]
+      ],
+      "note": "Missouri conservation gives typical 1 ft, up to 3 ft. Opposite narrow lanceolate leaves, axillary pedunculate spikes, white bilabiate flowers with purple markings. Creeping rhizomes form stands; nominate bounded upright leafy shoot overlay in shallow water, illustrative 0/.3/.65/.9/1/1. No flat mat or assumed spread outside footprint. Existing palette height/spread retained. Stock and timing are editable estimates, not measured annual rates. Existing nativity decisions unchanged."
+    },
+    "tz-leersia-oryzoides": {
+      "scientific": "Leersia oryzoides",
+      "habit": "Rhizomatous, leafy wetland grass with open branched panicles",
+      "reference": {
+        "height": [
+          2.5,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 3,
+        "initialHeight": 0.7,
+        "initialSpread": 0.7,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Tennessee Extension",
+          "https://tnyards.utk.edu/leersia-oryzoides/"
+        ],
+        [
+          "NC Wetlands Guide",
+          "https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10652"
+        ]
+      ],
+      "note": "Height 2.5–5 ft from Tennessee Extension; individual patch spread unknown. Rhizomatous upright wetland stands; candidate future upright fill, visual capacity 0/.25/.65/.85/1/1 (installation/Y1/Y3/Y5/Y10/mature), illustrative not measured. Rough blade edges not individually modeled. Editable stock, patch width and timing estimates, not field measurements."
+    },
+    "tz-leptochloa-dubia": {
+      "scientific": "Leptochloa dubia",
+      "habit": "Warm-season perennial bunchgrass with wiry culms",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LEDU"
+        ],
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/green-sprangletop/"
+        ]
+      ],
+      "note": "Height reference from Texas A&M AgriLife; Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
+    },
+    "tz-leucaena-retusa": {
+      "scientific": "Leucaena retusa",
+      "habit": "Open multi-stem small tree with bipinnate foliage and golden spherical flowers",
+      "reference": {
+        "height": [
+          12,
+          20
+        ],
+        "spread": [
+          12,
+          15
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 10,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 8,
+        "spreadYears": 10
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LERE5"
+        ],
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/goldenball-leadtree"
+        ]
+      ],
+      "note": "Austin 12–20+ ft height and 12–15 ft spread; palette 15 x 10 retained. Airy canopy, bipinnate leaf approximation and golden globose heads. Branches, compound leaves and flower sites develop independently. Pods simplified. No continuous colony. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
+    },
+    "tz-lindera-benzoin": {
+      "scientific": "Lindera benzoin",
+      "habit": "Rounded multi-stem deciduous shrub",
+      "reference": {
+        "height": [
+          6,
+          12
+        ],
+        "spread": [
+          6,
+          12
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 10,
+        "spread": 10,
+        "initialHeight": 1.8,
+        "initialSpread": 1.4,
+        "heightYears": 8,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Tennessee Extension",
+          "https://tnyards.utk.edu/lindera-benzoin/"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/lindera-benzoin/"
+        ]
+      ],
+      "note": "Tennessee Extension reports 6–12 ft height and width. Dioecious; only even seeds illustrate female fruiting (requires pollination). Early stage represents spring flowers before foliage. No verified continuous colony mechanism. Stock, design and timing estimates, not field measurements."
+    },
+    "tz-lindheimera-texana": {
+      "scientific": "Lindheimera texana",
+      "habit": "Annual taprooted herb with ascending upper flowering branches",
+      "reference": {
+        "height": [
+          1,
+          3.94
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1,
+        "initialHeight": 0.25,
+        "initialSpread": 0.3,
+        "heightYears": 1,
+        "spreadYears": 1
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LITE3"
+        ],
+        [
+          "UT Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Lindheimera%20texana.html"
+        ]
+      ],
+      "note": "Height reference from UT Williamson County flora; Converted typical 30–120 cm; source also reports smaller and taller outliers. Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
+    },
+    "tz-lobelia-cardinalis": {
+      "scientific": "Lobelia cardinalis",
+      "habit": "Wetland perennial with upright scarlet racemes and overwintering basal rosettes",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 1.5,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LOCA2"
+        ],
+        [
+          "University of Maryland Extension",
+          "https://extension.umd.edu/resource/cardinal-flower"
+        ]
+      ],
+      "note": "UMD 2–4 ft; Wildflower Center upper 6 ft. Basal offsets replace spent flowering rosettes, increasing clump width; TPWD confirms winter rosette. Bright red asymmetric flowers with three lower and two upper lobes, capsules simplified. Candidate for separate wetland clump fill: 0/.15/.45/.7/.9/1 visual additional capacity only, not measured rate. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
+    },
+    "tz-lonicera-albiflora": {
+      "scientific": "Lonicera albiflora",
+      "habit": "Deciduous arching shrub with long sometimes twining branches",
+      "reference": {
+        "height": [
+          4,
+          10
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 6.5,
+        "spread": 8,
+        "initialHeight": 1.5,
+        "initialSpread": 1.25,
+        "heightYears": 4,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LOAL"
+        ],
+        [
+          "UT Austin Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Lonicera%20albiflora.html"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/lonicera-albiflora/"
+        ]
+      ],
+      "note": "Wildflower Center usually 4 ft shrub, long branches to 10 ft. Opposite oval leaves; terminal connate leaf pair beneath cream bilabiate flowers, orange-red berries. Arching supported branches approximated; no support geometry or automatic recruitment. No verified clonal mat mechanism. Existing palette height/spread retained. Stock and timing editable estimates, not measured rates. Existing nativity decisions unchanged."
+    },
+    "tz-lonicera-sempervirens": {
+      "scientific": "Lonicera sempervirens",
+      "habit": "Woody twining vine with opposite leaves and terminal trumpet clusters",
+      "reference": {
+        "height": [
+          10,
+          20
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 12,
+        "spread": 5,
+        "initialHeight": 1.5,
+        "initialSpread": 0.8,
+        "heightYears": 5,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/lonicera-sempervirens/"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LOSE"
+        ]
+      ],
+      "note": "NC State gives 10–20 ft height with support. Width and support dimensions are design estimates. Evergreen to deciduous according to climate; dry stage retains sparse leaves. No assumed spread into neighboring objects. Installation and development timing are editable estimates."
+    },
+    "tz-ludwigia-octovalvis": {
+      "scientific": "Ludwigia octovalvis",
+      "habit": "Erect branched wetland herb or subshrub",
+      "reference": {
+        "height": [
+          0,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LUOC"
+        ],
+        [
+          "Wildflower Center herbarium",
+          "https://www.wildflower.org/herbaria/show.php?id=168"
+        ],
+        [
+          "UT Williamson County flora, regional subsp. octovalvis",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Ludwigia%20octovalvis%20octovalvis.html"
+        ]
+      ],
+      "note": "Height reference from Wildflower Center herbarium; Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
+    },
+    "tz-lupinus-texensis": {
+      "scientific": "Lupinus texensis",
+      "habit": "Annual basal rosette with palmate foliage and white-tipped blue racemes",
+      "reference": {
+        "height": [
+          0.5,
+          1.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.15,
+        "initialSpread": 0.25,
+        "heightYears": 0.25,
+        "spreadYears": 0.25
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LUTE"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LUTE"
+        ]
+      ],
+      "note": "WFC stems 6–18 inches, upper plant height 60 cm. Annual with taproot; annual renewal from seed, not perennial growth or clonal spread. Timing .25-year illustrative minimum for a single growing season, not prediction of annual stand persistence. White terminal buds and pea-like florets; dry pods. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
+    },
+    "tz-maclura-pomifera": {
+      "scientific": "Maclura pomifera",
+      "habit": "Dense low-branched deciduous tree, often forming rounded irregular crown",
+      "reference": {
+        "height": [
+          30,
+          40
+        ],
+        "spread": [
+          20,
+          40
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 40,
+        "spread": 25,
+        "initialHeight": 5,
+        "initialSpread": 2.5,
+        "heightYears": 20,
+        "spreadYears": 25
+      },
+      "sources": [
+        [
+          "UF IFAS extension",
+          "https://ask.ifas.ufl.edu/publication/ST368"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/maclura-pomifera/"
+        ],
+        [
+          "US Forest Service FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/macpom"
+        ]
+      ],
+      "note": "UF IFAS height 30–40 ft and spread 20–40 ft; other sources broader. Alternate entire glossy ovate leaves, thorny twigs, yellow fall foliage, inconspicuous spring flowers, large bumpy yellow-green aggregate fruit on female trees only (illustrative sex selected deterministically). Coppice/sprouting not represented as uncontrolled colony growth. No automatic woody overlay; foliage dimensions stylized. Existing palette design dimensions retained. Stock and timing are editable estimates; existing eligibility unchanged."
+    },
+    "tz-mahonia-swaseyi": {
+      "scientific": "Mahonia swaseyi",
+      "habit": "Dense evergreen pinnate-leaved shrub",
+      "reference": {
+        "height": [
+          3,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 4.5,
+        "initialHeight": 1,
+        "initialSpread": 0.9,
+        "heightYears": 7,
+        "spreadYears": 7
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MASW"
+        ],
+        [
+          "Wildflower Center expert response",
+          "https://www.wildflower.org/expert/show.php?frontpage=true&id=5163"
+        ],
+        [
+          "NPSOT (Berberis swaseyi synonym)",
+          "https://www.npsot.org/posts/native-plant/berberis-swaseyi/"
+        ]
+      ],
+      "note": "Wildflower Center expert response 3–6 ft height; spread unknown. Preserve Mahonia swaseyi palette name despite alternate Berberis treatment. No verified continuous colony mechanism. Stock, design and timing estimates, not field measurements."
+    },
+    "tz-mahonia-trifoliolata": {
+      "scientific": "Mahonia trifoliolata",
+      "habit": "Rigid spreading evergreen shrub with gray-green spiny trifoliate leaves",
+      "reference": {
+        "height": [
+          3,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 6,
+        "initialHeight": 1.2,
+        "initialSpread": 1.3,
+        "heightYears": 7,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MATR3"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MATR3"
+        ]
+      ],
+      "note": "Height from Wildflower Center; Typical 3–6 ft; favorable conditions may reach 10 ft. Spread unverified. Zero denotes unspecified lower bound. Targets, stock and maturation timing are illustrative editable estimates, not measured growth rates. Nativity unchanged; independent county BONAP verification outstanding."
+    },
+    "tz-malus-ioensis-var-texana": {
+      "scientific": "Malus ioensis var. texana",
+      "habit": "Small intricately branched deciduous tree or thicket-forming shrub",
+      "reference": {
+        "height": [
+          0,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 20,
+        "spread": 12.5,
+        "initialHeight": 5,
+        "initialSpread": 2.5,
+        "heightYears": 15,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MAIOT8"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/february-2008/"
+        ]
+      ],
+      "note": "Wildflower Center upper height 30 ft, pink and white flowers; NPSOT describes toothed leaves and green 0.5–1 inch pomes. Existing design envelope retained. Historical Sargent account notes dense thickets; clonal mechanism not independently confirmed, no automatic colony fill. Initial stock and target timing estimated, not measured."
+    },
+    "tz-manfreda-maculosa": {
+      "scientific": "Manfreda maculosa",
+      "habit": "Low spotted succulent rosettes with tall slender flowering stalks",
+      "reference": {
+        "height": [
+          3,
+          4
+        ],
+        "spread": [
+          4,
+          6
+        ],
+        "foliage": [
+          0.42,
+          0.67
+        ]
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.35,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MAMA7"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/manfreda-maculosa/"
+        ],
+        [
+          "Central Texas Gardener",
+          "https://www.centraltexasgardener.org/resource/native-perennials-barbara-wright-wrights-nursery/"
+        ]
+      ],
+      "note": "Wildflower Center foliage 5–8 inches, Central Texas Gardener flower stalk up to 3–4 ft, NPSOT spread 4–6 ft (likely mature offset patch; not assumed individual rosette diameter). Existing 1.5 x 1.5 ft design retained; coordinator should consider separate flowering height and larger mature colony footprint, since Studio normalizes overall mesh height. Sources disagree on evergreen vs deciduous; dry stage reduced foliage represents stress. Offsets documented by WFC; nominate distinct rosette fill rather than sheet, illustrative 0/.08/.25/.50/.8/1, site dependent. No automatic recruitment. Existing palette height/spread retained. Stock and timing editable estimates, not measured rates. Existing nativity decisions unchanged."
+    },
+    "tz-marshallia-caespitosa": {
+      "scientific": "Marshallia caespitosa",
+      "habit": "Clumping perennial with basal foliage and terminal disk-floret heads",
+      "reference": {
+        "height": [
+          1,
+          1.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Missouri Botanical Garden (indexed record)",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?isprofile=0&taxonid=277450"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://texaswildbuds.com/marshallia-caespitosa.html"
+        ],
+        [
+          "Wildflower Center Central Texas list",
+          "https://www.wildflower.org/collections/printable.php?collection=centex_container"
+        ]
+      ],
+      "note": "Missouri Botanical Garden indexed result gives 1–1.5 ft height and clumping habit; full page unavailable. No verified creeping colony mechanism; spread unknown. White disk florets, no daisy rays. Editable stock, design and timing estimates."
+    },
+    "tz-marsilea-macropoda": {
+      "scientific": "Marsilea macropoda",
+      "habit": "Rhizomatous shoreline fern with four-part leaf blades",
+      "reference": {
+        "height": [
+          0.5,
+          1
+        ],
+        "spread": [
+          0,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 2,
+        "initialHeight": 0.2,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MAMA9"
+        ],
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/clover-fern"
+        ],
+        [
+          "Botanical Research Institute of Texas",
+          "https://ferns.brit.org/?q=node%2F73"
+        ]
+      ],
+      "note": "Height reference from City of Austin; Spread reference from same source; zero lower bound denotes unspecified minimum. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
+    },
+    "tz-matelea-biflora": {
+      "scientific": "Matelea biflora",
+      "habit": "Non-twining prostrate perennial from central woody rootstock",
+      "reference": {
+        "height": [
+          0.1667,
+          0.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 0.35,
+        "spread": 4,
+        "initialHeight": 0.16,
+        "initialSpread": 0.6,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MABI6"
+        ],
+        [
+          "PlantNative species guide",
+          "https://plantnative.org/native-plants/star-milkvine-matelea-biflora.htm"
+        ],
+        [
+          "Flora of North America",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=250131256"
+        ]
+      ],
+      "note": "WFC prostrate stems to 2 ft, FNA non-twining habit and dark maroon flowers. PlantNative 2–6 inches tall; width unverified, 4 ft estimated maximum envelope from opposite 2 ft stems. Existing palette 8 ft height is inconsistent with exact taxon; recommend 0.35 ft height and 4 ft spread for new placements only. No palette edit. Branch count and length develop; no evidence of node rooting. No continuous mat. Initial stock and target timing estimated, not measured."
+    },
+    "tz-matelea-reticulata": {
+      "scientific": "Matelea reticulata",
+      "habit": "Slender perennial twining vine climbing through woody vegetation",
+      "reference": {
+        "height": [
+          6,
+          12
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 8,
+        "spread": 5,
+        "initialHeight": 1,
+        "initialSpread": 0.65,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MARE4"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/matelea-reticulata/"
+        ],
+        [
+          "Flora of North America",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=250131268"
+        ]
+      ],
+      "note": "NPSOT height 6–12 ft and spread 1–2 ft; existing 5-ft supported envelope intentionally retained, not free-standing width. FNA pale green corolla with dark reticulate lobes and reflective center. Opposite cordate foliage, follicles and wind-dispersed seeds. Seed/rootstock renewal does not establish clonal mat fill. Synonym Gonolobus reticulatus; preserve exact palette name. Existing palette height/spread retained. Stock and timing editable estimates, not measured rates. Existing nativity decisions unchanged."
+    },
+    "tz-maurandella-antirrhiniflora": {
+      "scientific": "Maurandella antirrhiniflora",
+      "habit": "Herbaceous scrambling climber with clasping leaf stalks and axillary flowers",
+      "reference": {
+        "height": null,
+        "spread": [
+          3,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 3,
+        "initialHeight": 0.6,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MAAN9"
+        ],
+        [
+          "University of Arizona Extension",
+          "https://yavapaiplants.extension.arizona.edu/maurandella-antirrhiniflora"
+        ]
+      ],
+      "note": "Wildflower Center describes 3 by 3 ft groundcover footprint and stems usually 5 ft or longer, up to about 10 ft. Stem length is not vertical height; height unknown without support. Can trail, climb or scramble; winter dieback illustrated by sparse dry shoots. Petiole coils simplified. Groundcover use does not establish rhizomes or rooting at nodes. Installation and development timing are editable estimates."
+    },
+    "tz-menodora-longiflora": {
+      "scientific": "Menodora longiflora",
+      "habit": "Erect branching perennial with narrow leaves and long yellow trumpet flowers",
+      "reference": {
+        "height": [
+          1.5,
+          3
+        ],
+        "spread": [
+          2,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MELO2"
+        ],
+        [
+          "Texas Wildbuds regional flora",
+          "https://texaswildbuds.com/menodora-longiflora.html"
+        ],
+        [
+          "New Mexico Office of the State Engineer",
+          "https://plantlist.ose.nm.gov/plantlist/report/343"
+        ]
+      ],
+      "note": "Texas Wildbuds 1.5–3 ft, long floral tubes 1–2.25 in, five pointed yellow lobes; New Mexico OSE landscape list 2 ft tall/wide. Opposite lower and alternate upper leaves; capsule simplified. No confirmed clonal spreading mechanism. Initial stock and target timing estimated, not measured."
+    },
+    "tz-merremia-dissecta": {
+      "scientific": "Merremia dissecta",
+      "habit": "Vigorous perennial twining vine with deeply palmately divided leaves",
+      "reference": {
+        "height": [
+          10,
+          12
+        ],
+        "spread": [
+          0.25,
+          0.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 9,
+        "spread": 6,
+        "initialHeight": 1,
+        "initialSpread": 0.65,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MEDI2"
+        ],
+        [
+          "Wildflower Center herbarium",
+          "https://www.wildflower.org/herbaria/show.php?id=153"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/merremia-dissecta/"
+        ],
+        [
+          "University of Florida IFAS",
+          "https://plant-directory.ifas.ufl.edu/plant-directory/merremia-dissecta/"
+        ]
+      ],
+      "note": "NPSOT height 10–12 ft, listed spread .25–.5 ft not supported canopy width; preserve 9 x 6 ft design. White funnel with burgundy throat; seven deep palmately divided simple leaf lobes; enlarged brown persistent fruiting calyx. NPSOT reports rhizomes and self-seeding, recommend only future support-constrained vine fill, never generic ground mat. No off-footprint recruitment. Existing palette height/spread retained. Stock and timing editable estimates, not measured rates. Existing nativity decisions unchanged."
+    },
+    "tz-mimosa-borealis": {
+      "scientific": "Mimosa borealis",
+      "habit": "Spreading prickly deciduous shrub with bipinnate leaves",
+      "reference": {
+        "height": [
+          2,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 5,
+        "initialHeight": 1,
+        "initialSpread": 0.8,
+        "heightYears": 5,
+        "spreadYears": 6
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MIBO2"
+        ],
+        [
+          "Texas A&M Rangeland Plants",
+          "https://rangeplants.tamu.edu/plant/fragrant-mimosa/nggallery/slideshow"
+        ]
+      ],
+      "note": "Wildflower Center gives 2–6 ft height and half-inch flower heads. Width unknown. No rhizomatous spread inferred. Stock, design and timing estimates, not field measurements."
+    },
+    "tz-mimosa-texana": {
+      "scientific": "Mimosa texana",
+      "habit": "Deciduous intricately twigged prickly shrub",
+      "reference": {
+        "height": [
+          3,
+          7
+        ],
+        "spread": [
+          3,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 3.5,
+        "initialHeight": 1,
+        "initialSpread": 1,
+        "heightYears": 5,
+        "spreadYears": 6
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MITE6"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/mimosa-texana/"
+        ]
+      ],
+      "note": "Height from Native Plant Society of Texas; Spread range from same source. Zero denotes unspecified lower bound. Targets, stock and maturation timing are illustrative editable estimates, not measured growth rates. Nativity unchanged; independent county BONAP verification outstanding."
+    },
+    "tz-monarda-citriodora": {
+      "scientific": "Monarda citriodora",
+      "habit": "Annual or biennial erect mint with tiered lavender whorls",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.2,
+        "initialSpread": 0.25,
+        "heightYears": 0.25,
+        "spreadYears": 0.25
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MOCI"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/monarda-citriodora/"
+        ],
+        [
+          "University of Arizona Extension",
+          "https://yavapaiplants.extension.arizona.edu/monarda-citriodora"
+        ]
+      ],
+      "note": "NC State 1–3 ft, interrupted flower whorls; Arizona Extension documents 3–6 tiers and drooping bracts. Seed renewal, not perennial crown expansion. .25-year target timing is illustrative minimum for a single cohort; no guarantee of meadow persistence. Initial stock and target timing estimated, not measured."
+    },
+    "tz-monarda-fistulosa": {
+      "scientific": "Monarda fistulosa",
+      "habit": "Rhizomatous perennial with upright square stems and lavender terminal heads",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2,
+        "initialHeight": 0.45,
+        "initialSpread": 0.45,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/"
+        ],
+        [
+          "South Dakota State University",
+          "https://openprairie.sdstate.edu/nativeplant/20/"
+        ]
+      ],
+      "note": "NC State gives 2–4 ft height; SDSU documents rhizomatous perennial and square stems. Opposite serrate foliage and lavender tubular florets radiate from bracted heads. Nominate bounded upright shoot fill for compatible meadow beds, illustrative capacity 0/.15/.45/.75/1/1; site-dependent, not observed rate. Persistent dry heads, not seed recruitment simulation. Existing palette height/spread retained. Stock and timing are editable estimates, not measured annual rates. Existing nativity decisions unchanged."
+    },
+    "tz-monarda-punctata": {
+      "scientific": "Monarda punctata",
+      "habit": "Short-lived upright herb with stacked bracted flower whorls",
+      "reference": {
+        "height": [
+          0.5,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MOPU"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/monarda-punctata/"
+        ],
+        [
+          "Flora of Pennsylvania",
+          "https://www.paenflowered.org/apgii/lamiales/lamiaceae/monarda/monarda-punctata"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/monarda-punctata/"
+        ]
+      ],
+      "note": "Wildflower Center height 0.5–almost 3 ft; Flora of Pennsylvania spread 1–3 ft. Rhizomes can form loose clumps, self-seeds readily; NPSOT calls it short-lived. Recommend conditional upright patch fill capacity 0/.15/.40/.60/.75/.75 (illustrative, not rates); no assumption of continuous perennial occupancy. Editable stock, design and timing estimates."
+    },
+    "tz-morus-microphylla": {
+      "scientific": "Morus microphylla",
+      "habit": "Small multistemmed deciduous tree with irregular crown",
+      "reference": {
+        "height": [
+          20,
+          30
+        ],
+        "spread": [
+          20,
+          30
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 22,
+        "spread": 22,
+        "initialHeight": 4,
+        "initialSpread": 2.5,
+        "heightYears": 20,
+        "spreadYears": 25
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MOMI"
+        ],
+        [
+          "UC Davis Arboretum",
+          "https://arboretum.ucdavis.edu/tree-database/texas-mulberry-morus-microphylla"
+        ]
+      ],
+      "note": "Height from UC Davis Arboretum; Spread range from same source. Zero denotes unspecified lower bound. Targets, stock and maturation timing are illustrative editable estimates, not measured growth rates. Nativity unchanged; independent county BONAP verification outstanding."
+    },
+    "tz-morus-rubra": {
+      "scientific": "Morus rubra",
+      "habit": "Broad rounded deciduous tree with large rough toothed variably lobed leaves",
+      "reference": {
+        "height": [
+          0,
+          65
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 47.5,
+        "spread": 35,
+        "initialHeight": 7,
+        "initialSpread": 4,
+        "heightYears": 25,
+        "spreadYears": 30
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MORU2"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MORU2"
+        ]
+      ],
+      "note": "WFC upper 65 ft, yellow autumn foliage, aggregate fruit 0.75–1.25 inches. Fruit-bearing representation is illustrative, not all trees fruit. Large broad serrate leaves with occasional lobed forms, hanging flower catkins and red-black fruit. Branch tiers and leafy shoots change; no continuous colony fill. Initial stock and target timing estimated, not measured."
+    },
+    "tz-muhlenbergia-dubia": {
+      "scientific": "Muhlenbergia dubia",
+      "habit": "Dense tufted nonrhizomatous perennial with erect narrow panicles",
+      "reference": {
+        "height": [
+          0.98,
+          3.28
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2,
+        "initialHeight": 0.55,
+        "initialSpread": 0.45,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "FNA treatment via Open Herbarium",
+          "https://openherbarium.org/portal/taxa/index.php?clid=0&taxauthid=1&tid=630304"
+        ],
+        [
+          "City of Austin plant guide",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/muhly-pine"
+        ]
+      ],
+      "note": "FNA culms 30–100 cm, blades 10–60 cm x 1–2 mm, contracted panicles 10–40 cm x .6–2.4 cm; not rhizomatous. Austin 1–3 ft H/W, identifies native to Texas outside Edwards Plateau/Blackland Prairie; preserve existing eligibility, flag county-range verification to coordinator (BONAP colors not checked). No spreading colony overlay. Dry stage tan stress, not mandatory annual dieback. Existing palette height/spread retained. Stock and timing are editable estimates, not measured annual rates. Existing nativity decisions unchanged."
+    },
+    "tz-muhlenbergia-reverchonii": {
+      "scientific": "Muhlenbergia reverchonii",
+      "habit": "Dense fine-leaved bunchgrass with curled basal blades and open panicles",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=MURE2"
+        ],
+        [
+          "USDA grass guide",
+          "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo24344/pdf/GOVPUB-A-PURL-gpo24344.pdf#page=121"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/muhlenbergia-reverchonii/"
+        ]
+      ],
+      "note": "Height 1–3 ft from USDA indexed text; Wildflower Center and NPSOT describe persistent curled basal blades. Bunch architecture, not a creeping mat. Panicle branches and individual spikelets simplified. Editable stock, patch width and timing estimates, not field measurements."
+    },
+    "tz-muhlenbergia-schreberi": {
+      "scientific": "Muhlenbergia schreberi",
+      "habit": "Fine-textured warm-season creeping grass",
+      "reference": {
+        "height": [
+          0.75,
+          1.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/muhlenbergia-schreberi/"
+        ],
+        [
+          "Missouri WeedID",
+          "https://weedid.missouri.edu/weedinfo.cfm?weed_id=181"
+        ],
+        [
+          "Virginia Tech",
+          "https://weedid.cals.vt.edu/profile/543/"
+        ]
+      ],
+      "note": "Surface shoots root at nodes; often called stolons, Virginia Tech distinguishes from true stolons. Candidate low blade patch fill 0/.3/.7/.9/1/1 illustrative; winter tan; seed recruitment and barrier constraints not simulated. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-muhlenbergia-utilis": {
+      "scientific": "Muhlenbergia utilis",
+      "habit": "Rhizomatous fine grass, short slender culms, threadlike blades and tiny interrupted contracted panicles.",
+      "reference": {
+        "height": [
+          0.6561679790026247,
+          1.3123359580052494
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Kew GrassBase",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:164921-2/general-information"
+        ]
+      ],
+      "note": "Scaly creeping rhizomes documented by Kew GrassBase; recommend low upright fine-shoot fill, not a solid mat. Seedheads unawned. Palette 2 ft height exceeds GrassBase 20–40 cm culms; retain target pending coordinator review. Current palette targets retained; installation and timing are estimates, not measured rates. Unknown ranges null."
+    },
+    "tz-nemophila-phacelioides": {
+      "scientific": "Nemophila phacelioides",
+      "habit": "Sprawling annual, pinnately lobed leaves, five blue lobes with pale center",
+      "reference": {
+        "height": [
+          0.328,
+          1.312
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 0.25,
+        "spreadYears": 0.25
+      },
+      "sources": [
+        [
+          "UT Austin Williamson County Flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Nemophila%20phacelioides.html"
+        ],
+        [
+          "UT Austin Wildflowers of Texas",
+          "https://w3.biosci.utexas.edu/prc/wildflowers/flower/nemophila-phacelioides"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=NEPH"
+        ]
+      ],
+      "note": "UT Williamson County flora 10–40 cm. Existing 0.75 × 1.5 ft target retained. Width unverified. Installation stock, timing and any unsourced widths are editable estimates."
+    },
+    "tz-neptunia-lutea": {
+      "scientific": "Neptunia lutea",
+      "habit": "Low trailing unarmed perennial with bipinnate leaves",
+      "reference": {
+        "height": [
+          0,
+          1
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 0.6,
+        "spread": 4,
+        "initialHeight": 0.2,
+        "initialSpread": 0.6,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "USDA NRCS East Texas Plant Materials Center",
+          "https://www.nrcs.usda.gov/plantmaterials/etpmcbr12684.pdf"
+        ],
+        [
+          "World Flora Online",
+          "https://www.worldfloraonline.org/taxon/wfo-0000174147"
+        ],
+        [
+          "USGS Plants of Louisiana",
+          "https://warcapps.usgs.gov/PlantID/Species/Details/3015"
+        ],
+        [
+          "Oklahoma State Extension",
+          "https://extension.okstate.edu/programs/plant-id/plant-profiles/yellow-neptune"
+        ]
+      ],
+      "note": "USDA height less than 1 ft; 0 means unknown lower bound. USGS height field 1 m differs from low prostrate habit and USDA value; do not use it as typical upright height. WFO describes trailing stems 1 m or longer, not measured patch diameter. Unarmed, not thorny Mimosa. Spreading trailing architecture; no verified rooting-at-nodes claim. Potential trailing foliage fill 0/.2/.5/.7/.9/.9 only as estimated capacity, subject to coordinator mechanism review. Editable stock, design and timing estimates."
+    },
+    "tz-nolina-lindheimeriana": {
+      "scientific": "Nolina lindheimeriana",
+      "habit": "Evergreen basal rosette of long narrow lax blades",
+      "reference": {
+        "height": [
+          0,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 4,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 7,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=NOLI"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://www.texaswildbuds.com/nolina-lindheimeriana.html"
+        ]
+      ],
+      "note": "WFC upper height about 3 ft; separate leaf length 12–35 in regional description, not foliage height. Retained design 3.5 ft includes inflorescence, actual stalk height varies. Clump enlargement; no evidence of continuous mat. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-nolina-texana": {
+      "scientific": "Nolina texana",
+      "habit": "Dense evergreen fountain of wiry arching leaves; short cream panicles nested among the leaves.",
+      "reference": {
+        "height": [
+          1.5,
+          2.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 4,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 7,
+        "spreadYears": 9
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=note"
+        ],
+        [
+          "Flora of North America",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=242101806"
+        ]
+      ],
+      "note": "Wildflower Center documents basal offshoots; model local crown clumping, not a spreading mat. Source height 1.5–2.5 ft vs palette 3.5 ft; recommend lower target review. Leaves may reach 4 ft in length, not vertical height. Current palette targets retained; installation and timing are estimates, not measured rates. Unknown ranges null."
+    },
+    "tz-oenothera-jamesii": {
+      "scientific": "Oenothera jamesii",
+      "habit": "Robust rosetted biennial, leafy upright stem, long-tubed yellow flowers",
+      "reference": {
+        "height": [
+          0,
+          6.562
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 1.5,
+        "spreadYears": 1
+      },
+      "sources": [
+        [
+          "World Flora Online",
+          "https://www.worldfloraonline.org/taxon/wfo-0001087536"
+        ],
+        [
+          "Wildflower Center (existing palette link; page unavailable during review)",
+          "https://www.wildflower.org/plants/result.php?id_plant=OEJA"
+        ]
+      ],
+      "note": "World Flora Online gives upper 2 m, far above 1.5 ft palette target. Proposed 4 ft mature height reflects flowering stem; preserve explicit existing saved sizes. No measured spread. Installation stock, timing and any unsourced widths are editable estimates."
+    },
+    "tz-oenothera-macrocarpa": {
+      "scientific": "Oenothera macrocarpa",
+      "habit": "Low sprawling perennial with large four-petaled flowers",
+      "reference": {
+        "height": [
+          0.75,
+          1
+        ],
+        "spread": [
+          1,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=oema"
+        ],
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?basic=Oenothera+macrocarpa&isprofile=1&taxonid=283032"
+        ],
+        [
+          "Missouri Conservation",
+          "https://mdc.mo.gov/discover-nature/field-guide/missouri-evening-primrose"
+        ]
+      ],
+      "note": "Sprawling crown, no verified continuous rooting mat; winged capsules and four broad petals. Existing design slightly larger than MBG range; Missouri conservation reports spread 2 ft. Flower state represents evening opening, not calendar. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-oenothera-speciosa": {
+      "scientific": "Oenothera speciosa",
+      "habit": "Low spreading perennial, leafy ascending shoots, broad four-petaled pink cups, eight stamens and four-part stigma.",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/oenothera-speciosa/common-name/white-evening-primrose/"
+        ],
+        [
+          "Tennessee Extension",
+          "https://tnyards.utk.edu/oenothera-speciosa/"
+        ],
+        [
+          "UT Austin PRC",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Oenothera%20speciosa.html"
+        ]
+      ],
+      "note": "Rhizomes and seed recruitment documented by Tennessee Extension; recommend low upright flowering patch layer, not flat polygon. Reference from NC State. Existing design targets retained; stock and timing are estimates, not measured growth rates."
+    },
+    "tz-onosmodium-bejariense-var-bejariense": {
+      "scientific": "Onosmodium bejariense var. bejariense",
+      "habit": "Erect taprooted perennial, gray-green hairy leaves, curved white flowers, persistent pale nutlets",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          0.5,
+          1
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/onosmodium-bejariense-var-bejariense/"
+        ],
+        [
+          "Wildflower Center herbarium",
+          "https://www.wildflower.org/herbaria/show.php?id=30"
+        ]
+      ],
+      "note": "NPSOT exact variety 1–3 ft height, 0.5–1 ft spread; choose 1 ft vs previous 1.5 ft spread. Retain legacy exact taxon despite synonyms. Installation stock, timing and any unsourced widths are editable estimates."
+    },
+    "tz-packera-obovata": {
+      "scientific": "Packera obovata",
+      "habit": "Stoloniferous evergreen to semi-evergreen rosette perennial",
+      "reference": {
+        "height": [
+          0,
+          1.6666666666666667
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.4,
+        "heightYears": 1.5,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PAOB6"
+        ],
+        [
+          "Supplemental botanical source",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=242416909"
+        ]
+      ],
+      "note": "WFC upper flowering height 20 inches; foliage height and spread unverified. Zero lower bound means unknown minimum. Existing palette design retained; stock and time are editable estimates."
+    },
+    "tz-panicum-virgatum": {
+      "scientific": "Panicum virgatum",
+      "habit": "Upright warm-season perennial with scaly rhizomes and open panicles",
+      "reference": {
+        "height": [
+          3,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 3.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Texas A&M Rangelands",
+          "https://rangeplants.tamu.edu/plant/switchgrass/"
+        ],
+        [
+          "US Forest Service",
+          "https://research.fs.usda.gov/feis/species-reviews/panvir"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/panicum-virgatum/"
+        ]
+      ],
+      "note": "Tillers and rhizomes enlarge stand; ecotypes vary; not a continuous short lawn. Candidate upright fill 0/.15/.45/.7/1/1 illustrative only; seed recruitment not simulated. Tan winter foliage and open branched panicles. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-parkinsonia-aculeata": {
+      "scientific": "Parkinsonia aculeata",
+      "habit": "Airy small tree, green branches, drooping ribbon rachillas with tiny paired leaflets, yellow flowers.",
+      "reference": {
+        "height": [
+          15,
+          25
+        ],
+        "spread": [
+          15,
+          25
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 22.5,
+        "spread": 20,
+        "initialHeight": 5,
+        "initialSpread": 2,
+        "heightYears": 12,
+        "spreadYears": 15
+      },
+      "sources": [
+        [
+          "UF IFAS",
+          "https://ask.ifas.ufl.edu/publication/ST431"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=68"
+        ],
+        [
+          "UT Austin PRC",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Parkinsonia%20aculeata.html"
+        ]
+      ],
+      "note": "No confirmed clonal spread; seed recruitment alone does not justify colony fill. Retain green branch color after leaflet loss. Existing palette target retained; stock and timing estimates, not measured rates."
+    },
+    "tz-parthenocissus-quinquefolia": {
+      "scientific": "Parthenocissus quinquefolia",
+      "habit": "Deciduous climbing vine, five palmate leaflets, adhesive tendrils, red fall foliage",
+      "reference": {
+        "height": [
+          30,
+          50
+        ],
+        "spread": [
+          5,
+          10
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 3,
+        "initialHeight": 1,
+        "initialSpread": 0.65,
+        "heightYears": 5,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/"
+        ],
+        [
+          "Ohio State University",
+          "https://u.osu.edu/plants/parthenocissus-quinquefolia/"
+        ],
+        [
+          "Wisconsin Extension",
+          "https://hort.extension.wisc.edu/articles/virginia-creeper-parthenocissus-quinquefolia/"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PAQU2"
+        ]
+      ],
+      "note": "NC State reports 30–50 ft supported height; Ohio State lists 5–10 ft spread, support dependent. Retain existing 5 × 3 ft landscape envelope for compatibility, not biological maximum. Installation stock, timing and any unsourced widths are editable estimates."
+    },
+    "tz-passiflora-affinis": {
+      "scientific": "Passiflora affinis",
+      "habit": "Tendril-climbing perennial vine",
+      "reference": {
+        "height": [
+          0,
+          15
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 3,
+        "initialHeight": 2,
+        "initialSpread": 0.75,
+        "heightYears": 4,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PAAF"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/passiflora-affinis/"
+        ],
+        [
+          "Flora of North America",
+          "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250100988"
+        ]
+      ],
+      "note": "WFC reports climbing stems about 15 ft long or longer; actual vertical height depends on support, zero is unknown lower bound of typical upper length. Spread unverified. Existing palette height/spread targets retained; initial stock and timing are estimates."
+    },
+    "tz-passiflora-foetida": {
+      "scientific": "Passiflora foetida",
+      "habit": "Tendril-climbing or scrambling perennial vine",
+      "reference": {
+        "height": [
+          3,
+          6
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 3,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center herbarium",
+          "https://www.wildflower.org/herbaria/show.php?id=488"
+        ],
+        [
+          "Wildflower Center var. gossypiifolia",
+          "https://www.wildflower.org/herbaria/show.php?id=1061"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/passiflora-foetida/"
+        ]
+      ],
+      "note": "Supported height depends on host. Existing width 3 ft is design estimate. Three shallow lobes, dissected bracts, pale petals, purple corona, green-yellow berry; fruit color varies with taxon. NPSOT reports suckering; do not expand into other beds or simulate support geometry. Existing broad ID retained; regional variety identity and native range require separate review. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-passiflora-tenuiloba": {
+      "scientific": "Passiflora tenuiloba",
+      "habit": "Low tendril climber with birdwing-shaped deeply divided leaves, small green petal-less flowers and dark berries.",
+      "reference": {
+        "height": [
+          0,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 3,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/passiflora-tenuiloba/"
+        ],
+        [
+          "Flora of North America",
+          "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250100983"
+        ],
+        [
+          "Taxonomic revision of Passiflora",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4233625/"
+        ]
+      ],
+      "note": "NPSOT reports stems trailing or low climbing about 4 ft; reference is stem length, not unsupported vertical height. FNA documents variable leaf lobing. Model a low supported vine, no trellis geometry; no confirmed clonal colony mechanism. Existing design targets retained; stock and timing are estimates, not measured growth rates."
+    },
+    "tz-penstemon-baccharifolius": {
+      "scientific": "Penstemon baccharifolius",
+      "habit": "Low woody-based perennial with opposite toothed leaves and red tubular spikes",
+      "reference": {
+        "height": [
+          1,
+          1.5
+        ],
+        "spread": [
+          2,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/penstemon-rock"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PEBA"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/penstemon-baccharifolius/"
+        ]
+      ],
+      "note": "City of Austin gives 1–1.5 ft tall and 2 ft wide; choose 1.5 × 2 instead of 2 × 2.5 palette midpoint for new reviewed design defaults. Installation stock, timing and any unsourced widths are editable estimates."
+    },
+    "tz-penstemon-cobaea": {
+      "scientific": "Penstemon cobaea",
+      "habit": "Upright stout-stemmed perennial from woody rhizome",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.45,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PECO4"
+        ]
+      ],
+      "note": "WFC stems 1–3 ft; spread unverified. Zero lower bound means unknown minimum. Existing palette design retained; stock and time are editable estimates."
+    },
+    "tz-penstemon-triflorus": {
+      "scientific": "Penstemon triflorus",
+      "habit": "Bushy perennial with opposite leaves and paired scarlet two-lipped flowers",
+      "reference": {
+        "height": [
+          1.5,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PETR2"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://texaswildbuds.com/penstemon-triflorus.html"
+        ]
+      ],
+      "note": "WFC typical height 1.5–2 ft and flower length 2 in; existing 2.5 ft design retained pending size review. Seed and cutting propagation documented, not evidence of natural clonal mat. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-perityle-lindheimeri": {
+      "scientific": "Perityle lindheimeri",
+      "habit": "Low rocky subshrub with spreading woody shoots, rounded toothed leaves and tiny yellow heads with 3–5 rays.",
+      "reference": {
+        "height": [
+          0.5905511811023622,
+          1.4763779527559056
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Flora of North America",
+          "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=250067327"
+        ]
+      ],
+      "note": "FNA gives typical 18–45 cm, extremes 10–60 cm; existing 2 ft target near upper extreme. No documented creeping colony mechanism found. FNA indexed text available, full page not retrievable in current web session. Existing design targets retained; stock and timing are estimates, not measured growth rates."
+    },
+    "tz-phacelia-congesta": {
+      "scientific": "Phacelia congesta",
+      "habit": "Branched annual or biennial, lobed leaves, curled blue-purple flower clusters and prominent stamens.",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PHCO2"
+        ],
+        [
+          "UT Austin Williamson County Flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Phacelia%20congesta.html"
+        ]
+      ],
+      "note": "Wildflower Center 1–3 ft; UT regional specimens mostly below 40 cm. Existing 2 × 1.5 ft target retained; spread estimated. Installation stock and timing are editable estimates."
+    },
+    "tz-philadelphus-texensis": {
+      "scientific": "Philadelphus texensis",
+      "habit": "Low-branched rounded deciduous shrub",
+      "reference": {
+        "height": [
+          0,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 3.5,
+        "initialHeight": 1.2,
+        "initialSpread": 1,
+        "heightYears": 5,
+        "spreadYears": 6
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PHTE3"
+        ],
+        [
+          "Supplemental botanical source",
+          "https://www.npsot.org/chapters/boerne/articles-by-bill-ward/texas-mock-orange-a-nice-uncommon-endemic-by-bill-ward/"
+        ]
+      ],
+      "note": "WFC height up to 5 ft. Zero lower bound denotes unknown minimum for explicit upper limit. Existing palette targets retained; installation stock and timing editable estimates."
+    },
+    "tz-phlox-drummondii": {
+      "scientific": "Phlox drummondii",
+      "habit": "Branched annual with terminal clusters of five-lobed salverform flowers",
+      "reference": {
+        "height": [
+          0.5,
+          1
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 0.75,
+        "initialHeight": 0.30000000000000004,
+        "initialSpread": 0.30000000000000004,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=phdr"
+        ],
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=285429"
+        ]
+      ],
+      "note": "Typical height 6–12 in, occasional 20 in per WFC. Annual completes life cycle within a season; multi-year preview shows representative annual, not survival of same plant. Seed recruitment possible but no clonal fill or automatic annual renewal. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-phlox-pilosa": {
+      "scientific": "Phlox pilosa",
+      "habit": "Upright clumping perennial, opposite narrow leaves and rounded clusters of five-lobed pink salverform flowers.",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/phlox-pilosa/"
+        ]
+      ],
+      "note": "NC State describes clumping/spreading and root-cutting propagation; exact natural clonal mechanism not confirmed here. No automatic colony overlay. Existing design targets retained; stock and timing are estimates, not measured growth rates."
+    },
+    "tz-physostegia-angustifolia": {
+      "scientific": "Physostegia angustifolia",
+      "habit": "Upright clump of square rigid stems with opposite narrow leaves and open pink bilabiate flower spikes.",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=281412"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://texaswildbuds.com/physostegia-angustifolia.html"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PHAN6"
+        ]
+      ],
+      "note": "Missouri Botanical Garden indexed description 2–4 ft (full page blocked); Texas Wildbuds confirms up to 4 ft. Existing design retained. Installation stock and timing are editable estimates."
+    },
+    "tz-physostegia-correllii": {
+      "scientific": "Physostegia correllii",
+      "habit": "Rhizomatous upright wetland perennial",
+      "reference": {
+        "height": [
+          3,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 1.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "US Fish and Wildlife Service",
+          "https://www.fws.gov/species/corrells-false-dragonhead-physostegia-correllii"
+        ]
+      ],
+      "note": "FWS measurement 3 ft is a typical point estimate, not biological maximum; spread unknown. WFC page unavailable. Zero lower bound means unknown minimum. Existing palette design retained; stock and time are editable estimates."
+    },
+    "tz-physostegia-virginiana": {
+      "scientific": "Physostegia virginiana",
+      "habit": "Rhizomatous erect perennial with opposite leaves and terminal flower spikes",
+      "reference": {
+        "height": [
+          3,
+          4
+        ],
+        "spread": [
+          0,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/physostegia-virginiana/"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/physostegia-virginiana/"
+        ]
+      ],
+      "note": "Rhizomes form expanding upright colonies and may be aggressive in moist beds. Recommend bounded upright fill 0/.2/.55/.8/1/1 as illustrative fractions, not rates. Square stems, opposite toothed leaves, four-ranked pink two-lipped flowers; seed recruitment not simulated. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-platanus-occidentalis": {
+      "scientific": "Platanus occidentalis",
+      "habit": "Broad irregular crown, stout branching, pale mottled bark, broad lobed leaves and hanging spherical fruits.",
+      "reference": {
+        "height": [
+          75,
+          100
+        ],
+        "spread": [
+          75,
+          100
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 85,
+        "spread": 60,
+        "initialHeight": 5,
+        "initialSpread": 2,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/"
+        ]
+      ],
+      "note": "NC State width 75–100 ft exceeds palette 60 ft; recommend open-grown width review. No colony overlay. Existing palette target retained; stock and timing estimates, not measured rates."
+    },
+    "tz-plectocephalus-americanus": {
+      "scientific": "Plectocephalus americanus",
+      "habit": "Stout annual stem, narrow alternate leaves, fringed basket bracts and lavender filiform florets with cream center.",
+      "reference": {
+        "height": [
+          1.5,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 0.25,
+        "spreadYears": 0.25
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PLAM3"
+        ],
+        [
+          "UT Austin Williamson County Flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Plectocephalus%20americanus.html"
+        ]
+      ],
+      "note": "Wildflower Center 1.5–6 ft; UT documents 35–95 mm heads. Choose 3 ft design target vs previous generic 2 ft, width remains estimated. Installation stock and timing are editable estimates."
+    },
+    "tz-pluchea-odorata": {
+      "scientific": "Pluchea odorata",
+      "habit": "Erect leafy annual or locally perennial herb",
+      "reference": {
+        "height": [
+          0,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 0.75,
+        "spreadYears": 0.75
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PLOD"
+        ],
+        [
+          "Supplemental botanical source",
+          "https://w3.biosci.utexas.edu/prc/VEVI3/PLOD-fl.html"
+        ]
+      ],
+      "note": "WFC upper height 6 ft; spread unknown; yearly regeneration not simulated. Zero lower bound means unknown minimum. Existing palette design retained; stock and time are editable estimates."
+    },
+    "tz-poa-arachnifera": {
+      "scientific": "Poa arachnifera",
+      "habit": "Cool-season rhizomatous grass with dioecious flowering shoots",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=POAR"
+        ],
+        [
+          "Texas A&M Rangelands",
+          "https://rangeplants.tamu.edu/plant/texas-bluegrass/nggallery/slideshow"
+        ],
+        [
+          "UT Austin regional flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pdf/Poa%20arachnifera"
+        ]
+      ],
+      "note": "Horizontal rhizomes enlarge genetically single-sex patches; seed recruitment depends on compatible plants. Candidate upright/low blade fill 0/.2/.55/.8/1/1 illustrative; no automatic seed set or off-footprint spread. Silky spikelet hairs represented on female heads only; seeded sex is illustrative, not field prediction. Cool-season green growth and dry summer dormancy represented as independent states. Installation sizes and timing estimated; unknown ranges null."
+    },
+    "tz-pontederia-cordata": {
+      "scientific": "Pontederia cordata",
+      "habit": "Emergent rhizomatous herb with upright heart-based glossy blades and dense blue-violet terminal spikes.",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": [
+          1.5,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/pontederia-cordata/"
+        ],
+        [
+          "Texas A&M AquaPlant",
+          "https://aquaplant.tamu.edu/management-options/pickerelweed/"
+        ]
+      ],
+      "note": "Texas A&M AquaPlant documents rhizomes; recommend wetland-only upright shoot fill, restricted by planting depth and compatible pond margin. No water plane or off-footprint recruitment in asset. Current palette targets retained; installation and timing are estimates, not measured rates. Unknown ranges null."
+    },
+    "tz-populus-deltoides": {
+      "scientific": "Populus deltoides",
+      "habit": "Large deciduous riparian tree, open crown, ascending branches, triangular toothed leaves, catkins and yellow fall color.",
+      "reference": {
+        "height": [
+          75,
+          100
+        ],
+        "spread": [
+          50,
+          75
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 75,
+        "spread": 50,
+        "initialHeight": 6,
+        "initialSpread": 3,
+        "heightYears": 20,
+        "spreadYears": 25
+      },
+      "sources": [
+        [
+          "Cornell Woody Plants Database",
+          "https://woodyplants.cals.cornell.edu/plant/186"
+        ],
+        [
+          "Texas Tech Plant Resources",
+          "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/woody-info/Populus_deltoides.php"
+        ],
+        [
+          "USDA Forest Service",
+          "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/populus/deltoides.htm"
+        ]
+      ],
+      "note": "Cornell 75–100 ft height and 50–75 ft spread. Retain 75 × 50 ft target; timing and stock are estimates. Canopy leaf panels represent groups at distance, not individual actual leaf dimensions. Installation stock and timing are editable estimates."
+    },
+    "tz-prunus-angustifolia": {
+      "scientific": "Prunus angustifolia",
+      "habit": "Twiggy suckering deciduous shrub or small tree",
+      "reference": {
+        "height": [
+          15,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 15.5,
+        "spread": 13,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 10,
+        "spreadYears": 12
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PRAN3"
+        ],
+        [
+          "Supplemental botanical source",
+          "https://plants.ces.ncsu.edu/plants/prunus-angustifolia/"
+        ]
+      ],
+      "note": "WFC describes 15–30 ft trees but notes typical height around 15 ft; spread unverified. Zero lower bound denotes unknown minimum for explicit upper limit. Existing palette targets retained; installation stock and timing editable estimates."
+    },
+    "tz-prunus-caroliniana": {
+      "scientific": "Prunus caroliniana",
+      "habit": "Dense evergreen shrub to small tree with rounded irregular crown",
+      "reference": {
+        "height": [
+          20,
+          40
+        ],
+        "spread": [
+          15,
+          25
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 30,
+        "spread": 20,
+        "initialHeight": 5,
+        "initialSpread": 2,
+        "heightYears": 15,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Oregon State University",
+          "https://landscapeplants.oregonstate.edu/plants/prunus-caroliniana"
+        ],
+        [
+          "University of Florida IFAS",
+          "https://ask.ifas.ufl.edu/publication/ST505"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/prunus-caroliniana/"
+        ]
+      ],
+      "note": "OSU reports 20–30 ft typical and 40 ft tree form, 15–25 ft width or more; IFAS notes up to 40 x 25 ft. Design retains 30 x 20 ft palette target; stock dimensions and time to target are editable estimates, not observed rates."
+    },
+    "tz-prunus-mexicana": {
+      "scientific": "Prunus mexicana",
+      "habit": "Single-trunked non-suckering small tree, spreading crown, white flowers before foliage and dark plums.",
+      "reference": {
+        "height": [
+          10,
+          35
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 25,
+        "spread": 20,
+        "initialHeight": 5,
+        "initialSpread": 2,
+        "heightYears": 15,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PRME"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=85"
+        ]
+      ],
+      "note": "Non-suckering per Wildflower Center; no colony overlay. Young state shows flowers before leaf-out; fall state is illustrative fruit display. Existing palette target retained; stock and timing estimates, not measured rates."
+    },
+    "tz-prunus-serotina-var-eximia": {
+      "scientific": "Prunus serotina var. eximia",
+      "habit": "Upright rounded deciduous Hill Country tree",
+      "reference": {
+        "height": [
+          0,
+          50
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 45,
+        "spread": 35,
+        "initialHeight": 8,
+        "initialSpread": 4,
+        "heightYears": 30,
+        "spreadYears": 35
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PRSEE"
+        ]
+      ],
+      "note": "WFC upper height approximately 50 ft; spread unverified. Exact variety retained. Zero lower bound denotes unknown minimum for explicit upper limit. Existing palette targets retained; installation stock and timing editable estimates."
+    },
+    "tz-prunus-serotina": {
+      "scientific": "Prunus serotina",
+      "habit": "Deciduous tree, dark bark, ascending crown, narrow alternate toothed foliage, white racemes and dark drupes.",
+      "reference": {
+        "height": [
+          60,
+          90
+        ],
+        "spread": [
+          35,
+          50
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 65,
+        "spread": 40,
+        "initialHeight": 6,
+        "initialSpread": 3,
+        "heightYears": 35,
+        "spreadYears": 35
+      },
+      "sources": [
+        [
+          "UF/IFAS Extension",
+          "https://ask.ifas.ufl.edu/publication/st516"
+        ],
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/black-cherry/"
+        ],
+        [
+          "Oregon State University",
+          "https://landscapeplants.oregonstate.edu/plants/prunus-serotina"
+        ]
+      ],
+      "note": "UF/IFAS 60–90 ft and 35–50 ft spread; retain 65 × 40 ft design envelope. Leaf clusters stylized at distance; timing estimated. Installation stock and timing are editable estimates."
+    },
+    "tz-ptelea-trifoliata": {
+      "scientific": "Ptelea trifoliata",
+      "habit": "Spreading deciduous understory tree",
+      "reference": {
+        "height": [
+          0,
+          25
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 12,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 15,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=PTTR"
+        ],
+        [
+          "Morphology reference",
+          "https://www.wildflower.org/plants/result.php?id_plant=pttr"
+        ]
+      ],
+      "note": "Height reference from linked authorities; zero denotes unknown lower bound of explicit maximum. Width unknown; target, stock and timing estimates only. Nativity unchanged; BONAP verification outstanding."
+    },
+    "tz-quercus-macrocarpa": {
+      "scientific": "Quercus macrocarpa",
+      "habit": "Massive deciduous tree with broad heavy limbs",
+      "reference": {
+        "height": [
+          60,
+          80
+        ],
+        "spread": [
+          60,
+          80
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 70,
+        "spread": 50,
+        "initialHeight": 10,
+        "initialSpread": 5,
+        "heightYears": 60,
+        "spreadYears": 65
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=QUMA2"
+        ],
+        [
+          "Cornell woody plants database",
+          "https://woodyplants.cals.cornell.edu/plant/206"
+        ]
+      ],
+      "note": "Cornell landscape range 60–80 ft height and equal spread; WFC describes exceptional trees up to 150 ft. Existing palette targets retained; installation stock and timing editable estimates."
+    },
+    "tz-quercus-marilandica": {
+      "scientific": "Quercus marilandica",
+      "habit": "Coarse crooked deciduous oak",
+      "reference": {
+        "height": [
+          30,
+          60
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 35,
+        "spread": 28,
+        "initialHeight": 5,
+        "initialSpread": 2.5,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=QUMA3"
+        ],
+        [
+          "Morphology reference",
+          "https://www.wildflower.org/plants/result.php?id_plant=QUMA3"
+        ]
+      ],
+      "note": "Height reference from linked authorities; zero denotes unknown lower bound of explicit maximum. Width unknown; target, stock and timing estimates only. Nativity unchanged; BONAP verification outstanding."
+    },
+    "tz-quercus-virginiana": {
+      "scientific": "Quercus virginiana",
+      "habit": "Broad spreading evergreen-appearing coastal oak",
+      "reference": {
+        "height": [
+          40,
+          80
+        ],
+        "spread": [
+          60,
+          100
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 60,
+        "spread": 80,
+        "initialHeight": 10,
+        "initialSpread": 6,
+        "heightYears": 45,
+        "spreadYears": 50
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=QUVI"
+        ]
+      ],
+      "note": "WFC height 40–80 ft, spread 60–100 ft; inland growth can be slower. Existing palette targets retained; installation stock and timing editable estimates."
+    },
+    "tz-ranunculus-macranthus": {
+      "scientific": "Ranunculus macranthus",
+      "habit": "Low herb with divided basal leaves",
+      "reference": {
+        "height": [
+          0,
+          1
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1,
+        "spread": 1.7,
+        "initialHeight": 0.25,
+        "initialSpread": 0.35,
+        "heightYears": 1,
+        "spreadYears": 1
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RAMA3"
+        ],
+        [
+          "Morphology reference",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Ranunculus%20macranthus.html"
+        ]
+      ],
+      "note": "Height reference from linked authorities; zero denotes unknown lower bound of explicit maximum. Width unknown; target, stock and timing estimates only. Nativity unchanged; BONAP verification outstanding."
+    },
+    "tz-rhus-microphylla": {
+      "scientific": "Rhus microphylla",
+      "habit": "Dense woody shrub with fine rigid branches",
+      "reference": {
+        "height": [
+          3,
+          10
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 6,
+        "spread": 7,
+        "initialHeight": 1.5,
+        "initialSpread": 1.5,
+        "heightYears": 7,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RHMI3"
+        ],
+        [
+          "Morphology reference",
+          "https://rangeplants.tamu.edu/plant/littleleaf-sumac/"
+        ],
+        [
+          "US Forest Service FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/rhumic"
+        ]
+      ],
+      "note": "Height reference from linked authorities; zero denotes unknown lower bound of explicit maximum. Width unknown; target, stock and timing estimates only. Nativity unchanged; BONAP verification outstanding."
+    },
+    "tz-rivina-humilis": {
+      "scientific": "Rivina humilis",
+      "habit": "Pigeonberry: airy, spreading herb with ovate wavy leaves, terminal racemes of pale flowers and scarlet berries.",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RIHU2"
+        ]
+      ],
+      "note": "Source-linked typical dimensions. Seed recruitment possible; no verified creeping mechanism. Typical 1–3 ft; exceptional 6 ft. Flowers and berries coexist. Design, installation sizes and growth durations are editable illustrative estimates, not field measurements. Unknown width remains null."
+    },
+    "tz-rudbeckia-hirta": {
+      "scientific": "Rudbeckia hirta",
+      "habit": "Erect short-lived herb with terminal heads",
+      "reference": {
+        "height": [
+          0,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.4,
+        "heightYears": 1,
+        "spreadYears": 1
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RUHI2"
+        ],
+        [
+          "Morphology reference",
+          "https://www.wildflower.org/plants/result.php?id_plant=ruhi2"
+        ]
+      ],
+      "note": "Height reference from linked authorities; zero denotes unknown lower bound of explicit maximum. Width unknown; target, stock and timing estimates only. Nativity unchanged; BONAP verification outstanding."
+    },
+    "tz-sabal-mexicana": {
+      "scientific": "Sabal mexicana",
+      "habit": "Stocky solitary trunk supporting blue-green, segmented, costapalmate fans.",
+      "reference": {
+        "height": [
+          20,
+          48
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 30,
+        "spread": 15,
+        "initialHeight": 3,
+        "initialSpread": 3,
+        "heightYears": 30,
+        "spreadYears": 12
+      },
+      "sources": [
+        [
+          "Texas State Historical Association",
+          "https://www.tshaonline.org/handbook/entries/texas-palm"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeplanting.tamu.edu/display_onetree.aspx?tid=91"
+        ]
+      ],
+      "note": "Source describes lower Rio Grande native range. No new county eligibility claim. Seed recruitment, not creeping spread. Unknown spread null; zero lower limit denotes upper-only range. Design stock and timing estimated."
+    },
+    "tz-salix-nigra": {
+      "scientific": "Salix nigra",
+      "habit": "Upright irregular, often multi-trunked tree with slender branches, narrow alternate leaves and catkins.",
+      "reference": {
+        "height": [
+          0,
+          100
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 50,
+        "spread": 35,
+        "initialHeight": 5,
+        "initialSpread": 3,
+        "heightYears": 18,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/treedetails/?id=114"
+        ]
+      ],
+      "note": "Typically around 50 ft, upper limit 100 ft; not a weeping willow. Riparian seed recruitment not modeled. Unknown spread remains null. Zero lower bound denotes upper limit only. Design stock and timing estimated."
+    },
+    "tz-salvia-azurea": {
+      "scientific": "Salvia azurea",
+      "habit": "Tall narrow-leaved prairie herb with ascending flowering stems",
+      "reference": {
+        "height": [
+          1,
+          4.5
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SAAZ"
+        ],
+        [
+          "Morphology reference",
+          "https://www.npsot.org/posts/azure-sage-salvia-azurea/"
+        ]
+      ],
+      "note": "Height from linked authority; zero means unknown lower bound of explicit upper limit. Spread range sourced. Target sizes, installation stock and editable timing estimated, not measured. BONAP verification outstanding; native flags unchanged."
+    },
+    "tz-salvia-engelmannii": {
+      "scientific": "Salvia engelmannii",
+      "habit": "Compact basal mound of narrow gray-green leaves and pale lavender bilabiate flower spikes.",
+      "reference": {
+        "height": [
+          1,
+          1.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SAEN2"
+        ]
+      ],
+      "note": "Source-linked typical dimensions. 4–6 inch flowering spikes; division possible, not evidence of aggressive colony fill. Design, installation sizes and growth durations are editable illustrative estimates, not field measurements. Unknown width remains null."
+    },
+    "tz-salvia-lyrata": {
+      "scientific": "Salvia lyrata",
+      "habit": "Low evergreen basal rosette with erect interrupted flower spikes",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1,
+        "initialHeight": 0.25,
+        "initialSpread": 0.35,
+        "heightYears": 1,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SALY2"
+        ],
+        [
+          "Morphology reference",
+          "https://www.wildflower.org/plants/result.php?id_plant=saly2"
+        ]
+      ],
+      "note": "Height from linked authority; zero means unknown lower bound of explicit upper limit. Spread range unknown. Target sizes, installation stock and editable timing estimated, not measured. BONAP verification outstanding; native flags unchanged."
+    },
+    "tz-salvia-texana": {
+      "scientific": "Salvia texana",
+      "habit": "Low spreading herb with narrow fuzzy leaves and small dark blue-purple flowers on slender spikes.",
+      "reference": {
+        "height": [
+          1,
+          1.5
+        ],
+        "spread": [
+          1,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.2,
+        "spread": 1.2,
+        "initialHeight": 0.25,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/salvia-texana/"
+        ]
+      ],
+      "note": "Source-linked typical dimensions. Smaller and darker flowers than Engelmann's sage; no verified creeping mechanism. Design, installation sizes and growth durations are editable illustrative estimates, not field measurements. Unknown width remains null."
+    },
+    "tz-saururus-cernuus": {
+      "scientific": "Saururus cernuus",
+      "habit": "Emergent wetland herb with heart-shaped leaves and curved, drooping white flower spikes.",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/saururus-cernuus/common-name/lizard-tail/"
+        ]
+      ],
+      "note": "Source-linked typical dimensions. Spreading rhizomatous wetland perennial; recommend upright stand fill only in suitable wet substrate, not a flat mat. Visual fill timing unmeasured. Design, installation sizes and growth durations are editable illustrative estimates, not field measurements. Unknown width remains null."
+    },
+    "tz-scutellaria-ovata": {
+      "scientific": "Scutellaria ovata",
+      "habit": "Rhizomatous herb with leafy upright shoots",
+      "reference": {
+        "height": [
+          0,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.35,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SCOV"
+        ],
+        [
+          "Morphology reference",
+          "https://www.wildflower.org/plants/result.php?id_plant=scov"
+        ]
+      ],
+      "note": "Height from linked authority; zero means unknown lower bound of explicit upper limit. Spread range unknown. Target sizes, installation stock and editable timing estimated, not measured. BONAP verification outstanding; native flags unchanged."
+    },
+    "tz-senegalia-wrightii": {
+      "scientific": "Senegalia wrightii",
+      "habit": "Spreading thorny tree with finely bipinnate foliage, cream spikes and flattened legumes.",
+      "reference": {
+        "height": [
+          25,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 20,
+        "spread": 20,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 12,
+        "spreadYears": 15
+      },
+      "sources": [
+        [
+          "University of Florida IFAS Extension",
+          "https://ask.ifas.ufl.edu/publication/ST006"
+        ],
+        [
+          "UC Davis Arboretum",
+          "https://campusgrown.ucdavis.edu/tree-database/wright-acacia-senegalia-wrightii"
+        ]
+      ],
+      "note": "Landscape height range; smaller editable target. No verified continuous colony mechanism. Unknown spread remains null. Zero lower bound denotes upper limit only. Design stock and timing estimated."
+    },
+    "tz-senna-lindheimeriana": {
+      "scientific": "Senna lindheimeriana",
+      "habit": "Erect perennial herb or subshrub with woody root crown",
+      "reference": {
+        "height": [
+          0,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 4,
+        "initialHeight": 0.6,
+        "initialSpread": 0.75,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SELI4"
+        ],
+        [
+          "Morphology reference",
+          "https://cales.arizona.edu/desertlegumeprogram/legume-taxa/senna-lindheimeriana.html"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/senna-lindheimeriana/"
+        ]
+      ],
+      "note": "Height from linked authority; zero means unknown lower bound of explicit upper limit. Spread range unknown. Target sizes, installation stock and editable timing estimated, not measured. BONAP verification outstanding; native flags unchanged."
+    },
+    "tz-sideroxylon-lanuginosum": {
+      "scientific": "Sideroxylon lanuginosum",
+      "habit": "Open irregular thorny tree with dark obovate spur-clustered foliage, pale flowers and dark fruit.",
+      "reference": {
+        "height": [
+          40,
+          50
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 30,
+        "spread": 25,
+        "initialHeight": 4,
+        "initialSpread": 2.5,
+        "heightYears": 20,
+        "spreadYears": 20
+      },
+      "sources": [
+        [
+          "University of Florida IFAS Extension",
+          "https://ask.ifas.ufl.edu/publication/ST103"
+        ],
+        [
+          "Virginia Tech Dendrology",
+          "https://dendro.cnre.vt.edu/dendrology/carddetail.cfm?ID=929"
+        ]
+      ],
+      "note": "Landscape height range; smaller local design target. No continuous colony mechanism verified. Unknown spread remains null. Zero lower bound denotes upper limit only. Design stock and timing estimated."
     }
   }
 }
