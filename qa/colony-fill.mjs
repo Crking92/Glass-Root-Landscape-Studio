@@ -10,7 +10,7 @@ function area(raw){let a=0,p=raw.positions;for(let i=0;i<p.length;i+=9)a+=Math.a
 const ap={leafless:false,bloom:false,colors:['#eeeeee']};
 let cases=0;
 for(const [id,p] of Object.entries(G.colonyProfiles)){
- const s={id,latin:p.scientific,kind:id.includes('bouteloua')?'grass':id==='p4'?'ground':'forb'},style=s.kind==='grass'?'upright-grass':s.kind==='ground'?'ground':'daisy',o={id:'x',type:'plant',species:id,x:4,y:5,w:2,h:2,height:.5,growth:{basis:'target',years:1,heightYears:1}},saved=JSON.stringify(o);
+ const s={id,latin:p.scientific,kind:(id.includes('bouteloua')||id.includes('chasmanthium'))?'grass':id==='p4'?'ground':'forb'},style=id.includes('chasmanthium')?'strap-grass':s.kind==='grass'?'upright-grass':s.kind==='ground'?'ground':'daisy',o={id:'x',type:'plant',species:id,x:4,y:5,w:2,h:2,height:.5,growth:{basis:'target',years:1,heightYears:1}},saved=JSON.stringify(o);
  assert.equal(G.colonyFill(o,s,'saved'),0);assert.equal(G.colonyFill(o,s,'0'),0);
  assert.equal(G.colonyFill({...o,growth:{basis:'existing'}},s,'mature'),0);
  assert.equal(G.colonyFill(o,{...s,latin:'Other'},'mature'),0);
@@ -36,3 +36,8 @@ const cp=Function(client.slice(client.indexOf('export function clientProject('),
 const m={width:10,depth:10,objects:[{type:'plant',id:'a',species:'p4',colonyFill:.92},{type:'plant',id:'b',species:'p4',colonyFill:2},{type:'bed',id:'c',colonyFill:.9}]};
 const v=cp(m);assert.equal(v.objects[0].colonyFill,.92);assert(!('colonyFill' in v.objects[1]));assert(!('colonyFill' in v.objects[2]));
 console.log('PASS colony fill: '+cases+' seeded age-stage mesh checks, size independence, footprint cap, exact base buffers, signatures and frozen presentation snapshots.');
+
+const oats={id:'tz-chasmanthium-latifolium',latin:'Chasmanthium latifolium',kind:'grass'},stand={type:'plant',id:'oats',species:oats.id,x:5,y:5,w:3,h:3,height:3,colonyFill:1},bed={id:'bed',type:'bed',material:'mulch',points:[[0,0],[10,0],[10,10],[0,10]]};
+const gap=Function(src.slice(src.indexOf('const TAU='),src.indexOf('// Aerial image shares'))+'\nreturn colonyGapPlan;')();assert.equal(gap({width:10,depth:10,objects:[bed,stand]},{[oats.id]:oats},o=>o.points).cells.length,0);
+for(let seed=1;seed<=12;seed++){const summer=colonyLayer(oats,seed,1,6),winter=colonyLayer(oats,seed,1,0);assert.deepEqual(summer.positions,winter.positions);assert.notDeepEqual(summer.colors,winter.colors);assert.equal(summer.positions.length/9,96);assert(Math.max(...Array.from(summer.positions).filter((_,i)=>i%3===1))>.65);}
+console.log('PASS upright stand: summer/winter color, 96 triangle cap, no off-footprint recruitment.');
