@@ -3670,6 +3670,284 @@
         ]
       ],
       "note": "WFC 50–90 ft height; NPSOT broader 30–120 ft and spread 50–60 ft. Stock, design envelope and timing are adjustable estimates, not observed rates. Existing eligibility unchanged; BONAP colors not checked."
+    },
+    "tz-rhus-aromatica": {
+      "scientific": "Rhus aromatica",
+      "habit": "Irregular deciduous suckering shrub, ascending and spreading stems",
+      "reference": {
+        "height": [
+          6,
+          12
+        ],
+        "spread": [
+          4,
+          6
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 6,
+        "spread": 6,
+        "initialHeight": 1,
+        "initialSpread": 0.9,
+        "heightYears": 4,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RHAR4"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/rhus-aromatica/"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/rhus-aromatica/"
+        ]
+      ],
+      "note": "WFC and NPSOT 6–12 ft x 4–6 ft; NC State describes lower wider 2–6 x 6–10 ft forms. Coarsely toothed trifoliate leaves, spring terminal clusters and red drupes only on female plants. Seed deterministically chooses an illustrative sex. Root suckering produces woody thickets; recommend future bounded separate stem/ramet layer, not flat sheet; illustrative fill 0/.10/.35/.65/.9/1, not a measured rate. No automatic recruitment. Design targets, stock and durations are adjustable estimates, not observed annual rates. Existing eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "tz-rhynchospora-colorata": {
+      "scientific": "Rhynchospora colorata",
+      "habit": "Rhizomatous emergent perennial sedge",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RHCO7"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/rhynchospora-colorata/"
+        ]
+      ],
+      "note": "Source ranges as linked; stock, target envelope and growth durations are editable illustrative assumptions, not measured rates. Existing queue eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "tz-ruellia-nudiflora": {
+      "scientific": "Ruellia nudiflora",
+      "habit": "Erect sparsely branched herbaceous perennial",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RUNU"
+        ]
+      ],
+      "note": "Source ranges as linked; stock, target envelope and growth durations are editable illustrative assumptions, not measured rates. Existing queue eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "tz-sagittaria-platyphylla": {
+      "scientific": "Sagittaria platyphylla",
+      "habit": "Corm-bearing stoloniferous emergent aquatic perennial",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.45,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "UT Austin Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Sagittaria%20platyphylla.html"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/sagittaria-platyphylla/"
+        ],
+        [
+          "Texas A&M AquaPlant",
+          "https://aquaplant.tamu.edu/plant-identification/alphabetical-index/arrowhead/delta-arrowhead/"
+        ]
+      ],
+      "note": "Source ranges as linked; stock, target envelope and growth durations are editable illustrative assumptions, not measured rates. Existing queue eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "p3": {
+      "scientific": "Salvia coccinea",
+      "habit": "Upright annual or short-lived perennial herb with interrupted terminal flower spikes",
+      "reference": {
+        "height": [
+          2,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 1.5,
+        "initialHeight": 0.4,
+        "initialSpread": 0.35,
+        "heightYears": 1,
+        "spreadYears": 1
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SACO5"
+        ],
+        [
+          "Texas Tech University",
+          "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/herbaceous-info/Salvia_coccinea.php"
+        ]
+      ],
+      "note": "TTU height 2–3 ft; WFC up to about 30 inches. Spread, installation size and time are editable design estimates; one season assumed, not evidence of long-term survival. Existing eligibility unchanged; BONAP colors not independently checked."
+    },
+    "tz-salvia-roemeriana": {
+      "scientific": "Salvia roemeriana",
+      "habit": "Low basal rosette perennial with upright flowering stalks",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SARO3"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/salvia-roemeriana/"
+        ]
+      ],
+      "note": "Source ranges as linked; stock, target envelope and growth durations are editable illustrative assumptions, not measured rates. Existing queue eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "tz-sapindus-saponaria-var-drummondii": {
+      "scientific": "Sapindus saponaria var. drummondii",
+      "habit": "Low-branched deciduous round-crowned western soapberry tree",
+      "reference": {
+        "height": [
+          10,
+          50
+        ],
+        "spread": [
+          25,
+          30
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 35,
+        "spread": 28,
+        "initialHeight": 6,
+        "initialSpread": 3,
+        "heightYears": 20,
+        "spreadYears": 25
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SASAD"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/treedetails/?id=116"
+        ],
+        [
+          "US Forest Service FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/sapsapd"
+        ]
+      ],
+      "note": "Existing common label Wingleaf Soapberry is retained, but exact variety drummondii is western soapberry, distinct from var. saponaria; no winged rachis invented. WFC height 10–50 ft, FEIS crown spread 25–30 ft. Paired narrow leaflets, cream flower panicles, persistent amber globose fruit. Thickets reported; no automatic woody colony overlay pending explicit spread mechanism verification. Design targets, stock and durations are adjustable estimates, not observed annual rates. Existing eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "tz-senegalia-greggii": {
+      "scientific": "Senegalia greggii",
+      "habit": "Open thorny multistem shrub or small tree with fine bipinnate foliage",
+      "reference": {
+        "height": [
+          15,
+          20
+        ],
+        "spread": [
+          5,
+          6
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 10,
+        "spread": 9,
+        "initialHeight": 1.5,
+        "initialSpread": 1,
+        "heightYears": 8,
+        "spreadYears": 8
+      },
+      "sources": [
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/senegalia-greggii/"
+        ],
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/catclaw-acacia/"
+        ],
+        [
+          "University of Arizona Arboretum",
+          "https://www.arboretum.arizona.edu/snyder-preserve-acacia-greggii"
+        ]
+      ],
+      "note": "NPSOT tree form 15–20 x 5–6 ft; Arizona describes shorter shrubs (about 6 ft) and taller tree forms; editable 10 x 9 ft shrub envelope is illustrative. Hooked prickles, delicate bipinnate foliage, pale yellow cylindrical flowers, constricted pods. AgriLife reports thicket habit; no automatic spread overlay without exact clonal evidence. WFC assigned URL inaccessible. Design targets, stock and durations are adjustable estimates, not observed annual rates. Existing eligibility unchanged; BONAP county colors not independently checked."
     }
   }
 }

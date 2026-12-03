@@ -2498,7 +2498,15 @@
       "tz-senna-roemeriana",
       "tz-simsia-calva",
       "tz-quercus-laceyi",
-      "tz-quercus-shumardii"
+      "tz-quercus-shumardii",
+      "tz-rhus-aromatica",
+      "tz-rhynchospora-colorata",
+      "tz-ruellia-nudiflora",
+      "tz-sagittaria-platyphylla",
+      "p3",
+      "tz-salvia-roemeriana",
+      "tz-sapindus-saponaria-var-drummondii",
+      "tz-senegalia-greggii"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }
