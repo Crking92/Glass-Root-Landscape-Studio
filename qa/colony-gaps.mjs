@@ -22,3 +22,26 @@ const second={...seed,id:'b',species:'tz-calyptocarpus-vialis',x:5.25};const mix
 const capped=run([bed,seed],3);assert.equal(capped.cells.length,3);assert(capped.limited);
 for(const species of Object.keys(plants).slice(0,3)){const o={...seed,species};const counts=[0,.4,.68,.92,1].map(colonyFill=>run([bed,{...o,colonyFill}]).cells.length);assert(counts.every((n,i)=>!i||n>=counts[i-1]));assert(counts.at(-1)>0);}
 console.log('PASS colony gaps: '+early.cells.length+' early / '+full.cells.length+' mature cells; thin path, rotated wall, house, concave bed, competing plant, hidden barriers, mixed claims, caps and nonmutation.');
+
+const facets=Function(src.slice(src.indexOf('const TAU='),src.indexOf('// Aerial image shares'))+'\nreturn colonyGapFacets;')();
+const broadBed={...bed,points:[[1,1],[19,1],[19,9],[1,9]]},far={...seed,id:'z',x:15.25},spreadModel={width:20,depth:10,objects:[broadBed,seed,far]};
+const fair=plan(spreadModel,plants,o=>o.points,12);
+assert.equal(fair.cells.length,12);assert.equal(fair.cells.filter(c=>c.x<10).length,6);assert.equal(fair.cells.filter(c=>c.x>10).length,6);
+assert.deepEqual(plan({...spreadModel,objects:[far,broadBed,seed]},plants,o=>o.points,12),fair);
+const cell=(x,y,species='p4')=>({x,y,size:.5,species});
+for(let mask=1;mask<16;mask++){
+ const cells=[cell(.25,.25),cell(.75,.25),cell(.75,.75),cell(.25,.75)].filter((_,i)=>mask&(1<<i));
+ const fs=facets(cells);assert.deepEqual(fs,facets(cells));
+ for(const f of fs){
+  assert.equal(f.corners.length,4);
+  for(const [x,y,h] of [...f.corners,f.center])assert(Math.abs(x-f.x)<=.250001&&Math.abs(y-f.y)<=.250001&&Number.isFinite(h)&&h>=0);
+  for(const g of fs){
+   if(g.x-f.x===.5&&g.y===f.y){assert.deepEqual(f.corners[1],g.corners[0]);assert.deepEqual(f.corners[2],g.corners[3]);}
+   if(g.y-f.y===.5&&g.x===f.x){assert.deepEqual(f.corners[3],g.corners[0]);assert.deepEqual(f.corners[2],g.corners[1]);}
+  }
+ }
+}
+const mixedEdges=facets([cell(.25,.25),cell(.75,.25,'tz-calyptocarpus-vialis')]);
+assert(mixedEdges[0].corners[1][0]<.5&&mixedEdges[1].corners[0][0]>.5);
+for(const f of facets(full.cells))for(const [x,y] of [...f.corners,f.center])assert(x<4.5);
+console.log('PASS colony patch topology: 15 neighborhood patterns, shared edges, mixed-species separation, bounds and fair capped allocation.');
