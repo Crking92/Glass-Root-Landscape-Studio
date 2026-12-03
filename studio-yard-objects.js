@@ -9,6 +9,9 @@ const rows=[
 ['parkfountain','Large circular formal fountain',17,17,7,'#c3b59a'],
 ['playtower','Play tower with slide (concept)',16,12,11,'#bd945e'],
 ['playclimber','Freestanding climbing frame (concept)',9,8,7,'#9d7952'],
+['playswingbelt','Commercial swing set — four belt seats (concept)',32,9,9,'#59696b'],
+['playswingmixed','Commercial swing set — two belt and two adaptive seats (concept)',24,10,9,'#59696b'],
+['playroundabout','Inclusive playground roundabout (concept)',8.8,8.8,3.4,'#657f78'],
 ['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
 ['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
 ['brickcapcolumn','Brick column with limestone cap',2.5,2.5,5,'#a56c55'],
@@ -106,6 +109,29 @@ else if(k==='parkfountain'){
  p('pedestal',stone,0,.77,0,.10,.21,.10);cy(rim,0,.90,0,.065,.07,.065);
  for(let j=0;j<(detail?12:6);j++){const t=j*2*Math.PI/(detail?12:6);cy('#a8c9cb',.155*Math.cos(t),.42,.155*Math.sin(t),.009,.40,.009);out.at(-1).opacity=.75;}
  cy('#b8d2d0',0,.965,0,.012,.07,.012);out.at(-1).opacity=.75;
+}
+else if(k==='playswingbelt'||k==='playswingmixed'){
+ // Original static visualization; not a manufacturer model, fall-zone or safety specification.
+ const frame='#59696b',chain='#a0a7a5',seat='#353d3c',accent='#517f88';
+ const beam=(A,B,t,color)=>{const dx=(B[0]-A[0])*o.w,dy=(B[1]-A[1])*o.height,dz=(B[2]-A[2])*o.h,L=Math.hypot(dx,dy,dz);b(color,(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2,L/o.w,t/o.height,t/o.h,Math.atan2(dz,dx));out.at(-1).pitch=Math.atan2(dy,Math.hypot(dx,dz));};
+ const tube=Math.min(.27,o.w*.022,o.h*.045,o.height*.045);
+ for(const x of [-.46,0,.46])for(const z of [-.43,.43]){beam([x,.025,z],[x,.94,0],tube,frame);cy('#8b9390',x,.012,z,tube*1.7/o.w,.024,tube*1.7/o.h);}
+ b(frame,0,.96,0,.96,tube*1.35/o.height,tube*1.35/o.h);
+ for(const [i,x] of [-.34,-.12,.12,.34].entries()){
+  const adaptive=k==='playswingmixed'&&i>=2,sw=Math.min(adaptive?2.1:1.8,o.w*.16),sd=Math.min(adaptive?1.65:.68,o.h*.25),y=.18,half=sw*.43/o.w,base=adaptive?accent:seat;
+  for(const sign of [-1,1]){const xx=x+half*sign;cy(chain,xx,.57,0,.055/o.w,.73,.055/o.h);cy('#505c5d',xx,.937,0,.14/o.w,.045,.14/o.h);}
+  if(adaptive){b(base,x,y,0,sw/o.w,.11/o.height,sd/o.h);b(base,x,y+.15,-sd*.42/o.h,sw/o.w,.30,.15/o.h);for(const s of [-1,1])b(base,x+s*sw*.46/o.w,y+.065,0,.13/o.w,.14,sd/o.h);b(seat,x,y+.055,sd*.36/o.h,sw*.8/o.w,.06/o.height,.09/o.h);}
+  else {for(let j=0;j<7;j++){let u=(j-3)/3;b(seat,x+u*sw*.43/o.w,y+.035*u*u,0,sw/6/o.w,.065/o.height,sd/o.h);}}
+ }
+}
+else if(k==='playroundabout'){
+ const steel='#647775',panel='#668c92',rubber='#39494a';
+ cy('#646a67',0,.055,0,.96,.11,.96);cy(rubber,0,.145,0,.94,.07,.94);
+ cy('#899694',0,.5,0,.10,.85,.10);
+ const n=detail?24:12;
+ for(let i=0;i<n;i++){const a=2*Math.PI*i/n,x=.44*Math.cos(a),z=.44*Math.sin(a);b(steel,x,.82,z,.88*Math.PI/n,.05,.035,a+Math.PI/2);}
+ for(let j=0;j<6;j++){const a=j*Math.PI/3,x=.38*Math.cos(a),z=.38*Math.sin(a);cy(steel,x,.46,z,.035,.70,.035);b(panel,x,.46,z,.26,.30,.035,a+Math.PI/2);b(steel,x*.52,.66,z*.52,.40,.045,.035,a);}
+ cy('#899694',0,.94,0,.14,.09,.14);
 }
 else if(k==='playtower'){
  const wood='#aa8059',steel='#5b6764',deck='#b98d59',slide='#a5b3a0',roof='#817052';

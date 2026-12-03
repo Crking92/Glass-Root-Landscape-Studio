@@ -1253,3 +1253,6 @@ Inland sea oats now thickens through simplified upright leafy shoots rather than
 
 ### Groundcover overlay correction
 Colony-fill and gap-recruitment overlays now use individual leaf/blade silhouettes instead of continuous green sheets. Existing geometry caps, growth curves and barrier planner are retained. Focused geometry regressions passed; live appearance and performance remain to be confirmed.
+
+### Playground equipment concepts
+The hardscape palette has a Playground equipment group with original static four-belt and mixed-seat commercial swing sets and an inclusive roundabout. Existing play towers and climbing frames remain unchanged. These are editable concept models, not manufacturer replicas, engineered equipment or safety/use-zone specifications. Geometry and catalog tests are in `qa/playground-equipment.mjs`; live browser verification is pending.

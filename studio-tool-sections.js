@@ -13,7 +13,8 @@ const groups=[
  ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
  ['Growing & Nursery','growing','greenhouse hoophouse shadehouse nurserybench pottingbench metalraisedbed coldframe lowtunnel diyshade outdoorsink compoststation ibctank plugtray nurserypot mistbench propagationrack containerpad hardeningpad'],
- ['Municipal & commercial','utility','waterTower utilitypole overheadspan parkinglight monumentsign hvaccabinet coirlog ironpicketfence darkpicketfence brickcapcolumn commercialbench bikerack parktrash parkrecycle playtower playclimber parkflagpole historicmarker petwastestation'],
+ ['Municipal & commercial','utility','waterTower utilitypole overheadspan parkinglight monumentsign hvaccabinet coirlog ironpicketfence darkpicketfence brickcapcolumn commercialbench bikerack parktrash parkrecycle parkflagpole historicmarker petwastestation'],
+ ['Playground equipment','utility','playtower playclimber playswingbelt playswingmixed playroundabout'],
  ['Garden & utility','utility','acunit utilitylid utilitycontrol trashcart recyclingcart roundtrashcan wheelbarrow gardenwagon hosereel wateringcan gardenbucket deckbox']].map(([label,id,keys])=>[label,id,keys.split(' ')]);
 const surfaceSection=k=>g.StudioGroundCatalog?.info(k)?.section||(['concrete','asphalt','roadpaintwhite','roadpaintblue','parkingcurb'].includes(k)?'patios':['gravel','dg'].includes(k)?'stone':k==='leaflitter'?'eco':'beds');
 const hardSection=k=>groups.find(v=>v[2].includes(k))?.[1]||'utility';
