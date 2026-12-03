@@ -2520,7 +2520,12 @@
       "tz-silphium-albiflorum",
       "tz-solidago-altissima",
       "tz-symphoricarpos-orbiculatus",
-      "tz-tecoma-stans"
+      "tz-tecoma-stans",
+      "tz-thelesperma-simplicifolium",
+      "tz-tradescantia-humilis",
+      "tz-tripsacum-dactyloides",
+      "tz-vachellia-farnesiana",
+      "tz-viguiera-dentata"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }

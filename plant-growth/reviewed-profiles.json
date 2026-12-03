@@ -4390,6 +4390,171 @@
         ]
       ],
       "note": "Native southwestern forms usually shorter than retained 8 ft design target; do not infer cultivar identity or county status. Long slender pods, yellow trumpets, opposite pinnate foliage. Seed and frost resprouting, no verified mat mechanism. Installation and calendar timing estimates; unknown dimensions null."
+    },
+    "tz-thelesperma-simplicifolium": {
+      "scientific": "Thelesperma simplicifolium",
+      "habit": "Slender upright perennial with sparse narrow foliage",
+      "reference": {
+        "height": [
+          1,
+          2.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Texas Wildbuds regional flora references",
+          "https://www.texaswildbuds.com/thelesperma-simplicifolium.html"
+        ]
+      ],
+      "note": "Exact species rather than T. filifolium. Slender stems, sparse narrow leaves, eight yellow rays; seed recruitment unquantified, no mat overlay. Installation and calendar timing estimates; unknown dimensions null."
+    },
+    "tz-tradescantia-humilis": {
+      "scientific": "Tradescantia humilis",
+      "habit": "Low spreading perennial with tuberous roots and basal branching",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/tradescantia-humilis/"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://www.texaswildbuds.com/tradescantia-humilis.html"
+        ],
+        [
+          "Flora of North America",
+          "https://efloras.org/florataxon.aspx?flora_id=1&taxon_id=222000419"
+        ]
+      ],
+      "note": "Spreading basal shoots rarely root at nodes; summer dormancy. No continuous mat assigned. Field descriptions may be shorter than NPSOT landscape range. Three blue-violet petals, six yellow anthers, narrow arching leaves. Installation and calendar timing estimates; unknown dimensions null."
+    },
+    "tz-tripsacum-dactyloides": {
+      "scientific": "Tripsacum dactyloides",
+      "habit": "Robust warm-season bunchgrass with thick rhizomes",
+      "reference": {
+        "height": [
+          3,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 5.5,
+        "spread": 4.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Texas A&M Rangelands",
+          "https://rangeplants.tamu.edu/plant/eastern-gamagrass/"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TRDA3"
+        ],
+        [
+          "Mizzou WeedID",
+          "https://weedid.missouri.edu/weedinfo.cfm?weed_id=120"
+        ]
+      ],
+      "note": "Thick rhizomes enlarge tussock; no unbounded stolon mat. Lower pistillate joints and upper paired staminate spikelets distinct. Foliage height not separately sourced; WFC reports broader height variation than Texas A&M. Installation and calendar timing estimates; unknown dimensions null."
+    },
+    "tz-vachellia-farnesiana": {
+      "scientific": "Vachellia farnesiana",
+      "habit": "Thorny multitrunk small tree with bipinnate foliage",
+      "reference": {
+        "height": [
+          15,
+          25
+        ],
+        "spread": [
+          15,
+          25
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 11.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 10,
+        "spreadYears": 12
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VAFA"
+        ],
+        [
+          "US Forest Service FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/vacfar"
+        ]
+      ],
+      "note": "Suckers can form thorny thickets, not mat cover. Existing narrower design spread retained as managed target; wild trees can exceed it. Seed and sucker expansion not simulated beyond footprint. Leaflets and flower spheres enlarged artistically in lower LOD. Installation and calendar timing estimates; unknown dimensions null."
+    },
+    "tz-viguiera-dentata": {
+      "scientific": "Viguiera dentata",
+      "habit": "Open bushy perennial with terminal yellow daisy heads",
+      "reference": {
+        "height": [
+          3,
+          6
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 4,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VIDE3"
+        ],
+        [
+          "UT Austin Williamson County flora",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Viguiera%20dentata.html"
+        ]
+      ],
+      "note": "Readily reseeds; colony of separate upright plants rather than continuous mat. No automatic recruitment. Exact existing palette identity preserved, distinct from skeleton-leaf goldeneye. Narrow toothed leaves, open branching and long flower peduncles. Installation and calendar timing estimates; unknown dimensions null."
     }
   }
 }
