@@ -140,9 +140,22 @@ function modelStage(month,ap){return [11,0,1].includes(month)?'dry':month===-1||
 function triangleEstimate(q,shared,style){if(q==='proxy')return 30;if(q==='mass')return 138;if(shared)return {low:10000,medium:40000,high:130000}[q];if(['canopy','airy','upright-tree','conifer','shrub'].includes(style))return {low:800,medium:4200,high:14000}[q];return {low:1400,medium:10000,high:45000}[q];}
 // Low, irregular colony surface; separate from botanical mesh and its maturity.
 // Unit footprint radius <= .49. At most 96 extra triangles per plant, all LODs.
-function colonyKind(s){return s.latin==='Phyla nodiflora'?'frogfruit':s.latin==='Calyptocarpus vialis'?'horseherb':s.latin==='Bouteloua dactyloides'?'buffalograss':null;}
+function colonyKind(s){return s.latin==='Phyla nodiflora'?'frogfruit':s.latin==='Calyptocarpus vialis'?'horseherb':s.latin==='Bouteloua dactyloides'?'buffalograss':s.latin==='Chasmanthium latifolium'?'sea-oats-stand':null;}
 function colonyAmount(e){return colonyKind(e.s)&&!e.ap.leafless&&Number.isFinite(e.o?.colonyFill)?Math.max(0,Math.min(1,e.o.colonyFill)):0;}
+// Rhizomatous stand: additional upright shoots instead of a ground-hugging mat.
+// Fixed maximum 8 shoots x (4 triangles stem + 8 triangles leaves) = 96 triangles.
+// Normalized coordinates are bounded by the existing plant's width and height.
+function seaOatsColony(seed,fill,month){
+ const b=builder(),r=rngFor(seed),winter=[11,0,1].includes(month),green=rgb(winter?'#b09a6d':'#6a8d51'),stem=rgb(winter?'#a18b5e':'#577745');
+ const count=Math.ceil(8*Math.min(1,Math.max(0,fill))),rotation=r()*TAU;
+ for(let i=0;i<count;i++){const a=rotation+i*GOLD,rr=.29*Math.sqrt((i+.5)/8),root=radial(a,rr,0),h=.53+.23*r(),tip=add(root,radial(a,.075,h)),side=radial(a+Math.PI/2,.009,0),crossSide=radial(a,.009,0);
+  for(const v of [side,crossSide])b.quad(sub(root,v),add(root,v),add(tip,mul(v,.4)),sub(tip,mul(v,.4)),tone(stem,.88+.24*r()));
+  for(let k=0;k<2;k++){const t=.33+.39*k,base=add(root,mul(sub(tip,root),t)),q=a+(k?1:-1)*1.38,leafTip=add(base,radial(q,.105+.025*r(),.075+.025*r()));b.leaf(base,leafTip,.035+.007*r(),tone(green,.82+r()*.35));}
+ }
+ return b.finish();
+}
 function colonyLayer(s,seed,fill,month){
+ if(colonyKind(s)==='sea-oats-stand')return Number.isFinite(fill)&&fill>0?seaOatsColony(seed,fill,month):builder().finish();
  const kind=colonyKind(s),b=builder(),r=rngFor(seed),winter=[11,0,1].includes(month),turf=kind==='buffalograss',color=rgb(turf?(winter?'#ab9864':'#719350'):kind==='horseherb'?'#608743':'#66894e'),N=24;
  if(!kind||!Number.isFinite(fill)||fill<=0)return b.finish();
  fill=Math.min(1,fill);const rotation=r()*TAU,inner=[],outer=[],tones=[];
