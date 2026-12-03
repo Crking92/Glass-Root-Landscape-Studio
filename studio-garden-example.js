@@ -571,8 +571,8 @@ function build({uid,plantById,hardObject}){
 // Shared boundary fence runs are retained; other lots and their plant/material counts are removed.
 const variants=Object.freeze([
  {id:'builder',name:'Builder starter',description:'New-build sod, five shrubs, three young trees, covered patio, service equipment and backyard gate.'},
- {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental rows, 554 plants, cast-stone fountain, planted containers, warm lighting and garden seating.'},
- {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, 512 plants, natural drifts, wildlife habitat and rain gardens.'}
+ {id:'traditional',name:'Traditional landscaping',description:'Formal ornamental rows, cast-stone fountain, planted containers, warm lighting and garden seating.'},
+ {id:'ecology',name:'Ecology-focused',description:'Layered regional planting, natural drifts, wildlife habitat and rain gardens.'}
 ].map(Object.freeze));
 function buildVariant(deps,id='comparison'){
  const offsets={builder:0,ecology:80,traditional:160};
@@ -608,3 +608,4 @@ function buildVariant(deps,id='comparison'){
 }
 g.StudioGardenExample=Object.freeze({build,buildVariant,variants});
 })(globalThis);
+

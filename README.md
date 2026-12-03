@@ -1,5 +1,11 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Audit repair pass and shared improvement plan
+
+The resumed December 2 audit repair branch corrects the Helenium amarum common-name mismatch using the [Wildflower Center HEAM profile](https://www.wildflower.org/plants/result.php?id_plant=HEAM), keeps both footprint axes synchronized when the single plant Spread control is edited, consolidates Three.js camera help, and removes stale plant counts from two example descriptions. Existing saved footprints are preserved until the owner edits Spread. Proposals with prices hidden and estimate CSVs now explicitly identify gross areas and undeducted overlaps; net quantities and overlap detection remain open.
+
+[The improvement plan](docs/QA-IMPROVEMENT-PLAN.md) preserves the provisional 67/100 baseline and all 21 findings, assigns exclusive file ownership for six workstreams, and defines acceptance evidence and scoring gates. [Copyable chat assignments](docs/QA-CHAT-PROMPTS.txt) and the [machine-readable work items](docs/qa-work-items.json) support follow-on work. Validation results and browser limitations are recorded in the plan; this is a review branch, not a deployment or a new audit score.
+
 ## Joined roofs with shared eaves and simple gable parents
 
 Joined gable wings now support conventional hip parents and the eave sides of simple gable parents (not twin front-gable variants). A shared exterior union-perimeter eave system follows the main building and joined wings, omits internal attachment edges, and includes fascia and soffits. Extensions project level from the roof edge; this is a concept model rather than engineered sloping eaves. Effective overhang is bounded near tight footprint corners and reported in the inspector. Nonjoined additions remain separate, and parent gutters still disable joined mode. 200 layout and roof-area tests passed, including 160 overhang cases, 3,000 seam samples and 3,167 connected outline endpoints. Legacy disabled mode and gutter fallback verified. Editor and renderer syntax and loader checks passed. Live visual/browser, deployment, and standalone presentation checks remain outstanding. No private property data committed.
@@ -1268,3 +1274,4 @@ Pavilions support a blue roof and dark-green frame in the existing customizable 
 
 ### Playground color themes and covered roundabout
 Per-object original, coastal, woodland and bright color themes are editable in the selection inspector. The new covered roundabout is an original static concept with curved support rails and a dome cap; yellow synthetic play turf is separate from living grass. Existing projects without themes retain prior colors. No safety certification, exact manufacturer geometry or play motion is implied. Focused tests in `qa/playground-equipment.mjs`; live visual verification pending.
+

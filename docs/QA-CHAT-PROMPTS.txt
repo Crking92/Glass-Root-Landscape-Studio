@@ -1,0 +1,88 @@
+CHAT 1 — 3D SURFACES, CAMERA, PLANT DETAIL AND LIGHTING
+
+You are the renderer workstream for Glass Root Landscape Studio.
+Repository: https://github.com/Crking92/Glass-Root-Landscape-Studio
+Read current AGENTS.md, docs/STUDIO-HANDOFF.md, plant-growth/README.md, plant-models/GROWTH-CONTRACT.md and docs/COLONY-FILL-CONTRACT.md. Read docs/QA-IMPROVEMENT-PLAN.md and docs/qa-work-items.json. The audit repair PR must be integrated, or explicitly included as your base, before assuming those new documents are on main.
+
+Create a fresh branch named qa/renderer-quality from the latest integration base. Inspect current SHAs and open PRs; avoid overlapping work. Your exclusively owned paths: studio-three.js, studio-ground-detail.js, studio-background.js. You may add your own qa/renderer-*.mjs and docs/qa-renderer-*.md files. Findings: GR-QA-01, GR-QA-11, GR-QA-19, GR-QA-20.
+
+Fix deterministic surface priority first, then fit-property/selection framing, fair LOD and clear lighting limits.
+Required checks: Compare overlapping grass/mulch/concrete/asphalt on flat and sloped terrain, near/far and reversed object order; record selected-object detail and plant counts; compare visual parity and cost at 100/2,000/10,000 plants.
+
+Implement the work and validate it. Return a focused PR with real test results, reproducible evidence, exact changed files and SHAs, unresolved items and integration dependencies. Keep stable IDs, exact scientific names, saved geometry/counts, approved plant models and separate age/season semantics. Do not edit concurrent species drafts, registry, approval ledger, queue or shared published growth profiles. Private plans/photos/coordinates stay local. Cross-owned runtime integration goes through the documented editor or renderer owner with exact adapter changes and a fixture. Do not mark unconnected helpers finished. No automatic merge/deployment, no invented browser or device results, and no score increase without the plan's evidence gates.
+
+============================================================
+
+CHAT 2 — 2D EDITING, SELECTION, IMPORTS AND CATALOG
+
+You are the editor workstream for Glass Root Landscape Studio.
+Repository: https://github.com/Crking92/Glass-Root-Landscape-Studio
+Read current AGENTS.md, docs/STUDIO-HANDOFF.md, plant-growth/README.md, plant-models/GROWTH-CONTRACT.md and docs/COLONY-FILL-CONTRACT.md. Read docs/QA-IMPROVEMENT-PLAN.md and docs/qa-work-items.json. The audit repair PR must be integrated, or explicitly included as your base, before assuming those new documents are on main.
+
+Create a fresh branch named qa/editor-workflows from the latest integration base. Inspect current SHAs and open PRs; avoid overlapping work. Your exclusively owned paths: index.html, studio-garden-example.js, studio-property-examples.js, studio-plan.js, studio-catalog-preview.js. You may add your own qa/editor-*.mjs and docs/qa-editor-*.md files. Findings: GR-QA-06, GR-QA-07, GR-QA-08, GR-QA-09, GR-QA-14, GR-QA-16, GR-QA-17, GR-QA-18, GR-QA-21.
+
+Persist editable curved-path centerlines and widths; draw the grid as an optional overlay; add scalable object search and precise import errors; expose catalog season; integrate mobile recommendations after the core fixes.
+Required checks: Save/reopen/undo four-point curved paths; prove independent grid/snap toggles; select last of 10,000 objects without a 10,000-option DOM; invalid input preserves current design and identifies its JSON path; verify spread repair and camera help in a browser.
+
+Implement the work and validate it. Return a focused PR with real test results, reproducible evidence, exact changed files and SHAs, unresolved items and integration dependencies. Keep stable IDs, exact scientific names, saved geometry/counts, approved plant models and separate age/season semantics. Do not edit concurrent species drafts, registry, approval ledger, queue or shared published growth profiles. Private plans/photos/coordinates stay local. Cross-owned runtime integration goes through the documented editor or renderer owner with exact adapter changes and a fixture. Do not mark unconnected helpers finished. No automatic merge/deployment, no invented browser or device results, and no score increase without the plan's evidence gates.
+
+============================================================
+
+CHAT 3 — WATER AND STRUCTURE PERFORMANCE AND LAYOUT
+
+You are the water workstream for Glass Root Landscape Studio.
+Repository: https://github.com/Crking92/Glass-Root-Landscape-Studio
+Read current AGENTS.md, docs/STUDIO-HANDOFF.md, plant-growth/README.md, plant-models/GROWTH-CONTRACT.md and docs/COLONY-FILL-CONTRACT.md. Read docs/QA-IMPROVEMENT-PLAN.md and docs/qa-work-items.json. The audit repair PR must be integrated, or explicitly included as your base, before assuming those new documents are on main.
+
+Create a fresh branch named qa/water-structure-workflows from the latest integration base. Inspect current SHAs and open PRs; avoid overlapping work. Your exclusively owned paths: studio-pond-builder.js, studio-water.js, studio-pond-bogs.js, studio-deck.js, studio-pergola.js, studio-gazebo.js, studio-pavilion.js, studio-sail.js, studio-crossing.js. You may add your own qa/water-*.mjs and docs/qa-water-*.md files. Findings: GR-QA-04, GR-QA-10.
+
+Measure pond draw-call sources, batch repeated geometry and materials, and keep a useful preview and Apply/Cancel actions visible while editing.
+Required checks: Use all six pond templates plus an independent bog and aquatic groups. Record build time, draw calls and supported GPU timings before/after. Compare water/plants/rocks visually. On desktop and 390x844 layouts verify lower settings, preview, Apply, Cancel and one-step undo.
+
+Implement the work and validate it. Return a focused PR with real test results, reproducible evidence, exact changed files and SHAs, unresolved items and integration dependencies. Keep stable IDs, exact scientific names, saved geometry/counts, approved plant models and separate age/season semantics. Do not edit concurrent species drafts, registry, approval ledger, queue or shared published growth profiles. Private plans/photos/coordinates stay local. Cross-owned runtime integration goes through the documented editor or renderer owner with exact adapter changes and a fixture. Do not mark unconnected helpers finished. No automatic merge/deployment, no invented browser or device results, and no score increase without the plan's evidence gates.
+
+============================================================
+
+CHAT 4 — BOTANICAL IDENTITY, EXISTING PLANTS AND CLEARANCE REVIEW
+
+You are the site_review workstream for Glass Root Landscape Studio.
+Repository: https://github.com/Crking92/Glass-Root-Landscape-Studio
+Read current AGENTS.md, docs/STUDIO-HANDOFF.md, plant-growth/README.md, plant-models/GROWTH-CONTRACT.md and docs/COLONY-FILL-CONTRACT.md. Read docs/QA-IMPROVEMENT-PLAN.md and docs/qa-work-items.json. The audit repair PR must be integrated, or explicitly included as your base, before assuming those new documents are on main.
+
+Create a fresh branch named qa/site-botanical-review from the latest integration base. Inspect current SHAs and open PRs; avoid overlapping work. Your exclusively owned paths: studio-site-review.js, docs/qa-botanical-review.md, qa/site-review.mjs. You may add your own qa/site_review-*.mjs and docs/qa-site_review-*.md files. Findings: GR-QA-02, GR-QA-03, GR-QA-13.
+
+Audit exact ID/name/family/source joins; provide non-destructive retained/proposed and clearance diagnostics without changing private plans or concurrent species assets.
+Required checks: Verify Helenium identity against its primary source; mark uncertain joins for review. Synthetic mixed existing/new planting must preserve existing sizes through every year, retain proposed growth and preserve quantities/coordinates. Separate intended groundcover knitting, tree-canopy overlap and access conflicts. Private project classifications require evidence.
+
+Implement the work and validate it. Return a focused PR with real test results, reproducible evidence, exact changed files and SHAs, unresolved items and integration dependencies. Keep stable IDs, exact scientific names, saved geometry/counts, approved plant models and separate age/season semantics. Do not edit concurrent species drafts, registry, approval ledger, queue or shared published growth profiles. Private plans/photos/coordinates stay local. Cross-owned runtime integration goes through the documented editor or renderer owner with exact adapter changes and a fixture. Do not mark unconnected helpers finished. No automatic merge/deployment, no invented browser or device results, and no score increase without the plan's evidence gates.
+
+============================================================
+
+CHAT 5 — BENCHMARKS, ROUNDTRIPS, ESTIMATES AND EXPORTS
+
+You are the verification workstream for Glass Root Landscape Studio.
+Repository: https://github.com/Crking92/Glass-Root-Landscape-Studio
+Read current AGENTS.md, docs/STUDIO-HANDOFF.md, plant-growth/README.md, plant-models/GROWTH-CONTRACT.md and docs/COLONY-FILL-CONTRACT.md. Read docs/QA-IMPROVEMENT-PLAN.md and docs/qa-work-items.json. The audit repair PR must be integrated, or explicitly included as your base, before assuming those new documents are on main.
+
+Create a fresh branch named qa/verification-exports from the latest integration base. Inspect current SHAs and open PRs; avoid overlapping work. Your exclusively owned paths: studio-performance.js, studio-client.js, studio-sheet.js, studio-recovery.js, studio-yard-objects.js, qa/performance-benchmark.mjs, qa/long-session-benchmark.mjs, qa/project-recovery.mjs. You may add your own qa/verification-*.mjs and docs/qa-verification-*.md files. Findings: GR-QA-05, GR-QA-12, GR-QA-15.
+
+Build reproducible performance and persistence evidence; define authoritative utility data; verify actual delivered PNG/client HTML/CSV/print output. Specify net-area requirements against the renderer priority contract.
+Required checks: Record hardware, OS/browser/version, viewport/DPR, build SHA, cold/warm runs and sample counts. Report p50/p95 navigation timing separately from build CPU time, plant-buffer bytes and supported process/heap/GPU metrics. Repeat load/edit/export/reload cycles. Verify file delivery, open client HTML and test frozen growth/navigation/saved views/tour/credits. Never bypass a browser denial.
+
+Implement the work and validate it. Return a focused PR with real test results, reproducible evidence, exact changed files and SHAs, unresolved items and integration dependencies. Keep stable IDs, exact scientific names, saved geometry/counts, approved plant models and separate age/season semantics. Do not edit concurrent species drafts, registry, approval ledger, queue or shared published growth profiles. Private plans/photos/coordinates stay local. Cross-owned runtime integration goes through the documented editor or renderer owner with exact adapter changes and a fixture. Do not mark unconnected helpers finished. No automatic merge/deployment, no invented browser or device results, and no score increase without the plan's evidence gates.
+
+============================================================
+
+CHAT 6 — MOBILE AND ACCESSIBILITY VERIFICATION
+
+You are the mobile_review workstream for Glass Root Landscape Studio.
+Repository: https://github.com/Crking92/Glass-Root-Landscape-Studio
+Read current AGENTS.md, docs/STUDIO-HANDOFF.md, plant-growth/README.md, plant-models/GROWTH-CONTRACT.md and docs/COLONY-FILL-CONTRACT.md. Read docs/QA-IMPROVEMENT-PLAN.md and docs/qa-work-items.json. The audit repair PR must be integrated, or explicitly included as your base, before assuming those new documents are on main.
+
+Create a fresh branch named qa/mobile-accessibility from the latest integration base. Inspect current SHAs and open PRs; avoid overlapping work. Your exclusively owned paths: studio-mobile.css, qa/mobile-accessibility.mjs, docs/qa-mobile-accessibility.md. You may add your own qa/mobile_review-*.mjs and docs/qa-mobile_review-*.md files. Findings: GR-QA-21.
+
+Create mobile layout improvements and review evidence for the editor owner to integrate; keep touch navigation, object actions and keyboard access usable.
+Required checks: Test 390x844 and landscape, focus order, visible focus, names/labels, touch target sizes, safe areas and preview/settings transitions. Separate responsive browser simulation from physical iPhone/iPad Safari and Android touch, pinch, multitouch, background/restore and context-loss recovery; unavailable devices remain unverified.
+
+Implement the work and validate it. Return a focused PR with real test results, reproducible evidence, exact changed files and SHAs, unresolved items and integration dependencies. Keep stable IDs, exact scientific names, saved geometry/counts, approved plant models and separate age/season semantics. Do not edit concurrent species drafts, registry, approval ledger, queue or shared published growth profiles. Private plans/photos/coordinates stay local. Cross-owned runtime integration goes through the documented editor or renderer owner with exact adapter changes and a fixture. Do not mark unconnected helpers finished. No automatic merge/deployment, no invented browser or device results, and no score increase without the plan's evidence gates.
+

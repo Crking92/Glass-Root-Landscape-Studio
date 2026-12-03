@@ -1,0 +1,682 @@
+{
+  "schema": 1,
+  "audit_date_local": "2026-12-02",
+  "timezone": "America/Chicago",
+  "original_baseline": {
+    "audit_date_local": "2026-12-02",
+    "timezone": "America/Chicago",
+    "pages_source": "969396674647bfdb062a67558d5a32f0009c72d6",
+    "ui_version": "v0.14.70",
+    "index_blob": "794a8afaef1e2331ce9e9fc030956493e7911e78",
+    "renderer_blob": "1fcb0b4ca5dfb0330cf0fbec2ea81fd33dcf61cd",
+    "overall_provisional_score": 67,
+    "category_scores": [
+      {
+        "category": "Overall usability / workflow",
+        "score": 64,
+        "confidence": "Medium"
+      },
+      {
+        "category": "2D design tools",
+        "score": 72,
+        "confidence": "Medium–high"
+      },
+      {
+        "category": "3D graphics",
+        "score": 55,
+        "confidence": "High for identified defect"
+      },
+      {
+        "category": "Plant models / botanical accuracy",
+        "score": 65,
+        "confidence": "Partial sample"
+      },
+      {
+        "category": "Growth and colony fill",
+        "score": 67,
+        "confidence": "Medium"
+      },
+      {
+        "category": "Hardscape / structures",
+        "score": 81,
+        "confidence": "Medium"
+      },
+      {
+        "category": "Water, drainage and terrain",
+        "score": 67,
+        "confidence": "Medium"
+      },
+      {
+        "category": "Planting composition",
+        "score": 69,
+        "confidence": "Medium"
+      },
+      {
+        "category": "Performance / scalability",
+        "score": 66,
+        "confidence": "Partial measurement"
+      },
+      {
+        "category": "Mobile / accessibility",
+        "score": 62,
+        "confidence": "Partial sample"
+      },
+      {
+        "category": "Saving, quantities and exports",
+        "score": 70,
+        "confidence": "Medium"
+      },
+      {
+        "category": "Professional competitiveness",
+        "score": 61,
+        "confidence": "Evaluator judgment"
+      }
+    ],
+    "findings": 21,
+    "severity_counts": {
+      "High": 4,
+      "Medium": 13,
+      "Low": 4
+    },
+    "environment": "Windows in-app browser; desktop about 1265x712; responsive 390x844; no real touch/Safari/FPS/GPU/heap profiler",
+    "original_project_restored": true,
+    "repository_modified": false,
+    "deployed": false
+  },
+  "repair_base_commit": "f0003fc9b1a84f2aa7358ec2566aee95639d7be3",
+  "current_score": null,
+  "score_note": "67/100 is the original provisional score. No new score is asserted until independent category retesting. Implementation, browser verification, deployment and owner approval are distinct.",
+  "validation": {
+    "audit_repair_node": "passed",
+    "growth_preview_cases": 7940,
+    "growth_publication": "passed",
+    "browser": "not run on resumed repair branch",
+    "deployment": "not performed"
+  },
+  "workstreams": [
+    {
+      "id": "renderer",
+      "title": "3D surfaces, camera, plant detail and lighting",
+      "branch": "qa/renderer-quality",
+      "owns": [
+        "studio-three.js",
+        "studio-ground-detail.js",
+        "studio-background.js"
+      ],
+      "findings": [
+        "GR-QA-01",
+        "GR-QA-11",
+        "GR-QA-19",
+        "GR-QA-20"
+      ],
+      "goal": "Fix deterministic surface priority first, then fit-property/selection framing, fair LOD and clear lighting limits.",
+      "checks": "Compare overlapping grass/mulch/concrete/asphalt on flat and sloped terrain, near/far and reversed object order; record selected-object detail and plant counts; compare visual parity and cost at 100/2,000/10,000 plants."
+    },
+    {
+      "id": "editor",
+      "title": "2D editing, selection, imports and catalog",
+      "branch": "qa/editor-workflows",
+      "owns": [
+        "index.html",
+        "studio-garden-example.js",
+        "studio-property-examples.js",
+        "studio-plan.js",
+        "studio-catalog-preview.js"
+      ],
+      "findings": [
+        "GR-QA-06",
+        "GR-QA-07",
+        "GR-QA-08",
+        "GR-QA-09",
+        "GR-QA-14",
+        "GR-QA-16",
+        "GR-QA-17",
+        "GR-QA-18",
+        "GR-QA-21"
+      ],
+      "goal": "Persist editable curved-path centerlines and widths; draw the grid as an optional overlay; add scalable object search and precise import errors; expose catalog season; integrate mobile recommendations after the core fixes.",
+      "checks": "Save/reopen/undo four-point curved paths; prove independent grid/snap toggles; select last of 10,000 objects without a 10,000-option DOM; invalid input preserves current design and identifies its JSON path; verify spread repair and camera help in a browser."
+    },
+    {
+      "id": "water",
+      "title": "Water and structure performance and layout",
+      "branch": "qa/water-structure-workflows",
+      "owns": [
+        "studio-pond-builder.js",
+        "studio-water.js",
+        "studio-pond-bogs.js",
+        "studio-deck.js",
+        "studio-pergola.js",
+        "studio-gazebo.js",
+        "studio-pavilion.js",
+        "studio-sail.js",
+        "studio-crossing.js"
+      ],
+      "findings": [
+        "GR-QA-04",
+        "GR-QA-10"
+      ],
+      "goal": "Measure pond draw-call sources, batch repeated geometry and materials, and keep a useful preview and Apply/Cancel actions visible while editing.",
+      "checks": "Use all six pond templates plus an independent bog and aquatic groups. Record build time, draw calls and supported GPU timings before/after. Compare water/plants/rocks visually. On desktop and 390x844 layouts verify lower settings, preview, Apply, Cancel and one-step undo."
+    },
+    {
+      "id": "site_review",
+      "title": "Botanical identity, existing plants and clearance review",
+      "branch": "qa/site-botanical-review",
+      "owns": [
+        "studio-site-review.js",
+        "docs/qa-botanical-review.md",
+        "qa/site-review.mjs"
+      ],
+      "findings": [
+        "GR-QA-02",
+        "GR-QA-03",
+        "GR-QA-13"
+      ],
+      "goal": "Audit exact ID/name/family/source joins; provide non-destructive retained/proposed and clearance diagnostics without changing private plans or concurrent species assets.",
+      "checks": "Verify Helenium identity against its primary source; mark uncertain joins for review. Synthetic mixed existing/new planting must preserve existing sizes through every year, retain proposed growth and preserve quantities/coordinates. Separate intended groundcover knitting, tree-canopy overlap and access conflicts. Private project classifications require evidence."
+    },
+    {
+      "id": "verification",
+      "title": "Benchmarks, roundtrips, estimates and exports",
+      "branch": "qa/verification-exports",
+      "owns": [
+        "studio-performance.js",
+        "studio-client.js",
+        "studio-sheet.js",
+        "studio-recovery.js",
+        "studio-yard-objects.js",
+        "qa/performance-benchmark.mjs",
+        "qa/long-session-benchmark.mjs",
+        "qa/project-recovery.mjs"
+      ],
+      "findings": [
+        "GR-QA-05",
+        "GR-QA-12",
+        "GR-QA-15"
+      ],
+      "goal": "Build reproducible performance and persistence evidence; define authoritative utility data; verify actual delivered PNG/client HTML/CSV/print output. Specify net-area requirements against the renderer priority contract.",
+      "checks": "Record hardware, OS/browser/version, viewport/DPR, build SHA, cold/warm runs and sample counts. Report p50/p95 navigation timing separately from build CPU time, plant-buffer bytes and supported process/heap/GPU metrics. Repeat load/edit/export/reload cycles. Verify file delivery, open client HTML and test frozen growth/navigation/saved views/tour/credits. Never bypass a browser denial."
+    },
+    {
+      "id": "mobile_review",
+      "title": "Mobile and accessibility verification",
+      "branch": "qa/mobile-accessibility",
+      "owns": [
+        "studio-mobile.css",
+        "qa/mobile-accessibility.mjs",
+        "docs/qa-mobile-accessibility.md"
+      ],
+      "findings": [
+        "GR-QA-21"
+      ],
+      "goal": "Create mobile layout improvements and review evidence for the editor owner to integrate; keep touch navigation, object actions and keyboard access usable.",
+      "checks": "Test 390x844 and landscape, focus order, visible focus, names/labels, touch target sizes, safe areas and preview/settings transitions. Separate responsive browser simulation from physical iPhone/iPad Safari and Android touch, pinch, multitouch, background/restore and context-loss recovery; unavailable devices remain unverified."
+    }
+  ],
+  "items": [
+    {
+      "id": "GR-QA-01",
+      "severity": "High",
+      "kind": "Rendering defect",
+      "title": "Overlapping ground surfaces hide paving and produce triangular artifacts",
+      "reproduction": "Open test-projects/colony-barriers.json. Open 3D Studio, enter fullscreen, and zoom four times toward the center. Compare the concrete strip with the same scene in colony-no-mulch.json. The same defect is visible on Senior Center paving and Hartson Park roads.",
+      "expected": "A continuous concrete strip remains visible above underlying mulch or lawn at every camera distance.",
+      "actual": "Mulch forms sawtooth triangles across the strip; close up, most of the strip disappears. Removing only the overlapping mulch bed restores the strip.",
+      "probable_cause": "studio-three.js surface() assigns ordinary surfaces the same .055-ft offset. Feathered transparent surfaces use depthWrite=false, while only some receive renderOrder. Coincident surfaces lack a consistent depth/layer priority.",
+      "recommended_correction": "Define deterministic surface stacking or subtract covered polygons. Give visible surfaces consistent depth bias and transparency rules. Verify intersecting grass/mulch/concrete/asphalt on flat and sloped sites at near and far views; preserve correct quantities separately.",
+      "source": "studio-three.js:376–380 (surface); terrain/surface layer assembly",
+      "evidence": [
+        "40-colony-mature.jpg",
+        "41-colony-close.jpg",
+        "43-path-without-overlapping-bed.jpg",
+        "19-senior-surface-artifacts.jpg",
+        "23-mary-detail.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "renderer",
+      "acceptance": "Paving stays continuous across intersecting surfaces on flat/sloped terrain and near/far cameras; object order cannot change priority. No saved geometry or material quantity mutation; screenshots and renderer regression required.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-02",
+      "severity": "High",
+      "kind": "Botanical data defect",
+      "title": "Southern Wild Hyacinth is mapped to Helenium amarum",
+      "reproduction": "Plants shortcut → search hyacinth → open the Southern Wild Hyacinth tile and its 3D preview.",
+      "expected": "Common and scientific names identify the same taxon; purchasing and ecological records use a consistent identity.",
+      "actual": "The catalog calls Helenium amarum Southern Wild Hyacinth. Its profile links to HEAM and the preview depicts a yellow-flowered herb. The Wildflower Center identifies this species as yellow sneezeweed/bitterweed, Asteraceae.",
+      "probable_cause": "The palette record tz-helenium-amarum has the wrong name and aliases, while its scientific name, family and source link identify Helenium.",
+      "recommended_correction": "Retain the stable Helenium ID and correct its common name/aliases. Audit name–taxon–family–source joins across the palette. If a true wild hyacinth was intended, review and add that exact taxon separately instead of changing existing Helenium instances into another species.",
+      "source": "index.html:49, palette record tz-helenium-amarum; Wildflower Center HEAM profile",
+      "evidence": [
+        "44-hyacinth-catalog.jpg",
+        "45-hyacinth-preview.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "implemented_on_review_branch_browser_verification_pending",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "site_review",
+      "acceptance": "Stable Helenium ID, exact scientific name, family, source and existing instances remain unchanged; corrected common name/aliases appear consistently in search, catalog, schedules and exports. Verify other suspect joins individually.",
+      "evidence_state": "Source/event validation complete; browser verification pending"
+    },
+    {
+      "id": "GR-QA-03",
+      "severity": "High",
+      "kind": "Project growth setup",
+      "title": "Cool Springs retained woodland shrinks at Installation",
+      "reproduction": "Open the supplied local Cool Springs Monarch Waystation.json. In 3D compare Mature / target with Installation, then Years 1 and 3.",
+      "expected": "Retained woodland remains at its existing size while proposed installations change age.",
+      "actual": "The woodland largely disappears into tiny plants at Installation. The file has 216 plants with no growth basis, 13 profile plants and zero existing-basis plants; its report describes an installed landscape and surrounding greenbelt.",
+      "probable_cause": "Unconfigured retained vegetation is being interpreted through estimated installation growth. The existing-basis mechanism itself passed source regression checks and is correctly used for 14 trees in Senior Center.",
+      "recommended_correction": "Classify retained trees/shrubs as existing without changing measured geometry. Add a bulk existing/proposed classification workflow and an import review for large unclassified plants. Do not blindly mark all 229 plants existing; distinguish the new planting.",
+      "source": "Cool Springs Monarch Waystation.json plant growth metadata; studio-growth.js sizes()/plant(); docs/STUDIO-HANDOFF.md",
+      "evidence": [
+        "25-cool-mature.jpg",
+        "26-cool-installation.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "site_review",
+      "acceptance": "Evidence-backed retained trees/shrubs stay fixed from Installation through Mature; new planting still grows; mixed scenes retain all coordinates, dimensions and quantities. Original private files stay untouched.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-04",
+      "severity": "High",
+      "kind": "Performance hot spot",
+      "title": "A single wetland pond requires roughly 1,300 draw calls",
+      "reproduction": "3D Studio → Water Feature Studio → Naturalistic shallow wetland pond → Load as new pond draft. Read the preview status. Add a remote bog and apply it to a landscape.",
+      "expected": "Aquatic vegetation and repeated accessories share batches or instances, with interactive preview performance demonstrated on target devices.",
+      "actual": "The wetland preview reported 1,297 draw calls with zero main plant records; the applied pond/bog test reported 1,453. Woodland pond reported 804 and the cascade 562. Actual sustained FPS was not measured.",
+      "probable_cause": "Repeated aquatic/finishing objects appear to be assembled as many separate meshes/material submissions, outside the effective batching used for ordinary plants and structural parts.",
+      "recommended_correction": "Profile water, aquatic groups, rocks and reflection passes separately. Instance repeated plants/accessories, share materials, batch static geometry and apply distance LOD. Preserve species silhouettes and water character; validate visual parity with screenshots and real GPU frame timings.",
+      "source": "studio-pond-builder.js; studio-water.js; studio-three.js pond assembly",
+      "evidence": [
+        "pond-wetland.jpg",
+        "pond-woodland.jpg",
+        "pond-hillcountry.jpg",
+        "32-pond-greenhouse-site.jpg"
+      ],
+      "confidence": "Draw-call counts observed live; exact per-component attribution requires profiling",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "water",
+      "acceptance": "Reproducible before/after pond draw-call breakdown and navigation timings with hardware/build recorded; batching preserves water character, rocks and aquatic silhouettes. An explicit budget is agreed from measurements before closure.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-05",
+      "severity": "Medium",
+      "kind": "Estimating limitation",
+      "title": "Proposal quantities count overlapping material areas gross",
+      "reproduction": "Open colony-barriers.json → Presentation / proposal → leave mulch depth at 3 inches. Compare the 24×24-ft mulch bed and the 2×30-ft concrete strip, which overlap for 24 ft.",
+      "expected": "Offer net exposed material quantities, or prominently identify gross quantities and overlap assumptions on the proposal and CSV.",
+      "actual": "The estimate lists 60 sq ft concrete and 5.33 cu yd mulch: 576 sq ft of gross bed area. Net exposed mulch would be 528 sq ft, or 4.89 cu yd, a 9.1% overstatement relative to net. Totals explicitly says overlaps are counted separately; the proposal pricing area does not carry that specific caveat.",
+      "probable_cause": "index.html reportData() sums each surface independently rather than resolving overlap. This is an intentional gross-area method, not an arithmetic error.",
+      "recommended_correction": "Add gross/net modes using the same surface priority as the renderer. Until net calculations exist, carry the overlap caveat and overlapping-area flags into proposals/CSV so figures are not mistaken for order quantities.",
+      "source": "index.html:746 reportData(); Totals disclosure at line 27; proposal quantity generation",
+      "evidence": [
+        "60-overlapping-quantity.jpg",
+        "29-curved-path-grid.jpg"
+      ],
+      "confidence": "Gross-area behavior and disclosure verified; net comparison calculated from the controlled fixture",
+      "status": "disclosure_mitigated_net_quantities_open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "verification",
+      "acceptance": "Gross basis remains explicit with costs on/off and in CSV. Net mode uses the documented renderer priority, handles partial/rotated/concave overlaps and reports unsupported cases; 24x24 mulch intersected by a 2x30 strip has 48 sq ft overlap and 528 sq ft net mulch, or 4.888889 cu yd at 3 in.",
+      "evidence_state": "Gross synthetic quantities and disclosure validated; net calculation not implemented"
+    },
+    {
+      "id": "GR-QA-06",
+      "severity": "Medium",
+      "kind": "Editing limitation",
+      "title": "Curved paths lose their centerline and width after creation",
+      "reproduction": "Draw curved path → set width 6 ft → click four centerline points → Finish shape → select the path and inspect available controls. Save JSON.",
+      "expected": "The original centerline, smoothing and width remain editable as independent path parameters.",
+      "actual": "The saved object is a bed with a baked polygon outline, walkway=true and smooth=false. The inspector offers surface-center and corner editing, without the original path-width control.",
+      "probable_cause": "finishBed() converts pathPolygon(draft,width,smooth) directly to a bed and discards the generating centerline and width.",
+      "recommended_correction": "Persist a backward-compatible optional centerline/width definition, regenerate its outline on edits, and migrate older outlines only when reconstruction is unambiguous. Reuse the successful grouped wall-control-point approach.",
+      "source": "index.html:573 curved-path finish; pathPolygon(); surface inspector",
+      "evidence": [
+        "29-curved-path-grid.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Four-point curved paths retain editable centerline and width through save/reopen, add/remove/move points, undo/redo and both views. Legacy outlines remain compatible; ambiguous outlines are not silently reverse-engineered.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-07",
+      "severity": "Medium",
+      "kind": "2D usability defect",
+      "title": "Grid is painted underneath surfaces",
+      "reproduction": "Enable the 1-ft grid on the Monarch example, which includes a full-canvas lawn surface. Compare a new empty project, then draw a concrete path.",
+      "expected": "The scale grid remains legible over working surfaces, with adjustable contrast or an explicit underlay/overlay choice.",
+      "actual": "Grid lines are visible on the empty plan but disappear below the full lawn/bed. A newly drawn path also covers them while the toolbar still reports Grid: on.",
+      "probable_cause": "render() draws the grid before model surfaces.",
+      "recommended_correction": "Provide an overlay grid pass, tuned opacity and independent snapping. Preserve the current coarsening caption, which correctly explains the larger displayed spacing when zoomed out.",
+      "source": "index.html:532 render() drawing order; grid controls",
+      "evidence": [
+        "14-monarch-roundtrip.jpg",
+        "28-blank-grid.jpg",
+        "29-curved-path-grid.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Visible overlay grid over lawn and paving at useful opacity; drawing order preserves labels/handles and exports. Grid visibility and snapping remain independent; zoomed-out spacing caption stays accurate.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-08",
+      "severity": "Medium",
+      "kind": "Saved geometry inconsistency",
+      "title": "Changing plant Spread updates w but leaves h stale",
+      "reproduction": "Open colony-no-mulch.json. Select colony-0, the left frogfruit. In Saved sizes press ArrowUp once in Spread (2→2.1), then ArrowUp in Rotation (0→0.1), and save.",
+      "expected": "A single Spread control keeps the plant footprint dimensions consistent, or clearly exposes separate width/depth controls.",
+      "actual": "The saved plant has w=2.1 and h=2, with angle=0.1. The UI exposes no separate plant Depth field.",
+      "probable_cause": "The generic field() handler writes only the selected key; the plant Spread field is bound to w.",
+      "recommended_correction": "Define whether plant footprints are circular or elliptical. Synchronize h when the single spread control changes, or expose and consistently render independent dimensions. Verify growth, selection, mass avoidance and saved JSON against the chosen contract.",
+      "source": "index.html:211 field(); line 315 plant dimension fields; studio-growth.js",
+      "evidence": [],
+      "confidence": "Saved JSON directly verified in projects/colony-keyboard-edits.json",
+      "status": "implemented_on_review_branch_browser_verification_pending",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Editing the single plant Spread updates w/h atomically; invalid edits are rejected; rotation/height/position and nonplant edits preserve unrelated dimensions. Verify real undo/redo, save/reopen and growth preview. Import alone never rewrites an ellipse.",
+      "evidence_state": "Source/event validation complete; browser verification pending"
+    },
+    {
+      "id": "GR-QA-09",
+      "severity": "Medium",
+      "kind": "UX / performance",
+      "title": "Placed-object selector becomes a 10,001-option dropdown",
+      "reproduction": "Open stress-10000.json → 3D Studio → Object selector. Select the last object, stress-9999.",
+      "expected": "A searchable, filterable placed-object list supports name, species, location and layer without exposing thousands of unfiltered choices.",
+      "actual": "The native select contains 10,001 options including None selected. Selecting the last object worked, but the automation-observed action plus inspector update took 2,629 ms.",
+      "probable_cause": "All selectable objects are placed into a native dropdown, without a query interface or virtualization.",
+      "recommended_correction": "Replace or supplement the dropdown with an indexed search and virtualized results; keep a lightweight keyboard-accessible selector. Add select-in-plan and zoom-to-object actions.",
+      "source": "index.html studioPlantPick option construction and studioSelect()",
+      "evidence": [
+        "39-stress-10000.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Keyboard-accessible indexed search can select and focus first/middle/last of 10,000 objects with bounded result DOM and measured latency; no dropped items or unintentional movement.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-10",
+      "severity": "Medium",
+      "kind": "Workflow / layout",
+      "title": "Pond and deck preview disappear while editing lower fields",
+      "reproduction": "Open Water Feature Studio → expand Bog / biofilter beds and Aquatic plants. Scroll to their controls. Repeat at the bottom of the Deck designer.",
+      "expected": "The current 3D result and Refresh/Apply actions remain easy to reach while editing detailed properties.",
+      "actual": "The right preview scrolls away, leaving a large blank area while lower controls remain on the left. Refresh may still leave the preview above the visible region.",
+      "probable_cause": "The two-column builder uses a long shared scrolling region rather than a persistent preview/actions layout.",
+      "recommended_correction": "Use independently scrolling settings, a sticky preview and action bar on desktop, and a clear Edit/Preview switch on mobile. Group advanced sections into optional panels.",
+      "source": "studio-pond-builder.js dialog layout; Structure Studio dialog styles/components",
+      "evidence": [
+        "30-pond-aquatic-controls.jpg",
+        "31-pond-with-bog.jpg",
+        "33-deck-builder.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "water",
+      "acceptance": "Desktop preview and Apply/Cancel remain accessible during lower-field edits; mobile offers an explicit Preview/Edit flow. Apply changes once, Cancel changes nothing, preview does not steal focus.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-11",
+      "severity": "Medium",
+      "kind": "Presentation UX",
+      "title": "Default 3D framing leaves the property small",
+      "reproduction": "Open Builder starter, Townhome or Country home, then enter 3D fullscreen and reset the camera. Compare the actual property footprint with unused viewport space and default scenic trees.",
+      "expected": "Fit the design content prominently, while allowing an optional context view.",
+      "actual": "The property occupies a relatively small central area; background trees dominate residential views. Several wheel actions are needed for useful plant inspection. Fullscreen improves workspace size but does not fit the subject more tightly.",
+      "probable_cause": "The reset distance is based on rad*1.85 and uses a fixed target/orientation, rather than fitting visible design bounds and viewport aspect.",
+      "recommended_correction": "Add Fit property, Fit selection and Context views. Compute camera distance from design bounds and aspect. Start clients at a useful composed view rather than an undifferentiated overview.",
+      "source": "studio-three.js:538 reset(); initial camera framing; studio-background.js",
+      "evidence": [
+        "03-builder-fullscreen.jpg",
+        "10-townhome-mature.jpg",
+        "11-country-mature.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "renderer",
+      "acceptance": "Fit property, Fit selection and context views frame design bounds correctly for wide/tall layouts and mobile aspect ratios; zoom/pan does not mutate the project and export framing is documented.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-12",
+      "severity": "Medium",
+      "kind": "Observability gap",
+      "title": "Performance status cannot certify FPS or total memory",
+      "reproduction": "Open a scene and read its status, then switch growth stages or navigate. Compare app CPU/frame and plant mesh array counters across first render and subsequent renders.",
+      "expected": "Separate scene build time, CPU submission, GPU frame time, sustained navigation FPS and total memory where supported, with reproducible sampling.",
+      "actual": "The app reports a smoothed CPU/frame duration and plant typed-array bytes. These are not sustained FPS, total JS heap, process RAM or GPU memory. The permitted audit API did not expose a frame/heap profiler, so those requested measurements remain unverified.",
+      "probable_cause": "draw() times its work with performance.now(), including conditional rebuilding, and meanFrame() exponentially smooths it. meshBytes counts a specific cache, not the whole application.",
+      "recommended_correction": "Add a downloadable benchmark mode with warmup, build/update timings, p50/p95 navigation frames and supported GPU/heap counters; distinguish unsupported measurements. Never calculate FPS simply as 1000 divided by this existing counter.",
+      "source": "studio-three.js:490 draw(); studio-performance.js meanFrame(); meshBytes accounting",
+      "evidence": [
+        "39-stress-10000.jpg",
+        "18-senior-mature.jpg"
+      ],
+      "confidence": "Source-confirmed metric definitions; full FPS and memory measurements not performed",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "verification",
+      "acceptance": "Downloadable reproducible benchmark records build, environment, warmup and sample count; build/update CPU, p50/p95 navigation frames, draw calls/triangles and supported GPU/heap/process data are separated. Unsupported values stay unavailable.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-13",
+      "severity": "Medium",
+      "kind": "Growth/composition assistance",
+      "title": "Growth previews show crowding without a clearance report",
+      "reproduction": "Load Monarch waystation → Mature / target in 2D. Compare plant outlines with the stone bed and surrounding lawn; inspect the dense front groundcover row.",
+      "expected": "Offer optional mature-canopy and path/structure-clearance checks with configurable tolerances, while allowing intentional natural overlap.",
+      "actual": "The mature front planting visibly extends beyond the edged bed. The example description appropriately calls it a dense starter and recommends adjusting for mature spacing, but the preview supplies no per-object clearance list.",
+      "probable_cause": "Size and colony visualization operate without a general design conflict-analysis workflow. Colony gap barriers do not clip all original plant meshes or imply clearance compliance.",
+      "recommended_correction": "Add a non-destructive report for canopy-to-path/structure conflicts and excessive spacing/density. Distinguish desired groundcover knitting, tree-canopy overlap, access clearance and invasive/maintenance concerns. Do not solve all conflicts by clipping plants.",
+      "source": "studio-growth.js; index.html growth preview and examples; docs/COLONY-FILL-CONTRACT.md",
+      "evidence": [
+        "14-monarch-roundtrip.jpg",
+        "monarch-stage-mature.jpg"
+      ],
+      "confidence": "Observed composition and missing assistance; not a claim that plants must biologically stop at edging",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "site_review",
+      "acceptance": "Read-only stage-specific report distinguishes plant canopy, access, structure and intentional groundcover overlaps, supports documented tolerances, links findings to objects and never edits/clips plants or changes counts.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-14",
+      "severity": "Medium",
+      "kind": "Diagnostic UX",
+      "title": "JSON schema failures provide no offending field",
+      "reproduction": "Open invalid-species.json, a version-1 project with an unknown species ID. Dismiss the alert.",
+      "expected": "Report the object ID/index and invalid species value, while keeping the current project intact.",
+      "actual": "The app says Could not open project: Not a valid Studio project. It preserves the six-plant scene, but gives no route to repair the incompatible record.",
+      "probable_cause": "valid() returns a boolean and the loader converts all schema failures into one generic error.",
+      "recommended_correction": "Return structured validation diagnostics with JSON paths and accepted schema/version guidance. Offer a read-only import preview and a downloadable error list; never silently drop unknown plants.",
+      "source": "index.html:147 valid(); line 628 file onchange loader",
+      "evidence": [
+        "61-invalid-json-error.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Invalid JSON/schema/species produces actionable field paths and expected values while preserving the current design; import preview/error download does not drop unknown objects. Old supported schemas still load.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-15",
+      "severity": "Low",
+      "kind": "Compatibility condition",
+      "title": "Senior Center roundtrip recalculates linked wire profiles",
+      "reproduction": "Open the supplied Senior Center file, view growth stages/camera, save, and compare parsed JSON with the original.",
+      "expected": "Canonical data remains stable; derived-field regeneration is explicit, deterministic and documented.",
+      "actual": "All plant objects remain unchanged. Twenty-one significant numeric values in three linked overhead spans differ, including a height change from 31.02556 to 30.88106 ft. Mary and Cool Springs roundtrips are semantically identical.",
+      "probable_cause": "reconcileUtilities() rebuilds linked span geometry from pole positions/heights and terrain on model changes. This may be intended cache normalization rather than loss of canonical information.",
+      "recommended_correction": "Document which fields are authoritative versus derived; test import-save idempotence and roundtrip equivalence of endpoints/connections. If custom wire geometry is editable, preserve it through a supported explicit override.",
+      "source": "studio-yard-objects.js:53–59 reconcileUtilities(); index.html:160–162 model change/restore",
+      "evidence": [],
+      "confidence": "Numerical diff verified; classification as a data-loss bug is not established",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "verification",
+      "acceptance": "Authoritative utility endpoints/connections and derived wire profiles are documented; normalized import-save is idempotent and geometric meaning is preserved. Explicit editable profiles survive by a supported override, if that feature exists.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-16",
+      "severity": "Low",
+      "kind": "Control documentation",
+      "title": "3D camera help contradicts itself",
+      "reproduction": "Open 3D Studio with no selection and read the help line beneath the scene.",
+      "expected": "Each mouse/modifier gesture has one consistent description.",
+      "actual": "The help says both Shift + right-drag orbits and Shift + right-drag pans.",
+      "probable_cause": "Duplicated text in the select/place/move hint strings. Renderer pointerdown uses middle button or Shift for pan.",
+      "recommended_correction": "Generate help from a single gesture map and verify orbit/pan/edit behavior with mouse and touch. The contradictory wording is confirmed; right-button drags were not exercised by this audit input API.",
+      "source": "index.html:794 studio hint strings; studio-three.js:533 pointerdown",
+      "evidence": [
+        "03-builder-fullscreen.jpg",
+        "23-mary-detail.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "implemented_on_review_branch_browser_verification_pending",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "One Three.js navigation help string agrees across modes with actual pointer handling; verify right orbit, middle/Shift pan, wheel zoom and edit gestures in a browser. Classic wording stays internally consistent.",
+      "evidence_state": "Source/event validation complete; browser verification pending"
+    },
+    {
+      "id": "GR-QA-17",
+      "severity": "Low",
+      "kind": "Stale content",
+      "title": "Two example descriptions have incorrect plant counts",
+      "reproduction": "Read the example menu, then load Traditional landscaping and Ecology-focused and compare the status counts.",
+      "expected": "Description counts match the actual generated design or omit hard-coded counts.",
+      "actual": "Traditional says 554 but loads 569 plants. Ecology-focused says 512 but loads 395 plants. Other tested counts are listed in the coverage matrix.",
+      "probable_cause": "Human-maintained descriptive copy has drifted from the example generators.",
+      "recommended_correction": "Derive counts from example data or add a focused metadata assertion. Avoid treating this discrepancy as evidence that import lost plants; these are generator-description mismatches.",
+      "source": "index.html property example metadata and generators",
+      "evidence": [
+        "06-traditional-settled.jpg",
+        "07-ecology-mature.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "implemented_on_review_branch_browser_verification_pending",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Example descriptions omit brittle hard-coded totals or derive them from generators; generated projects and plant counts are unchanged and UI copy is reviewed.",
+      "evidence_state": "Source/event validation complete; browser verification pending"
+    },
+    {
+      "id": "GR-QA-18",
+      "severity": "Low",
+      "kind": "Botanical preview UX",
+      "title": "Catalog previews inherit a hidden season",
+      "reproduction": "Set the editor month to January. Open Plants → American Beautyberry → 3D preview. Compare with the same preview after selecting All-season concept in the editor.",
+      "expected": "The preview identifies its season and allows a direct seasonal change.",
+      "actual": "January shows bare branching and purple fruit; All-season shows foliage. The preview panel identifies the model and size but does not display the inherited month, which can look like missing foliage to a beginner.",
+      "probable_cause": "The preview consumes global season state without a visible local season caption/control.",
+      "recommended_correction": "Add a season badge/selector and a Leaf-on / Flower / Fruit / Dormant illustration explanation. Preserve the useful distinction between botanical prototypes and generic growth-form geometry.",
+      "source": "index.html catalog preview controller and season propagation",
+      "evidence": [
+        "47-beautyberry-preview.jpg",
+        "49-beautyberry-allseason.jpg"
+      ],
+      "confidence": "Observed live; cause supported by source",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Catalog shows the active season and clearly labels foliage/flower/fruit/dormant illustrations; changing season refreshes without hidden inherited state or unintended project changes.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-19",
+      "severity": "Medium",
+      "kind": "Graphics tradeoff",
+      "title": "Detailed mode still uses mass/proxy silhouettes for most large scenes",
+      "reproduction": "Load Hartson Park at Year 10, enter fullscreen, zoom three times and read LOD/prototype counts. Compare individual catalog previews with the landscape view.",
+      "expected": "Species remain recognizable at practical design distances, with predictable, explained quality changes.",
+      "actual": "A representative park view reported 2,830 mass, 4 low and 8 medium plants out of 2,842, with 12 shared prototype instances and a roughly 1.8M triangle limit. The 10,000-plant scene used only mass/proxy forms. Detailed is a ceiling, as the UI correctly explains.",
+      "probable_cause": "Distance thresholds and a scene triangle budget intentionally replace detailed assets with very simple silhouettes. Their botanical identity and projected foliage coverage need separate evaluation.",
+      "recommended_correction": "Improve low-cost silhouettes and projected canopy/flower coverage rather than increasing every model budget. Use spatially fair LOD allocation, hysteresis and a selected-object detail guarantee; show a quality summary. Preserve true bunch versus mat habit.",
+      "source": "studio-three.js LOD selection, mesh cache and mass/proxy builders; plant-models/",
+      "evidence": [
+        "23-mary-detail.jpg",
+        "39-stress-10000.jpg",
+        "09-ecology-close.jpg"
+      ],
+      "confidence": "Observed intended tradeoff and quality recommendation, not a failure of the Detailed control",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "renderer",
+      "acceptance": "Close/selected plants receive recognizable appropriate detail while distant stands preserve species habit and useful projected cover. Demonstrate allocation fairness/hysteresis and bounded cache/triangle cost at large counts.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-20",
+      "severity": "Medium",
+      "kind": "Professional lighting limit",
+      "title": "Large scenes omit cast shadows and cap active lights",
+      "reproduction": "Load Hartson Park in 3D and inspect the status. Open Lighting and read its scene-limit description.",
+      "expected": "A presentation view states the active lighting/shadow limits clearly enough that it cannot be mistaken for full lighting or shade validation.",
+      "actual": "Park reported 12/40 landscape emitters and large-scene shadows off. The Lighting panel explicitly says scenes above 250 plants disable cast shadows and sun angles are illustrative.",
+      "probable_cause": "Performance safeguards limit active emitters and switch off expensive shadow passes.",
+      "recommended_correction": "Expose selected/visible light prioritization and a clear quality-limits badge. Provide a slower export-quality option where hardware permits. Keep conceptual illumination separate from a date/location-based sun/shade analysis.",
+      "source": "studio-three.js shadow/lighting policy; index.html studioLightPanel; landscape light module",
+      "evidence": [
+        "23-mary-detail.jpg",
+        "55-night-lighting.jpg"
+      ],
+      "confidence": "Limits and disclosure observed; complete photometric or solar accuracy was not tested",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "renderer",
+      "acceptance": "Quality limits for shadows and active lights are visible; selected/visible light priority is deterministic; any export-quality option has measured costs. Do not imply engineered illumination or date/location sun analysis.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    },
+    {
+      "id": "GR-QA-21",
+      "severity": "Medium",
+      "kind": "Mobile workflow",
+      "title": "Phone layout is usable but consumes substantial space with controls",
+      "reproduction": "Use a 390×844 viewport. Open the waystation in 2D, then 3D fullscreen.",
+      "expected": "Common editing and view actions stay reachable while maximizing the landscape and minimizing nested scrolling.",
+      "actual": "2D canvas began around y=520 px. Fullscreen 3D had a separate scrolling toolbar and a scene host about 359×384 CSS px. No horizontal document overflow was observed. Actual touch gestures, Safari and iPhone hardware were not tested.",
+      "probable_cause": "Wrapped desktop controls and fixed-height/scrolling toolbar regions compete with the scene on narrow screens.",
+      "recommended_correction": "Create task-specific mobile toolbars, a persistent selected-object action sheet and a dedicated View mode. Validate hit targets, touch pan/zoom, keyboard focus, safe areas and orientation on real iPhones; retain the current responsive sidebar collapsing.",
+      "source": "index.html responsive styles, studio fullscreen layout and mobile navigation",
+      "evidence": [
+        "15-mobile-390.jpg",
+        "16-mobile-3d.jpg"
+      ],
+      "confidence": "Viewport observations verified; hardware compatibility remains unverified",
+      "status": "open",
+      "source_snapshot": "969396674647bfdb062a67558d5a32f0009c72d6",
+      "owner": "editor",
+      "acceptance": "Phone workflows retain useful canvas area and selected-object actions; keyboard/screen-reader/focus and responsive checks pass. Real iOS/Android gestures, orientation/background recovery and safe areas require recorded device evidence.",
+      "evidence_state": "Original pinned audit evidence; not re-executed on resumed branch"
+    }
+  ]
+}
+
