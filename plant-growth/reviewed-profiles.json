@@ -1925,6 +1925,226 @@
         ]
       ],
       "note": "NPSOT lists 1–4 ft height and 1–3 ft spread; spread is a design footprint, not a biological maximum (Mt. Cuba observed indeterminate spread). Retain 2.5 x 2.5 ft target; stock/timing estimates. BONAP map linked by NPSOT taxon 8490; county colors not independently checked."
+    },
+    "tz-chamaecrista-fasciculata": {
+      "scientific": "Chamaecrista fasciculata",
+      "habit": "Slender erect to spreading annual legume with compound foliage and axillary flowers",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1,
+        "initialHeight": 0.2,
+        "initialSpread": 0.15,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=CHFA2"
+        ],
+        [
+          "Ohio State University",
+          "https://u.osu.edu/plants/chamaecrista-fasciculata/"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/chamaecrista-fasciculata/common-name/partridge-pea/"
+        ]
+      ],
+      "note": "Wildflower Center lists 1–3 ft height; Ohio State lists 1–3 ft spread. Retain 2 x 1 ft target. Stock and half-year growth estimates describe one growing season, not survival through multiple years; current year preview cannot model annual recruitment. Existing eligibility unchanged; BONAP county check remains outstanding."
+    },
+    "tz-carex-perdentata": {
+      "scientific": "Carex perdentata",
+      "habit": "Cool-season clumping perennial sedge with arching narrow leaves and clustered spikes",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/carex-perdentata/"
+        ],
+        [
+          "World Flora Online / Flora of North America",
+          "https://worldfloraonline.org/taxon/wfo-0000349933"
+        ]
+      ],
+      "note": "NPSOT gives 1–3 ft height and spread; WFO describes culms 17–75 cm, occasionally 90 cm. Retain existing 1.5 x 1.5 ft design. Installation and growth timing estimated. BONAP map linked by NPSOT taxon 8614; county colors not independently checked."
+    },
+    "tz-carex-texensis": {
+      "scientific": "Carex texensis",
+      "habit": "Low fine-textured cool-season sedge forming clumps and gradually connected rhizomatous colonies",
+      "reference": {
+        "height": [
+          0.5,
+          1
+        ],
+        "spread": [
+          0.5,
+          1
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.25,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/carex-texensis/"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=cate7"
+        ],
+        [
+          "University of Tennessee Extension",
+          "https://tnyards.utk.edu/carex-texensis/"
+        ]
+      ],
+      "note": "NPSOT gives 6–12 inches height and spread; Tennessee reports spread occasionally up to 30 inches. Existing 18 x 18 inch palette target retained for compatibility, but 6–12 inch height is better supported; coordinator should review lower default for new placements without altering saved projects. Installation size and timing estimates. BONAP map linked by NPSOT taxon 8830, colors not checked."
+    },
+    "tz-carex-blanda": {
+      "scientific": "Carex blanda",
+      "habit": "Clump-forming woodland perennial sedge with arching blades and lateral pistillate spikes",
+      "reference": {
+        "height": [
+          0.75,
+          2
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/carex-blanda/"
+        ],
+        [
+          "University of Tennessee Extension",
+          "https://tnyards.utk.edu/carex-blanda/"
+        ]
+      ],
+      "note": "NPSOT reports 0.75–2 ft height and 2–3 ft spread. Existing 1.5 x 1.5 ft design retained as compact envelope, not maximum; wider mature clumps may require editing. Installation and growth timing estimated. BONAP map linked by NPSOT taxon 8404; county colors not independently checked."
+    },
+    "tz-calylophus-berlandieri": {
+      "scientific": "Calylophus berlandieri",
+      "habit": "Low bushy perennial herb or woody-based subshrub",
+      "reference": {
+        "height": [
+          0.3333333333333333,
+          1.6666666666666667
+        ],
+        "spread": [
+          1,
+          1
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=cabe6"
+        ],
+        [
+          "Wildflower Center specimen",
+          "https://www.wildflower.org/herbaria/show.php?id=634"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/oenothera-berlandieri/"
+        ]
+      ],
+      "note": "Wildflower Center gives 4–20 inches height; NPSOT lists 1 ft spread. Retain editable 1.5 x 1.5 ft design envelope, not a maximum. Stock and timing estimated; BONAP county-level verification not repeated."
+    },
+    "tz-brickellia-eupatorioides": {
+      "scientific": "Brickellia eupatorioides",
+      "habit": "Upright branching herbaceous perennial with thickened roots",
+      "reference": {
+        "height": [
+          1,
+          4
+        ],
+        "spread": [
+          0.75,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "University of Tennessee Extension",
+          "https://tnyards.utk.edu/brickellia-eupatorioides-kuhnia-eupatorioides/"
+        ],
+        [
+          "Missouri Plants",
+          "https://missouriplants.com/Brickellia_eupatorioides_page.html"
+        ],
+        [
+          "Missouri Botanical Garden search-indexed record",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?isprofile=0&letter=b&taxonid=277499"
+        ]
+      ],
+      "note": "Tennessee Extension gives 1–4 ft height; Missouri Botanical Garden indexed result gives 0.75–2 ft spread (full page inaccessible). Existing 4 x 2 ft editable design retained. Timing/stock estimated. BONAP county verification not repeated."
     }
   }
 }
