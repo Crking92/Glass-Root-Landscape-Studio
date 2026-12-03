@@ -41,3 +41,17 @@ const oats={id:'tz-chasmanthium-latifolium',latin:'Chasmanthium latifolium',kind
 const gap=Function(src.slice(src.indexOf('const TAU='),src.indexOf('// Aerial image shares'))+'\nreturn colonyGapPlan;')();assert.equal(gap({width:10,depth:10,objects:[bed,stand]},{[oats.id]:oats},o=>o.points).cells.length,0);
 for(let seed=1;seed<=12;seed++){const summer=colonyLayer(oats,seed,1,6),winter=colonyLayer(oats,seed,1,0);assert.deepEqual(summer.positions,winter.positions);assert.notDeepEqual(summer.colors,winter.colors);assert.equal(summer.positions.length/9,96);assert(Math.max(...Array.from(summer.positions).filter((_,i)=>i%3===1))>.65);}
 console.log('PASS upright stand: summer/winter color, 96 triangle cap, no off-footprint recruitment.');
+
+// No broad green sheets: bound horizontal triangle span and preserve foliage budgets.
+const leafMesh=Function(src.slice(src.indexOf('const TAU='),src.indexOf('// Aerial image shares'))+'\nreturn colonyGapLeafMesh;')();
+for(const [id,p] of Object.entries(G.colonyProfiles)){
+ if(id.includes('chasmanthium'))continue;
+ const sp={id,latin:p.scientific},max=id==='p4'?.10501:id.includes('calyptocarpus')?.11501:.077;
+ for(let seed=1;seed<=12;seed++)for(const month of [0,6])for(const fill of [0,.25,.4,.68,.72,.9,.96,1]){
+  const raw=colonyLayer(sp,seed,fill,month),pts=raw.positions;
+  assert(pts.length/9<=96);for(let i=0;i<pts.length;i+=9)for(let u=0;u<3;u++)for(let v=u+1;v<3;v++)assert(Math.hypot(pts[i+3*u]-pts[i+3*v],pts[i+3*u+2]-pts[i+3*v+2])<=max);
+  const gap=leafMesh({x:seed*.5+.25,y:2.25,size:.5,species:id},sp,month);assert.equal(gap.positions.length/9,4);
+  for(let i=0;i<gap.positions.length;i+=3){assert(Math.abs(gap.positions[i])<=.25&&Math.abs(gap.positions[i+2])<=.25);assert(Number.isFinite(gap.positions[i+1]));}
+ }
+}
+console.log('PASS individual foliage overlays: 576 seasonal, fill, seed cases; no broad sheet triangles; 96/4 triangle caps retained.');
