@@ -3397,6 +3397,279 @@
         ]
       ],
       "note": "NPSOT 3–6 ft tall, 2–3 ft spread; rhizomes. Emergent lanceolate blades per UF IFAS and NC State. Rosette offsets increase; candidate for separately bounded wetland colony fill, never dry-bed mat. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-salvia-ballotiflora": {
+      "scientific": "Salvia ballotiflora",
+      "habit": "Fine-branched woody sage with small blue axillary flowers",
+      "reference": {
+        "height": [
+          4,
+          6
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 3,
+        "initialHeight": 1,
+        "initialSpread": 0.7,
+        "heightYears": 5,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SABA5"
+        ],
+        [
+          "Texas Wildbuds",
+          "https://texaswildbuds.com/salvia-ballotiflora.html"
+        ]
+      ],
+      "note": "Regional flora summary 4–6 ft tall and 2–3 ft wide. Gray twigs, rough toothed leaves, small blue bilabiate flowers. Branch and node counts change. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-salvia-pentstemonoides": {
+      "scientific": "Salvia pentstemonoides",
+      "habit": "Basal herbaceous crown with tall dark red flowering spikes",
+      "reference": {
+        "height": [
+          3,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 2,
+        "initialHeight": 0.65,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SAPE15"
+        ],
+        [
+          "US Fish and Wildlife Service",
+          "https://www.fws.gov/species/big-red-sage-salvia-pentstemonoides"
+        ],
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?.=&isprofile=0&taxonid=281515"
+        ]
+      ],
+      "note": "FWS stalks to 5 ft; Missouri Botanical Garden 3–5 ft. Preserve existing orthographic spelling. Rootstock clump with increasing basal rosettes and upright flower stalks, not a continuous mat. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-sambucus-nigra-ssp-canadensis": {
+      "scientific": "Sambucus nigra ssp. canadensis",
+      "habit": "Broad arching multi-stem elderberry with flat white clusters",
+      "reference": {
+        "height": [
+          5,
+          12
+        ],
+        "spread": [
+          6,
+          12
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 10,
+        "spread": 10,
+        "initialHeight": 2,
+        "initialSpread": 2,
+        "heightYears": 5,
+        "spreadYears": 6
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SANIC4"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/sambucus-canadensis/"
+        ]
+      ],
+      "note": "NC State 5–12 ft tall and 6–12 ft wide. Root suckers form thickets; peripheral canes modeled within footprint. Candidate for separately bounded shrub colony fill. White cymes and dark fruit simplified. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-scutellaria-wrightii": {
+      "scientific": "Scutellaria wrightii",
+      "habit": "Low densely branched skullcap with purple hooded flowers",
+      "reference": {
+        "height": [
+          0.5,
+          0.75
+        ],
+        "spread": [
+          0.5,
+          1
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 1,
+        "initialHeight": 0.2,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SCWR2"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/scutellaria-wrightii/"
+        ]
+      ],
+      "note": "NPSOT 0.5–0.75 ft height and 0.5–1 ft spread; evergreen. Wildflower Center lists synonym Scutellaria resinosa; exact palette name retained. Branching, paired blades and hooded flowers change; no verified stolons. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-senna-roemeriana": {
+      "scientific": "Senna roemeriana",
+      "habit": "Mounded perennial with exactly paired gray-green leaflets",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.8,
+        "initialHeight": 0.4,
+        "initialSpread": 0.35,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SERO8"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/senna-roemeriana/"
+        ]
+      ],
+      "note": "NPSOT 1–3 ft tall, 1–2 ft spread; colonies and large taproot reported, seed recruitment plausible, clonal mechanism unverified. Paired leaflets and yellow axillary flowers, elongated pods; no creeping mat. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-simsia-calva": {
+      "scientific": "Simsia calva",
+      "habit": "Branched mound with coarse foliage and yellow radiate heads",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SICA7"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/simsia-calva/"
+        ]
+      ],
+      "note": "NPSOT 1–3 ft height and spread. Rough foliage, radiate yellow flowerheads and spent disks. Independent shoot and branch development; seed recruitment not simulated. No verified creeping mechanism. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-quercus-laceyi": {
+      "scientific": "Quercus laceyi",
+      "habit": "Small to medium, irregular spreading deciduous limestone oak, sometimes multitrunked",
+      "reference": {
+        "height": [
+          20,
+          50
+        ],
+        "spread": [
+          20,
+          25
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 30,
+        "spread": 25,
+        "initialHeight": 6,
+        "initialSpread": 3,
+        "heightYears": 30,
+        "spreadYears": 35
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=QULA"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/quercus-laceyi/"
+        ]
+      ],
+      "note": "Wildflower Center reports specimens up to 60 ft; NPSOT typical range 20–50 ft. Blue-gray summer foliage, peach spring and fall, rounded shallow lobes, gray bark, spring catkins and autumn acorns. No clonal fill evidence; no overlay. Design targets, stock and durations are adjustable estimates, not observed annual rates. Existing eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "tz-quercus-shumardii": {
+      "scientific": "Quercus shumardii",
+      "habit": "Large columnar-trunked deciduous oak with pyramidal juvenile crown opening at maturity",
+      "reference": {
+        "height": [
+          50,
+          90
+        ],
+        "spread": [
+          50,
+          60
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 65,
+        "spread": 55,
+        "initialHeight": 7,
+        "initialSpread": 3.5,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=QUSH"
+        ],
+        [
+          "NPSOT",
+          "https://www.npsot.org/posts/native-plant/quercus-shumardii/"
+        ]
+      ],
+      "note": "WFC 50–90 ft height; NPSOT broader 30–120 ft and spread 50–60 ft. Stock, design envelope and timing are adjustable estimates, not observed rates. Existing eligibility unchanged; BONAP colors not checked."
     }
   }
 }
