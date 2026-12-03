@@ -182,19 +182,25 @@ function colonyGapPlan(snapshot,plants,bedPoints,limit=4000){
  for(const o of objects){if(o.type==='plant'){if(Number.isFinite(o.w)&&o.w>0)allPlants.push(o);continue;}const p=poly(o);if(!validPoly(p))continue;const item={o,p,b:bounds(p)};if(o.type==='bed'&&!o.feature&&!o.walkway&&!o.paving&&!o.meadow&&!o.seedMix&&material.has(o.material||'mulch'))beds.push(item);else barriers.push(item);}
  const boundary=validPoly(snapshot.boundary)?snapshot.boundary:null;
  const seeds=visible.filter(o=>o.type==='plant'&&Object.hasOwn(eligible,o.species)&&eligible[o.species]===plants[o.species]?.latin&&Number.isFinite(o.colonyFill)&&o.colonyFill>.25&&o.growth?.basis!=='existing').sort((a,b)=>String(a.id).localeCompare(String(b.id)));
- const claims=new Map(),maxChecks=50000;let checks=0,limited=false;
+ const claims=new Map(),maxChecks=50000;let checks=0,limited=false;const tasks=[];
  function diskHits(o,r,radius){const x=Math.max(r[0],Math.min(r[2],o.x)),y=Math.max(r[1],Math.min(r[3],o.y));return (x-o.x)**2+(y-o.y)**2<radius**2;}
  for(const o of seeds){
-  if(checks>=maxChecks||claims.size>=limit){limited=true;break;}
   const bed=beds.find(b=>inside(o.x,o.y,b.p)&&(!['frogfruit','horseherb','buffalograss'].includes(b.o.material)||b.o.material===colonyKind(plants[o.species])));
   if(!bed||!Number.isFinite(o.w)||o.w<=0||o.w>10)continue;
   const radius=o.w/2,extension=1.5*Math.max(0,Math.min(1,(o.colonyFill-.25)/.75)),reach=radius+extension;
   const local=[o.x-reach-cell,o.y-reach-cell,o.x+reach+cell,o.y+reach+cell],near=barriers.filter(b=>overlap(b.b,local)),others=allPlants.filter(p=>p.id!==o.id&&Math.abs(p.x-o.x)<=reach+p.w/2+cell&&Math.abs(p.y-o.y)<=reach+p.w/2+cell);
   const margin=Math.max(.025,Math.min(.5,(Number(bed.o.edging?.width)||0)/2));
   const visited=new Set(),queue=[[Math.floor(o.x/cell),Math.floor(o.y/cell)]];
-  for(let n=0;n<queue.length;n++){
-   if(checks>=maxChecks||claims.size>=limit){limited=true;break;}
-   const [ix,iy]=queue[n],key=ix+','+iy;if(visited.has(key))continue;visited.add(key);checks++;
+  tasks.push({o,bed,radius,reach,near,others,margin,visited,queue,n:0});
+ }
+ // Advance each seed by one frontier cell per round, rather than exhaust early IDs.
+ let active=tasks;
+ while(active.length&&checks<maxChecks&&claims.size<limit){const next=[];
+  for(const task of active){if(checks>=maxChecks||claims.size>=limit){limited=true;break;}
+   const {o,bed,radius,reach,near,others,margin,visited,queue}=task;
+   while(task.n<queue.length&&visited.has(queue[task.n].join(',')))task.n++;
+   if(task.n>=queue.length)continue;
+   const [ix,iy]=queue[task.n++],key=ix+','+iy;visited.add(key);checks++;next.push(task);
    const x=(ix+.5)*cell,y=(iy+.5)*cell,d=Math.hypot(x-o.x,y-o.y);if(d>reach)continue;
    const r=[x-half,y-half,x+half,y+half],expanded=[r[0]-margin,r[1]-margin,r[2]+margin,r[3]+margin];
    if(r[0]<0||r[1]<0||r[2]>snapshot.width||r[3]>snapshot.depth||!contained(bed.p,expanded)||boundary&&!contained(boundary,r)||near.some(b=>overlap(b.b,r)&&intersects(b.p,r)))continue;
@@ -205,8 +211,34 @@ function colonyGapPlan(snapshot,plants,bedPoints,limit=4000){
    }
    queue.push([ix+1,iy],[ix-1,iy],[ix,iy+1],[ix,iy-1]);
   }
+  active=next;
  }
+ if(active.length&&(checks>=maxChecks||claims.size>=limit))limited=true;
  return {cells:[...claims.values()],checks,limited};
+}
+// Neighbor-aware patch edges, preserving whole-cell containment.
+// Corner vertices are shared by side-adjacent cells; taper only at exposed edges.
+function colonyGapFacets(cells){
+ const size=colonyCellSize,key=(x,y)=>x+','+y,occupied=new Map();
+ for(const c of cells)occupied.set(key(Math.round(c.x/size-.5),Math.round(c.y/size-.5)),c.species);
+ const result=[];
+ for(const c of cells){const ix=Math.round(c.x/size-.5),iy=Math.round(c.y/size-.5),same=(x,y)=>occupied.get(key(x,y))===c.species;
+  const corner=(vx,vy)=>{
+   const q=[[vx-1,vy-1],[vx,vy-1],[vx,vy],[vx-1,vy]].filter(([x,y])=>same(x,y));
+   let dx=0,dy=0;const inset=size*(.09+.08*rngFor(hash(c.species+'|'+vx+'|'+vy))());
+   if(q.length===1||q.length===2){const sx=q.reduce((n,v)=>n+(v[0]<vx?-1:1),0),sy=q.reduce((n,v)=>n+(v[1]<vy?-1:1),0);
+    dx=Math.sign(sx)*inset;dy=Math.sign(sy)*inset;
+    if(!sx&&!sy){dx=(ix<vx?-1:1)*inset;dy=(iy<vy?-1:1)*inset;}
+   }
+   // Never push an individual cell vertex outside its verified footprint.
+   const x=Math.max(ix*size,Math.min((ix+1)*size,vx*size+dx)),y=Math.max(iy*size,Math.min((iy+1)*size,vy*size+dy));
+   const height=.008+.019*rngFor(hash(c.species+'|height|'+vx+'|'+vy))();
+   return [x,y,height];
+  };
+  const corners=[corner(ix,iy),corner(ix+1,iy),corner(ix+1,iy+1),corner(ix,iy+1)],r=rngFor(hash(c.species+'|'+ix+'|'+iy)),center=[c.x+(r()-.5)*size*.18,c.y+(r()-.5)*size*.18,.035+r()*.035];
+  result.push({...c,corners,center});
+ }
+ return result;
 }
 function plantListKey(objects){return JSON.stringify(objects.map(o=>[o.id,o.species,o.x,o.y,o.w,o.height,o.angle||0,o.treeForm||'',o.development??1,o.colonyFill??0]));}
 function basePlantAssetKey(e,month){if(['leaningSpread','lowBranched'].includes(e.o?.treeForm))return JSON.stringify(['individual-tree',e.o.treeForm,e.q]);const {s,ap,style,q,shared}=e,variant=q==='high'?hash(e.id)%2:0,form=s.latin==='Muhlenbergia lindheimeri'?'legacy-muhly':style;if(q==='mass'&&clumpCoverKind(s)&&!ap.leafless)return JSON.stringify([q,clumpCoverKind(s),!!ap.bloom,ap.colors?.[0]||'', [11,0,1].includes(month),[8,9,10].includes(month)]);if(q==='mass'&&bedCoverKind(s)&&!ap.leafless)return JSON.stringify([q,bedCoverKind(s),!!ap.bloom]);if(q==='mass'&&isSeaOats(s))return JSON.stringify([q,'sea-oats',[11,0,1].includes(month)]);if(q==='mass'||q==='proxy')return JSON.stringify([q,s.kind,form,['tree','shrub'].includes(s.kind)&&ap.leafless,broadleafStyle(s,style)&&ap.bloom?ap.colors?.[0]||'':'',s.latin.startsWith('Calyptocarpus ')]);return JSON.stringify([q,s.kind,shared?'shared:'+shared.id:form,ap.leafless,ap.bloom,ap.colors[0]||'',variant,month,shared?.growthArchitecture?e.o?.development??1:1]);}
@@ -388,8 +420,8 @@ function colonyGapSignature(snapshot){const seeds=snapshot.objects.filter(o=>o.t
 function buildColonyGapLayer(snapshot){
  const owner=createDrySurfaceLayer(),plan=colonyGapPlan(snapshot,plants,helpers.bedPoints,mobileGPU?1500:4000),pos=[],colors=[],month=settings.month??-1,winter=[11,0,1].includes(month);
  const tri=(a,b,c,col)=>{for(const p of [a,b,c]){pos.push(...p.toArray());colors.push(col.r,col.g,col.b);}};
- for(const v of plan.cells){const h=v.size/2,kind=colonyKind(plants[v.species]),turf=kind==='buffalograss',r=rngFor(hash(v.species+'|'+v.x+'|'+v.y)),c=new T.Color(turf?(winter?'#ab9864':'#719350'):kind==='horseherb'?'#608743':'#66894e').multiplyScalar(.83+r()*.27),z=.095+(turf?.015:.045),a=world(v.x-h,v.y-h,z),b=world(v.x+h,v.y-h,z),d=world(v.x+h,v.y+h,z),e=world(v.x-h,v.y+h,z);
-  tri(a,e,d,c);tri(a,d,b,c);const angle=r()*TAU,dx=Math.cos(angle)*h*.65,dy=Math.sin(angle)*h*.65,p=world(v.x,v.y,z+.07+(turf?.04:.025)),q=world(v.x+dx,v.y+dy,z+.015),u=world(v.x-dy*.55,v.y+dx*.55,z+.02),w=world(v.x+dy*.55,v.y-dx*.55,z+.02);tri(u,q,p,c);tri(p,q,w,c);
+ for(const v of colonyGapFacets(plan.cells)){const kind=colonyKind(plants[v.species]),turf=kind==='buffalograss',r=rngFor(hash(v.species+'|'+v.x+'|'+v.y)),c=new T.Color(turf?(winter?'#ab9864':'#719350'):kind==='horseherb'?'#608743':'#66894e').multiplyScalar(.90+r()*.16),z=.095+(turf?.015:.045),p=world(v.center[0],v.center[1],z+v.center[2]*(turf?.70:1)),pts=v.corners.map(([x,y,h])=>world(x,y,z+h));
+  for(let i=0;i<4;i++)tri(p,pts[(i+1)%4],pts[i],c.clone().multiplyScalar(.94+r()*.12));
  }
  if(pos.length){const g=owner.geo(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();const mesh=owner.addMesh(g,owner.mat('#ffffff',{vertexColors:true,side:T.DoubleSide,roughness:1}));mesh.castShadow=false;}
  owner.group.userData.colonyGap={cells:plan.cells.length,triangles:pos.length/9,limited:plan.limited};return owner;
