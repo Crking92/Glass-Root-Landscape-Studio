@@ -1437,6 +1437,48 @@
         ]
       ],
       "note": "TTU landscape size 40–50 ft tall and wide; Austin 50–70+ ft height and 30–40 ft spread. Existing 50 x 45 ft design retained. Installation dimensions and 35/40-year target timing editable estimates, not measured local rates."
+    },
+    "tz-ulmus-crassifolia": {
+      "scientific": "Ulmus crassifolia",
+      "habit": "Upright deciduous tree with narrow to rounded crown and drooping fine twigs",
+      "reference": {
+        "height": [
+          50,
+          75
+        ],
+        "spread": [
+          25,
+          35
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 40,
+        "spread": 25,
+        "initialHeight": 10,
+        "initialSpread": 5,
+        "heightYears": 25,
+        "spreadYears": 30
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ULCR"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/treedetails/?id=127"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/elm-cedar"
+        ],
+        [
+          "USDA Forest Service Silvics",
+          "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_2/ulmus/crassifolia.htm"
+        ]
+      ],
+      "note": "Austin landscape ranges 50–75 ft height and 25–35 ft spread. USDA reports mature heights from 20 ft on Edwards Plateau to about 98 ft elsewhere. Existing editable 40 x 25 ft palette target intentionally conservative, not a maximum. Installation sizes and 25/30-year growth times are estimates."
     }
   }
 }
