@@ -257,5 +257,11 @@
       "scope": "mature-visual",
       "registryVersion": "bulk-42dec5949026"
     }
+  },
+  "ownerRevisionReady": {
+    "tz-taxodium-distichum": "cypress-density-e55d277a3b",
+    "tz-cephalanthus-occidentalis": "owner-canopy-ee845f8651",
+    "tz-diospyros-texana": "owner-canopy-ee845f8651",
+    "tz-arbutus-xalapensis": "owner-canopy-ee845f8651"
   }
 }
