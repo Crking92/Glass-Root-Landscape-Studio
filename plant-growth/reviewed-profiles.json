@@ -2550,6 +2550,82 @@
         ]
       ],
       "note": "Texas A&M and Arizona Extension report 1–9 ft height and rhizomatous colonies. No verified spread range; 5 x 5 ft represents existing palette design patch, not a maximum colony extent. Stock and timing estimated. Wildflower Center species page unavailable during this pass."
+    },
+    "tz-abutilon-fruticosum": {
+      "scientific": "Abutilon fruticosum",
+      "habit": "Taprooted, woody-based, multiple-stemmed perennial subshrub with much-branched upper stems",
+      "reference": {
+        "height": [
+          2,
+          3
+        ],
+        "spread": [
+          2,
+          5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.6,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ABFR3"
+        ],
+        [
+          "SAWS Garden Style San Antonio",
+          "https://www.gardenstylesanantonio.com/plants/indian-mallow/"
+        ]
+      ],
+      "note": "Wildflower Center gives 2–3 ft typical height and taproot; SAWS garden listing gives 3–6 ft height and 2–5 ft width. Retain current 3 ft x 2.5 ft palette target rather than a biological maximum. Installation stock and three-year timing are editable estimates, not field data. Existing regional eligibility unchanged; BONAP county map not independently rechecked."
+    },
+    "tz-acleisanthes-obtusa": {
+      "scientific": "Acleisanthes obtusa",
+      "habit": "Taprooted perennial herb with prostrate branched stems or climbing habit where supported",
+      "reference": {
+        "height": [
+          0,
+          2.5
+        ],
+        "spread": [
+          0,
+          2.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 6,
+        "spread": 3,
+        "initialHeight": 0.6,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ACOB2"
+        ],
+        [
+          "Flora of North America species treatment",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=242415032"
+        ],
+        [
+          "Flora of North America genus treatment",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=100274"
+        ],
+        [
+          "Central Texas Gardener nursery observation",
+          "https://centraltexasgardener.org/2014/10/plants-design-to-fall-for/"
+        ]
+      ],
+      "note": "Central Texas Gardener reports the Wrights' observed upper height and spread about 2.5 ft; zeros indicate unknown lower bounds, not a species-wide range. Wildflower Center gives stems up to about 6 ft long, not six feet of unsupported height. Preserve existing 6 x 3 ft editable design target for compatibility, interpreting 6 ft as possible supported vine extent; unsupported plant may be much lower and current renderer does not attach it to supports. Installation stock and three-year timing estimates. Existing native eligibility unchanged. BONAP map located at https://bonap.net/Napa/TaxonMaps/Genus/County/Acleisanthes ; county colors not independently verified."
     }
   }
 }
