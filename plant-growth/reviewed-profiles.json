@@ -2280,6 +2280,112 @@
         ]
       ],
       "note": "WFC typical height 1.5–2 ft, occasionally up to about 4 ft; spread unverified. Existing editable 1.5 x 1.5 ft target retained. Stock/timing estimates; BONAP county verification not repeated."
+    },
+    "tz-amsonia-ciliata": {
+      "scientific": "Amsonia ciliata",
+      "habit": "Upright clump-forming herbaceous perennial with narrow leaves and terminal flower clusters",
+      "reference": {
+        "height": [
+          2,
+          3
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.4,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/amsonia-ciliata/"
+        ],
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?basic=amsonia&isprofile=1&taxonid=276084"
+        ],
+        [
+          "Penn State Extension",
+          "https://extension.psu.edu/native-amsonia-for-the-home-garden"
+        ]
+      ],
+      "note": "Missouri Botanical Garden gives 2–3 ft height and spread; existing 2 x 2 ft editable target retained. Stock and timing estimates, not observed annual rates. Existing regional eligibility unchanged; BONAP county map https://bonap.net/TDC/Image/Map?taxonType=Species&taxonId=1354&locationType=County&mapType=Normal located, colors not independently verified."
+    },
+    "tz-clematis-texensis": {
+      "scientific": "Clematis texensis",
+      "habit": "Herbaceous to slightly woody deciduous climbing perennial",
+      "reference": {
+        "height": [
+          6,
+          9
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 10,
+        "spread": 5,
+        "initialHeight": 1,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=CLTE2"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/clematis-texensis/"
+        ]
+      ],
+      "note": "Wildflower Center describes climbing stems up to 10 ft; NC State gives 6–9 ft height and 2–3 ft width. Retain existing 10 x 5 ft supported design envelope; dimensions and growth time editable estimates. No county map recheck."
+    },
+    "tz-acmella-oppositifolia-var-repens": {
+      "scientific": "Acmella oppositifolia var. repens",
+      "habit": "Low sprawling perennial, rooting lower stem nodes and ascending flower stalks",
+      "reference": {
+        "height": [
+          0.75,
+          1
+        ],
+        "spread": [
+          0.5,
+          1
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 0.75,
+        "initialHeight": 0.25,
+        "initialSpread": 0.25,
+        "heightYears": 1,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/acmella-repens/"
+        ],
+        [
+          "Missouri Plants",
+          "https://missouriplants.com/Acmella_repens_page.html"
+        ]
+      ],
+      "note": "NPSOT gives 0.75–1 ft height, 0.5–1 ft spread; existing 0.75 x 0.75 ft design retained. Timing and stock estimates, not field observations. BONAP exact map linked in NPSOT (taxon 1964); county colors not independently checked."
     }
   }
 }
