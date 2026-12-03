@@ -71,7 +71,33 @@ export const metadata={
     ],
     "note": "Austin 12–20+ ft height and 12–15 ft spread; palette 15 x 10 retained. Airy canopy, bipinnate leaf approximation and golden globose heads. Branches, compound leaves and flower sites develop independently. Pods simplified. No continuous colony. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 240744,
+      "medium": 46632,
+      "low": 9696
+    },
+    "young": {
+      "high": 248376,
+      "medium": 51384,
+      "low": 12432
+    },
+    "mature": {
+      "high": 248376,
+      "medium": 51384,
+      "low": 12432
+    },
+    "fall": {
+      "high": 241824,
+      "medium": 47712,
+      "low": 10776
+    },
+    "dry": {
+      "high": 624,
+      "medium": 624,
+      "low": 624
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };

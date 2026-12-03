@@ -71,7 +71,33 @@ export const metadata={
     ],
     "note": "NC State typical 30–40 x 10–20 ft; Wildflower Center up to 90 ft and variable mature form. Keep existing larger design target. Flattened scaly sprays approximated with narrow folded foliage, not needles; winter bronze; female blue seed cones. Seed colonization, not clonal mat. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 325740,
+      "medium": 83316,
+      "low": 20604
+    },
+    "young": {
+      "high": 327216,
+      "medium": 84360,
+      "low": 21240
+    },
+    "mature": {
+      "high": 325740,
+      "medium": 83316,
+      "low": 20604
+    },
+    "fall": {
+      "high": 328092,
+      "medium": 85044,
+      "low": 21732
+    },
+    "dry": {
+      "high": 325740,
+      "medium": 83316,
+      "low": 20604
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };
