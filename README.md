@@ -1265,3 +1265,6 @@ The Playground equipment catalog now includes an original double spring rocker, 
 
 ### Municipal park shade and amenities
 Pavilions support a blue roof and dark-green frame in the existing customizable pavilion builder. The municipal catalog includes an exterior-only masonry restroom/storage module with two doors, intended to be paired with a pavilion or other roof. Green and blue synthetic playground turf swatches are distinct from living native turf. These are visualization concepts, not building or playground safety specifications. Focused geometry and catalog checks are in `qa/park-structures.mjs`; browser review pending.
+
+### Playground color themes and covered roundabout
+Per-object original, coastal, woodland and bright color themes are editable in the selection inspector. The new covered roundabout is an original static concept with curved support rails and a dome cap; yellow synthetic play turf is separate from living grass. Existing projects without themes retain prior colors. No safety certification, exact manufacturer geometry or play motion is implied. Focused tests in `qa/playground-equipment.mjs`; live visual verification pending.

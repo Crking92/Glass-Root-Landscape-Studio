@@ -12,6 +12,7 @@ const rows=[
 ['playswingbelt','Commercial swing set — four belt seats (concept)',32,9,9,'#59696b'],
 ['playswingmixed','Commercial swing set — two belt and two adaptive seats (concept)',24,10,9,'#59696b'],
 ['playroundabout','Inclusive playground roundabout (concept)',8.8,8.8,3.4,'#657f78'],
+['playroundaboutcanopy','Inclusive covered playground roundabout (concept)',8.8,8.8,8,'#168f9c'],
 ['playhexlarge','Multi-pod geometric climbing structure (ages 5–12 concept)',24,21,13,'#ba9450'],
 ['playhexjunior','Junior geometric climbing structure (ages 2–5 concept)',19.5,16.5,9,'#ba9450'],
 ['playdoublerocker','Double spring playground rocker (concept)',3.8,2.4,2.7,'#63877c'],
@@ -52,7 +53,11 @@ const catalog=Object.fromEntries(rows.map(([k,name,w,h,height,color])=>[k,{name,
 const signGlyphs={"0":"01110 10001 10011 10101 11001 10001 01110","1":"00100 01100 00100 00100 00100 00100 01110","2":"01110 10001 00001 00010 00100 01000 11111","3":"11110 00001 00001 01110 00001 00001 11110","4":"00010 00110 01010 10010 11111 00010 00010","5":"11111 10000 10000 11110 00001 00001 11110","6":"01110 10000 10000 11110 10001 10001 01110","7":"11111 00001 00010 00100 01000 01000 01000","8":"01110 10001 10001 01110 10001 10001 01110","9":"01110 10001 10001 01111 00001 00001 01110","A":"01110 10001 10001 11111 10001 10001 10001","B":"11110 10001 10001 11110 10001 10001 11110","C":"01111 10000 10000 10000 10000 10000 01111","D":"11110 10001 10001 10001 10001 10001 11110","E":"11111 10000 10000 11110 10000 10000 11111","F":"11111 10000 10000 11110 10000 10000 10000","G":"01111 10000 10000 10111 10001 10001 01111","H":"10001 10001 10001 11111 10001 10001 10001","I":"11111 00100 00100 00100 00100 00100 11111","J":"00111 00010 00010 00010 10010 10010 01100","K":"10001 10010 10100 11000 10100 10010 10001","L":"10000 10000 10000 10000 10000 10000 11111","M":"10001 11011 10101 10101 10001 10001 10001","N":"10001 11001 10101 10011 10001 10001 10001","O":"01110 10001 10001 10001 10001 10001 01110","P":"11110 10001 10001 11110 10000 10000 10000","Q":"01110 10001 10001 10001 10101 10010 01101","R":"11110 10001 10001 11110 10100 10010 10001","S":"01111 10000 10000 01110 00001 00001 11110","T":"11111 00100 00100 00100 00100 00100 00100","U":"10001 10001 10001 10001 10001 10001 01110","V":"10001 10001 10001 10001 10001 01010 00100","W":"10001 10001 10001 10101 10101 11011 10001","X":"10001 10001 01010 00100 01010 10001 10001","Y":"10001 10001 01010 00100 00100 00100 00100","Z":"11111 00001 00010 00100 01000 10000 11111","-":"00000 00000 00000 11111 00000 00000 00000","&":"01100 10010 10100 01000 10101 10010 01101",".":"00000 00000 00000 00000 00000 00110 00110","'":"00100 00100 01000 00000 00000 00000 00000"};
 const signPanels={charcoal:'#48544e',bronze:'#70533e',green:'#344e42',cream:'#e3d9c4'},signLetters={ivory:'#f5edda',white:'#ffffff',black:'#303632',gold:'#d2b476'};
 function signStyle(o){return {title:'',subtitle:'',panel:'charcoal',letters:'ivory',...o.sign};}
-function valid(o){const a=o.sign;return a===undefined||o.type==='hard'&&o.kind==='monumentsign'&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='title'||k==='subtitle'?typeof a[k]==='string'&&a[k].length<=32&&/^[A-Za-z0-9 &.'-]*$/.test(a[k]):k==='panel'?Object.hasOwn(signPanels,a[k]):k==='letters'&&Object.hasOwn(signLetters,a[k]));}
+const playThemes={original:'Original colors',coastal:'Teal, silver & blue',woodland:'Forest green & tan',bright:'Red, yellow & blue'};
+const themeKinds=['playtower','playclimber','playhexlarge','playhexjunior','playswingbelt','playswingmixed','playroundabout','playroundaboutcanopy','playdoublerocker','playmetallophone','playdrum'];
+const roleColors={coastal:{frame:'#b8c4c5',accent:'#149eae',panel:'#e2e7e3',slide:'#1561a0',dark:'#252c30',roof:'#245bb0'},woodland:{frame:'#54644e',accent:'#a48757',panel:'#cfc5a8',slide:'#647a4e',dark:'#333e34',roof:'#486545'},bright:{frame:'#69767b',accent:'#e8b331',panel:'#e55342',slide:'#276bb4',dark:'#343841',roof:'#276bb4'}};
+const sourceRoles={ '#586964':'frame','#c9a44c':'accent','#4e5957':'dark','#7e9691':'slide','#555c57':'dark','#bba348':'panel','#59696b':'frame','#a0a7a5':'frame','#353d3c':'dark','#517f88':'accent','#647775':'frame','#668c92':'panel','#39494a':'dark','#899694':'frame','#4d8783':'accent','#d1ad4f':'panel','#507e94':'slide','#687573':'frame','#394341':'dark','#528378':'accent','#aa8059':'frame','#5b6764':'frame','#b98d59':'dark','#a5b3a0':'slide','#817052':'roof','#6b7772':'frame','#ae8a5d':'accent','#168f9c':'accent','#245bb0':'roof','#e2e7e3':'panel'};
+function valid(o){if(o.playTheme!==undefined&&!(o.type==='hard'&&themeKinds.includes(o.kind)&&Object.hasOwn(playThemes,o.playTheme)))return false;const a=o.sign;return a===undefined||o.type==='hard'&&o.kind==='monumentsign'&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='title'||k==='subtitle'?typeof a[k]==='string'&&a[k].length<=32&&/^[A-Za-z0-9 &.'-]*$/.test(a[k]):k==='panel'?Object.hasOwn(signPanels,a[k]):k==='letters'&&Object.hasOwn(signLetters,a[k]));}
 // Linked spans are visualization-only; the pole positions and heights are design inputs.
 function validUtility(o){const a=o.utilityLink,p=o.wireProfile;
  if(a===undefined&&p===undefined)return true;
@@ -171,9 +176,9 @@ else if(k==='playhexlarge'||k==='playhexjunior'){
   const strips=detail?9:5;for(let j=0;j<strips;j++){const z=-r*.866+(j+.5)*r*1.732/strips,half=r-Math.abs(z)/Math.sqrt(3);b(deck,cx,y,cz+z,half*2,.032,r*1.732/strips+.001);}
   for(let j=0;j<6;j++){
    const A=base[j],B=base[(j+1)%6],C=top[j],D=top[(j+1)%6];
-   beam([A[0],.025,A[2]],C,tube,frame);beam(A,B,tube,frame);beam(C,D,tube*1.25,gold);
+   beam([A[0],.025,A[2]],C,tube,frame);beam(A,B,tube,frame);beam(C,D,tube*1.25,o.playTheme==='coastal'?frame:gold);
    // Keep alternating open entries; other sides feature geometric rails or cable grids.
-   if((j+i)%3===0){beam([A[0],y+.045,A[2]],D,tube*.57,gold);beam([B[0],y+.045,B[2]],C,tube*.57,gold);}
+   if((j+i)%3===0){beam([A[0],y+.045,A[2]],D,tube*.57,gold);beam([B[0],y+.045,B[2]],C,tube*.57,gold);if(o.playTheme==='coastal'){const mid=(U,V,t)=>U.map((v,a)=>v+(V[a]-v)*t);for(let row=0;row<4;row++){const t=.06+row*.12;beam(mid(A,C,t),mid(B,D,t),o.height*.10,panel,tube*.65);}}}
    else if((j+i)%3===1){const mid=(U,V,t)=>U.map((v,a)=>v+(V[a]-v)*t);for(const f of [.25,.5,.75])beam(mid(A,B,f),mid(C,D,f),tube*.36,net);for(const f of [.33,.66])beam(mid(A,C,f),mid(B,D,f),tube*.34,net);}
   }
   if((!junior&&i===1)||(junior&&i===1)){const peak=[cx,.98,cz];for(const j of [0,2,4])beam(top[j],peak,tube*1.15,gold);for(let j=0;j<6;j++)beam(top[j],top[(j+1)%6],tube,gold);}
@@ -205,6 +210,18 @@ else if(k==='playswingbelt'||k==='playswingmixed'){
   if(adaptive){b(base,x,y,0,sw/o.w,.11/o.height,sd/o.h);b(base,x,y+.15,-sd*.42/o.h,sw/o.w,.30,.15/o.h);for(const s of [-1,1])b(base,x+s*sw*.46/o.w,y+.065,0,.13/o.w,.14,sd/o.h);b(seat,x,y+.055,sd*.36/o.h,sw*.8/o.w,.06/o.height,.09/o.h);}
   else {for(let j=0;j<7;j++){let u=(j-3)/3;b(seat,x+u*sw*.43/o.w,y+.035*u*u,0,sw/6/o.w,.065/o.height,sd/o.h);}}
  }
+}
+else if(k==='playroundaboutcanopy'){
+ // Original static covered spinner: deck, three curved frames, low enclosure, blue cap.
+ const steel='#b8c4c5',accent='#168f9c',roof='#245bb0',panel='#e2e7e3',deck='#39494a';
+ const beam=(A,B,t,col,wide=t)=>{const dx=(B[0]-A[0])*o.w,dy=(B[1]-A[1])*o.height,dz=(B[2]-A[2])*o.h,L=Math.hypot(dx,dy,dz);if(L<1e-7)return;b(col,(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2,L/o.w,t/o.height,wide/o.h,Math.atan2(dz,dx));out.at(-1).pitch=Math.atan2(dy,Math.hypot(dx,dz));};
+ const tube=Math.min(.18,o.w*.035,o.h*.035,o.height*.035);
+ cy(steel,0,.025,0,.98,.05,.98);cy(deck,0,.071,0,.94,.045,.94);
+ const n=detail?16:8;
+ for(let j=0;j<6;j++){const a=j*Math.PI/3,at=t=>{const r=.44-.30*t*t;return [r*Math.cos(a),.09+.77*t,r*Math.sin(a)]};for(let i=0;i<n;i++)beam(at(i/n),at((i+1)/n),tube,accent);}
+ for(let j=0;j<6;j++){if(j===1||j===4)continue;const a=(j+.5)*Math.PI/3,r=.385;b(panel,r*Math.cos(a),.245,r*Math.sin(a),.32,.28,.04,a+Math.PI/2);b(accent,r*Math.cos(a),.40,r*Math.sin(a),.32,.035,.04,a+Math.PI/2);}
+ for(let j=0;j<4;j++){const t=(j+.5)/4,r=.62*Math.sqrt(1-t*t);cy(roof,0,.87+.11*t,0,r,.115/4,r);}
+ cy(roof,0,.986,0,.19,.028,.19);
 }
 else if(k==='playroundabout'){
  const steel='#647775',panel='#668c92',rubber='#39494a';
@@ -372,6 +389,6 @@ else if(k==='caststonefountain'){
  }
  p('cylinder','#b2cdd0',0,.982,0,.016,.036,.016);out.at(-1).opacity=.78;
 }
-return out;}
+const theme=themeKinds.includes(k)?roleColors[o.playTheme]:null;if(theme)for(const v of out){const role=sourceRoles[v.color];if(role)v.color=theme[role];}return out;}
 function draw(ctx,o,project,is3d=false){ctx.save();for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell','water-tank'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
-g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid,validUtility,reconcileUtilities};})(globalThis);
+g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid,validUtility,reconcileUtilities,playThemes,themeKinds};})(globalThis);
