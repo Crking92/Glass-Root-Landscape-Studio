@@ -1353,6 +1353,48 @@
         ]
       ],
       "note": "Austin landscape ranges are 3–5 ft height and 4–6 ft spread; Wildflower Center gives 5–10 ft and occasional tree-size individuals. NC Extension describes slow growth. Chosen garden dimensions, initial stock and eight-year timing are estimates; stalk height may exceed the modeled foliage envelope."
+    },
+    "tz-eysenhardtia-texana": {
+      "scientific": "Eysenhardtia texana",
+      "habit": "Open, unarmed, multi-stem shrub or small tree with finely pinnate leaves",
+      "reference": {
+        "height": [
+          3,
+          10
+        ],
+        "spread": [
+          6,
+          8
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 8,
+        "spread": 5,
+        "initialHeight": 1.5,
+        "initialSpread": 1,
+        "heightYears": 5,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=EYTE"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/kidneywood"
+        ],
+        [
+          "University of Texas Vascular Plants of Williamson County",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Eysenhardtia%20texana.html"
+        ],
+        [
+          "Texas A&M Rangelands",
+          "https://rangeplants.tamu.edu/plant/texas-kidneywood/"
+        ]
+      ],
+      "note": "Wildflower Center gives 3–10 ft height; Austin gives 8–15 ft height and 6–8 ft spread. Retain existing 8 x 5 ft design for managed landscape; 5 ft spread is narrower than Austin's range and is not a natural maximum. Initial sizes and five-year timing are editable estimates. Texas A&M calls foliage evergreen while Wildflower Center and Williamson County flora describe deciduous leaves; model includes an illustrative winter leafless state."
     }
   }
 }
