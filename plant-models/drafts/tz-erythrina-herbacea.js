@@ -10,7 +10,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function leaf(o,a,len,width,rise=.25,arch=.1,col=green,teeth=false){let prev;const side=rad(a+Math.PI/2,1),steps=L===1?2:L+2;for(let j=0;j<=steps;j++){let t=j/steps,w=width*Math.sin(Math.PI*t)*(teeth&&j%2===0?.75:1),mid=add(o,rad(a,len*t,len*(rise*t+arch*Math.sin(Math.PI*t)))),row=[add(mid,mul(side,w)),add(mid,[0,len*.025*Math.sin(Math.PI*t),0]),add(mid,mul(side,-w))];if(prev){quad(prev[0],row[0],row[1],prev[1],col,true);quad(prev[1],row[1],row[2],prev[2],mul(col,.88),true)}prev=row}}
  function ball(o,r,col){tube(add(o,[0,-r,0]),[0,1,0],[[0,.1*r],[r,r],[2*r,.1*r]],col,4+L*2)}
  function head(o,r,n,col,disk){ball(o,r*.32,fruit?tan:disk);if(!fruit)for(let i=0;i<n;i++)leaf(add(o,rad(T*i/n,r*.2,r*.05)),T*i/n,r*.8,r*.13,-.13,.08,col)}
- let h=H*(.45+.55*d),w=W*(.45+.55*d),n=3+Math.round(7*d),bark=[.35,.29,.20],red=[.91,.045,.055];function trifoliate(o,a,len){let p=add(o,rad(a,len*.48,.035));stem(o,p,.002,green);for(let k of [-1,0,1]){let az=a+k*1.02,sz=len*(k===0?.75:.63),q=add(p,rad(az,len*.10,.005));stem(p,q,.0013,green);leaf(q,az,sz,sz*.32,.05,.075,green)}}function raceme(o,a,len){let tip=add(o,[0,len,0]);stem(o,tip,.003,bark,.35);for(let j=0;j<5+L*2;j++){let t=j/(5+L*2),q=mix(o,tip,t),az=a+j*2.399,p=add(q,rad(az,.012,.008));stem(q,p,.0015,bark);let axis=rad(az,.6,.8);tube(p,axis,[[0,.003],[.012,.005],[.035,.006],[.046,.002]],red,5+L*2);leaf(add(p,rad(az,.013,.022)),az,.028,.006,.83,.22,[.99,.07,.075])}}function pod(o,a){let prev=o;for(let j=0;j<4+L;j++){let t=(j+1)/(4+L),q=add(o,rad(a,.025*t,-.17*t));stem(prev,q,.003,[.18,.13,.10],.8);ball(add(q,rad(a+.8,.006)),.006,[.88,.055,.04]);leaf(q,a-.7,.018,.005,-.45,.04,[.19,.13,.09]);prev=q}}for(let i=0;i<n;i++){let a=i*2.399+rnd()*.4,base=rad(a,w*.08*Math.sqrt(i/n),.012),top=add(base,rad(a,w*(.17+.14*rnd()),h*(.55+.25*rnd()))),prev=base,m=4+Math.round(3*d);if(dry)top=mix(base,top,.40+.25*rnd());for(let j=1;j<=m;j++){let t=j/m,q=mix(base,top,t);stem(prev,q,.012*(1-.7*t),dry?bark:[.31,.42,.22]);prev=q;let az=a+j*2.399;stem(q,add(q,rad(az,.018,.004)),.002,bark,.025);if(!dry&&!young&&j<m)trifoliate(q,az,.17*(1-.4*t));if(t>.55&&j%2===0&&d>.2){let tip=add(q,rad(az,w*.12,h*.12));stem(q,tip,.004);if(!dry&&!young)trifoliate(tip,az,.13);if(bloom)raceme(tip,az,.16);if(fruit)pod(tip,az)}}if(bloom)raceme(top,a,.22);if(fruit)pod(top,a)}
+ const young=stage==='young';let h=H*(.45+.55*d),w=W*(.45+.55*d),n=3+Math.round(7*d),bark=[.35,.29,.20],red=[.91,.045,.055];function trifoliate(o,a,len){let p=add(o,rad(a,len*.48,.035));stem(o,p,.002,green);for(let k of [-1,0,1]){let az=a+k*1.02,sz=len*(k===0?.75:.63),q=add(p,rad(az,len*.10,.005));stem(p,q,.0013,green);leaf(q,az,sz,sz*.32,.05,.075,green)}}function raceme(o,a,len){let tip=add(o,[0,len,0]);stem(o,tip,.003,bark,.35);for(let j=0;j<5+L*2;j++){let t=j/(5+L*2),q=mix(o,tip,t),az=a+j*2.399,p=add(q,rad(az,.012,.008));stem(q,p,.0015,bark);let axis=rad(az,.6,.8);tube(p,axis,[[0,.003],[.012,.005],[.035,.006],[.046,.002]],red,5+L*2);leaf(add(p,rad(az,.013,.022)),az,.028,.006,.83,.22,[.99,.07,.075])}}function pod(o,a){let prev=o;for(let j=0;j<4+L;j++){let t=(j+1)/(4+L),q=add(o,rad(a,.025*t,-.17*t));stem(prev,q,.003,[.18,.13,.10],.8);ball(add(q,rad(a+.8,.006)),.006,[.88,.055,.04]);leaf(q,a-.7,.018,.005,-.45,.04,[.19,.13,.09]);prev=q}}for(let i=0;i<n;i++){let a=i*2.399+rnd()*.4,base=rad(a,w*.08*Math.sqrt(i/n),.012),top=add(base,rad(a,w*(.17+.14*rnd()),h*(.55+.25*rnd()))),prev=base,m=4+Math.round(3*d);if(dry)top=mix(base,top,.40+.25*rnd());for(let j=1;j<=m;j++){let t=j/m,q=mix(base,top,t);stem(prev,q,.012*(1-.7*t),dry?bark:[.31,.42,.22]);prev=q;let az=a+j*2.399;stem(q,add(q,rad(az,.018,.004)),.002,bark,.025);if(!dry&&!young&&j<m)trifoliate(q,az,.17*(1-.4*t));if(t>.55&&j%2===0&&d>.2){let tip=add(q,rad(az,w*.12,h*.12));stem(q,tip,.004);if(!dry&&!young)trifoliate(tip,az,.13);if(bloom)raceme(tip,az,.16);if(fruit)pod(tip,az)}}if(bloom)raceme(top,a,.22);if(fruit)pod(top,a)}
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)}
 }
 export const metadata={
@@ -19,7 +19,7 @@ export const metadata={
   "common": "Coral Bean",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=ERHE4",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=ERHE4",
-  "notes": "WFC upper 6 ft in dieback climates, up to 25 ft in frost-free areas; retained 4.5 ft regional target. Tuberous rootstock renews shoots after frost; root division possible but no evidence for unbounded clonal mat. Leafless spring flowers, red seeds in black constricted pods, prickles and trifoliolate leaves. Seeds toxic if ingested; no automated recruitment. Original procedural geometry, LOD approximations; current native eligibility unchanged; BONAP county maps not individually checked. Visual/browser review pending. RESUMABLE: resolve tests.errors.",
+  "notes": "WFC upper 6 ft in dieback climates, up to 25 ft in frost-free areas; retained 4.5 ft regional target. Tuberous rootstock renews shoots after frost; root division possible but no evidence for unbounded clonal mat. Leafless spring flowers, red seeds in black constricted pods, prickles and trifoliolate leaves. Seeds toxic if ingested; no automated recruitment. Original procedural geometry, LOD approximations; current native eligibility unchanged; BONAP county maps not individually checked. Visual/browser review pending.",
   "architectureNote": "Development changes counts of basal stems, branches and leaf/reproductive sites independently of season; no prediction of calendar maturity.",
   "growthArchitecture": true,
   "growthProfile": {
@@ -57,12 +57,28 @@ export const metadata={
     "dry": "Frost dieback / persistent pods"
   },
   "framing": "bounds",
-  "ready": false,
+  "ready": true,
   "triangleCounts": {
-    "leafy": {},
-    "young": {},
-    "mature": {},
-    "fall": {},
+    "leafy": {
+      "high": 14400,
+      "medium": 11520,
+      "low": 6720
+    },
+    "young": {
+      "high": 39620,
+      "medium": 26580,
+      "low": 14500
+    },
+    "mature": {
+      "high": 51780,
+      "medium": 36180,
+      "low": 19620
+    },
+    "fall": {
+      "high": 32460,
+      "medium": 23760,
+      "low": 13020
+    },
     "dry": {
       "high": 20300,
       "medium": 14160,
@@ -70,73 +86,10 @@ export const metadata={
     }
   },
   "tests": {
-    "baseCases": 15,
-    "developmentCases": 0,
+    "baseCases": 75,
+    "developmentCases": 150,
     "profilePassed": true,
-    "errors": [
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined"
-    ],
+    "errors": [],
     "method": "Actual repository functions evaluated in connector; CLI/browser not run."
   }
 };
