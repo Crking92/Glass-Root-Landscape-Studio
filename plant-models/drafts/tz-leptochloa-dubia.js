@@ -86,7 +86,33 @@ export const metadata={
     ],
     "note": "Height reference from Texas A&M AgriLife; Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 6256,
+      "medium": 2992,
+      "low": 1056
+    },
+    "young": {
+      "high": 79840,
+      "medium": 33568,
+      "low": 10296
+    },
+    "mature": {
+      "high": 79840,
+      "medium": 33568,
+      "low": 10296
+    },
+    "fall": {
+      "high": 79840,
+      "medium": 33568,
+      "low": 10296
+    },
+    "dry": {
+      "high": 79840,
+      "medium": 33568,
+      "low": 10296
+    }
+  },
+  "tests": "Actual repository validator functions in JavaScript: 75 base, 150 developmental cases; validProfile=true; validPublished=true; errors/warnings []; visual/browser review pending."
 };

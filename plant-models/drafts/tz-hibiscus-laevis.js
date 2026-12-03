@@ -86,7 +86,33 @@ export const metadata={
     ],
     "note": "Height reference from Wildflower Center; Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 2560,
+      "medium": 2048,
+      "low": 1536
+    },
+    "young": {
+      "high": 8480,
+      "medium": 6624,
+      "low": 4768
+    },
+    "mature": {
+      "high": 17360,
+      "medium": 13488,
+      "low": 9616
+    },
+    "fall": {
+      "high": 3680,
+      "medium": 3008,
+      "low": 2336
+    },
+    "dry": {
+      "high": 1760,
+      "medium": 1600,
+      "low": 1440
+    }
+  },
+  "tests": "Actual repository validator functions in JavaScript: 75 base, 150 developmental cases; validProfile=true; validPublished=true; errors/warnings []; visual/browser review pending."
 };

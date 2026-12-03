@@ -86,7 +86,33 @@ export const metadata={
     ],
     "note": "Height reference from Wildflower Center; Typical flowering stems 2–4 ft; exceptional 6 ft; first-year rosette not a mature stalk. Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 19524,
+      "medium": 11860,
+      "low": 4212
+    },
+    "young": {
+      "high": 22116,
+      "medium": 13660,
+      "low": 4764
+    },
+    "mature": {
+      "high": 24132,
+      "medium": 15028,
+      "low": 5172
+    },
+    "fall": {
+      "high": 22020,
+      "medium": 13444,
+      "low": 4644
+    },
+    "dry": {
+      "high": 13264,
+      "medium": 7152,
+      "low": 2730
+    }
+  },
+  "tests": "Actual repository validator functions in JavaScript: 75 base, 150 developmental cases; validProfile=true; validPublished=true; errors/warnings []; visual/browser review pending."
 };
