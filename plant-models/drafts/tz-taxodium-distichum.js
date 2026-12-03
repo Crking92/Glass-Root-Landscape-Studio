@@ -8,11 +8,11 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function berry(o,w,h,col){const a=add(o,[0,-h,0]),b=add(o,[0,h,0]);for(let k=0;k<6;k++){let p=add(o,rad(k*tau/6,w,0)),q=add(o,rad((k+1)*tau/6,w,0));tri(a,p,q,col);tri(b,q,p,tone(col,1.12));}}
  function flower(o,a,w,col,n=5){for(let k=0;k<n;k++){let b=a+k*tau/n,m=add(o,rad(b,w*.65,.12*w)),tip=add(o,rad(b,w,.03*w)),u=rad(b+Math.PI/2,w*.32,0);tri(o,add(m,u),tip,col);tri(o,tip,sub(m,u),tone(col,.90));}}
  const dry=stage==='dry',fall=stage==='fall',bloom=stage==='young'||stage==='mature'; const H=cfg.h*.3048,R=cfg.w*.1524,conifer=cfg.type==='cypress',compound=cfg.type==='eve'||cfg.type==='buckeye',wood=conifer?[.37,.27,.18]:cfg.type==='viburnum'?[.34,.28,.23]:[.40,.34,.28],green=fall?(conifer?[.66,.34,.15]:cfg.type==='viburnum'?[.54,.19,.23]:[.68,.57,.19]):cfg.type==='viburnum'?[.18,.35,.19]:[.31,.47,.24];
- function foliage(base,a,size){const col=tone(green,j(.76,1.18));if(conifer){const len=size*j(.55,.85),tip=add(base,rad(a,len,-len*.10));tube(base,tip,.013,.004,wood,3);const n=[5,7,9][L];for(let k=1;k<=n;k++){let t=k/(n+1),p=add(base,mul(sub(tip,base),t)),l=len*.20*Math.sin(Math.PI*t)**.6;for(let side of [-1,1])leaf(p,a+side*1.1,l,l*.12,.08,col);}}else if(compound){const len=size*j(.6,.9),tip=add(base,rad(a,len,.12*len));tube(base,tip,.007,.002,green,3);const n=cfg.type==='eve'?4:3;for(let k=1;k<=n;k++){let p=add(base,mul(sub(tip,base),k/(n+1)));for(let side of [-1,1])leaf(p,a+side*.95,len*.32,len*(cfg.type==='eve'?.105:.13),j(-.1,.3),col,cfg.type==='buckeye');}leaf(tip,a,len*.30,len*.11,.12,col,cfg.type==='buckeye');}else{for(let k=0;k<2;k++)leaf(base,a+k*Math.PI,size*.66,size*.24,.25,col,true);}}
+ function foliage(base,a,size){const col=tone(green,j(.76,1.18));if(conifer){const len=size*j(.55,.85),tip=add(base,rad(a,len,-len*.10));tube(base,tip,.013,.004,wood,3);const n=[6,8,10][L];for(let k=1;k<=n;k++){let t=k/(n+1),p=add(base,mul(sub(tip,base),t)),l=len*.20*Math.sin(Math.PI*t)**.6;for(let side of [-1,1])leaf(p,a+side*1.1,l,l*.12,.08,col);}}else if(compound){const len=size*j(.6,.9),tip=add(base,rad(a,len,.12*len));tube(base,tip,.007,.002,green,3);const n=cfg.type==='eve'?4:3;for(let k=1;k<=n;k++){let p=add(base,mul(sub(tip,base),k/(n+1)));for(let side of [-1,1])leaf(p,a+side*.95,len*.32,len*(cfg.type==='eve'?.105:.13),j(-.1,.3),col,cfg.type==='buckeye');}leaf(tip,a,len*.30,len*.11,.12,col,cfg.type==='buckeye');}else{for(let k=0;k<2;k++)leaf(base,a+k*Math.PI,size*.66,size*.24,.25,col,true);}}
  function reproductive(o,a,size){if(cfg.type==='eve'){if(bloom){for(let k=0;k<5;k++){let p=add(o,rad(a,.035*k,-.052*k));flower(p,a+k,size*.18,[.87,.62,.72]);}}else if(fall||dry){let last=o;for(let k=0;k<5;k++){let p=add(o,rad(a,.015*k,-.044*(k+1)));tube(last,p,.007,.007,[.19,.14,.12],3);berry(p,.020,.025,[.19,.13,.10]);last=p;}}}else if(cfg.type==='buckeye'){if(bloom){for(let k=0;k<5;k++){let p=add(o,rad(a+k*2.4,.065,.035*(k%2)));flower(p,a+k,size*.16,[.82,.31,.52],4);}}else if(fall||dry){for(let k=0;k<3;k++)berry(add(o,rad(a+k*tau/3,.026,-.03)),.035,.052,[.42,.26,.12]);}}else if(cfg.type==='viburnum'){if(bloom||fall){for(let k=0;k<7;k++){let p=add(o,rad(k*2.4,.08*Math.sqrt((k+1)/7),.045));if(fall)berry(p,.014,.02,[.14,.17,.29]);else flower(p,a,.020,[.94,.94,.82]);}}}else if(fall||stage==='mature'){berry(o,.037,.040,fall?[.34,.24,.15]:[.36,.48,.26]);}}
  const trunks=conifer?1:cfg.type==='buckeye'?1+Math.floor(d*3.9):cfg.type==='viburnum'?1+Math.floor(d*2.9):1+Math.floor(d*1.9);
  for(let t=0;t<trunks;t++){const a=t*2.4+j(-.25,.25),base=rad(a,t?R*.035:0,0),h=H*(.72+.28*d)*(t?j(.72,.94):1),tip=add(base,rad(a,t?R*.24:conifer?R*.012:R*.07,h));let prev=base;const joints=conifer?9:6,rootW=R*(conifer?.14:.074)/(1+.24*t);for(let k=1;k<=joints;k++){let u=k/joints,p=add(base,mul(sub(tip,base),u));tube(prev,p,rootW*(1-(k-1)/joints*.93),rootW*(1-u*.93),wood,[5,7,9][L]);prev=p;}
- const n=Math.round((conifer?[8,12,16][L]:[7,10,14][L])*(.36+.64*d));for(let i=0;i<n;i++){let u=(i+.5)/n,angle=i*2.39996+t*1.8+j(-.22,.22),y=conifer?.18+.77*u:.36+.56*u,start=add(base,mul(sub(tip,base),y)),shape=conifer?(1-u)**.77:Math.sin(Math.PI*(.15+.80*u))**.65,reach=R*shape*j(.70,1.02)*(.63+.37*d)/(1+.24*t),end=add(start,rad(angle,reach,conifer?reach*.17:reach*j(.25,.65)));tube(start,end,rootW*.24*(1-.5*u),rootW*.055,wood,[4,5,6][L]);const bN=Math.round([2,3,4][L]*(.5+.5*d));for(let b=0;b<bN;b++){let q=(b+1)/(bN+1),origin=add(start,mul(sub(end,start),q)),az=angle+(b%2?1:-1)*j(.5,1.15),length=reach*(1-.55*q)*j(.18,.40),e=add(origin,rad(az,length,length*j(.08,.4)));tube(origin,e,rootW*.050,rootW*.012,wood,3);const fN=[2,3,4][L];for(let k=0;k<fN;k++){let p=add(origin,mul(sub(e,origin),(k+1)/fN)),az2=az+(k%2?1:-1)*j(.6,1.4);if(!dry)foliage(p,az2,(conifer?H*.043:R*.20)*j(.8,1.2));}if((bloom||fall||dry)&&r()<.30)reproductive(e,az,Math.min(.23,R*.12));}if(!dry)foliage(end,angle,conifer?H*.035:R*.20);}}
+ const n=Math.round((conifer?[15,22,28][L]:[7,10,14][L])*(.36+.64*d));for(let i=0;i<n;i++){let u=(i+.5)/n,angle=i*2.39996+t*1.8+j(-.22,.22),y=conifer?.13+.81*u:.36+.56*u,start=add(base,mul(sub(tip,base),y)),shape=conifer?(1-u)**.64:Math.sin(Math.PI*(.15+.80*u))**.65,reach=R*shape*j(.70,1.02)*(.63+.37*d)/(1+.24*t),end=add(start,rad(angle,reach,conifer?reach*.17:reach*j(.25,.65)));tube(start,end,rootW*.24*(1-.5*u),rootW*.055,wood,[4,5,6][L]);const bN=Math.round((conifer?[3,4,5][L]:[2,3,4][L])*(.5+.5*d));for(let b=0;b<bN;b++){let q=(b+1)/(bN+1),origin=add(start,mul(sub(end,start),q)),az=angle+(b%2?1:-1)*j(.5,1.15),length=reach*(1-.55*q)*j(.18,.40),e=add(origin,rad(az,length,length*j(.08,.4)));tube(origin,e,rootW*.050,rootW*.012,wood,3);const fN=conifer?[4,5,6][L]:[2,3,4][L];for(let k=0;k<fN;k++){let p=add(origin,mul(sub(e,origin),(k+1)/fN)),az2=az+(k%2?1:-1)*j(.6,1.4);if(!dry)foliage(p,az2,(conifer?H*.043:R*.20)*j(.8,1.2));}if((bloom||fall||dry)&&r()<.30)reproductive(e,az,Math.min(.23,R*.12));}if(!dry){foliage(end,angle,conifer?H*.038:R*.20);if(conifer){const sprays=Math.round([2,3,4][L]*(.5+.5*d));for(let k=0;k<sprays;k++){const q=.24+.62*(k+1)/(sprays+1),o=add(start,mul(sub(end,start),q)),a2=angle+(k%2?1:-1)*j(.65,1.15);foliage(o,a2,H*.038*j(.8,1.2));}}}}}
  if(conifer){for(let k=0;k<7;k++){const a=k*tau/7,base=rad(a,R*.33,0),top=rad(a,R*.07,H*.07);tube(base,top,R*.045,R*.06,wood,5);}}
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
@@ -23,7 +23,7 @@ export const metadata = {
   "common": "Bald Cypress",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=TADI2",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=TADI2",
-  "notes": "Central leader, feathery flattened needle sprays, copper fall color and rounded cones. Basal buttresses; site-dependent knees omitted. Foliage geometry enlarged for visual coverage, fine features simplified. No colony-fill overlay; preserve existing native eligibility.",
+  "notes": "Central leader, feathery flattened needle sprays, copper fall color and rounded cones. Basal buttresses; site-dependent knees omitted. Foliage geometry enlarged for visual coverage, fine features simplified. No colony-fill overlay; preserve existing native eligibility. Owner requested more branching and substantially fuller foliage: additional distributed scaffold branches, secondary twig fans and needle-bearing shoots on primary limbs; winter remains deciduous. Artistic density revision, not field measurement; re-review required.",
   "stageLabels": {
     "leafy": "Leafy crown",
     "young": "Early season",
@@ -33,7 +33,7 @@ export const metadata = {
   },
   "framing": "bounds",
   "growthArchitecture": true,
-  "architectureNote": "Scaffold branch counts, subsidiary twig counts and crown dimensions change across developmental states; juvenile crown has fewer branches. Seasonal states independent.",
+  "architectureNote": "Scaffold branch counts, subsidiary twig counts and crown dimensions change across developmental states; juvenile crown has fewer branches. Seasonal states independent. Revised denser crown retains independent developmental branch counts.",
   "growthProfile": {
     "scientific": "Taxodium distichum",
     "habit": "Tapering deciduous conifer",
@@ -64,30 +64,30 @@ export const metadata = {
   "ready": true,
   "triangleCounts": {
     "leafy": {
-      "high": 51400,
-      "medium": 11332,
-      "low": 2960
+      "high": 203288,
+      "medium": 54800,
+      "low": 18100
     },
     "young": {
-      "high": 51400,
-      "medium": 11332,
-      "low": 2960
+      "high": 203288,
+      "medium": 54800,
+      "low": 18100
     },
     "mature": {
-      "high": 51616,
-      "medium": 11464,
-      "low": 3020
+      "high": 203708,
+      "medium": 55196,
+      "low": 18220
     },
     "fall": {
-      "high": 51616,
-      "medium": 11464,
-      "low": 3020
+      "high": 203708,
+      "medium": 55196,
+      "low": 18220
     },
     "dry": {
-      "high": 808,
-      "medium": 532,
-      "low": 320
+      "high": 1408,
+      "medium": 944,
+      "low": 550
     }
   },
-  "tests": "Actual repository pure validators in isolated JS: 75 base, 150 development; Studio validProfile true; issues []. Browser review pending."
+  "tests": "Actual repository validators re-executed in connector: 75 base and 150 developmental cases passed; no warnings. Shared growth profile valid; visual and GPU review pending."
 };
