@@ -1,3 +1,4 @@
+import './paving-patterns.mjs';
 // Browser QA for the real editor and exported client HTML. No application test hooks.
 import './project-recovery.mjs';
 import './growth-preview.mjs';
@@ -806,6 +807,25 @@ await run('stone-slabs-and-material-finishes',async p=>{
 });
 await run('fitted-fieldstone-and-flagstone',async p=>{
  const m={version:1,width:100,depth:100,objects:[{id:'rock',type:'hard',kind:'fieldstone',x:15,y:15,w:4,h:3,height:1.4,angle:12},{id:'paving',type:'hard',kind:'flagstonepaving',x:45,y:30,w:30,h:5,height:.16,angle:0},{id:'wall',type:'hard',kind:'fieldstonewall',x:55,y:55,w:24,h:1.4,height:3,angle:0},{id:'border',type:'hard',kind:'fieldstoneborder',x:40,y:75,w:22,h:1,height:.65,angle:0},{id:'edged',type:'bed',points:[[75,65],[92,65],[92,85],[75,85]],edging:{kind:'fieldlimestone',width:.85,height:.55,piece:1.1}}]};await load(p,m);await clickWorld(p,45,30);await button(p,'fieldMaterial').selectOption('sandstone');await button(p,'field-gap').fill('.08');await button(p,'field-gap').press('Tab');assert.equal((await project(p)).objects[1].stone.gap,.08);await clickWorld(p,55,55);await button(p,'field-course').fill('.7');await button(p,'field-course').press('Tab');assert.equal((await project(p)).objects[2].stone.course,.7);const saved=await project(p);await png(p,'#export','fieldstone-plan.png');await enter3(p,0);await waitText(p,'studioStatus',/irregular stone pieces/);await waitText(p,'studioStatus',/edging parts/);await screenshot(p,'fieldstone-3d');await button(p,'studioClose').click();await p.reload();assert.deepEqual((await project(p)).objects,saved.objects);await button(p,'reportOpen').click();assert.match(await button(p,'reportSheet').innerText(),/Fitted irregular flagstone/);return {objects:5};
+});
+await run('brick-pattern-paving',async p=>{
+ const kinds=['runningbond','runningstackbond','herringbone','basketweave','singlebasketweave','boxbasketweave'];
+ const objects=kinds.map((kind,i)=>({id:'brick-'+i,type:'path',x:8+(i%3)*30,y:10+Math.floor(i/3)*35,w:22,h:24,material:'concrete',paving:{kind,material:'clay',piece:2/3,gap:.0125,irregularity:0,angle:kind==='herringbone'?45:0}}));
+ await load(p,{version:1,width:100,depth:100,objects});
+ const available=await button(p,'newPaving').locator('option').evaluateAll(opts=>opts.map(o=>o.value));
+ for(const kind of kinds)assert(available.includes(kind));
+ await clickWorld(p,79,57);await button(p,'browsePaving').click();await button(p,'materialCatalogSearch').fill('brick');
+ assert.equal(await p.locator('#materialCatalogGrid [data-material-key]').count(),6);
+ await p.locator('[data-material-key="singlebasketweave"]').click();assert.equal((await project(p)).objects[5].paving.kind,'singlebasketweave');
+ await button(p,'undo').click();assert.equal((await project(p)).objects[5].paving.kind,'boxbasketweave');await clickWorld(p,79,57);
+ await button(p,'paving-angle').fill('30');await button(p,'paving-angle').press('Tab');
+ await button(p,'paving-gap').fill('.02');await button(p,'paving-gap').press('Tab');
+ await button(p,'pavingMaterial').selectOption('buff');
+ const saved=await project(p);assert.equal(saved.objects[5].paving.angle,30);assert.equal(saved.objects[5].paving.gap,.02);assert.equal(saved.objects[5].paving.material,'buff');
+ await png(p,'#export','brick-patterns-plan.png');await p.reload();assert.deepEqual((await project(p)).objects,saved.objects);
+ await enter3(p,0);await waitText(p,'studioStatus',/irregular stone pieces/);await screenshot(p,'brick-patterns-3d');await button(p,'studioClose').click();
+ await button(p,'reportOpen').click();assert.match(await button(p,'reportSheet').innerText(),/box basketweave/);assert.match(await button(p,'reportSheet').innerText(),/running & stack bond/);
+ return {patterns:6,objects:objects.length};
 });
 await run('visual-material-catalog',async p=>{
  const m={version:1,width:100,depth:100,objects:[{id:'material-bed',type:'bed',points:[[10,10],[40,10],[40,40],[10,40]],material:'mulch',edging:{kind:'limestone',width:.9,height:.55,piece:1.2}}]};await load(p,m);await clickWorld(p,20,20);await button(p,'browseSelectedSurface').click();assert(await p.locator('#materialCatalogGrid [data-material-key]').count()>=7);await p.waitForFunction(()=>{const c=document.querySelector('#materialCatalogGrid [data-material-key="gravel"] canvas');return c&&c.getContext('2d').getImageData(40,40,1,1).data[3]>0;});await p.locator('#materialCatalogGrid [data-material-key="gravel"]').click();assert.equal((await project(p)).objects[0].material,'gravel');await button(p,'browseEdging').click();assert(await p.locator('#materialCatalogGrid [data-material-key]').count()>=15);await p.locator('#materialCatalogGrid [data-material-key="limestone"]').click();assert.equal((await project(p)).objects[0].edging.width,.9);await button(p,'browseEdging').click();await button(p,'materialCatalogSearch').fill('stacked sandstone');assert.equal(await p.locator('#materialCatalogGrid [data-material-key]').count(),1);await p.locator('#materialCatalogGrid [data-material-key="stacksandstone"]').click();assert.equal((await project(p)).objects[0].edging.kind,'stacksandstone');await revealSelectionDetails(p,'browsePaving');await button(p,'browsePaving').click();assert(await p.locator('#materialCatalogGrid [data-material-key]').count()>=5);await p.locator('#materialCatalogGrid [data-material-key="mixed"]').click();const saved=await project(p);assert.equal(saved.objects[0].paving.kind,'mixed');await revealSelectionDetails(p,'browsePaving');await button(p,'browsePaving').click();await button(p,'materialCatalogClose').click();assert.deepEqual((await project(p)).objects,saved.objects);await p.reload();assert.deepEqual((await project(p)).objects,saved.objects);return {surface:7,edging:14,paving:4};
