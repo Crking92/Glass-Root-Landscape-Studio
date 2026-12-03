@@ -14,14 +14,15 @@ else if(K==='soap'){let end=add(p,mul(dir(z),.30*scale));tube(p,end,.0018,.0008,
 else {let end=add(p,mul(dir(z),.085*scale));tube(p,end,.0009,.0005,twig,3);for(let i=0;i<2;i++)for(let side of [-1,1]){let o=mix(p,end,(i+.7)/2),az=z+side*.95,tip=add(o,mul(dir(az),.055*scale));tube(o,tip,.0007,.0004,twig,3);for(let j=0;j<4;j++)for(let k of [-1,1])blade(mix(o,tip,(j+.5)/4),az+k*1.1,.015*scale,.0045*scale,'smooth',col)}}}
 function reproduction(p,z,j){if(spring&&j%3===0){if(K==='lacey'||K==='shumard'){let q=add(p,[.015,-.075,0]);tube(p,q,.0017,.001,[.57,.56,.25],3);for(let k=0;k<5;k++)globe(mix(p,q,(k+.5)/5),.0035,[.62,.59,.26])}else{let len=K==='soap'?.13:K==='acacia'?.047:.035,q=add(p,add(mul(dir(z),len*.4),[0,len,0]));tube(p,q,.0018,.001,twig,3);for(let k=0;k<6;k++){let t=(k+.6)/6,rr=K==='soap'?.022*(1-t):K==='acacia'?.007:.006;for(let l=0;l<3;l++)globe(add(mix(p,q,t),mul(dir(z+l*TAU/3),rr)),K==='soap'?.005:.0038,[.83,.78,.42])}}}
 if((fall||dry&&K==='soap')&&j%4===0){if(K==='lacey'||K==='shumard'){let q=add(p,[0,-.018,0]);tube(p,q,.002,.001,twig,3);globe(q,K==='lacey'?.009:.013,[.48,.32,.14]);globe(add(q,[0,.006,0]),.008,[.45,.39,.24])}else if(K==='sumac'&&female||K==='soap'){for(let k=0;k<5;k++)globe(add(p,add(mul(dir(k*2.399),.012+.004*k),[0,-.009*k,0])),K==='soap'?.008:.0045,K==='soap'?[.83,.57,.13]:[.63,.12,.08])}else if(K==='acacia'){let o=p;for(let k=0;k<5;k++){let q=add(o,add(mul(dir(z+k*.20),.016),[0,-.007,0]));tube(o,q,.004,.002,[.48,.33,.19],4);globe(q,.006,[.49,.34,.18]);o=q}}}}
-const stems=shrub?dc(K==='sumac'?7:5,1):K==='lacey'&&seed%3===0?dc(2,1):1;
+const stems=shrub?dc(K==='sumac'?3+D:2+D,1):K==='lacey'&&seed%3===0?dc(2,1):1;
 for(let st=0;st<stems;st++){let az=st*2.399+rnd()*.5,o=mul(dir(az),shrub?W*(.04+.10*a)*Math.sqrt(rnd()):st*.025*W),top=H*(shrub?.70+.23*rnd():st===0?1:.73+.14*rnd()),lean=shrub?W*.23:W*.045,rootR=H*(shrub?.012:K==='lacey'?.024:.022)/(st===0?1:1.7),steps=dc(8,4);let trunk=[o];for(let i=1;i<=steps;i++){let t=i/steps,pt=add(o,add(mul(dir(az),lean*t*t),[0,top*t,0]));tube(trunk[i-1],pt,rootR*(1-.91*(i-1)/steps),rootR*(1-.91*t),wood);trunk.push(pt)}
 if(!shrub)for(let i=0;i<5;i++){let z=i*TAU/5+az; tube(add(o,mul(dir(z),rootR*1.8)),add(o,[0,rootR*2.4,0]),rootR*.35,rootR*.7,wood)}
-let branches=dc(shrub?4:K==='shumard'?12:11,2);for(let i=0;i<branches;i++){let t=(shrub?.13:.28)+(shrub?.70:.63)*(i+.4)/branches,z=az+i*2.399+rnd()*.35,p=add(o,add(mul(dir(az),lean*t*t),[0,top*t,0])),taper=Math.sin(Math.PI*(.13+.78*i/branches)),reach=W*(shrub?.22:K==='shumard'?.38:.40)*taper*(.82+.28*rnd());if(K==='shumard')reach*=1-.32*(1-a)*(i/branches);let lift=top*(shrub?.14:K==='lacey'?.12:K==='soap'?.14:.085),mid=add(p,add(mul(dir(z),reach*.52),[0,lift*.35,0])),q=add(p,add(mul(dir(z),reach),[0,lift,0]));tube(p,mid,rootR*.29*(1-.5*t),rootR*.15,wood);tube(mid,q,rootR*.15,rootR*.055,wood);
-let branches2=dc(shrub?2:2+D,1);for(let j=0;j<branches2;j++){let b=mix(mid,q,(j+.25)/branches2),ang=z+(j%2?1:-1)*(.65+.65*rnd()),span=W*(shrub?.11:.12)*(.7+.5*rnd()),e=add(b,add(mul(dir(ang),span),[0,top*(.04+.045*rnd()),0]));tube(b,e,rootR*.047,rootR*.016,twig);let sprays=dc(shrub?2:1+D,1);for(let k=0;k<sprays;k++){let c=mix(b,e,(k+.5)/sprays),zz=ang+(k%2?1:-1)*(.9+rnd()*.6),tip=add(c,add(mul(dir(zz),W*(shrub?.055:.06)*(.7+.5*rnd())),[0,top*.035*(.3+rnd()),0]));tube(c,tip,rootR*.014,rootR*.004,twig,3);if(K==='acacia'&&k%2===0){let hook=add(c,add(mul(dir(zz+1),.018),[0,.015,0]));tube(c,hook,.0028,.0018,wood,3);tube(hook,add(hook,[-.008,-.010,0]),.0018,.0003,wood,3)}
+let branches=dc(shrub?2+D:K==='shumard'?12:11,2);for(let i=0;i<branches;i++){let t=(shrub?.13:.28)+(shrub?.70:.63)*(i+.4)/branches,z=az+i*2.399+rnd()*.35,p=add(o,add(mul(dir(az),lean*t*t),[0,top*t,0])),taper=Math.sin(Math.PI*(.13+.78*i/branches)),reach=W*(shrub?.22:K==='shumard'?.38:.40)*taper*(.82+.28*rnd());if(K==='shumard')reach*=1-.32*(1-a)*(i/branches);let lift=top*(shrub?.14:K==='lacey'?.12:K==='soap'?.14:.085),mid=add(p,add(mul(dir(z),reach*.52),[0,lift*.35,0])),q=add(p,add(mul(dir(z),reach),[0,lift,0]));tube(p,mid,rootR*.29*(1-.5*t),rootR*.15,wood);tube(mid,q,rootR*.15,rootR*.055,wood);
+let branches2=dc(shrub?(D===1?1:2):2+D,1);for(let j=0;j<branches2;j++){let b=mix(mid,q,(j+.25)/branches2),ang=z+(j%2?1:-1)*(.65+.65*rnd()),span=W*(shrub?.11:.12)*(.7+.5*rnd()),e=add(b,add(mul(dir(ang),span),[0,top*(.04+.045*rnd()),0]));tube(b,e,rootR*.047,rootR*.016,twig);let sprays=dc(shrub?(D===1?1:2):1+D,1);for(let k=0;k<sprays;k++){let c=mix(b,e,(k+.5)/sprays),zz=ang+(k%2?1:-1)*(.9+rnd()*.6),tip=add(c,add(mul(dir(zz),W*(shrub?.055:.06)*(.7+.5*rnd())),[0,top*.035*(.3+rnd()),0]));tube(c,tip,rootR*.014,rootR*.004,twig,3);if(K==='acacia'&&k%2===0){let hook=add(c,add(mul(dir(zz+1),.018),[0,.015,0]));tube(c,hook,.0028,.0018,wood,3);tube(hook,add(hook,[-.008,-.010,0]),.0018,.0003,wood,3)}
 if(!dry&&!(K==='sumac'&&spring)){let leaves=dc(K==='soap'||K==='acacia'?2:K==='sumac'?2+D:3+2*D,1);for(let l=0;l<leaves;l++){let t=(l+.5)/leaves,pt=mix(c,tip,t),angle=zz+l*2.399;foliage(pt,angle)}}reproduction(tip,zz,k)}}}}
 return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
+
 
 
 
@@ -31,35 +32,35 @@ export const metadata={
   "common": "Gregg Acacia",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SEGR4",
   "morphology": "https://www.npsot.org/posts/native-plant/senegalia-greggii/",
-  "notes": "NPSOT tree form 15–20 x 5–6 ft; Arizona describes shorter shrubs (about 6 ft) and taller tree forms; editable 10 x 9 ft shrub envelope is illustrative. Hooked prickles, delicate bipinnate foliage, pale yellow cylindrical flowers, constricted pods. AgriLife reports thicket habit; no automatic spread overlay without exact clonal evidence. WFC assigned URL inaccessible. Original simplified geometry: twig density, leaf size at LOD, bark texture and reproductive details stylized; visual review pending.",
+  "notes": "NPSOT tree form 15–20 x 5–6 ft; Arizona describes shorter shrubs (about 6 ft) and taller tree forms; editable 10 x 9 ft shrub envelope is illustrative. Hooked prickles, delicate bipinnate foliage, pale yellow cylindrical flowers, constricted pods. AgriLife reports thicket habit; no automatic spread overlay without exact clonal evidence. WFC assigned URL inaccessible. Original simplified geometry: twig density, leaf size at LOD, bark texture and reproductive details stylized; visual review pending. LOD optimization reduces low-detail shoot/branch and/or corolla geometry while retaining characteristic morphology; different LOD densities need visual comparison.",
   "triangleCounts": {
     "leafy": {
-      "high": 68640,
-      "medium": 68400,
-      "low": 68160
+      "high": 85680,
+      "medium": 54720,
+      "low": 8022
     },
     "young": {
-      "high": 78960,
-      "medium": 77280,
-      "low": 75600
+      "high": 98580,
+      "medium": 61824,
+      "low": 9696
     },
     "mature": {
-      "high": 68640,
-      "medium": 68400,
-      "low": 68160
+      "high": 85680,
+      "medium": 54720,
+      "low": 8022
     },
     "fall": {
-      "high": 73040,
-      "medium": 72400,
-      "low": 71760
+      "high": 91180,
+      "medium": 57920,
+      "low": 8832
     },
     "dry": {
-      "high": 2400,
-      "medium": 2160,
-      "low": 1920
+      "high": 2880,
+      "medium": 1728,
+      "low": 570
     }
   },
-  "tests": "Actual repository validator functions: 75 base, 150 developmental; profile errors 0; warnings 0. Visual review pending.",
+  "tests": "Actual repository validator functions rerun after LOD optimization: 75 base, 150 developmental; profile errors 0; warnings 0. Visual review pending.",
   "stageLabels": {
     "leafy": "Summer foliage",
     "young": "Spring flowers / flush",
