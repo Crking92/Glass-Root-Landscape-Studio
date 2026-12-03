@@ -83,7 +83,33 @@ export const metadata={
     ],
     "note": "Height from UC Davis Arboretum; Spread range from same source. Zero denotes unspecified lower bound. Targets, stock and maturation timing are illustrative editable estimates, not measured growth rates. Nativity unchanged; independent county BONAP verification outstanding."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full repository base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 25972,
+      "medium": 9982,
+      "low": 2672
+    },
+    "young": {
+      "high": 41740,
+      "medium": 18448,
+      "low": 5048
+    },
+    "mature": {
+      "high": 41740,
+      "medium": 18448,
+      "low": 5048
+    },
+    "fall": {
+      "high": 41740,
+      "medium": 18448,
+      "low": 5048
+    },
+    "dry": {
+      "high": 2872,
+      "medium": 2142,
+      "low": 1412
+    }
+  },
+  "tests": "Actual repository validators: 75 base, 150 development, validProfile=true, validPublished=true; errors/warnings []. Visual review pending."
 };
