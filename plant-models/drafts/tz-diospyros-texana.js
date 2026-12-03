@@ -9,47 +9,47 @@ export function buildSpecies(seed=42,stage='mature',detail='high'){
  function fruit(p,flower){let rad=flower?.005:.012;let col=flower?[.91,.89,.72]:[.12,.075,.14];let bottom=add(p,[0,-rad,0]),top=add(p,[0,rad,0]);for(let i=0;i<6;i++){let a=i*Math.PI/3,b=(i+1)*Math.PI/3;let x=add(p,[rad*Math.cos(a),0,rad*Math.sin(a)]),y=add(p,[rad*Math.cos(b),0,rad*Math.sin(b)]);tri(bottom,y,x,col);tri(top,x,y,col)}}
  const bark=[.69,.67,.63];let trunks=2+Math.floor(r()*2);
  for(let t=0;t<trunks;t++){let ang=t*6.283/trunks+r()*.5,base=[.16*Math.cos(ang),0,.16*Math.sin(ang)],knee=[.28*Math.cos(ang+.6),.55,.28*Math.sin(ang+.6)],fork=[.48*Math.cos(ang-.35),1.2+r()*.35,.48*Math.sin(ang-.35)],top=[.76*Math.cos(ang+.3),2.7+r()*.55,.76*Math.sin(ang+.3)];tube(base,knee,.19-t*.025,.13,bark);tube(knee,fork,.13,.09,[.77,.75,.70]);tube(fork,top,.09,.028,[.76,.73,.69]);
- for(let j=0;j<7;j++){let h=.15+j*.12,origin=add(fork,mul(sub(top,fork),h)),a=ang+j*2.4,reach=.65+r()*.48,end=add(origin,[Math.cos(a)*reach,.25+r()*.55,Math.sin(a)*reach]);tube(origin,end,.025*(1-h)+.006,.006,bark);
- for(let k=0;k<5;k++){let root=add(origin,mul(sub(end,origin),.3+k*.16)),b=a+k*2.4,tip=add(root,[.35*Math.cos(b),.22+r()*.18,.35*Math.sin(b)]);tube(root,tip,.005,.0018,[.55,.51,.43]);if(stage==='dry')continue;
- for(let m=0;m<q*9;m++){let f=r(),theta=m*2.399,center=add(add(root,mul(sub(tip,root),f)),[.10*Math.cos(theta)*r(),.10*(r()-.5),.10*Math.sin(theta)*r()]);leaf(center,theta);if((stage==='young'||stage==='mature')&&m%9===0)fruit(center,stage==='young');}
+ for(let j=0;j<9;j++){let h=.04+j*.105,origin=add(fork,mul(sub(top,fork),h)),a=ang+j*2.4,reach=.65+r()*.48,end=add(origin,[Math.cos(a)*reach,.25+r()*.55,Math.sin(a)*reach]);tube(origin,end,.025*(1-h)+.006,.006,bark);
+ for(let k=0;k<7;k++){let root=add(origin,mul(sub(end,origin),.20+k*.125)),b=a+k*2.4,tip=add(root,[.35*Math.cos(b),.22+r()*.18,.35*Math.sin(b)]);tube(root,tip,.005,.0018,[.55,.51,.43]);if(stage==='dry')continue;
+ for(let m=0;m<[0,16,25,36][q];m++){let f=r(),theta=m*2.399,center=add(add(root,mul(sub(tip,root),f)),[.11*Math.cos(theta)*r(),.14*(r()-.5),.11*Math.sin(theta)*r()]);leaf(center,theta);if((stage==='young'||stage==='mature')&&m%9===0)fruit(center,stage==='young');}
  }}}
  return {positions:new Float32Array(P.map(v=>v*scale)),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
-export const metadata={
+export const metadata = {
   "id": "tz-diospyros-texana",
   "scientific": "Diospyros texana",
   "common": "Texas Persimmon",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=DITE3",
   "morphology": "Small multistem tree, pale smooth bark, small broad-tipped entire leaves, pale flowers and dark female fruit.",
-  "notes": "Original artistic approximation: stout sinuous pale trunks, branch arrangement, bark tones, leaf density and seasonal display. Young stage illustrates flowering; mature illustrates female fruiting, not simultaneous sexes or exact calendar timing. Flowers and fruit simplified at mesh scale.",
+  "notes": "Original artistic approximation: stout sinuous pale trunks, branch arrangement, bark tones, leaf density and seasonal display. Young stage illustrates flowering; mature illustrates female fruiting, not simultaneous sexes or exact calendar timing. Flowers and fruit simplified at mesh scale. Owner re-review: denser small-leaf canopy with increased scaffolds and secondary shoots and greater interior foliage coverage, retaining pale sinuous trunks and female fruit. Visual review pending; legacy mature model is not growth-migrated.",
   "triangleCounts": {
     "leafy": {
-      "high": 13140,
-      "medium": 9000,
-      "low": 4860
+      "high": 30216,
+      "medium": 21300,
+      "low": 13896
     },
     "young": {
-      "high": 15660,
-      "medium": 10680,
-      "low": 5700
+      "high": 36264,
+      "medium": 25836,
+      "low": 16920
     },
     "mature": {
-      "high": 15660,
-      "medium": 10680,
-      "low": 5700
+      "high": 36264,
+      "medium": 25836,
+      "low": 16920
     },
     "fall": {
-      "high": 13140,
-      "medium": 9000,
-      "low": 4860
+      "high": 30216,
+      "medium": 21300,
+      "low": 13896
     },
     "dry": {
-      "high": 1800,
-      "medium": 1440,
-      "low": 1080
+      "high": 3000,
+      "medium": 2400,
+      "low": 1800
     }
   },
-  "tests": "75 independent validation cases passed; seed repeatability and variation passed.",
+  "tests": "75 actual repository mesh validation cases passed, zero warnings/errors; developmental migration still outstanding.",
   "stageLabels": {
     "leafy": "Leafy",
     "young": "Young / flowering",
