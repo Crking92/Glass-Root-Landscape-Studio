@@ -66,7 +66,33 @@ export const metadata={
     ],
     "note": "Wildflower Center gives 2–6 ft height and half-inch flower heads. Width unknown. No rhizomatous spread inferred. Stock, design and timing estimates, not field measurements."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Resumable: actual base/development/shared profile validators and triangle counts pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 166176,
+      "medium": 44484,
+      "low": 5080
+    },
+    "young": {
+      "high": 178848,
+      "medium": 50124,
+      "low": 5896
+    },
+    "mature": {
+      "high": 178848,
+      "medium": 50124,
+      "low": 5896
+    },
+    "fall": {
+      "high": 166560,
+      "medium": 44724,
+      "low": 5128
+    },
+    "dry": {
+      "high": 3744,
+      "medium": 1824,
+      "low": 568
+    }
+  },
+  "tests": "Actual repo validators: 75 base, 150 development, profile errors 0; shared profile/proposed database true; visual review pending. []"
 };
