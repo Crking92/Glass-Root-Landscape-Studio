@@ -1,4 +1,5 @@
-export function buildSpecies(seed=42,stage='mature',detail='high'){
+export function buildSpecies(seed=42,stage='mature',detail='high',development=1){
+const age=Math.max(0,Math.min(1,Number.isFinite(development)?development:1)),dc=(m,start)=>age===1?m:Math.max(start,Math.round(start+(m-start)*age));
 let s=seed>>>0;const rnd=()=> (s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
 const P=[],N=[],C=[],pi=Math.PI,q=detail==='high'?8:detail==='medium'?6:4;
 const add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,k)=>a.map(x=>x*k),sub=(a,b)=>add(a,mul(b,-1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
@@ -13,12 +14,12 @@ function head(p,fruit){const r=.0045+rnd()*.0015,h=.008+rnd()*.004,rot=rnd()*2*p
 if(!fruit){const rays=7+Math.floor(rnd()*5);for(let i=0;i<rays;i++){const a=rot+i*2*pi/rays;const root=at(r*.8,0,a),tip=at(r+.0045,-.001,a);quad(root,at(r+.003,.0004,a-.19),tip,at(r+.003,.0004,a+.19),[.98,.77,.08]);}}
 let last;for(let j=0;j<=q;j++){const t=j/q,rad=r*Math.pow(Math.cos(t*pi/2),.7),row=[];for(let i=0;i<=q*2;i++)row.push(at(rad,h*t,rot+i*pi/q));if(last)for(let i=0;i<q*2;i++)quad(last[i],last[i+1],row[i+1],row[i],fruit?[.34,.25,.13]:[.85,.55,.045]);last=row;}
 const n=q*q*2;for(let i=0;i<n;i++){const t=(i+.5)/n,a=rot+i*2.39996,rad=r*Math.pow(Math.cos(t*pi/2),.7),b=at(rad,h*t,a),tip=at(rad+.001,h*t+.001,a);tube(b,tip,.00055,.00035,fruit?[.20,.16,.10]:[.99,.68+rnd()*.18,.06],3);}}
-const count=young?4:7+Math.floor(rnd()*4),offset=rnd()*2*pi;
-for(let i=0;i<count;i++){const a=offset+i*2*pi/count+(rnd()-.5)*.5,u=[Math.cos(a),0,Math.sin(a)],v=[-u[2],0,u[0]],len=(.19+rnd()*.19)*(young?.55:1),nodes=young?5:8;let prev=[0,.006,0];for(let j=1;j<=nodes;j++){const t=j/nodes,p=add(mul(u,len*t),add(mul(v,.025*Math.sin(t*pi*2+i)),[0,.012+.025*Math.sin(t*pi)+.065*t*t,0]));tube(prev,p,.0018,.0012,stem);if(!dry||j%4===0){const l=(.023+rnd()*.017)*(young?.8:1);leaf(p,a+pi/2+.25,l);leaf(p,a-pi/2+.25,l*.95);}if((flowering||fall||dry)&&j>=3&&j%2===0){const b=add(p,add(mul(v,(rnd()-.5)*.04),[0,.05+rnd()*.10,0]));tube(p,b,.0011,.00065,stem,4);head(b,fall||dry);}prev=p;}}
+const count=dc(young?4:7+Math.floor(rnd()*4),2),offset=rnd()*2*pi;
+for(let i=0;i<count;i++){const a=offset+i*2*pi/count+(rnd()-.5)*.5,u=[Math.cos(a),0,Math.sin(a)],v=[-u[2],0,u[0]],len=(.19+rnd()*.19)*(young?.55:1),nodes=dc(young?5:8,3);let prev=[0,.006,0];for(let j=1;j<=nodes;j++){const t=j/nodes,p=add(mul(u,len*t),add(mul(v,.025*Math.sin(t*pi*2+i)),[0,.012+.025*Math.sin(t*pi)+.065*t*t,0]));tube(prev,p,.0018,.0012,stem);if(!dry||j%4===0){const l=(.023+rnd()*.017)*(young?.8:1);leaf(p,a+pi/2+.25,l);leaf(p,a-pi/2+.25,l*.95);}if((flowering||fall||dry)&&j>=3&&j%2===0){const b=add(p,add(mul(v,(rnd()-.5)*.04),[0,.05+rnd()*.10,0]));tube(p,b,.0011,.00065,stem,4);head(b,fall||dry);}prev=p;}}
 return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
 
-export const metadata = {
+export const metadata={
   "id": "tz-acmella-oppositifolia-var-repens",
   "scientific": "Acmella oppositifolia var. repens",
   "common": "Spotflower",
@@ -27,7 +28,8 @@ export const metadata = {
   "notes": [
     "Primary profile returned 403; regional morphology confirmed in City of Austin wetland guide p.128 https://services.austintexas.gov/edims/document.cfm?id=203088",
     "https://www.npsot.org/posts/native-plant/acmella-oppositifolia-var-repens/ uses Acmella repens; retain palette name.",
-    "Artistic approximations: radial runner arrangement, leaf tooth count, disk floret geometry and dry retention; stages illustrative."
+    "Artistic approximations: radial runner arrangement, leaf tooth count, disk floret geometry and dry retention; stages illustrative.",
+    "NPSOT recognizes current name Acmella repens and previous name Acmella oppositifolia var. repens; preserve exact palette name and ID. Sprawling stems root at lower nodes (Missouri Plants), and NPSOT describes wet-site groundcover, deciduous foliage and summer/fall flowers. Nominate bounded broadleaf colony fill consisting of individual leaves, not solid green sheets; illustrative extra fill at installation/Y1/Y3/Y5/Y10/mature 0/.15/.50/.80/1/1, conditional on moist habitat, not measured rates. Do not implement in mesh; coordinator owns overlay. Existing regional status not independently reverified; NPSOT ecoregion range includes Blackland Prairies, not proof of county eligibility. https://www.npsot.org/posts/native-plant/acmella-repens/ https://missouriplants.com/Acmella_repens_page.html"
   ],
   "triangleCounts": {
     "leafy": {
@@ -56,7 +58,7 @@ export const metadata = {
       "low": 9120
     }
   },
-  "tests": "15 seed-42 stage/LOD smoke tests passed; repeatability all buffers and seed 73 position variation passed at mature high.",
+  "tests": "75 base, 150 development and 75 exact mature buffer comparisons passed in connector evaluator. Visual/browser review pending.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Young growth",
@@ -65,5 +67,41 @@ export const metadata = {
     "dry": "Dry stems"
   },
   "framing": "bounds",
-  "ready": true
+  "ready": true,
+  "architectureNote": "Increases runner count, stem nodes and flowering positions independently of size. Existing mature geometry preserved. Does not simulate rooting or colony spread.",
+  "growthProfile": {
+    "scientific": "Acmella oppositifolia var. repens",
+    "habit": "Low sprawling perennial, rooting lower stem nodes and ascending flower stalks",
+    "reference": {
+      "height": [
+        0.75,
+        1
+      ],
+      "spread": [
+        0.5,
+        1
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 0.75,
+      "spread": 0.75,
+      "initialHeight": 0.25,
+      "initialSpread": 0.25,
+      "heightYears": 1,
+      "spreadYears": 2
+    },
+    "sources": [
+      [
+        "Native Plant Society of Texas",
+        "https://www.npsot.org/posts/native-plant/acmella-repens/"
+      ],
+      [
+        "Missouri Plants",
+        "https://missouriplants.com/Acmella_repens_page.html"
+      ]
+    ],
+    "note": "NPSOT gives 0.75–1 ft height, 0.5–1 ft spread; existing 0.75 x 0.75 ft design retained. Timing and stock estimates, not field observations. BONAP exact map linked in NPSOT (taxon 1964); county colors not independently checked."
+  },
+  "growthArchitecture": true
 };
