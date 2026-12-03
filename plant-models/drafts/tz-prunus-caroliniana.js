@@ -10,13 +10,13 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function leaf(o,a,len,width,rise=.25,arch=.1,col=green,teeth=false){let prev;const side=rad(a+Math.PI/2,1),steps=L===1?2:L+2;for(let j=0;j<=steps;j++){let t=j/steps,w=width*Math.sin(Math.PI*t)*(teeth&&j%2===0?.75:1),mid=add(o,rad(a,len*t,len*(rise*t+arch*Math.sin(Math.PI*t)))),row=[add(mid,mul(side,w)),add(mid,[0,len*.025*Math.sin(Math.PI*t),0]),add(mid,mul(side,-w))];if(prev){quad(prev[0],row[0],row[1],prev[1],col,true);quad(prev[1],row[1],row[2],prev[2],mul(col,.88),true)}prev=row}}
  function ball(o,r,col){tube(add(o,[0,-r,0]),[0,1,0],[[0,.1*r],[r,r],[2*r,.1*r]],col,4+L*2)}
  function head(o,r,n,col,disk){ball(o,r*.32,fruit?tan:disk);if(!fruit)for(let i=0;i<n;i++)leaf(add(o,rad(T*i/n,r*.2,r*.05)),T*i/n,r*.8,r*.13,-.13,.08,col)}
- let h=H*(.38+.62*d),w=W*(.38+.62*d),bark=[.34,.30,.23],ever=[.19,.35,.18],n=5+Math.round(d*10);
+ let h=H*(.38+.62*d),w=W*(.38+.62*d),bark=[.34,.30,.23],ever=[.19,.35,.18],n=5+Math.round(d*(L===1?6:10));
 let root=[0,.008,0],fork=rad(rnd()*T,w*.025,h*.26),leader=add(fork,rad(rnd()*T,w*.035,h*.65));stem(root,fork,.115*(.45+.55*d),bark,.7);stem(fork,leader,.085*(.45+.55*d),bark,.12);
-function raceme(o,a){let end=add(o,rad(a,.075,.025));stem(o,end,.0017,ever,.5);for(let j=1;j<=3+L;j++){let t=j/(4+L),p=mix(o,end,t),az=a+j*2.399,q=add(p,rad(az,.009,.008));stem(p,q,.0009,ever);if(fruit)ball(q,.005,[.12,.12,.16]);else if(bloom){if(L===1)ball(q,.0045,[.95,.93,.82]);else {for(let k=0;k<5;k++)leaf(q,az+k*T/5,.004,.002,.1,.03,[.96,.94,.83]);ball(q,.0015,[.8,.69,.26])}}}}
-for(let i=0;i<n;i++){let t=(i+.5)/n,a=i*2.399+rnd()*.4,base=mix(fork,leader,t*.85),radius=w*(.20+.17*Math.sin(Math.PI*t))*(.9+.2*rnd()),tip=add(base,rad(a,radius,h*(.09+.11*rnd())*(1-.6*t)));stem(base,tip,.046*(1-.75*t)*(.5+.5*d),bark,.24);let count=3+Math.round(d*3);
+function raceme(o,a){let end=add(o,rad(a,.075,.025));stem(o,end,.0017,ever,.5);for(let j=1;j<=2+L;j++){let t=j/(3+L),p=mix(o,end,t),az=a+j*2.399,q=add(p,rad(az,.009,.008));stem(p,q,.0009,ever);if(fruit)ball(q,.005,[.12,.12,.16]);else if(bloom){if(L===1)ball(q,.0045,[.95,.93,.82]);else {for(let k=0;k<5;k++)leaf(q,az+k*T/5,.004,.002,.1,.03,[.96,.94,.83]);ball(q,.0015,[.8,.69,.26])}}}}
+for(let i=0;i<n;i++){let t=(i+.5)/n,a=i*2.399+rnd()*.4,base=mix(fork,leader,t*.85),radius=w*(.20+.17*Math.sin(Math.PI*t))*(.9+.2*rnd()),tip=add(base,rad(a,radius,h*(.09+.11*rnd())*(1-.6*t)));stem(base,tip,.046*(1-.75*t)*(.5+.5*d),bark,.24);let count=3+Math.round(d*(L===1?1:3));
 for(let j=0;j<count;j++){let u=(j+1)/count,q=mix(base,tip,u),az=a+(j%2===0?1:-1)*(.55+.65*rnd()),end=add(q,rad(az,w*.11*(1-.35*u),h*.08));stem(q,end,.013*(1-.5*u),bark,.23);
-let clusters=3+L;for(let k=0;k<clusters;k++){let v=(k+1)/clusters,o=mix(q,end,v),theta=az+k*2.399,twig=add(o,rad(theta,w*.034,h*.036));stem(o,twig,.0035,bark,.35);let m=L===1?5:L===2?8:12;
-for(let z=0;z<m;z++){let f=(z+1)/m,p=mix(o,twig,f),phi=theta+z*2.399,sz=(L===1?.19:L===2?.13:.095)*(.8+.4*rnd());let shade=.85+.15*rnd();leaf(p,phi,sz,sz*.24,.12,.1,[ever[0]*shade,ever[1]*shade,ever[2]*shade],false);if((bloom||fruit)&&z===m-1&&k%2===0)raceme(p,phi)}}}}
+let clusters=L===1?3:L===2?4:5;for(let k=0;k<clusters;k++){let v=(k+1)/clusters,o=mix(q,end,v),theta=az+k*2.399,twig=add(o,rad(theta,w*.034,h*.036));stem(o,twig,.0035,bark,.35);let m=L===1?4:L===2?6:9;
+for(let z=0;z<m;z++){let f=(z+1)/m,p=mix(o,twig,f),phi=theta+z*2.399,sz=(L===1?.30:L===2?.18:.105)*(.8+.4*rnd());let shade=.85+.15*rnd();leaf(p,phi,sz,sz*.24,.12,.1,[ever[0]*shade,ever[1]*shade,ever[2]*shade],false);if((bloom||fruit)&&z===m-1&&k===clusters-1)raceme(p,phi)}}}}
 
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)}
 }
@@ -26,7 +26,7 @@ export const metadata={
   "common": "Carolina Cherry-laurel",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=PRCA",
   "morphology": "https://landscapeplants.oregonstate.edu/plants/prunus-caroliniana ; https://ask.ifas.ufl.edu/publication/ST505",
-  "notes": "Evergreen dense rounded to irregular crown, alternate glossy lanceolate leaves, small five-petaled flowers on racemes, black drupes. Birds disperse seed; seedlings possible, no verified continuous clonal fill. Retain evergreen foliage in all stages; dry state is a persistent foliage representation, not total defoliation. Larger leaf clusters at low detail are artistic proxies, not actual leaf sizes. Existing native eligibility unchanged; BONAP county status not rechecked. No automatic seedlings. Visual/browser review pending. RESUMABLE: resolve tests.errors.",
+  "notes": "Evergreen dense rounded to irregular crown, alternate glossy lanceolate leaves, small five-petaled flowers on racemes, black drupes. Birds disperse seed; seedlings possible, no verified continuous clonal fill. Retain evergreen foliage in all stages; dry state is a persistent foliage representation, not total defoliation. Larger leaf clusters at low detail are artistic proxies, not actual leaf sizes. Existing native eligibility unchanged; BONAP county status not rechecked. No automatic seedlings. Visual/browser review pending. Reduced secondary twig and flower density, especially low LOD; foliage proxies enlarged for visual coverage. Actual crown density still requires visual inspection.",
   "architectureNote": "Development independently increases primary branches, lateral shoots and leaf clusters; evergreen seasonal appearance separate.",
   "growthArchitecture": true,
   "growthProfile": {
@@ -75,54 +75,39 @@ export const metadata={
     "dry": "Evergreen off-bloom / persistent fruit"
   },
   "framing": "bounds",
-  "ready": false,
+  "ready": true,
   "triangleCounts": {
     "leafy": {
-      "high": 216418,
-      "medium": 93084,
-      "low": 19070
+      "high": 137398,
+      "medium": 57444,
+      "low": 6114
     },
     "young": {
-      "high": 566878,
-      "medium": 317724,
-      "low": 45350
+      "high": 234958,
+      "medium": 117564,
+      "low": 11042
     },
     "mature": {
-      "high": 566878,
-      "medium": 317724,
-      "low": 45350
+      "high": 234958,
+      "medium": 117564,
+      "low": 11042
     },
     "fall": {
-      "high": 307678,
-      "medium": 155724,
-      "low": 45350
+      "high": 162958,
+      "medium": 74364,
+      "low": 11042
     },
     "dry": {
-      "high": 307678,
-      "medium": 155724,
-      "low": 45350
+      "high": 162958,
+      "medium": 74364,
+      "low": 11042
     }
   },
   "tests": {
     "baseCases": 75,
     "developmentCases": 150,
     "profilePassed": true,
-    "errors": [
-      "young/medium/42: triangle budget exceeded",
-      "young/medium/73: triangle budget exceeded",
-      "young/medium/104: triangle budget exceeded",
-      "young/medium/135: triangle budget exceeded",
-      "young/medium/166: triangle budget exceeded",
-      "mature/medium/42: triangle budget exceeded",
-      "mature/medium/73: triangle budget exceeded",
-      "mature/medium/104: triangle budget exceeded",
-      "mature/medium/135: triangle budget exceeded",
-      "mature/medium/166: triangle budget exceeded",
-      "1: young/medium/42: triangle budget exceeded",
-      "1: young/medium/73: triangle budget exceeded",
-      "1: mature/medium/42: triangle budget exceeded",
-      "1: mature/medium/73: triangle budget exceeded"
-    ],
+    "errors": [],
     "method": "Actual repository functions evaluated in connector; CLI/browser not run."
   }
 };
