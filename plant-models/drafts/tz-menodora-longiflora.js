@@ -75,7 +75,33 @@ export const metadata={
     ],
     "note": "Texas Wildbuds 1.5–3 ft, long floral tubes 1–2.25 in, five pointed yellow lobes; New Mexico OSE landscape list 2 ft tall/wide. Opposite lower and alternate upper leaves; capsule simplified. No confirmed clonal spreading mechanism. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 3960,
+      "medium": 2520,
+      "low": 1800
+    },
+    "young": {
+      "high": 5112,
+      "medium": 3672,
+      "low": 2952
+    },
+    "mature": {
+      "high": 5112,
+      "medium": 3672,
+      "low": 2952
+    },
+    "fall": {
+      "high": 4392,
+      "medium": 2952,
+      "low": 2232
+    },
+    "dry": {
+      "high": 1080,
+      "medium": 1080,
+      "low": 1080
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };

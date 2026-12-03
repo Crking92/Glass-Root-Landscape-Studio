@@ -72,7 +72,33 @@ export const metadata={
     ],
     "note": "NC State 1–3 ft, interrupted flower whorls; Arizona Extension documents 3–6 tiers and drooping bracts. Seed renewal, not perennial crown expansion. .25-year target timing is illustrative minimum for a single cohort; no guarantee of meadow persistence. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 4352,
+      "medium": 3328,
+      "low": 2304
+    },
+    "young": {
+      "high": 29440,
+      "medium": 13568,
+      "low": 6784
+    },
+    "mature": {
+      "high": 29440,
+      "medium": 13568,
+      "low": 6784
+    },
+    "fall": {
+      "high": 16896,
+      "medium": 9728,
+      "low": 5888
+    },
+    "dry": {
+      "high": 13312,
+      "medium": 7168,
+      "low": 4352
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };

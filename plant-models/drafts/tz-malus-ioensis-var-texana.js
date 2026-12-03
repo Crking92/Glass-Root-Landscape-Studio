@@ -68,7 +68,33 @@ export const metadata={
     ],
     "note": "Wildflower Center upper height 30 ft, pink and white flowers; NPSOT describes toothed leaves and green 0.5–1 inch pomes. Existing design envelope retained. Historical Sargent account notes dense thickets; clonal mechanism not independently confirmed, no automatic colony fill. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 22988,
+      "medium": 11372,
+      "low": 4772
+    },
+    "young": {
+      "high": 31700,
+      "medium": 17180,
+      "low": 9128
+    },
+    "mature": {
+      "high": 22988,
+      "medium": 11372,
+      "low": 4772
+    },
+    "fall": {
+      "high": 26552,
+      "medium": 13748,
+      "low": 7148
+    },
+    "dry": {
+      "high": 812,
+      "medium": 812,
+      "low": 812
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };
