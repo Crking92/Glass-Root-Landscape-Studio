@@ -1674,6 +1674,48 @@
         ]
       ],
       "note": "NC State height and width 1–2 ft; TTU reports 1–3 ft height. Chosen 2 x 1.5 ft design and installation stock/two-year timing are illustrative. BONAP county map https://bonap.net/TDC/Image/Map?locationType=County&mapType=Normal&taxonId=18615&taxonType=Species identified; individual county colors not verified, owner excludes species regardless."
+    },
+    "tz-viguiera-stenoloba": {
+      "scientific": "Viguiera stenoloba",
+      "habit": "Rounded fine-leaved branched perennial shrub",
+      "reference": {
+        "height": [
+          2,
+          4
+        ],
+        "spread": [
+          2,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 3,
+        "initialHeight": 0.5,
+        "initialSpread": 0.75,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VIST"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/viguiera-stenoloba/"
+        ],
+        [
+          "Flora of North America",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=250067814"
+        ],
+        [
+          "City of Austin",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/skeletonleaf-goldeneye"
+        ]
+      ],
+      "note": "Height and spread reference from NPSOT; Austin lists a larger 4–6 ft spread. The design target matches existing 3 ft concept palette dimensions; installation size and growth years are estimates. County nativity remains unverified. BONAP county map linked by NPSOT: https://bonap.net/TDC/Image/Map?taxonType=Species&taxonId=4764&locationType=County&mapType=Normal ; county colors not independently verified, owner excludes taxon regardless."
     }
   }
 }
