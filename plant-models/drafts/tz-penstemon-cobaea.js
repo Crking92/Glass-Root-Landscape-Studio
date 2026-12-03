@@ -9,7 +9,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function flower(o,a,w,col,n=5){for(let k=0;k<n;k++){let b=a+k*tau/n,m=add(o,rad(b,w*.65,.12*w)),tip=add(o,rad(b,w,.03*w)),u=rad(b+Math.PI/2,w*.32,0);tri(o,add(m,u),tip,col);tri(o,tip,sub(m,u),tone(col,.90));}}
  const dry=stage==='dry',fall=stage==='fall',bloom=stage==='young'||stage==='mature'; const H=cfg.h*.3048,R=cfg.w*.1524,pack=cfg.type==='pack',pen=cfg.type==='pen',phys=cfg.type==='phys',plu=cfg.type==='plu',stem=dry?[.51,.38,.23]:phys?[.38,.24,.26]:[.33,.47,.23],green=dry&&!pack?[.44,.36,.23]:[.21,.43,.23],repro=bloom||fall||dry;
  function rosette(o,n,size){for(let k=0;k<n;k++){let a=k*2.39996+j(-.16,.16),p=add(o,rad(a,size*.36,.012));tube(o,p,.0018,.0013,stem,3);leaf(p,a,size*.64,size*.33,.16,tone(green,j(.82,1.19)),true);}}
- function tubular(o,a,size){const col=pen?[.83,.74,.91]:[.75,.39,.69],axis=rad(a,1,.25),side=rad(a+Math.PI/2,1,0),up=unit(cross(side,axis)),base=o,m=add(o,mul(axis,size*.62)),tip=add(o,mul(axis,size));for(let k=0;k<8;k++){let angle=k*tau/8,next=(k+1)*tau/8,v=add(mul(side,Math.cos(angle)),mul(up,Math.sin(angle))),w=add(mul(side,Math.cos(next)),mul(up,Math.sin(next))),A=add(base,mul(v,size*.09)),B=add(base,mul(w,size*.09)),M=add(m,mul(v,size*.24)),N=add(m,mul(w,size*.24)),T=add(tip,mul(v,size*.30)),U=add(tip,mul(w,size*.30));tri(A,M,B,col);tri(B,M,N,col);tri(M,T,N,tone(col,.96));tri(N,T,U,tone(col,.96));if(k%2===0){let end=add(T,mul(v,size*.10));tri(T,end,U,tone(col,1.05));if(pen&&k>=4)tri(M,T,add(T,mul(w,size*.035)),[.39,.16,.49]);}}}
+ function tubular(o,a,size){const col=pen?[.83,.74,.91]:[.75,.39,.69],axis=rad(a,1,.25),side=rad(a+Math.PI/2,1,0),up=unit(cross(side,axis)),base=o,m=add(o,mul(axis,size*.62)),tip=add(o,mul(axis,size));const sides=[6,7,8][L];for(let k=0;k<sides;k++){let angle=k*tau/sides,next=(k+1)*tau/sides,v=add(mul(side,Math.cos(angle)),mul(up,Math.sin(angle))),w=add(mul(side,Math.cos(next)),mul(up,Math.sin(next))),A=add(base,mul(v,size*.09)),B=add(base,mul(w,size*.09)),M=add(m,mul(v,size*.24)),N=add(m,mul(w,size*.24)),T=add(tip,mul(v,size*.30)),U=add(tip,mul(w,size*.30));tri(A,M,B,col);tri(B,M,N,col);tri(M,T,N,tone(col,.96));tri(N,T,U,tone(col,.96));if(k%2===0){let end=add(T,mul(v,size*.10));tri(T,end,U,tone(col,1.05));if(pen&&k>=4)tri(M,T,add(T,mul(w,size*.035)),[.39,.16,.49]);}}}
  function daisy(o,a){flower(o,a,.010,[.98,.75,.04],9);berry(o,.004,.002,[.90,.59,.02]);}
  function plume(o,a){const col=bloom?[.72,.39,.58]:[.75,.67,.51];berry(o,.004,.006,bloom?[.50,.30,.42]:[.44,.33,.23]);for(let k=0;k<[4,7,10][L];k++){let z=k*2.4+a,p=add(o,rad(z,.0035*Math.sqrt((k+1)/10),.006));if(bloom)tube(o,p,.00075,.0004,col,3);else{let e=add(p,rad(z,.004,.005));tri(o,p,e,col);}}}
  const count=pack?1+Math.floor(d*([5,8,12][L]-1)):pen?1+Math.floor(d*2.99):Math.round((phys?[5,9,15][L]:[4,7,11][L])*(.30+.70*d));
@@ -32,7 +32,7 @@ export const metadata = {
   "common": "Prairie Penstemon",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=PECO4",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=PECO4",
-  "notes": "One to three stems, paired thick foliage, large pale violet tubular flowers with darker throat lines, brown capsules. Woody rhizome supports stem renewal, not evidence for continuous mat; no overlay. Fine botanical details simplified; existing nativity retained.",
+  "notes": "One to three stems, paired thick foliage, large pale violet tubular flowers with darker throat lines, brown capsules. Woody rhizome supports stem renewal, not evidence for continuous mat; no overlay. Fine botanical details simplified; existing nativity retained. Floral tube circumference is simplified at lower LOD.",
   "stageLabels": {
     "leafy": "Leafy growth",
     "young": "Early seasonal bloom",
@@ -79,13 +79,13 @@ export const metadata = {
     },
     "young": {
       "high": 2076,
-      "medium": 1860,
-      "low": 1860
+      "medium": 1740,
+      "low": 1560
     },
     "mature": {
       "high": 2076,
-      "medium": 1860,
-      "low": 1860
+      "medium": 1740,
+      "low": 1560
     },
     "fall": {
       "high": 1296,
