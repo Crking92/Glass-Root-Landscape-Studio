@@ -154,17 +154,20 @@ function seaOatsColony(seed,fill,month){
  }
  return b.finish();
 }
+// Individual folded leaf silhouettes; no continuous triangular green sheet.
+function colonyLeafPair(b,p,angle,len,width,lift,col){
+ const root=add(p,radial(angle,-len*.5,-lift*.20)),tip=add(p,radial(angle,len*.5,lift*.80)),mid=add(p,[0,lift*.24,0]),side=radial(angle+Math.PI/2,width,0);
+ b.tri(root,add(mid,side),tip,col);b.tri(root,tip,sub(mid,side),tone(col,.86));
+}
 function colonyLayer(s,seed,fill,month){
  if(colonyKind(s)==='sea-oats-stand')return Number.isFinite(fill)&&fill>0?seaOatsColony(seed,fill,month):builder().finish();
- const kind=colonyKind(s),b=builder(),r=rngFor(seed),winter=[11,0,1].includes(month),turf=kind==='buffalograss',color=rgb(turf?(winter?'#ab9864':'#719350'):kind==='horseherb'?'#608743':'#66894e'),N=24;
+ const kind=colonyKind(s),b=builder(),r=rngFor(seed),winter=[11,0,1].includes(month),turf=kind==='buffalograss',horse=kind==='horseherb',color=rgb(turf?(winter?'#ab9864':'#719350'):horse?'#608743':'#66894e');
  if(!kind||!Number.isFinite(fill)||fill<=0)return b.finish();
- fill=Math.min(1,fill);const rotation=r()*TAU,inner=[],outer=[],tones=[];
- const base=turf?.14:.23;
- for(let i=0;i<N;i++){const a=rotation+i*TAU/N;inner.push(radial(a,.24+r()*.045,base+r()*.075));outer.push(radial(a,.445+r()*.045,base*.65+r()*.075));tones.push(.79+r()*.39);}
- const center=[0,base+.035,0],ni=Math.ceil(N*Math.min(1,fill*1.5)),no=Math.ceil(N*Math.max(0,(fill-.15)/.85));
- for(let k=0;k<N;k++){const i=k*7%N,j=(i+1)%N,col=tone(color,tones[i]);
-  if(k<ni)b.tri(center,inner[j],inner[i],col);
-  if(k<no){b.quad(inner[i],inner[j],outer[j],outer[i],tone(col,.94));const a=rotation+(i+.5)*TAU/N,p=radial(a,.34,base*.9),tip=radial(a,.39,base+(turf?.19:.13)),side=radial(a+Math.PI/2,.028,0);b.tri(sub(p,side),add(p,side),tip,tone(col,1.08));}
+ const count=Math.ceil((turf?96:48)*Math.min(1,fill)),rotation=r()*TAU;
+ for(let i=0;i<count;i++){
+  const a=rotation+i*GOLD,rr=.37*Math.sqrt((i+.5)/(turf?96:48)),angle=a+(r()-.5)*2.6,col=tone(color,.76+r()*.48),p=radial(a,rr,.16+r()*.16);
+  if(turf){const len=.045+.03*r(),side=radial(angle+Math.PI/2,.008+.006*r(),0),tip=add(p,radial(angle,len,.15+.18*r()));b.tri(sub(p,side),add(p,side),tip,col);}
+  else{const len=(horse?.115:.105)*(.75+.25*r()),width=len*(horse?.33:.26),lift=.05+.11*r();colonyLeafPair(b,p,angle,len,width,lift,col);}
  }
  return b.finish();
 }
@@ -252,6 +255,17 @@ function colonyGapFacets(cells){
   result.push({...c,corners,center});
  }
  return result;
+}
+// Bounded leaf/blade detail for each accepted recruitment cell, no filled tile surface.
+// Two broadleaf diamonds or four narrow grass blades, always four triangles.
+function colonyGapLeafMesh(v,s,month){
+ const b=builder(),kind=colonyKind(s),turf=kind==='buffalograss',horse=kind==='horseherb',winter=[11,0,1].includes(month),r=rngFor(hash(v.species+'|'+v.x+'|'+v.y)),color=rgb(turf?(winter?'#ab9864':'#719350'):horse?'#608743':'#66894e'),rot=r()*TAU;
+ for(let i=0;i<(turf?4:2);i++){
+  const a=rot+i*TAU/(turf?4:2),rr=(turf?.15:.19)*v.size,p=radial(a,rr,.095+r()*.035),q=a+(r()-.5)*1.6,c=tone(color,.78+r()*.42);
+  if(turf){const side=radial(q+Math.PI/2,.011,0),tip=add(p,radial(q,v.size*.18,.11+.12*r()));b.tri(sub(p,side),add(p,side),tip,c);}
+  else{const len=v.size*(horse?.43:.40),width=len*(horse?.33:.26);colonyLeafPair(b,p,q,len,width,.04+.035*r(),c);}
+ }
+ return b.finish();
 }
 function plantListKey(objects){return JSON.stringify(objects.map(o=>[o.id,o.species,o.x,o.y,o.w,o.height,o.angle||0,o.treeForm||'',o.development??1,o.colonyFill??0]));}
 function basePlantAssetKey(e,month){if(['leaningSpread','lowBranched'].includes(e.o?.treeForm))return JSON.stringify(['individual-tree',e.o.treeForm,e.q]);const {s,ap,style,q,shared}=e,variant=q==='high'?hash(e.id)%2:0,form=s.latin==='Muhlenbergia lindheimeri'?'legacy-muhly':style;if(q==='mass'&&clumpCoverKind(s)&&!ap.leafless)return JSON.stringify([q,clumpCoverKind(s),!!ap.bloom,ap.colors?.[0]||'', [11,0,1].includes(month),[8,9,10].includes(month)]);if(q==='mass'&&bedCoverKind(s)&&!ap.leafless)return JSON.stringify([q,bedCoverKind(s),!!ap.bloom]);if(q==='mass'&&isSeaOats(s))return JSON.stringify([q,'sea-oats',[11,0,1].includes(month)]);if(q==='mass'||q==='proxy')return JSON.stringify([q,s.kind,form,['tree','shrub'].includes(s.kind)&&ap.leafless,broadleafStyle(s,style)&&ap.bloom?ap.colors?.[0]||'':'',s.latin.startsWith('Calyptocarpus ')]);return JSON.stringify([q,s.kind,shared?'shared:'+shared.id:form,ap.leafless,ap.bloom,ap.colors[0]||'',variant,month,shared?.growthArchitecture?e.o?.development??1:1]);}
@@ -432,10 +446,7 @@ function refreshMeadow(snapshot,force=false){const key=meadowSignature(snapshot)
 function colonyGapSignature(snapshot){const seeds=snapshot.objects.filter(o=>o.type==='plant'&&o.colonyFill>.25);if(!seeds.length)return '[]';return JSON.stringify([snapshot.width,snapshot.depth,snapshot.boundary||null,seeds.map(o=>[o.id,o.species,o.x,o.y,o.w,o.colonyFill]),(snapshot.colonyConstraints||snapshot.objects).map(o=>o.type==='plant'?[o.id,o.species,o.x,o.y,o.w]:o)]);}
 function buildColonyGapLayer(snapshot){
  const owner=createDrySurfaceLayer(),plan=colonyGapPlan(snapshot,plants,helpers.bedPoints,mobileGPU?1500:4000),pos=[],colors=[],month=settings.month??-1,winter=[11,0,1].includes(month);
- const tri=(a,b,c,col)=>{for(const p of [a,b,c]){pos.push(...p.toArray());colors.push(col.r,col.g,col.b);}};
- for(const v of colonyGapFacets(plan.cells)){const kind=colonyKind(plants[v.species]),turf=kind==='buffalograss',r=rngFor(hash(v.species+'|'+v.x+'|'+v.y)),c=new T.Color(turf?(winter?'#ab9864':'#719350'):kind==='horseherb'?'#608743':'#66894e').multiplyScalar(.90+r()*.16),z=.095+(turf?.015:.045),p=world(v.center[0],v.center[1],z+v.center[2]*(turf?.70:1)),pts=v.corners.map(([x,y,h])=>world(x,y,z+h));
-  for(let i=0;i<4;i++)tri(p,pts[(i+1)%4],pts[i],c.clone().multiplyScalar(.94+r()*.12));
- }
+ for(const v of plan.cells){const raw=colonyGapLeafMesh(v,plants[v.species],month);for(let i=0;i<raw.positions.length;i+=3){const p=world(v.x+raw.positions[i],v.y+raw.positions[i+2],raw.positions[i+1]);pos.push(...p.toArray());colors.push(raw.colors[i],raw.colors[i+1],raw.colors[i+2]);}}
  if(pos.length){const g=owner.geo(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();const mesh=owner.addMesh(g,owner.mat('#ffffff',{vertexColors:true,side:T.DoubleSide,roughness:1}));mesh.castShadow=false;}
  owner.group.userData.colonyGap={cells:plan.cells.length,triangles:pos.length/9,limited:plan.limited};return owner;
 }
