@@ -1,3 +1,4 @@
+const catalogRegistryVersion=Date.now();
 /* One on-demand WebGL plant preview; same mesh data as production Studio. */
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 import {catalogPlantGeometry} from './studio-three.js?v=1360';
@@ -13,7 +14,7 @@ export async function createCatalogPreview(host){
  function reset(){az=.65;el=.25;zoom=1;request();}
  function rotate(dir){az+=dir*Math.PI/6;request();}
  function magnify(k){zoom=Math.max(.55,Math.min(3.2,zoom*k));request();}
- async function setPlant(s,style,ap,month,prototypes){const registry=prototypes?await import('./plant-models/registry.js').catch(()=>null):null;if(disposed)return null;const {raw,source}=catalogPlantGeometry(s,style,ap,month,registry);const g=new T.BufferGeometry();for(const [name,v] of [['position',raw.positions],['normal',raw.normals],['color',raw.colors]])g.setAttribute(name,new T.BufferAttribute(v,3));g.computeBoundingSphere();if(mesh){scene.remove(mesh);mesh.geometry.dispose();}mesh=new T.Mesh(g,mat);const span=Math.max(.1,s.w,s.h);mesh.scale.set(s.w/span,s.h/span,s.w/span);scene.add(mesh);base.scale.setScalar(Math.max(.36,s.w/span*.72));target=s.h/span*.48;dist=3.0;reset();render();return {source,triangles:raw.positions.length/9};}
+ async function setPlant(s,style,ap,month,prototypes){const registry=prototypes?await import('./plant-models/registry.js?v='+catalogRegistryVersion).catch(()=>null):null;if(disposed)return null;const {raw,source}=catalogPlantGeometry(s,style,ap,month,registry);const g=new T.BufferGeometry();for(const [name,v] of [['position',raw.positions],['normal',raw.normals],['color',raw.colors]])g.setAttribute(name,new T.BufferAttribute(v,3));g.computeBoundingSphere();if(mesh){scene.remove(mesh);mesh.geometry.dispose();}mesh=new T.Mesh(g,mat);const span=Math.max(.1,s.w,s.h);mesh.scale.set(s.w/span,s.h/span,s.w/span);scene.add(mesh);base.scale.setScalar(Math.max(.36,s.w/span*.72));target=s.h/span*.48;dist=3.0;reset();render();return {source,triangles:raw.positions.length/9};}
  listen('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
  listen('pointermove',e=>{if(drag?.id!==e.pointerId)return;az-=(e.clientX-drag.x)*.012;el=Math.max(-.12,Math.min(1.48,el+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;request();});
  for(const k of ['pointerup','pointercancel','lostpointercapture'])listen(k,()=>{drag=null;cv.style.cursor='grab';});

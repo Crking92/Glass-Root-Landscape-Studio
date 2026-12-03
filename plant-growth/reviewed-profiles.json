@@ -2145,6 +2145,45 @@
         ]
       ],
       "note": "Tennessee Extension gives 1–4 ft height; Missouri Botanical Garden indexed result gives 0.75–2 ft spread (full page inaccessible). Existing 4 x 2 ft editable design retained. Timing/stock estimated. BONAP county verification not repeated."
+    },
+    "tz-capsicum-annuum": {
+      "scientific": "Capsicum annuum",
+      "habit": "Wild var. glabriusculum form, branching frost-sensitive subshrub or annual",
+      "reference": {
+        "height": [
+          0,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2,
+        "initialHeight": 0.4,
+        "initialSpread": 0.3,
+        "heightYears": 1,
+        "spreadYears": 1
+      },
+      "sources": [
+        [
+          "Wildflower Center wild variety",
+          "https://www.wildflower.org/plants/result.php?id_plant=CAANG"
+        ],
+        [
+          "Wildflower Center species profile",
+          "https://www.wildflower.org/plants/result.php?id_plant=CAAN4"
+        ],
+        [
+          "Florida Native Plant Society",
+          "https://www.fnps.org/plant/capsicum-annuum-var-glabriusculum"
+        ],
+        [
+          "World Flora Online",
+          "https://www.worldfloraonline.org/taxon/wfo-0001019999"
+        ]
+      ],
+      "note": "Wildflower Center reports upper height about 2 ft (zero means unknown lower bound); FNPS describes 3 x 2.5 ft in Florida, not local typical size. Retain existing 2.5 x 2 ft design pending review; stock/timing estimated, no survival prediction. Native variety only; BONAP county verification not repeated."
     }
   }
 }

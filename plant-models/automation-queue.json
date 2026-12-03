@@ -2451,7 +2451,8 @@
       "tz-carex-texensis",
       "tz-carex-blanda",
       "tz-calylophus-berlandieri",
-      "tz-brickellia-eupatorioides"
+      "tz-brickellia-eupatorioides",
+      "tz-capsicum-annuum"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }

@@ -322,7 +322,7 @@ optionalModule('./studio-performance.js?v=2-navigation',"Adaptive graphics unava
 optionalModule('./studio-water.js?v=7',"Advanced water unavailable"),
 optionalModule('./studio-background.js?v=5',"Background unavailable"),
 optionalModule('./studio-ground-detail.js?v=5-exclusions',"Ground details unavailable"),
-optionalModule('./plant-models/registry.js?v=growth-v1',"Shared plant models unavailable; using existing meshes."),
+optionalModule('./plant-models/registry.js?v='+Date.now(),"Shared plant models unavailable; using existing meshes."),
 optionalModule('./studio-edging.js?v=7','Edging module unavailable')
 ]);
 const pondModule=await optionalModule('./studio-pond-builder.js?v=16','Advanced pond details unavailable');
