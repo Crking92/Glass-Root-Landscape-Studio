@@ -18,7 +18,7 @@ export const metadata={
   "common": "Lanceleaf Arrowhead",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SALA",
   "morphology": "https://www.npsot.org/posts/native-plant/sagittaria-lancifolia/",
-  "notes": "NPSOT 3–6 ft tall, 2–3 ft spread; rhizomes. Emergent lanceolate blades per UF IFAS and NC State. Rosette offsets increase; candidate for separately bounded wetland colony fill, never dry-bed mat. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "NPSOT 3–6 ft tall, 2–3 ft spread; rhizomes. Emergent lanceolate blades per UF IFAS and NC State. Rosette offsets increase; candidate for separately bounded wetland colony fill, never dry-bed mat. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked. Wetland colony-fill recommendation: installation/Y1/Y3/Y5/Y10/mature visual additional capacity 0/.15/.45/.70/1/1, estimates only; restrict to compatible wet zones. Sources: https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10728 ; https://plant-directory.ifas.ufl.edu/plant-directory/sagittaria-lancifolia/ .",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -63,7 +63,33 @@ export const metadata={
     ],
     "note": "NPSOT 3–6 ft tall, 2–3 ft spread; rhizomes. Emergent lanceolate blades per UF IFAS and NC State. Rosette offsets increase; candidate for separately bounded wetland colony fill, never dry-bed mat. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 1440,
+      "medium": 640,
+      "low": 300
+    },
+    "young": {
+      "high": 3820,
+      "medium": 3020,
+      "low": 2680
+    },
+    "mature": {
+      "high": 3820,
+      "medium": 3020,
+      "low": 2680
+    },
+    "fall": {
+      "high": 3280,
+      "medium": 2480,
+      "low": 2140
+    },
+    "dry": {
+      "high": 2528,
+      "medium": 2208,
+      "low": 2064
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

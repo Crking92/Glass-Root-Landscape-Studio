@@ -18,7 +18,7 @@ export const metadata={
   "common": "Texas Red Oak",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=QUBU2",
   "morphology": "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=90",
-  "notes": "Wildflower Center upper height 75 ft. Bristle-lobed leaves, acorns and spring catkins approximated; width unknown. Trunk tiers and lateral branches increase with development. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "Wildflower Center upper height 75 ft. Bristle-lobed leaves, acorns and spring catkins approximated; width unknown. Trunk tiers and lateral branches increase with development. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -60,7 +60,33 @@ export const metadata={
     ],
     "note": "Wildflower Center upper height 75 ft. Bristle-lobed leaves, acorns and spring catkins approximated; width unknown. Trunk tiers and lateral branches increase with development. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 73424,
+      "medium": 30392,
+      "low": 12704
+    },
+    "young": {
+      "high": 73952,
+      "medium": 30920,
+      "low": 13232
+    },
+    "mature": {
+      "high": 73424,
+      "medium": 30392,
+      "low": 12704
+    },
+    "fall": {
+      "high": 75008,
+      "medium": 31976,
+      "low": 14288
+    },
+    "dry": {
+      "high": 824,
+      "medium": 824,
+      "low": 824
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

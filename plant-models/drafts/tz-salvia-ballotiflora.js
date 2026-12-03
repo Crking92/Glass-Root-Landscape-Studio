@@ -18,7 +18,7 @@ export const metadata={
   "common": "Shrubby Blue Sage",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SABA5",
   "morphology": "https://texaswildbuds.com/salvia-ballotiflora.html",
-  "notes": "Regional flora summary 4–6 ft tall and 2–3 ft wide. Gray twigs, rough toothed leaves, small blue bilabiate flowers. Branch and node counts change. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "Regional flora summary 4–6 ft tall and 2–3 ft wide. Gray twigs, rough toothed leaves, small blue bilabiate flowers. Branch and node counts change. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked. Low-detail geometry is relatively costly; prioritize LOD/performance refinement before large mass placements.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -63,7 +63,33 @@ export const metadata={
     ],
     "note": "Regional flora summary 4–6 ft tall and 2–3 ft wide. Gray twigs, rough toothed leaves, small blue bilabiate flowers. Branch and node counts change. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 68432,
+      "medium": 49712,
+      "low": 30992
+    },
+    "young": {
+      "high": 86592,
+      "medium": 60608,
+      "low": 38256
+    },
+    "mature": {
+      "high": 86592,
+      "medium": 60608,
+      "low": 38256
+    },
+    "fall": {
+      "high": 71240,
+      "medium": 52520,
+      "low": 33800
+    },
+    "dry": {
+      "high": 2912,
+      "medium": 2912,
+      "low": 2912
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

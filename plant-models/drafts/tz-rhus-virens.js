@@ -18,7 +18,7 @@ export const metadata={
   "common": "Evergreen Sumac",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=RHVI3",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=RHVI3",
-  "notes": "6–10 ft height, 5–9 leaflets. Fall red fruits depict a female individual; winter foliage remains. Woody stems and side sprays increase. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "6–10 ft height, 5–9 leaflets. Fall red fruits depict a female individual; winter foliage remains. Woody stems and side sprays increase. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -60,7 +60,33 @@ export const metadata={
     ],
     "note": "6–10 ft height, 5–9 leaflets. Fall red fruits depict a female individual; winter foliage remains. Woody stems and side sprays increase. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 59852,
+      "medium": 23012,
+      "low": 8476
+    },
+    "young": {
+      "high": 66260,
+      "medium": 27476,
+      "low": 10876
+    },
+    "mature": {
+      "high": 66260,
+      "medium": 27476,
+      "low": 10876
+    },
+    "fall": {
+      "high": 66260,
+      "medium": 27476,
+      "low": 10876
+    },
+    "dry": {
+      "high": 59852,
+      "medium": 23012,
+      "low": 8476
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };

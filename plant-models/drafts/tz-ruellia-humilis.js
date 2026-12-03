@@ -18,7 +18,7 @@ export const metadata={
   "common": "Prairie Petunia",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=RUHU",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=ruhu",
-  "notes": "Usually under one foot; upper height 2 ft. Fibrous roots, seed recruitment, no creeping mat assumed. Internodes and branching change; capsule simplified. INCOMPLETE: run repository base/development/profile checks and verify visual density. Existing nativity flags unchanged; county map not independently checked.",
+  "notes": "Usually under one foot; upper height 2 ft. Fibrous roots, seed recruitment, no creeping mat assumed. Internodes and branching change; capsule simplified. Numerical validation passed; visual density, reproductive geometry and browser performance remain unreviewed. Existing nativity flags unchanged; county map not independently checked.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early flowering",
@@ -60,7 +60,33 @@ export const metadata={
     ],
     "note": "Usually under one foot; upper height 2 ft. Fibrous roots, seed recruitment, no creeping mat assumed. Internodes and branching change; capsule simplified. Editable design, installation stock and timing are estimates, not measured rates."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual repository validators; no visual approval."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 5136,
+      "medium": 3168,
+      "low": 2184
+    },
+    "young": {
+      "high": 6756,
+      "medium": 4788,
+      "low": 3804
+    },
+    "mature": {
+      "high": 6756,
+      "medium": 4788,
+      "low": 3804
+    },
+    "fall": {
+      "high": 5328,
+      "medium": 3360,
+      "low": 2376
+    },
+    "dry": {
+      "high": 960,
+      "medium": 960,
+      "low": 960
+    }
+  },
+  "tests": "75 base and 150 developmental cases passed using actual repository validate and validateDevelopment functions; zero errors or warnings. StudioGrowth.validProfile and validPublished both passed. CLI not run; browser/visual approval pending."
 };
