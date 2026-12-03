@@ -118,52 +118,51 @@
     "tz-argemone-polyanthemos",
     "tz-tridens-albescens",
     "tz-symphyotrichum-praealtum",
-    "tz-vernonia-lindheimeri"
-  ],
-  "publishedPending": [
-    "tz-verbesina-virginica",
-    "tz-viburnum-rufidulum",
-    "tz-wedelia-acapulcensis",
-    "tz-yucca-treculeana",
-    "tz-quercus-buckleyi",
-    "tz-rhus-virens",
-    "tz-ruellia-humilis",
-    "tz-sagittaria-lancifolia",
-    "tz-salvia-ballotiflora",
-    "tz-salvia-pentstemonoides",
-    "tz-sambucus-nigra-ssp-canadensis",
-    "tz-scutellaria-wrightii",
-    "tz-senna-roemeriana",
-    "tz-simsia-calva",
-    "tz-quercus-laceyi",
-    "tz-quercus-shumardii",
-    "tz-rhus-aromatica",
-    "tz-rhynchospora-colorata",
-    "tz-ruellia-nudiflora",
-    "tz-sagittaria-platyphylla",
-    "p3",
-    "tz-salvia-roemeriana",
-    "tz-sapindus-saponaria-var-drummondii",
-    "tz-senegalia-greggii",
-    "tz-solidago-nemoralis",
-    "tz-symphyotrichum-ericoides",
-    "tz-tetraneuris-scaposa",
+    "tz-vernonia-lindheimeri",
     "tz-tilia-americana",
-    "tz-tradescantia-occidentalis",
     "tz-ulmus-americana",
-    "tz-verbena-xutha"
-  ],
-  "needsRevision": [
+    "tz-simsia-calva",
+    "tz-salvia-pentstemonoides",
+    "tz-acer-grandidentatum",
+    "tz-salvia-roemeriana",
+    "tz-sambucus-nigra-ssp-canadensis",
+    "tz-sagittaria-platyphylla",
+    "tz-chilopsis-linearis",
+    "tz-rhus-virens",
+    "tz-tetraneuris-scaposa",
+    "tz-verbesina-virginica",
+    "tz-solidago-nemoralis",
+    "tz-verbena-xutha",
+    "tz-amorpha-fruticosa",
+    "tz-quercus-laceyi",
     "tz-bernardia-myricifolia",
     "tz-carya-illinoinensis",
-    "tz-chilopsis-linearis",
+    "tz-sagittaria-lancifolia",
+    "tz-wedelia-acapulcensis",
+    "tz-ruellia-humilis",
+    "tz-tradescantia-occidentalis",
+    "tz-viburnum-rufidulum",
+    "p3",
+    "tz-yucca-treculeana",
+    "tz-senna-roemeriana",
+    "tz-quercus-buckleyi",
+    "tz-ruellia-nudiflora",
+    "tz-rhynchospora-colorata"
+  ],
+  "publishedPending": [],
+  "needsRevision": [
     "tz-diospyros-texana",
     "tz-cephalanthus-occidentalis",
     "tz-arbutus-xalapensis",
     "tz-aesculus-pavia",
-    "tz-acer-grandidentatum",
-    "tz-amorpha-fruticosa",
-    "tz-taxodium-distichum"
+    "tz-taxodium-distichum",
+    "tz-rhus-aromatica",
+    "tz-senegalia-greggii",
+    "tz-salvia-ballotiflora",
+    "tz-quercus-shumardii",
+    "tz-symphyotrichum-ericoides",
+    "tz-sapindus-saponaria-var-drummondii",
+    "tz-scutellaria-wrightii"
   ],
   "note": "Owner requested bigtooth maple trunk/canopy and false indigo bush lower foliage revisions; revised variants published for re-review, prior approvals and revision holds retained.",
   "approvedForms": {
@@ -200,6 +199,55 @@
       "reviewedAt": "2026-12-03T06:00:21.196Z",
       "scope": "mature-visual",
       "registryVersion": "bulk-3ab9543bc4b2"
+    },
+    "tz-rhus-aromatica": {
+      "scientific": "Rhus aromatica",
+      "note": "branches are sticking out above foliage.",
+      "reviewedAt": "2026-12-03T06:17:35.050Z",
+      "scope": "mature-visual",
+      "registryVersion": "bulk-42dec5949026"
+    },
+    "tz-senegalia-greggii": {
+      "scientific": "Senegalia greggii",
+      "note": "need more foliage",
+      "reviewedAt": "2026-12-03T06:17:59.369Z",
+      "scope": "mature-visual",
+      "registryVersion": "bulk-42dec5949026"
+    },
+    "tz-salvia-ballotiflora": {
+      "scientific": "Salvia ballotiflora",
+      "note": "this one just seems off.",
+      "reviewedAt": "2026-12-03T06:19:39.701Z",
+      "scope": "mature-visual",
+      "registryVersion": "bulk-42dec5949026"
+    },
+    "tz-quercus-shumardii": {
+      "scientific": "Quercus shumardii",
+      "note": "needs to be more filled out, more foliage",
+      "reviewedAt": "2026-12-03T06:19:54.990Z",
+      "scope": "mature-visual",
+      "registryVersion": "bulk-42dec5949026"
+    },
+    "tz-symphyotrichum-ericoides": {
+      "scientific": "Symphyotrichum ericoides",
+      "note": "make it branch more",
+      "reviewedAt": "2026-12-03T06:21:00.667Z",
+      "scope": "mature-visual",
+      "registryVersion": "bulk-42dec5949026"
+    },
+    "tz-sapindus-saponaria-var-drummondii": {
+      "scientific": "Sapindus saponaria var. drummondii",
+      "note": "make it with more foliage and towards the top of it and not so low with the branches",
+      "reviewedAt": "2026-12-03T06:21:29.805Z",
+      "scope": "mature-visual",
+      "registryVersion": "bulk-42dec5949026"
+    },
+    "tz-scutellaria-wrightii": {
+      "scientific": "Scutellaria wrightii",
+      "note": "smaller and moreblooms and leaves",
+      "reviewedAt": "2026-12-03T06:21:52.517Z",
+      "scope": "mature-visual",
+      "registryVersion": "bulk-42dec5949026"
     }
   }
 }
