@@ -3151,6 +3151,252 @@
         ]
       ],
       "note": "Published height from Wildflower Center; zero denotes unknown lower bound for stated upper limit. Spread range unverified. Existing palette targets retained; installation stock and timing are estimates, not measured rates."
+    },
+    "tz-verbesina-virginica": {
+      "scientific": "Verbesina virginica",
+      "habit": "Tall upright leafy herb",
+      "reference": {
+        "height": [
+          0,
+          8
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VEVI3"
+        ],
+        [
+          "Regional botanical reference",
+          "https://mdc.mo.gov/discover-nature/field-guide/white-crownbeard"
+        ]
+      ],
+      "note": "Height range from cited source; zero means unknown lower bound of explicit upper limit. Spread null where not sourced. Palette targets retained. Stock and time assumptions editable estimates, not measured growth."
+    },
+    "tz-viburnum-rufidulum": {
+      "scientific": "Viburnum rufidulum",
+      "habit": "Dense rounded shrub or small deciduous tree",
+      "reference": {
+        "height": [
+          0,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 9,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 12,
+        "spreadYears": 15
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VIRU"
+        ]
+      ],
+      "note": "Published height from Wildflower Center; zero denotes unknown lower bound for stated upper limit. Spread range unverified. Existing palette targets retained; installation stock and timing are estimates, not measured rates."
+    },
+    "tz-wedelia-acapulcensis": {
+      "scientific": "Wedelia acapulcensis",
+      "habit": "Sprawling woody-based subshrub",
+      "reference": {
+        "height": [
+          2,
+          2
+        ],
+        "spread": [
+          3,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2.5,
+        "initialHeight": 0.4,
+        "initialSpread": 0.65,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Arizona Municipal Water Users Association",
+          "https://www.amwua.org/plants/orange-zexmenia"
+        ],
+        [
+          "University of Texas Williamson County flora (var. hispida)",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Wedelia%20acapulcensis%20hispida.html"
+        ]
+      ],
+      "note": "AMWUA gives single horticultural mature heights/spreads of 2 and 3 ft, repeated as point estimates, not full biological ranges. Existing palette design sizes retained. Initial stock and maturation times editable estimates. WFC species-level URL inaccessible; WFC recognizes local var. hispida."
+    },
+    "tz-yucca-treculeana": {
+      "scientific": "Yucca treculeana",
+      "habit": "Arborescent evergreen succulent with terminal rosettes",
+      "reference": {
+        "height": [
+          0,
+          20
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 10.5,
+        "spread": 8,
+        "initialHeight": 2,
+        "initialSpread": 2,
+        "heightYears": 15,
+        "spreadYears": 10
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=YUTR"
+        ]
+      ],
+      "note": "WFC documents height up to about 20 ft and leaves to 3 ft; zero is unknown lower limit. Spread not verified independently. Existing design targets retained; stock and growth timing are estimates."
+    },
+    "tz-quercus-buckleyi": {
+      "scientific": "Quercus buckleyi",
+      "habit": "Deciduous oak with spreading crown and deeply lobed foliage",
+      "reference": {
+        "height": [
+          0,
+          75
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 50,
+        "spread": 40,
+        "initialHeight": 8,
+        "initialSpread": 4,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=QUBU2"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=90"
+        ]
+      ],
+      "note": "Wildflower Center upper height 75 ft. Bristle-lobed leaves, acorns and spring catkins approximated; width unknown. Trunk tiers and lateral branches increase with development. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-rhus-virens": {
+      "scientific": "Rhus virens",
+      "habit": "Spreading evergreen shrub with leathery pinnate foliage",
+      "reference": {
+        "height": [
+          6,
+          10
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 8,
+        "spread": 8,
+        "initialHeight": 2,
+        "initialSpread": 2,
+        "heightYears": 6,
+        "spreadYears": 7
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RHVI3"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RHVI3"
+        ]
+      ],
+      "note": "6–10 ft height, 5–9 leaflets. Fall red fruits depict a female individual; winter foliage remains. Woody stems and side sprays increase. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-ruellia-humilis": {
+      "scientific": "Ruellia humilis",
+      "habit": "Low leafy branched forb with purple funnel flowers",
+      "reference": {
+        "height": [
+          0,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RUHU"
+        ],
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ruhu"
+        ]
+      ],
+      "note": "Usually under one foot; upper height 2 ft. Fibrous roots, seed recruitment, no creeping mat assumed. Internodes and branching change; capsule simplified. Editable design, installation stock and timing are estimates, not measured rates."
+    },
+    "tz-sagittaria-lancifolia": {
+      "scientific": "Sagittaria lancifolia",
+      "habit": "Rhizomatous emergent wetland rosettes with tall flower stalks",
+      "reference": {
+        "height": [
+          3,
+          6
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 2.5,
+        "initialHeight": 0.8,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SALA"
+        ],
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/sagittaria-lancifolia/"
+        ]
+      ],
+      "note": "NPSOT 3–6 ft tall, 2–3 ft spread; rhizomes. Emergent lanceolate blades per UF IFAS and NC State. Rosette offsets increase; candidate for separately bounded wetland colony fill, never dry-bed mat. Editable design, installation stock and timing are estimates, not measured rates."
     }
   }
 }

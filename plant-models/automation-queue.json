@@ -2482,7 +2482,15 @@
       "tz-teucrium-cubense",
       "tz-tradescantia-gigantea",
       "tz-tridens-flavus",
-      "tz-ungnadia-speciosa"
+      "tz-ungnadia-speciosa",
+      "tz-verbesina-virginica",
+      "tz-viburnum-rufidulum",
+      "tz-wedelia-acapulcensis",
+      "tz-yucca-treculeana",
+      "tz-quercus-buckleyi",
+      "tz-rhus-virens",
+      "tz-ruellia-humilis",
+      "tz-sagittaria-lancifolia"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }
