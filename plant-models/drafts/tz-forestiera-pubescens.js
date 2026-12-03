@@ -10,7 +10,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function leaf(o,a,len,width,rise=.25,arch=.1,col=green,teeth=false){let prev;const side=rad(a+Math.PI/2,1),steps=L===1?2:L+2;for(let j=0;j<=steps;j++){let t=j/steps,w=width*Math.sin(Math.PI*t)*(teeth&&j%2===0?.75:1),mid=add(o,rad(a,len*t,len*(rise*t+arch*Math.sin(Math.PI*t)))),row=[add(mid,mul(side,w)),add(mid,[0,len*.025*Math.sin(Math.PI*t),0]),add(mid,mul(side,-w))];if(prev){quad(prev[0],row[0],row[1],prev[1],col,true);quad(prev[1],row[1],row[2],prev[2],mul(col,.88),true)}prev=row}}
  function ball(o,r,col){tube(add(o,[0,-r,0]),[0,1,0],[[0,.1*r],[r,r],[2*r,.1*r]],col,4+L*2)}
  function head(o,r,n,col,disk){ball(o,r*.32,fruit?tan:disk);if(!fruit)for(let i=0;i<n;i++)leaf(add(o,rad(T*i/n,r*.2,r*.05)),T*i/n,r*.8,r*.13,-.13,.08,col)}
- let female=rnd()>.5,h=H*(.44+.56*d),w=W*(.44+.56*d),bark=[.38,.30,.23],col=fall?[.65,.64,.23]:[.30,.48,.19],n=4+Math.round(d*(L===1?7:10));function flower(o,a){for(let k=0;k<2+L;k++){let az=a+k*2.399,q=add(o,rad(az,.005,.003));stem(o,q,.0006,[.66,.68,.23]);ball(q,.0025,[.85,.77,.14]);if(!female)stem(q,add(q,[0,.004,0]),.0006,[.95,.77,.13])}}for(let i=0;i<n;i++){let a=i*2.399+rnd()*.4,base=rad(a,w*.035,.012),tip=add(base,rad(a,w*(.25+.13*rnd()),h*(.68+.20*rnd()))),prev=base,m=5+Math.round(3*d);for(let j=1;j<=m;j++){let t=j/m,q=add(mix(base,tip,t),[0,h*.20*Math.sin(Math.PI*t),0]);stem(prev,q,.027*(1-.82*t),bark);prev=q;if(t<.18)continue;for(let side of [-1,1]){let az=a+side*Math.PI/2+(j%2)*.2,end=add(q,rad(az,w*.13*(1-.5*t),h*.055));stem(q,end,.007*(1-.5*t),bark);let c=3+L;for(let k=1;k<=c;k++){let u=k/c,p=mix(q,end,u),phi=az+(k%2?1:-1)*1.57,tw=add(p,rad(phi,w*.045*(1-.3*u),h*.025));stem(p,tw,.0018,bark);for(let z=1;z<=2+L;z++){let o=mix(p,tw,z/(2+L));if(!dry&&!young){let len=(L===1?.065:.032)*(.85+.3*rnd());leaf(o,phi+.8,len,len*.29,.16,.08,col,true);leaf(o,phi-.8,len,len*.29,.12,.07,col,true)}if(young)flower(o,phi);if(fall&&female&&z%2===0)ball(add(o,rad(phi,.009,-.006)),.005,[.18,.24,.36])}}}}}
+ const young=stage==='young';let female=rnd()>.5,h=H*(.44+.56*d),w=W*(.44+.56*d),bark=[.38,.30,.23],col=fall?[.65,.64,.23]:[.30,.48,.19],n=4+Math.round(d*(L===1?5:8));function flower(o,a){for(let k=0;k<2+(L===3?1:0);k++){let az=a+k*2.399,q=add(o,rad(az,.005,.003));stem(o,q,.0006,[.66,.68,.23]);ball(q,.0025,[.85,.77,.14]);if(!female)stem(q,add(q,[0,.004,0]),.0006,[.95,.77,.13])}}for(let i=0;i<n;i++){let a=i*2.399+rnd()*.4,base=rad(a,w*.035,.012),tip=add(base,rad(a,w*(.25+.13*rnd()),h*(.68+.20*rnd()))),prev=base,m=5+Math.round(3*d);for(let j=1;j<=m;j++){let t=j/m,q=add(mix(base,tip,t),[0,h*.20*Math.sin(Math.PI*t),0]);stem(prev,q,.027*(1-.82*t),bark);prev=q;if(t<.18)continue;for(let side of [-1,1]){let az=a+side*Math.PI/2+(j%2)*.2,end=add(q,rad(az,w*.13*(1-.5*t),h*.055));stem(q,end,.007*(1-.5*t),bark);let c=L===1?2:L===2?3:4;for(let k=1;k<=c;k++){let u=k/c,p=mix(q,end,u),phi=az+(k%2?1:-1)*1.57,tw=add(p,rad(phi,w*.045*(1-.3*u),h*.025));stem(p,tw,.0018,bark);for(let z=1;z<=(L===1?2:3);z++){let o=mix(p,tw,z/(L===1?2:3));if(!dry&&!young){let len=(L===1?.065:.032)*(.85+.3*rnd());leaf(o,phi+.8,len,len*.29,.16,.08,col,true);leaf(o,phi-.8,len,len*.29,.12,.07,col,true)}if(young)flower(o,phi);if(fall&&female&&z%2===0)ball(add(o,rad(phi,.009,-.006)),.005,[.18,.24,.36])}}}}}
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)}
 }
 export const metadata={
@@ -19,7 +19,7 @@ export const metadata={
   "common": "Elbowbush",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=FOPU2",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=FOPU2",
-  "notes": "WFC upper height 15 ft, often smaller; retains palette design. Opposite twigs and small leaves, yellow petal-less axillary flowers before foliage, blue-black drupes on female shrubs. Seeded sex consistent across stage and detail; fruit assumes pollination and is not guaranteed. No source-supported clonal expansion in evidence reviewed; no colony overlay. Original procedural geometry, LOD approximations; current native eligibility unchanged; BONAP county maps not individually checked. Visual/browser review pending. RESUMABLE: resolve tests.errors.",
+  "notes": "WFC upper height 15 ft, often smaller; retains palette design. Opposite twigs and small leaves, yellow petal-less axillary flowers before foliage, blue-black drupes on female shrubs. Seeded sex consistent across stage and detail; fruit assumes pollination and is not guaranteed. No source-supported clonal expansion in evidence reviewed; no colony overlay. Original procedural geometry, LOD approximations; current native eligibility unchanged; BONAP county maps not individually checked. Visual/browser review pending.",
   "architectureNote": "Development changes counts of basal stems, branches and leaf/reproductive sites independently of season; no prediction of calendar maturity.",
   "growthArchitecture": true,
   "growthProfile": {
@@ -57,97 +57,39 @@ export const metadata={
     "dry": "Leafless twigs"
   },
   "framing": "bounds",
-  "ready": false,
+  "ready": true,
   "triangleCounts": {
-    "leafy": {},
-    "young": {},
-    "mature": {},
-    "fall": {},
-    "dry": {}
+    "leafy": {
+      "high": 142128,
+      "medium": 81792,
+      "low": 12564
+    },
+    "young": {
+      "high": 424368,
+      "medium": 178560,
+      "low": 48852
+    },
+    "mature": {
+      "high": 142128,
+      "medium": 81792,
+      "low": 12564
+    },
+    "fall": {
+      "high": 142128,
+      "medium": 81792,
+      "low": 12564
+    },
+    "dry": {
+      "high": 13104,
+      "medium": 9216,
+      "low": 4500
+    }
   },
   "tests": {
-    "baseCases": 0,
-    "developmentCases": 0,
+    "baseCases": 75,
+    "developmentCases": 150,
     "profilePassed": true,
-    "errors": [
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined",
-      "ReferenceError: young is not defined"
-    ],
+    "errors": [],
     "method": "Actual repository functions evaluated in connector; CLI/browser not run."
   }
 };
