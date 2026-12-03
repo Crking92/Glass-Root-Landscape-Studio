@@ -10,10 +10,11 @@ function leaf(o,a,len,w,lift,col,shape='ellipse',tipDrop=0){let u=dir(a),v=dir(a
 function bulb(o,r,col){let top=add(o,[0,r,0]),bot=add(o,[0,-r,0]),k=4+D;for(let i=0;i<k;i++){let a=add(o,mul(dir(i*TAU/k),r)),b=add(o,mul(dir((i+1)*TAU/k),r));tri(top,a,b,col);tri(bot,b,a,col)}}
 function petal(o,a,len,w,col){leaf(o,a,len,w,.012,col,'ellipse',.006)}
 const green=dry?[.48,.38,.19]:fall?[.32,.42,.18]:stage==='young'?[.30,.53,.17]:[.20,.43,.16],stem=dry?[.45,.32,.17]:[.25,.44,.16];
-for(let i=0;i<count(5+2*D,2);i++){let a=i*2.399+rnd()*.4,o=mul(dir(a),(.02+.065*age)*Math.sqrt(rnd())),h=.46+.22*rnd(),end=add(o,add(mul(dir(a),.13+.08*rnd()),[0,h,0]));tube(o,end,.005,.002,stem,4);let nodes=count(6,3);for(let j=0;j<nodes;j++){let t=.12+.48*j/(nodes-1),p=mix(o,end,t),z=a+j*Math.PI/2;for(let side of [0,Math.PI]){let pet=add(p,mul(dir(z+side),.012));tube(p,pet,.0016,.0012,stem,3);if(!dry||j<2)leaf(pet,z+side,(.072+.025*rnd())*(1-.55*t),.030*(1-.48*t),.027,green,'heart',.018)}if(j%2===1&&j<nodes-1){let q=add(p,add(mul(dir(z),.075),[0,.095,0]));tube(p,q,.0025,.0015,stem,4);if(!dry){leaf(q,z+.8,.044,.020,.018,green,'heart');leaf(q,z-.8,.044,.020,.018,green,'heart')}}}
-if(stage==='leafy')continue;let whorls=count(7,3);for(let j=0;j<whorls;j++){let t=.64+.34*j/(whorls-1),p=mix(o,end,t),n=2+(j%2);for(let k=0;k<n;k++){let z=a+j*.85+k*TAU/n,q=add(p,add(mul(dir(z),.010),[0,.004,0]));tube(p,q,.0017,.0022,stem,4);if(flower){let b=add(q,add(mul(dir(z),.020),[0,.010,0]));tube(q,b,.0027,.004,[.78,.04,.05],5);leaf(b,z,.007,.0035,.009,[.82,.05,.06],'ellipse');petal(b,z,.010,.006,[.92,.06,.08]);petal(b,z+.5,.008,.0038,[.86,.05,.07]);petal(b,z-.5,.008,.0038,[.86,.05,.07])}else bulb(q,.0034,[.36,.27,.15])}}}
+for(let i=0;i<count(2+3*D,2);i++){let a=i*2.399+rnd()*.4,o=mul(dir(a),(.02+.065*age)*Math.sqrt(rnd())),h=.46+.22*rnd(),end=add(o,add(mul(dir(a),.13+.08*rnd()),[0,h,0]));tube(o,end,.005,.002,stem,4);let nodes=count(3+D,2);for(let j=0;j<nodes;j++){let t=.12+.48*j/(nodes-1),p=mix(o,end,t),z=a+j*Math.PI/2;for(let side of [0,Math.PI]){let pet=add(p,mul(dir(z+side),.012));tube(p,pet,.0016,.0012,stem,3);if(!dry||j<2)leaf(pet,z+side,(.072+.025*rnd())*(1-.55*t),.030*(1-.48*t),.027,green,'heart',.018)}if(j%2===1&&j<nodes-1){let q=add(p,add(mul(dir(z),.075),[0,.095,0]));tube(p,q,.0025,.0015,stem,4);if(!dry){leaf(q,z+.8,.044,.020,.018,green,'heart');leaf(q,z-.8,.044,.020,.018,green,'heart')}}}
+if(stage==='leafy')continue;let whorls=count(4+D,2);for(let j=0;j<whorls;j++){let t=.64+.34*j/(whorls-1),p=mix(o,end,t),n=2+(j%2);for(let k=0;k<n;k++){let z=a+j*.85+k*TAU/n,q=add(p,add(mul(dir(z),.010),[0,.004,0]));tube(p,q,.0017,.0022,stem,4);if(flower){let b=add(q,add(mul(dir(z),.020),[0,.010,0]));tube(q,b,.0027,.004,[.78,.04,.05],5);leaf(b,z,.007,.0035,.009,[.82,.05,.06],'ellipse');petal(b,z,.010,.006,[.92,.06,.08]);if(D>1){petal(b,z+.5,.008,.0038,[.86,.05,.07]);petal(b,z-.5,.008,.0038,[.86,.05,.07])}}else bulb(q,.0034,[.36,.27,.15])}}}
 return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
+
 
 export const metadata={
   "id": "p3",
@@ -21,35 +22,35 @@ export const metadata={
   "common": "Scarlet Sage",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SACO5",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=SACO5",
-  "notes": "Upright airy branched stems with square cross-section, opposite heart-shaped foliage, loose spaced red bilabiate flower whorls and persistent dry calyces. Annual or short-lived perennial according to Wildflower Center, seed recruitment; no automatic clonal or seedling overlay. Dry mode illustrative, not survival prediction. Distinguish native S. coccinea from ornamental S. splendens. Petal lips, hairs and nutlets simplified.",
+  "notes": "Upright airy branched stems with square cross-section, opposite heart-shaped foliage, loose spaced red bilabiate flower whorls and persistent dry calyces. Annual or short-lived perennial according to Wildflower Center, seed recruitment; no automatic clonal or seedling overlay. Dry mode illustrative, not survival prediction. Distinguish native S. coccinea from ornamental S. splendens. Petal lips, hairs and nutlets simplified. LOD optimization reduces low-detail shoot/branch and/or corolla geometry while retaining characteristic morphology; different LOD densities need visual comparison.",
   "triangleCounts": {
     "leafy": {
       "high": 12320,
-      "medium": 7776,
-      "low": 4256
+      "medium": 6048,
+      "low": 1920
     },
     "young": {
       "high": 63558,
-      "medium": 39906,
-      "low": 21630
+      "medium": 31248,
+      "low": 6840
     },
     "mature": {
       "high": 63558,
-      "medium": 39906,
-      "low": 21630
+      "medium": 31248,
+      "low": 6840
     },
     "fall": {
       "high": 16434,
-      "medium": 10836,
-      "low": 6398
+      "medium": 8448,
+      "low": 3000
     },
     "dry": {
       "high": 7986,
-      "medium": 5652,
-      "low": 3710
+      "medium": 4608,
+      "low": 2040
     }
   },
-  "tests": "Actual repository validator functions: 75 base, 150 developmental; profile errors 0; warnings 0. Visual review pending.",
+  "tests": "Actual repository validator functions rerun after LOD optimization: 75 base, 150 developmental; profile errors 0; warnings 0. Visual review pending.",
   "stageLabels": {
     "leafy": "Opposite foliage",
     "young": "Opening scarlet flowers",
