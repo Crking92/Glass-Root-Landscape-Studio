@@ -83,7 +83,33 @@ export const metadata={
     ],
     "note": "Height from Native Plant Society of Texas; Spread range from same source. Zero denotes unspecified lower bound. Targets, stock and maturation timing are illustrative editable estimates, not measured growth rates. Nativity unchanged; independent county BONAP verification outstanding."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending complete rerun after optimization."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 314208,
+      "medium": 83184,
+      "low": 22800
+    },
+    "young": {
+      "high": 338624,
+      "medium": 90268,
+      "low": 25680
+    },
+    "mature": {
+      "high": 338624,
+      "medium": 90268,
+      "low": 25680
+    },
+    "fall": {
+      "high": 314432,
+      "medium": 83276,
+      "low": 22864
+    },
+    "dry": {
+      "high": 4608,
+      "medium": 3264,
+      "low": 1920
+    }
+  },
+  "tests": "Actual repository validators: 75 base, 150 development, validProfile=true, validPublished=true; errors/warnings []. Visual review pending."
 };
