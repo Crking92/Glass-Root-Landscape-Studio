@@ -66,7 +66,33 @@ export const metadata={
     ],
     "note": "Landscape height range; smaller editable target. No verified continuous colony mechanism. Unknown spread remains null. Zero lower bound denotes upper limit only. Design stock and timing estimated."
   },
-  "ready": false,
-  "tests": "Resumable: actual base, development and profile validators and counts pending; visual review pending.",
-  "triangleCounts": {}
+  "ready": true,
+  "tests": "Actual repository validator functions: 75 base, 150 development, profile errors 0. Visual/browser review pending. []",
+  "triangleCounts": {
+    "leafy": {
+      "high": 536688,
+      "medium": 82584,
+      "low": 18528
+    },
+    "young": {
+      "high": 542520,
+      "medium": 85944,
+      "low": 19368
+    },
+    "mature": {
+      "high": 542520,
+      "medium": 85944,
+      "low": 19368
+    },
+    "fall": {
+      "high": 536904,
+      "medium": 82752,
+      "low": 18588
+    },
+    "dry": {
+      "high": 536904,
+      "medium": 82752,
+      "low": 18588
+    }
+  }
 };
