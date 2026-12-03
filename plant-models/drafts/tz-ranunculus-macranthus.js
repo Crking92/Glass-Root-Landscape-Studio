@@ -73,7 +73,33 @@ export const metadata={
     ],
     "note": "Height reference from linked authorities; zero denotes unknown lower bound of explicit maximum. Width unknown; target, stock and timing estimates only. Nativity unchanged; BONAP verification outstanding."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: repository base/development and Studio profile validation pending; no ready claim."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 3560,
+      "medium": 2020,
+      "low": 1330
+    },
+    "young": {
+      "high": 4060,
+      "medium": 2480,
+      "low": 1750
+    },
+    "mature": {
+      "high": 4060,
+      "medium": 2480,
+      "low": 1750
+    },
+    "fall": {
+      "high": 3760,
+      "medium": 2180,
+      "low": 1450
+    },
+    "dry": {
+      "high": 680,
+      "medium": 640,
+      "low": 600
+    }
+  },
+  "tests": "75 base + 150 developmental cases passed using actual repository validator functions via JavaScript evaluator; zero errors/warnings. Studio validProfile and validPublished passed. Default mature equals explicit mature in tested cases. Visual/browser review pending."
 };
