@@ -8,10 +8,10 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function flower(o,a,w,col,n=5){for(let k=0;k<n;k++){let b=a+k*tau/n,m=add(o,rad(b,w*.65,.12*w)),tip=add(o,rad(b,w,.03*w)),u=rad(b+Math.PI/2,w*.32,0);tri(o,add(m,u),tip,col);tri(o,tip,sub(m,u),tone(col,.90));}}
  const dry=stage==='dry',fall=stage==='fall',bloom=stage==='young'||stage==='mature'; const H=20*.3048,R=12.5*.1524,wood=[.49,.47,.42],green=fall?[.57,.52,.19]:[.20,.39,.20],fruiting=fall||dry;
  // Fixed showcase of a pollinated female; seed varies architecture, not sex.
- function spray(o,a,len){const e=add(o,rad(a,len,j(-.06,.09)));tube(o,e,.003,.0009,wood,3);const n=[4,6,8][L];for(let k=1;k<=n;k++){let t=k/n,p=add(o,mul(sub(e,o),t)),az=a+(k%2?1:-1)*j(.9,1.6),size=j(.040,.068)*(L===0?1.7:L===1?1.25:1),q=add(p,rad(az,.006,.001));if(!dry){tube(p,q,.001,.0006,green,3);leaf(q,az,size,size*.24,.14,tone(green,j(.80,1.19)),L>0);}if(fruiting&&r()<.70){for(let c=0;c<(L===2?3:2);c++){let b=az+c*2.4,z=add(p,rad(b,j(.010,.022),j(-.018,.016)));tube(p,z,.0009,.0006,wood,3);berry(z,(L===0?.006:.0045)*j(.85,1.15),L===0?.006:.0047,tone([.78,.12,.055],j(.78,1.18)));}}else if(bloom&&r()<.32){let z=add(p,rad(az,.012,.004));flower(z,az,.0045,[.91,.91,.77],4);}}}
+ function spray(o,a,len){const e=add(o,rad(a,len,j(-.06,.09)));tube(o,e,.003,.0009,wood,3);const n=[3,5,7][L];for(let k=1;k<=n;k++){let t=k/n,p=add(o,mul(sub(e,o),t)),az=a+(k%2?1:-1)*j(.9,1.6),size=j(.040,.068)*(L===0?2.1:L===1?1.40:1.15),q=add(p,rad(az,.006,.001));if(!dry){tube(p,q,.001,.0006,green,3);leaf(q,az,size,size*.24,.14,tone(green,j(.80,1.19)),L>0);}if(fruiting&&r()<.70){for(let c=0;c<(L===0?1:2);c++){let b=az+c*2.4,z=add(p,rad(b,j(.010,.022),j(-.018,.016)));tube(p,z,.0009,.0006,wood,3);berry(z,(L===0?.009:L===1?.006:.0045)*j(.85,1.15),L===0?.009:L===1?.006:.0047,tone([.78,.12,.055],j(.78,1.18)));}}else if(bloom&&r()<.32){let z=add(p,rad(az,.012,.004));flower(z,az,.0045,[.91,.91,.77],4);}}}
  const trunks=1+Math.floor(d*3.9);for(let i=0;i<trunks;i++){const a=i*2.4+j(-.20,.20),root=rad(a,i?R*.11*Math.sqrt(i/trunks):0,.002),h=H*(.66+.34*d)*(i?j(.62,.91):1),lean=R*j(.09,.22)*(i?1:.25),bw=R*.041/(1+.22*i);let prev=root;const at=t=>add(root,rad(a,lean*t*t,h*t));for(let k=1;k<=7;k++){let t=k/7,p=at(t);tube(prev,p,bw*(1-.87*(k-1)/7),bw*(1-.87*t),tone(wood,j(.88,1.09)),[5,6,8][L]);prev=p;}
- const branches=Math.round([7,10,14][L]*(.38+.62*d));for(let k=0;k<branches;k++){let u=(k+.5)/branches,az=a+k*2.4+j(-.24,.24),p=at(.19+.76*u),reach=R*Math.sin(Math.PI*(.15+.80*u))*j(.70,1.04)*(.62+.38*d)/(1+.18*i),rise=reach*j(.12,.30),mid=add(p,rad(az,reach*.50,rise*.43)),e=add(p,rad(az,reach,rise)),w=bw*.31*(1-.5*u);tube(p,mid,w,w*.57,wood,5);tube(mid,e,w*.57,w*.12,wood,4);
- const subn=Math.round([3,4,6][L]*(.50+.50*d));for(let b=0;b<subn;b++){let t=(b+1)/(subn+1),o=t<.5?add(p,mul(sub(mid,p),t*2)):add(mid,mul(sub(e,mid),(t-.5)*2)),a2=az+(b%2?1:-1)*j(.55,1.25),len=reach*j(.18,.34)*(1-.45*t),q=add(o,rad(a2,len,len*j(.15,.36)));tube(o,q,w*.20,w*.04,wood,3);for(let s=0;s<[3,4,5][L];s++){let f=(s+1)/[3,4,5][L],z=add(o,mul(sub(q,o),f));spray(z,a2+(s%2?1:-1)*j(.65,1.35),Math.min(.23,len*.48)*j(.8,1.2));}}spray(e,az,Math.min(.24,reach*.25));}}
+ const branches=Math.round([6,9,12][L]*(.38+.62*d));for(let k=0;k<branches;k++){let u=(k+.5)/branches,az=a+k*2.4+j(-.24,.24),p=at(.19+.76*u),reach=R*Math.sin(Math.PI*(.15+.80*u))*j(.70,1.04)*(.62+.38*d)/(1+.18*i),rise=reach*j(.12,.30),mid=add(p,rad(az,reach*.50,rise*.43)),e=add(p,rad(az,reach,rise)),w=bw*.31*(1-.5*u);tube(p,mid,w,w*.57,wood,5);tube(mid,e,w*.57,w*.12,wood,4);
+ const subn=Math.round([2,4,5][L]*(.50+.50*d));for(let b=0;b<subn;b++){let t=(b+1)/(subn+1),o=t<.5?add(p,mul(sub(mid,p),t*2)):add(mid,mul(sub(e,mid),(t-.5)*2)),a2=az+(b%2?1:-1)*j(.55,1.25),len=reach*j(.18,.34)*(1-.45*t),q=add(o,rad(a2,len,len*j(.15,.36)));tube(o,q,w*.20,w*.04,wood,3);for(let s=0;s<[2,3,4][L];s++){let f=(s+1)/[2,3,4][L],z=add(o,mul(sub(q,o),f));spray(z,a2+(s%2?1:-1)*j(.65,1.35),Math.min(.23,len*.48)*j(.8,1.2));}}spray(e,az,Math.min(.24,reach*.25));}}
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
 
@@ -21,7 +21,7 @@ export const metadata = {
   "common": "Possumhaw",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=ILDE",
   "morphology": "https://plants.ces.ncsu.edu/plants/ilex-decidua/",
-  "notes": "Gray horizontal branchlets, obovate crenate foliage, small pale four-part flowers, yellow autumn color and persistent red drupes. Fruit shown as a pollinated female showcase, not a prediction for all individuals; species is dioecious, male trees lack fruit and females require pollination. No sex setting in current renderer. Leaf and fruit sizes enlarged for low detail; fine features simplified. No verified continuous mat mechanism; no colony overlay. Existing nativity unchanged.",
+  "notes": "Gray horizontal branchlets, obovate crenate foliage, small pale four-part flowers, yellow autumn color and persistent red drupes. Fruit shown as a pollinated female showcase, not a prediction for all individuals; species is dioecious, male trees lack fruit and females require pollination. No sex setting in current renderer. Leaf and fruit sizes enlarged for low detail; fine features simplified. No verified continuous mat mechanism; no colony overlay. Existing nativity unchanged. Reduced branchlet subdivisions and fruit repetition across detail levels, enlarging low-detail leaves and fruit to preserve a readable silhouette; winter berry display still requires visual review.",
   "stageLabels": {
     "leafy": "Leafy deciduous crown",
     "young": "Spring flowers",
@@ -70,33 +70,33 @@ export const metadata = {
     ],
     "note": "WFC height 15–30 ft, UF IFAS cultivated spread 10–15 ft and height 10–15 ft. Existing 20 x 12.5 ft design retained. Stock and times estimated; pollinated female display conditional, not guaranteed."
   },
-  "ready": false,
+  "ready": true,
   "triangleCounts": {
     "leafy": {
-      "high": 236096,
-      "medium": 55056,
-      "low": 16408
+      "high": 121696,
+      "medium": 32736,
+      "low": 6040
     },
     "young": {
-      "high": 270784,
-      "medium": 65208,
-      "low": 19232
+      "high": 139592,
+      "medium": 38648,
+      "low": 6864
     },
     "mature": {
-      "high": 270784,
-      "medium": 65208,
-      "low": 19232
+      "high": 139592,
+      "medium": 38648,
+      "low": 6864
     },
     "fall": {
-      "high": 760922,
-      "medium": 156720,
-      "low": 44488
+      "high": 298132,
+      "medium": 91164,
+      "low": 10468
     },
     "dry": {
-      "high": 538498,
-      "medium": 108444,
-      "low": 30148
+      "high": 185596,
+      "medium": 62652,
+      "low": 6274
     }
   },
-  "tests": "Actual repository pure validators: 75 base, 150 development; Studio validProfile true; issues [\"fall/high/42: triangle budget exceeded\",\"fall/high/73: triangle budget exceeded\",\"fall/high/104: triangle budget exceeded\",\"fall/high/135: triangle budget exceeded\",\"fall/high/166: triangle budget exceeded\",\"1: fall/high/42: triangle budget exceeded\",\"1: fall/high/73: triangle budget exceeded\"]. Browser review pending."
+  "tests": "Actual repository pure validators: 75 base, 150 development; Studio validProfile true; issues []. Browser review pending."
 };
