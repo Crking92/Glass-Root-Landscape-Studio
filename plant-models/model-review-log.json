@@ -147,16 +147,15 @@
     "tz-senna-roemeriana",
     "tz-quercus-buckleyi",
     "tz-ruellia-nudiflora",
-    "tz-rhynchospora-colorata"
+    "tz-rhynchospora-colorata",
+    "tz-scutellaria-wrightii",
+    "tz-aesculus-pavia",
+    "tz-yucca-constricta",
+    "tz-viola-missouriensis",
+    "tz-vernonia-baldwinii",
+    "tz-silphium-albiflorum"
   ],
   "publishedPending": [
-    "tz-vernonia-baldwinii",
-    "tz-viola-missouriensis",
-    "tz-yucca-constricta",
-    "tz-silphium-albiflorum",
-    "tz-solidago-altissima",
-    "tz-symphoricarpos-orbiculatus",
-    "tz-tecoma-stans",
     "tz-thelesperma-simplicifolium",
     "tz-tradescantia-humilis",
     "tz-tripsacum-dactyloides",
@@ -167,7 +166,6 @@
     "tz-diospyros-texana",
     "tz-cephalanthus-occidentalis",
     "tz-arbutus-xalapensis",
-    "tz-aesculus-pavia",
     "tz-taxodium-distichum",
     "tz-rhus-aromatica",
     "tz-senegalia-greggii",
@@ -175,7 +173,9 @@
     "tz-quercus-shumardii",
     "tz-symphyotrichum-ericoides",
     "tz-sapindus-saponaria-var-drummondii",
-    "tz-scutellaria-wrightii"
+    "tz-symphoricarpos-orbiculatus",
+    "tz-solidago-altissima",
+    "tz-tecoma-stans"
   ],
   "note": "Owner requested bigtooth maple trunk/canopy and false indigo bush lower foliage revisions; revised variants published for re-review, prior approvals and revision holds retained.",
   "approvedForms": {
@@ -255,12 +255,26 @@
       "scope": "mature-visual",
       "registryVersion": "bulk-42dec5949026"
     },
-    "tz-scutellaria-wrightii": {
-      "scientific": "Scutellaria wrightii",
-      "note": "smaller and moreblooms and leaves",
-      "reviewedAt": "2026-12-03T06:21:52.517Z",
+    "tz-symphoricarpos-orbiculatus": {
+      "scientific": "Symphoricarpos orbiculatus",
+      "note": "has weird growths coming from base",
+      "reviewedAt": "2026-12-03T19:19:23.513Z",
       "scope": "mature-visual",
-      "registryVersion": "bulk-42dec5949026"
+      "registryVersion": "review-a27aadd778db"
+    },
+    "tz-solidago-altissima": {
+      "scientific": "Solidago altissima",
+      "note": "the foliage and stems seems weird",
+      "reviewedAt": "2026-12-03T19:20:02.671Z",
+      "scope": "mature-visual",
+      "registryVersion": "review-a27aadd778db"
+    },
+    "tz-tecoma-stans": {
+      "scientific": "Tecoma stans",
+      "note": "yellow bells seems off, like too many blooms all at the top",
+      "reviewedAt": "2026-12-03T19:22:13.361Z",
+      "scope": "mature-visual",
+      "registryVersion": "review-a27aadd778db"
     }
   },
   "ownerRevisionReady": {
