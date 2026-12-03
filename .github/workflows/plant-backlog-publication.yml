@@ -1,0 +1,67 @@
+name: Publish validated plant backlog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/plant-backlog-publication.yml']
+permissions:
+  contents: write
+concurrency:
+  group: plant-backlog-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publish eligible drafts using repository validators
+        run: |
+          node --experimental-default-type=module plant-models/publish-drafts.mjs --apply > /tmp/plant-publish.log
+          node qa/growth-publication.mjs
+          node --experimental-default-type=module --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {execFileSync} from 'node:child_process';
+          import {plantModels,buildPlantModel} from './plant-models/registry.js';
+          const read=async p=>JSON.parse(await readFile(p,'utf8'));
+          const old=p=>JSON.parse(execFileSync('git',['show','HEAD:'+p],{encoding:'utf8'}));
+          const ledgerPath='plant-models/model-review-log.json',profilePath='plant-growth/reviewed-profiles.json',queuePath='plant-models/automation-queue.json';
+          const ledger=await read(ledgerPath),prior=old(ledgerPath),profiles=await read(profilePath),previousProfiles=old(profilePath),queue=await read(queuePath);
+          assert.deepEqual(ledger.ownerApproved,prior.ownerApproved);
+          assert.deepEqual(ledger.needsRevision,prior.needsRevision);
+          assert.deepEqual(ledger.ownerRevisionReady,prior.ownerRevisionReady);
+          assert.deepEqual(ledger.ownerRevisionNotes,prior.ownerRevisionNotes);
+          for(const [id,p] of Object.entries(previousProfiles.profiles))assert.deepEqual(profiles.profiles[id],p,id);
+          const report=await read('plant-publication-report.json');
+          const eligible=report.filter(x=>x.status==='eligible'),ids=new Set(),names=new Set();
+          const registry=new Map(plantModels.map(x=>[x.id,x]));
+          for(const p of plantModels){assert(!ids.has(p.id),p.id);assert(!names.has(p.scientific),p.scientific);ids.add(p.id);names.add(p.scientific);}
+          for(const p of eligible){
+            const m=registry.get(p.id);assert(m?.growthArchitecture&&m.status==='prototype'&&!m.integrated,p.id);
+            assert(ledger.publishedPending.includes(p.id)&&!ledger.ownerApproved.includes(p.id)&&!ledger.needsRevision.includes(p.id),p.id);
+            for(const development of [0,1]){const g=buildPlantModel(p.id,{detail:'low',development});assert(g.positions?.length&&g.positions.length===g.normals.length&&g.positions.length===g.colors.length,p.id);}
+            if(!queue.growthMigration.ageReady.includes(p.id))queue.growthMigration.ageReady.push(p.id);
+          }
+          if(eligible.length)await writeFile(queuePath,JSON.stringify(queue,null,2)+'\n');
+          console.log(JSON.stringify({published:eligible.length,registered:plantModels.length,approved:ledger.ownerApproved.length,pending:ledger.publishedPending.length,revision:ledger.needsRevision.length,holds:report.filter(x=>x.status!=='eligible').map(x=>({id:x.id,status:x.status,errors:x.errors}))},null,2));
+          JS
+      - name: Commit validated additions without overwriting concurrent changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- plant-models/registry.js plant-models/model-review-log.json plant-models/automation-queue.json plant-growth/reviewed-profiles.json species-mesh-lab/index.html
+          if git diff --cached --quiet; then echo 'No eligible additions.'; exit 0; fi
+          git commit -m 'Publish validated botanical prototype backlog'
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plant-backlog-publication-report
+          path: plant-publication-report.json
