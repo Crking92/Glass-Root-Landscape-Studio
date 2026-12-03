@@ -11,7 +11,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function tube(a,b,w,col=stemCol,k=L+2,tip=.7){if(Math.hypot(...sub(b,a))<1e-9)return;const axis=unit(sub(b,a)),u=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),v=cross(axis,u);for(let i=0;i<k;i++){let off=t=>add(mul(u,w*Math.cos(t)),mul(v,w*Math.sin(t))),x=off(i*T/k),y=off((i+1)*T/k);tri(add(a,x),add(a,y),add(b,mul(y,tip)),col);tri(add(a,x),add(b,mul(y,tip)),add(b,mul(x,tip)),col)}}
  function gem(o,w,h,col,k=L+3){for(let i=0;i<k;i++){const a=add(o,rad(i*T/k,0,w)),b=add(o,rad((i+1)*T/k,0,w));tri(add(o,[0,h,0]),a,b,col);tri(add(o,[0,-h*.6,0]),b,a,col)}}
  function leaf(o,a,len,w,shape='lance',rise=.14,col=green,back=col){
-  const u=unit(rad(a,rise,1)),v=rad(a+Math.PI/2,0,1),segments=L===1?3:L===2?5:8;
+  const u=unit(rad(a,rise,1)),v=rad(a+Math.PI/2,0,1),segments=L===1?2:L===2?4:7;
   let last;
   for(let j=0;j<=segments;j++){const t=j/segments,mid=add(o,add(mul(u,len*t),[0,-len*.18*t*t,0]));let f=shape==='delta'?Math.max(.015,(1-t)*(t<.28?t/.28:1)):Math.max(.015,Math.sin(Math.PI*t)**(shape==='round'?.65:1));if(shape==='serrate'&&j%2===1&&j!==segments)f*=.83;const q=w*f,row=[add(mid,mul(v,q)),add(mid,[0,q*.17,0]),add(mid,mul(v,-q))];if(last)for(let k=0;k<2;k++){panel(last[k],row[k],row[k+1],col,back);panel(last[k],row[k+1],last[k+1],col,back)}last=row}
  }
@@ -25,16 +25,16 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  }
  function nemFlower(o,z){if(fruit){gem(o,z*.37,z*.31,brown);for(let i=0;i<5;i++)leaf(o,i*T/5,z*.8,z*.10,'lance',.4);return}for(let i=0;i<5;i++)petal(o,i*T/5,z,z*.44,[.40,.46,.88],[.90,.94,.97],true);gem(o,z*.13,z*.18,[.92,.91,.82]);for(let i=0;i<5;i++)gem(add(o,rad(i*T/5,z*.24,z*.18)),z*.055,z*.06,[.24,.24,.35],4)}
  function primFlower(o,a,z){if(fruit){tube(o,add(o,rad(a,z*1.05,z*.18)),z*.10,brown,5,.9);return}let top=add(o,rad(a,z*1.6,z*.65));tube(o,top,z*.065,[.48,.60,.27],5,.9);for(let k=0;k<4;k++){leaf(top,k*T/4+a+Math.PI,z*.80,z*.09,'lance',-.45);petal(top,k*T/4+a,z,z*.52,[.99,.82,.19],[.98,.87,.38],true)}for(let k=0;k<8;k++)tube(top,add(top,rad(k*T/8,z*.34,z*.34)),z*.018,[.90,.72,.16],3);tube(top,add(top,[0,z*.54,0]),z*.02,cream,3);for(let k=0;k<4;k++)tube(add(top,[0,z*.54,0]),add(top,rad(k*T/4,z*.59,z*.16)),z*.017,cream,3)}
- function curled(o,a,z,kind){let prev=o;const n=count(5,L*3+8);for(let j=1;j<=n;j++){let t=j/n,ang=t*4.65,at=add(o,rad(a,z*(.3+.82*Math.sin(ang/1.4)),z*(.25+.68*(1-Math.cos(ang)))));tube(prev,at,z*.043,stemCol,3);prev=at;if(j%1===0){if(fruit){gem(add(at,[0,z*.07,0]),z*.075,z*.086,kind==='marble'?[.91,.89,.81]:brown,4)}else if(bloom){let az=a+j*1.1;if(kind==='marble'){corolla(at,az,z*.27,z*.065,[.90,.92,.79]);for(let k=0;k<3;k++)leaf(at,az+k*T/3,z*.13,z*.023,'lance',.1)}else{let tip=corolla(at,az,z*.10,z*.088,[.57,.45,.80]);for(let k=0;k<5;k++)tube(tip,add(tip,rad(k*T/5,z*.15,z*.078)),z*.009,[.77,.68,.88],3)}}}}
+ function curled(o,a,z,kind){let prev=o;const n=count(4,L===1?7:L*3+8);for(let j=1;j<=n;j++){let t=j/n,ang=t*4.65,at=add(o,rad(a,z*(.3+.82*Math.sin(ang/1.4)),z*(.25+.68*(1-Math.cos(ang)))));tube(prev,at,z*.043,stemCol,3);prev=at;if(j%1===0){if(fruit){gem(add(at,[0,z*.07,0]),z*.075,z*.086,kind==='marble'?[.91,.89,.81]:brown,4)}else if(bloom){let az=a+j*1.1;if(kind==='marble'){corolla(at,az,z*.27,z*.065,[.90,.92,.79]);for(let k=0;k<3;k++)leaf(at,az+k*T/3,z*.13,z*.023,'lance',.1)}else{let tip=corolla(at,az,z*.10,z*.088,[.57,.45,.80]);for(let k=0;k<5;k++)tube(tip,add(tip,rad(k*T/5,z*.15,z*.078)),z*.009,[.77,.68,.88],3)}}}}
  }
- function spike(o,a,z,kind){const n=count(3,L*2+6),height=z*(kind==='rock'?1:1.6);let prev=o;for(let j=1;j<=n;j++){let t=j/n,at=add(o,rad(a,height*t,z*.13*t*t));tube(prev,at,z*.026,stemCol,4);prev=at;const pairs=kind==='obedient'?2:2;for(let k=0;k<pairs;k++){let az=a+j*Math.PI/2+k*Math.PI,base=add(at,rad(az,z*.015,z*.05));if(fruit){gem(base,z*.065,z*.085,brown,4)}else if(bloom){corolla(base,az,z*(kind==='rock'?.24:.17)*(1-.3*t),z*(kind==='rock'?.037:.05),kind==='rock'?[.81,.10,.12]:[.78,.46,.65],true);leaf(at,az,z*.12,z*.018,'lance',.2)}}}}
+ function spike(o,a,z,kind){const n=count(3,L===1?5:L*2+6),height=z*(kind==='rock'?1:1.6);let prev=o;for(let j=1;j<=n;j++){let t=j/n,at=add(o,rad(a,height*t,z*.13*t*t));tube(prev,at,z*.026,stemCol,4);prev=at;const pairs=kind==='obedient'?2:2;for(let k=0;k<pairs;k++){let az=a+j*Math.PI/2+k*Math.PI,base=add(at,rad(az,z*.015,z*.05));if(fruit){gem(base,z*.065,z*.085,brown,4)}else if(bloom){corolla(base,az,z*(kind==='rock'?.24:.17)*(1-.3*t),z*(kind==='rock'?.037:.05),kind==='rock'?[.81,.10,.12]:[.78,.46,.65],true);leaf(at,az,z*.12,z*.018,'lance',.2)}}}}
  function basket(o,z){const g=fruit?[.67,.53,.34]:[.51,.56,.30];gem(o,z*.48,z*.28,g,6);for(let row=0;row<L+2;row++){const n=8+row*3;for(let k=0;k<n;k++){let a=k*T/n+row*.25,b=add(o,rad(a,-z*.20+row*z*.10,z*(.27+.055*row)));leaf(b,a,z*.32,z*.075,'lance',.7,[.69,.58,.35]);if(L>1)for(let j=-1;j<=1;j+=2)leaf(add(b,rad(a,z*.08,z*.14)),a+j*.5,z*.13,z*.025,'lance',.7,[.81,.71,.52])}}
   if(fruit){for(let k=0;k<L*12+12;k++){let a=k*2.399,b=add(o,rad(a,z*.22,z*.35*Math.sqrt((k+1)/(L*12+12))));tube(b,add(b,rad(a,z*.45,z*.10)),z*.011,pale,3)}return}
   let n=L*18+24;for(let k=0;k<n;k++){const a=k*2.399,t=Math.sqrt((k+.5)/n),b=add(o,rad(a,z*.21,z*.39*t)),top=add(b,rad(a,z*(.4-.12*t),z*.55*t));tube(b,top,z*.014,t<.48?cream:[.75,.42,.72],3,.65);for(let j=0;j<3;j++)petal(top,a+(j-1)*.50,z*.19,z*.027,t<.48?cream:[.76,.46,.76])}
  }
  function rosette(n,len){for(let j=0;j<n;j++){let a=j*2.399+r()*.2;leaf([0,.009,0],a,jitter(len),len*.12,'serrate',.28)}}
  if(cfg.type==='vine'){
-  const canes=count(2,L*3+4),nodes=count(4,L*4+7);for(let i=0;i<canes;i++){let a=i*2.399+r()*.4,prev=[0,.01,0];for(let j=1;j<=nodes;j++){const t=j/nodes,az=a+Math.sin(t*8+i)*.7,o=rad(az,H*(.1+.86*t),W*(.10+.28*t));tube(prev,o,H*.004*(1-.7*t),brown);prev=o;let dir=az+j*2.399,p=add(o,rad(dir,H*.018,H*.048));tube(o,p,H*.0009,stemCol,3);if(!dry){for(let k=0;k<5;k++){let angle=dir+(k-2)*.62,len=jitter(H*.065*(1-.13*Math.abs(k-2)));leaf(p,angle,len,len*.25,'serrate',.18,green,[green[0]*.82,green[1]*.86,green[2]*.84])}}
+  const canes=count(2,L===1?5:L*3+4),nodes=count(3,L===1?7:L*4+7);for(let i=0;i<canes;i++){let a=i*2.399+r()*.4,prev=[0,.01,0];for(let j=1;j<=nodes;j++){const t=j/nodes,az=a+Math.sin(t*8+i)*.7,o=rad(az,H*(.1+.86*t),W*(.10+.28*t));tube(prev,o,H*.004*(1-.7*t),brown);prev=o;let dir=az+j*2.399,p=add(o,rad(dir,H*.018,H*.048));tube(o,p,H*.0009,stemCol,3);if(!dry){for(let k=0;k<5;k++){let angle=dir+(k-2)*.62,len=jitter(H*.065*(1-.13*Math.abs(k-2)));leaf(p,angle,len,len*.25,'serrate',.18,green,[green[0]*.82,green[1]*.86,green[2]*.84])}}
     if(j%3===0){for(let k=0;k<3;k++){const tip=add(o,rad(az+k*.52,H*.012,H*.029));tube(o,tip,H*.0006,brown,3);gem(tip,H*.0018,H*.0006,brown,4)}}
     if(rep&&!dry&&j%4===0){const t=add(o,rad(dir,-H*.025,H*.023));tube(o,t,H*.0008,[.56,.21,.20],3);for(let k=0;k<L*3+4;k++){let p=add(t,rad(k*2.399,-H*.006*(k%3),H*.009*Math.sqrt((k+1)/(L*3+4))));tube(t,p,H*.0003,[.55,.24,.18],3);gem(p,H*(fall?.004:.0022),H*(fall?.004:.0022),fall?[.14,.19,.31]:[.72,.77,.47],5)}}
   }}
@@ -62,7 +62,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
   const stalk=count(2,L*2+7),bolt=rep?(.32+.68*d):(.16+.63*d);let prev=[0,.009,0],a=r()*T;
   for(let j=1;j<=stalk;j++){const t=j/stalk,at=rad(a,H*bolt*t,W*.035*t*t);tube(prev,at,H*.006*(1-.55*t),stemCol,L+3);prev=at;if(!dry)leaf(at,a+j*2.399,H*.25*(1-.65*t),H*.039*(1-.48*t),'serrate',.24);if(rep&&t>.52){const az=a+j*2.399;if(j===stalk||j===stalk-2||fruit)primFlower(at,az,.047*ss);else {let b=add(at,rad(az,.06*ss,.025*ss));tube(at,b,.003*ss);gem(b,.004*ss,.018*ss,[.64,.69,.28],5)}}}
  }else if(cfg.type==='rock'||cfg.type==='obedient'){
-  let n=count(2,L*4+5);for(let i=0;i<n;i++){let a=i*2.399+r()*.3,o=rad(a,.008,W*(.06+r()*(cfg.type==='rock'?.20:.27))),h=jitter(H*(cfg.type==='rock'?.70:.76)),lean=W*(cfg.type==='rock'?.21:.06)*(r()+.3),nodes=count(4,L*2+7),prev=o;
+  let n=count(2,L===1?5:L*4+5);for(let i=0;i<n;i++){let a=i*2.399+r()*.3,o=rad(a,.008,W*(.06+r()*(cfg.type==='rock'?.20:.27))),h=jitter(H*(cfg.type==='rock'?.70:.76)),lean=W*(cfg.type==='rock'?.21:.06)*(r()+.3),nodes=count(4,(L===1?6:L*2+7)),prev=o;
     for(let j=1;j<=nodes;j++){let t=j/nodes,at=add(o,rad(a,h*t,lean*t*t));tube(prev,at,H*(cfg.type==='rock'?.004:.0026)*(1-.65*t),cfg.type==='rock'&&j<3?brown:stemCol,cfg.type==='obedient'?4:L+3);prev=at;if(!dry||cfg.type==='rock'&&j%2===0){let len=H*(cfg.type==='rock'?.062:.13)*(1-.43*t);for(let k=0;k<2;k++)leaf(at,a+j*Math.PI/2+k*Math.PI,len,len*(cfg.type==='rock'?.30:.12),'serrate',.22)}}
     if(rep)spike(prev,a,H*(cfg.type==='rock'?.26:.14),cfg.type);
   }
@@ -92,32 +92,32 @@ export const metadata={
   ],
   "triangleCounts": {
     "leafy": {
-      "high": 38104,
-      "medium": 16932,
-      "low": 6720
+      "high": 33512,
+      "medium": 13732,
+      "low": 4672
     },
     "young": {
-      "high": 38104,
-      "medium": 16932,
-      "low": 6720
+      "high": 33512,
+      "medium": 13732,
+      "low": 4672
     },
     "mature": {
-      "high": 39624,
-      "medium": 18100,
-      "low": 7560
+      "high": 35032,
+      "medium": 14900,
+      "low": 5512
     },
     "fall": {
-      "high": 43224,
-      "medium": 19540,
-      "low": 7920
+      "high": 38032,
+      "medium": 15860,
+      "low": 5512
     },
     "dry": {
-      "high": 5828,
-      "medium": 3084,
-      "low": 1488
+      "high": 5228,
+      "medium": 2604,
+      "low": 1128
     }
   },
-  "tests": "Actual repository validator functions via connector JS evaluator: 75 base and 150 developmental cases; shared profile pass. Numerical checks passed; visual review pending.",
+  "tests": "Actual repository validator functions in connector JS evaluator: 75 base, 150 development, shared profile pass. Numerical checks passed; visual review pending.",
   "stageLabels": {
     "leafy": "Leafy",
     "young": "Young",
@@ -131,7 +131,7 @@ export const metadata={
   "architectureNote": "One taprooted base, progressively more nodes and lateral branches; seed recruitment only. Later calendar views represent replacement annuals, not same individual survival.",
   "growthProfile": {
     "scientific": "Nemophila phacelioides",
-    "habit": "Low branching, sprawling woodland annual with pinnately lobed leaves and five blue lobes surrounding a pale eye.",
+    "habit": "Sprawling annual, pinnately lobed leaves, five blue lobes with pale center",
     "reference": {
       "height": [
         0.328,
