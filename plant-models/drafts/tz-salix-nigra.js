@@ -62,7 +62,33 @@ export const metadata={
     ],
     "note": "Typically around 50 ft, upper limit 100 ft; not a weeping willow. Riparian seed recruitment not modeled. Unknown spread remains null. Zero lower bound denotes upper limit only. Design stock and timing estimated."
   },
-  "ready": false,
-  "tests": "Resumable: actual base, development and profile validators and counts pending; visual review pending.",
-  "triangleCounts": {}
+  "ready": true,
+  "tests": "Actual repository validator functions: 75 base, 150 development, profile errors 0. Visual/browser review pending. []",
+  "triangleCounts": {
+    "leafy": {
+      "high": 14400,
+      "medium": 5346,
+      "low": 2148
+    },
+    "young": {
+      "high": 20232,
+      "medium": 8706,
+      "low": 2988
+    },
+    "mature": {
+      "high": 20232,
+      "medium": 8706,
+      "low": 2988
+    },
+    "fall": {
+      "high": 14400,
+      "medium": 5346,
+      "low": 2148
+    },
+    "dry": {
+      "high": 5328,
+      "medium": 2826,
+      "low": 1428
+    }
+  }
 };
