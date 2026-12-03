@@ -31,7 +31,7 @@ export const metadata={
   "common": "Littleleaf Sumac",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=RHMI3",
   "morphology": "https://rangeplants.tamu.edu/plant/littleleaf-sumac/",
-  "notes": "Odd-pinnate minute foliage and orange-red fruit clusters. Disturbance resprouting documented; no continuous mat assumed. Low LOD uses enlarged leaf panels; reproductive details simplified. No visual review or county nativity reassessment.",
+  "notes": "Odd-pinnate minute foliage and orange-red fruit clusters. Disturbance resprouting documented; no continuous mat assumed. Low LOD uses enlarged leaf panels; reproductive details simplified. No visual review or county nativity reassessment. Mature seed-42 low LOD is 21,408 triangles; high is 278,376. Numerical budget passes, but optimize foliage aggregation for mass shrub placements and verify live frame rate.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early bloom",
@@ -77,7 +77,33 @@ export const metadata={
     ],
     "note": "Height reference from linked authorities; zero denotes unknown lower bound of explicit maximum. Width unknown; target, stock and timing estimates only. Nativity unchanged; BONAP verification outstanding."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: repository base/development and Studio profile validation pending; no ready claim."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 271200,
+      "medium": 85120,
+      "low": 19680
+    },
+    "young": {
+      "high": 278376,
+      "medium": 89212,
+      "low": 21408
+    },
+    "mature": {
+      "high": 278376,
+      "medium": 89212,
+      "low": 21408
+    },
+    "fall": {
+      "high": 278376,
+      "medium": 89212,
+      "low": 21408
+    },
+    "dry": {
+      "high": 2400,
+      "medium": 1920,
+      "low": 1440
+    }
+  },
+  "tests": "75 base + 150 developmental cases passed using actual repository validator functions via JavaScript evaluator; zero errors/warnings. Studio validProfile and validPublished passed. Default mature equals explicit mature in tested cases. Visual/browser review pending."
 };
