@@ -1395,6 +1395,48 @@
         ]
       ],
       "note": "Wildflower Center gives 3–10 ft height; Austin gives 8–15 ft height and 6–8 ft spread. Retain existing 8 x 5 ft design for managed landscape; 5 ft spread is narrower than Austin's range and is not a natural maximum. Initial sizes and five-year timing are editable estimates. Texas A&M calls foliage evergreen while Wildflower Center and Williamson County flora describe deciduous leaves; model includes an illustrative winter leafless state."
+    },
+    "tz-quercus-muehlenbergii": {
+      "scientific": "Quercus muehlenbergii",
+      "habit": "Medium to large deciduous oak with rounded spreading crown and strong scaffold limbs",
+      "reference": {
+        "height": [
+          40,
+          50
+        ],
+        "spread": [
+          40,
+          50
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 50,
+        "spread": 45,
+        "initialHeight": 10,
+        "initialSpread": 5,
+        "heightYears": 35,
+        "spreadYears": 40
+      },
+      "sources": [
+        [
+          "Texas Tech Woody Plant Finder",
+          "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/woody-info/Quercus_muehlenbergii.php"
+        ],
+        [
+          "Texas A&M Forest Service",
+          "https://texastreeid.tfs.tamu.edu/content/TreeDetails/?id=101"
+        ],
+        [
+          "Austin Watershed Protection",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/oak-chinquapin"
+        ],
+        [
+          "USDA Forest Service FEIS",
+          "https://research.fs.usda.gov/feis/species-reviews/quemue"
+        ]
+      ],
+      "note": "TTU landscape size 40–50 ft tall and wide; Austin 50–70+ ft height and 30–40 ft spread. Existing 50 x 45 ft design retained. Installation dimensions and 35/40-year target timing editable estimates, not measured local rates."
     }
   }
 }
