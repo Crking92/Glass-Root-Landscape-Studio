@@ -68,19 +68,7 @@
     "p5",
     "tz-colubrina-texensis",
     "tz-celtis-ehrenbergiana",
-    "tz-cotinus-obovatus"
-  ],
-  "publishedPending": [
-    "tz-achillea-millefolium",
-    "tz-acmella-oppositifolia-var-repens",
-    "tz-acourtia-runcinata",
-    "tz-acourtia-wrightii",
-    "tz-amorpha-canescens",
-    "tz-andropogon-glomeratus",
-    "tz-andropogon-virginicus",
-    "tz-aquilegia-canadensis",
-    "tz-argemone-polyanthemos",
-    "tz-aristolochia-erecta",
+    "tz-cotinus-obovatus",
     "tz-wedelia-acapulcensis-var-hispida",
     "tz-yucca-rupicola",
     "tz-sabal-minor",
@@ -92,6 +80,18 @@
     "tz-oenothera-lindheimeri",
     "supp-lippia-graveolens",
     "supp-nassella-tenuissima"
+  ],
+  "publishedPending": [
+    "tz-achillea-millefolium",
+    "tz-acmella-oppositifolia-var-repens",
+    "tz-acourtia-runcinata",
+    "tz-acourtia-wrightii",
+    "tz-amorpha-canescens",
+    "tz-andropogon-glomeratus",
+    "tz-andropogon-virginicus",
+    "tz-aquilegia-canadensis",
+    "tz-argemone-polyanthemos",
+    "tz-aristolochia-erecta"
   ],
   "needsRevision": [
     "tz-bernardia-myricifolia",
