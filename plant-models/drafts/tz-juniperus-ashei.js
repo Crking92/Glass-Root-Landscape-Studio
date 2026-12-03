@@ -80,7 +80,33 @@ export const metadata={
     ],
     "note": "Height from Wildflower Center; Rarely exceeds 30 ft. Spread unverified. Zero denotes unspecified lower bound. Targets, stock and maturation timing are illustrative editable estimates, not measured growth rates. Nativity unchanged; independent county BONAP verification outstanding."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full repository base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 243184,
+      "medium": 22998,
+      "low": 8342
+    },
+    "young": {
+      "high": 251464,
+      "medium": 27222,
+      "low": 9998
+    },
+    "mature": {
+      "high": 251464,
+      "medium": 27222,
+      "low": 9998
+    },
+    "fall": {
+      "high": 251464,
+      "medium": 27222,
+      "low": 9998
+    },
+    "dry": {
+      "high": 243184,
+      "medium": 22998,
+      "low": 8342
+    }
+  },
+  "tests": "Actual repository validators: 75 base, 150 development, validProfile=true, validPublished=true; errors/warnings []. Visual review pending."
 };
