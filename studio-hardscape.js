@@ -8,7 +8,7 @@ import './studio-rustic.js?v=1';
 import './studio-deck.js?v=5';
 import './studio-pergola.js?v=2';
 import './studio-gazebo.js?v=1';
-import './studio-pavilion.js?v=1';
+import './studio-pavilion.js?v=2-colors';
 import './studio-sail.js?v=1';
 import './studio-crossing.js?v=2';
 import './studio-assembly.js?v=1';
@@ -18,7 +18,7 @@ import './studio-access.js?v=2-curbramp';
 import './studio-drainage.js?v=1';
 import './studio-irrigation.js?v=2-municipal-irrigation';
 import './studio-landscape-lights.js?v=4-commercial';
-import './studio-yard-objects.js?v=13-music';
+import './studio-yard-objects.js?v=14-parkrooms';
 import './studio-growing.js?v=3';
 // Procedural hardscape kit. Local dimensions are normalized to the saved w, h, height.
 const shadeFrameColors={cedar:'#a77c4f',darkwood:'#68533e',white:'#e2e3d7',steel:'#4e5656'};

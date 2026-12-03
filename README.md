@@ -1262,3 +1262,6 @@ Two original editable multi-pod climbing concepts (larger and junior) add hexago
 
 ### Smaller playground equipment
 The Playground equipment catalog now includes an original double spring rocker, outdoor metallophone and standing drum. All are editable static concepts with reusable plan/thumbnail/3D representations; they do not reproduce manufacturer geometry, play motion, audio, or certified safety clearances. See `qa/playground-equipment.mjs`. Browser verification remains pending.
+
+### Municipal park shade and amenities
+Pavilions support a blue roof and dark-green frame in the existing customizable pavilion builder. The municipal catalog includes an exterior-only masonry restroom/storage module with two doors, intended to be paired with a pavilion or other roof. Green and blue synthetic playground turf swatches are distinct from living native turf. These are visualization concepts, not building or playground safety specifications. Focused geometry and catalog checks are in `qa/park-structures.mjs`; browser review pending.

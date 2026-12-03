@@ -17,6 +17,7 @@ const rows=[
 ['playdoublerocker','Double spring playground rocker (concept)',3.8,2.4,2.7,'#63877c'],
 ['playmetallophone','Outdoor metallophone (concept)',3.6,1.8,3.4,'#527e91'],
 ['playdrum','Outdoor standing drum (concept)',2.4,1.7,2.8,'#628c70'],
+['parkrestroom','Park restroom / storage masonry enclosure (concept)',16,12,9,'#b9aa87'],
 ['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
 ['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
 ['brickcapcolumn','Brick column with limestone cap',2.5,2.5,5,'#a56c55'],
@@ -114,6 +115,22 @@ else if(k==='parkfountain'){
  p('pedestal',stone,0,.77,0,.10,.21,.10);cy(rim,0,.90,0,.065,.07,.065);
  for(let j=0;j<(detail?12:6);j++){const t=j*2*Math.PI/(detail?12:6);cy('#a8c9cb',.155*Math.cos(t),.42,.155*Math.sin(t),.009,.40,.009);out.at(-1).opacity=.75;}
  cy('#b8d2d0',0,.965,0,.012,.07,.012);out.at(-1).opacity=.75;
+}
+else if(k==='parkrestroom'){
+ // Reusable exterior-only masonry room module, designed to sit under a separate pavilion.
+ const block='#b6a785',mortar='#d0c4aa',green='#345a45',trim='#4c5a4b',floor='#8e9086';
+ b(floor,0,.025,0,1,.05,1);
+ const rows=Math.max(2,Math.min(22,Math.round(o.height/.67))),n=Math.max(2,Math.min(22,Math.round(o.w/1.4))),m=Math.max(2,Math.min(22,Math.round(o.h/1.4)));
+ const thick=Math.min(.6/o.h,.09),wall=Math.min(.6/o.w,.09),doorW=Math.min(3.2/o.w,.32),doorH=Math.min(7/o.height,.84);
+ b(mortar,0,.515,.47,1,.94,thick);for(const s of [-1,1])b(mortar,s*.47,.515,0,wall,.94,1);
+ if(detail)for(let j=0;j<rows;j++){
+  const y=.05+(j+.5)*.94/rows;
+  for(let i=0;i<n;i++){const x=-.5+(i+.5)/n;b(block,x,y,.485,.95/n,.92*.94/rows,thick*.8);}
+  for(let i=0;i<m;i++){const z=-.5+(i+.5)/m;for(const s of [-1,1])b(block,s*.485,y,z,wall*.8,.92*.94/rows,.95/m);}
+ }
+ const gaps=[-.25,.25];for(const x of gaps){b(green,x,.05+doorH/2,-.482,doorW,doorH,.04);b(trim,x,.05+doorH,-.487,doorW+.025,.025,.035);for(const s of [-1,1])b(trim,x+s*doorW*.51,.05+doorH/2,-.487,.012,doorH,.035);b('#c2c8ba',x+doorW*.32,.05+doorH*.48,-.508,.05/o.w,.07/o.height,.02);b('#e4e2d5',x,.05+doorH+.055,-.50,.06,.055,.014);}
+ const edges=[-.5,-.25-doorW/2,-.25+doorW/2,.25-doorW/2,.25+doorW/2,.5];for(let j=0;j<edges.length-1;j++){const a=edges[j],z=edges[j+1],door=j%2===1,y=door?.05+doorH:.05,H=.99-y;if(H>0)b(block,(a+z)/2,y+H/2,-.47,z-a,H,thick);}
+ b('#a69b82',0,.985,0,1,.03,1);
 }
 else if(k==='playdoublerocker'||k==='playmetallophone'||k==='playdrum'){
  // Original static concepts, no proprietary geometry, play dynamics or safety specification.
