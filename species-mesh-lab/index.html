@@ -80,7 +80,7 @@ function run(reviewData){
  function mark(status){
  const e=byId.get(selectedId);if(!ledgerOk||!e)return;
  if(status==="approved"&&Number(el("development").value)!==1&&e.growthArchitecture){el("reviewStatus").textContent="Switch Development to Mature structure before approving the mature model.";return}
- decisions[e.id]={scientific:e.scientific,common:e.common,status,basis:baseReview(ledger,e.id),note:el("reviewNote").value.trim(),reviewedAt:new Date().toISOString(),scope:"mature-visual",registryVersion:document.querySelector('script[type="module"]').textContent.match(/registry\\.js\\?v=([^"']+)/)?.[1]||"unknown"};
+ decisions[e.id]={scientific:e.scientific,common:e.common,status,basis:baseReview(ledger,e.id),note:el("reviewNote").value.trim(),reviewedAt:new Date().toISOString(),scope:"mature-visual",registryVersion:document.querySelector('script[type="module"]').textContent.match(/registry\.js\?v=([^"']+)/)?.[1]||"unknown"};
  save();filterSpecies();
  }
  el("approveModel").onclick=()=>mark("approved");el("reviseModel").onclick=()=>mark("revision");
