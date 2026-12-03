@@ -61,7 +61,10 @@ const playThemes={original:'Original colors',coastal:'Teal, silver & blue',woodl
 const themeKinds=['playtower','playclimber','playhexlarge','playhexjunior','playswingbelt','playswingmixed','playroundabout','playroundaboutcanopy','playdoublerocker','playmetallophone','playdrum'];
 const roleColors={coastal:{frame:'#b8c4c5',accent:'#149eae',panel:'#e2e7e3',slide:'#1561a0',dark:'#252c30',roof:'#245bb0'},woodland:{frame:'#54644e',accent:'#a48757',panel:'#cfc5a8',slide:'#647a4e',dark:'#333e34',roof:'#486545'},bright:{frame:'#69767b',accent:'#e8b331',panel:'#e55342',slide:'#276bb4',dark:'#343841',roof:'#276bb4'}};
 const sourceRoles={ '#586964':'frame','#c9a44c':'accent','#4e5957':'dark','#7e9691':'slide','#555c57':'dark','#bba348':'panel','#59696b':'frame','#a0a7a5':'frame','#353d3c':'dark','#517f88':'accent','#647775':'frame','#668c92':'panel','#39494a':'dark','#899694':'frame','#4d8783':'accent','#d1ad4f':'panel','#507e94':'slide','#687573':'frame','#394341':'dark','#528378':'accent','#aa8059':'frame','#5b6764':'frame','#b98d59':'dark','#a5b3a0':'slide','#817052':'roof','#6b7772':'frame','#ae8a5d':'accent','#168f9c':'accent','#245bb0':'roof','#e2e7e3':'panel'};
-function valid(o){if(o.playTheme!==undefined&&!(o.type==='hard'&&themeKinds.includes(o.kind)&&Object.hasOwn(playThemes,o.playTheme)))return false;const a=o.sign;return a===undefined||o.type==='hard'&&o.kind==='monumentsign'&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='title'||k==='subtitle'?typeof a[k]==='string'&&a[k].length<=32&&/^[A-Za-z0-9 &.'-]*$/.test(a[k]):k==='panel'?Object.hasOwn(signPanels,a[k]):k==='letters'&&Object.hasOwn(signLetters,a[k]));}
+const swingSeatTypes={belt:'Belt seat',toddler:'Enclosed toddler bucket',harness:'Molded harness seat'};
+const swingKinds=['playswingbelt','playswingmixed'];
+const swingSeats=o=>o.swingSeats|| (o.kind==='playswingmixed'?['belt','belt','harness','harness']:['belt','belt','belt','belt']);
+function valid(o){if(o.swingSeats!==undefined&&!(o.type==='hard'&&swingKinds.includes(o.kind)&&Array.isArray(o.swingSeats)&&o.swingSeats.length===4&&o.swingSeats.every(v=>Object.hasOwn(swingSeatTypes,v))))return false;if(o.playTheme!==undefined&&!(o.type==='hard'&&themeKinds.includes(o.kind)&&Object.hasOwn(playThemes,o.playTheme)))return false;const a=o.sign;return a===undefined||o.type==='hard'&&o.kind==='monumentsign'&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>k==='title'||k==='subtitle'?typeof a[k]==='string'&&a[k].length<=32&&/^[A-Za-z0-9 &.'-]*$/.test(a[k]):k==='panel'?Object.hasOwn(signPanels,a[k]):k==='letters'&&Object.hasOwn(signLetters,a[k]));}
 // Linked spans are visualization-only; the pole positions and heights are design inputs.
 function validUtility(o){const a=o.utilityLink,p=o.wireProfile;
  if(a===undefined&&p===undefined)return true;
@@ -242,6 +245,31 @@ else if(k==='playswingbelt'||k==='playswingmixed'){
  for(const x of [-.46,0,.46])for(const z of [-.43,.43]){beam([x,.025,z],[x,.94,0],tube,frame);cy('#8b9390',x,.012,z,tube*1.7/o.w,.024,tube*1.7/o.h);}
  b(frame,0,.96,0,.96,tube*1.35/o.height,tube*1.35/o.h);
  for(const [i,x] of [-.34,-.12,.12,.34].entries()){
+  if(o.swingSeats){
+   const type=swingSeats(o)[i],toddler=type==='toddler',harness=type==='harness',sw=Math.min(toddler?.875:harness?1.75:26/12,o.w*.15),sd=Math.min(toddler?.75:harness?1.45:7/12,o.h*.24),seatY=.18,xx=sw/o.w,zz=sd/o.h,th=Math.min(.07,o.height*.015),color=harness?accent:seat;
+   for(const s of [-1,1]){
+    const dx=s*xx*.44,lo=seatY+(toddler?.14:harness?.12:.025),hi=.93;
+    beam([x+dx,lo,0],[x+dx,hi,0],Math.min(.045,o.w*.006),chain);
+    cy('#505c5d',x+dx,.937,0,.14/o.w,.045,.14/o.h);
+   }
+   if(type==='belt'){
+    for(let j=0;j<9;j++){const u=(j-4)/4;b(seat,x+u*xx*.44,seatY+.035*u*u,0,xx/8,th/o.height,zz);}
+   }else if(toddler){
+    b(seat,x,seatY,0,xx,th/o.height,zz);
+    b(seat,x,seatY+.09,-zz*.42,xx,.18,.10*zz);
+    for(const s of [-1,1])b(seat,x+s*xx*.44,seatY+.065,0,xx*.12,.13,zz);
+    b(seat,x,seatY+.145,zz*.43,xx,.045,zz*.12);
+    b(seat,x,seatY+.075,zz*.41,xx*.16,.15,zz*.15);
+    for(const s of [-1,1])b(seat,x+s*xx*.45,seatY+.17,0,xx*.16,.04,zz*.72);
+   }else{
+    b(color,x,seatY,0,xx,th/o.height,zz);
+    b(color,x,seatY+.16,-zz*.42,xx,.32,zz*.12);
+    for(const s of [-1,1]){b(color,x+s*xx*.44,seatY+.09,0,xx*.13,.18,zz);beam([x+s*xx*.38,seatY+.30,-zz*.35],[x+s*xx*.30,seatY+.13,zz*.40],Math.min(.13,o.height*.025),color);}
+    b(seat,x,seatY+.13,zz*.40,xx*.72,.055,zz*.13);
+    b(seat,x,seatY+.065,zz*.30,xx*.16,.13,zz*.20);
+   }
+   continue;
+  }
   const adaptive=k==='playswingmixed'&&i>=2,sw=Math.min(adaptive?2.1:1.8,o.w*.16),sd=Math.min(adaptive?1.65:.68,o.h*.25),y=.18,half=sw*.43/o.w,base=adaptive?accent:seat;
   for(const sign of [-1,1]){const xx=x+half*sign;cy(chain,xx,.57,0,.055/o.w,.73,.055/o.h);cy('#505c5d',xx,.937,0,.14/o.w,.045,.14/o.h);}
   if(adaptive){b(base,x,y,0,sw/o.w,.11/o.height,sd/o.h);b(base,x,y+.15,-sd*.42/o.h,sw/o.w,.30,.15/o.h);for(const s of [-1,1])b(base,x+s*sw*.46/o.w,y+.065,0,.13/o.w,.14,sd/o.h);b(seat,x,y+.055,sd*.36/o.h,sw*.8/o.w,.06/o.height,.09/o.h);}
@@ -435,4 +463,4 @@ function draw(ctx,o,project,is3d=false){ctx.save();
   ctx.setLineDash([3,3]);ctx.strokeStyle='#526261';for(const x of [-.16,.16]){ctx.beginPath();ctx.moveTo(...project(x*o.w,-o.h/2,0));ctx.lineTo(...project(x*o.w,o.h/2,0));ctx.stroke();}ctx.restore();return;
  }
 for(const a of parts(o).sort((a,b)=>a.y-b.y)){const co=Math.cos(a.turn),si=Math.sin(a.turn),ring=(['cylinder','bowl','pedestal','pot-shell','water-tank'].includes(a.shape)?Array.from({length:16},(_,i)=>[.5*Math.cos(i*Math.PI/8),.5*Math.sin(i*Math.PI/8)]):a.shape==='tropical-leaf'?[[0,-.5],[-.35,-.25],[-.5,.04],[-.28,.32],[0,.5],[.28,.32],[.5,.04],[.35,-.25]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]).map(([x,z])=>[a.x*o.w+x*a.w*o.w*co-z*a.d*o.h*si,a.z*o.h+x*a.w*o.w*si+z*a.d*o.h*co]);const poly=pts=>{ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fillStyle=a.color;ctx.fill();ctx.strokeStyle='#39372b66';ctx.lineWidth=.65;ctx.stroke();};const lo=(a.y-a.h/2)*o.height,hi=(a.y+a.h/2)*o.height,A=ring.map(v=>project(...v,is3d?lo:0)),B=ring.map(v=>project(...v,is3d?hi:0));if(is3d)for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],A[j],B[j],B[i]]);}poly(B);}ctx.restore();}
-g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid,validUtility,reconcileUtilities,playThemes,themeKinds,moundVertices};})(globalThis);
+g.StudioYardObjects={catalog,kinds,parts,draw,signStyle,signPanels,signLetters,valid,validUtility,reconcileUtilities,playThemes,themeKinds,moundVertices,swingKinds,swingSeats,swingSeatTypes};})(globalThis);
