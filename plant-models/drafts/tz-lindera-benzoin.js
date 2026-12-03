@@ -69,7 +69,33 @@ export const metadata={
     ],
     "note": "Tennessee Extension reports 6–12 ft height and width. Dioecious; only even seeds illustrate female fruiting (requires pollination). Early stage represents spring flowers before foliage. No verified continuous colony mechanism. Stock, design and timing estimates, not field measurements."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Resumable: actual base/development/shared profile validators and triangle counts pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 11520,
+      "medium": 5068,
+      "low": 1220
+    },
+    "young": {
+      "high": 23040,
+      "medium": 9198,
+      "low": 1790
+    },
+    "mature": {
+      "high": 11520,
+      "medium": 5068,
+      "low": 1220
+    },
+    "fall": {
+      "high": 15840,
+      "medium": 7308,
+      "low": 1640
+    },
+    "dry": {
+      "high": 4320,
+      "medium": 1918,
+      "low": 620
+    }
+  },
+  "tests": "Actual repo validators: 75 base, 150 development, profile errors 0; shared profile/proposed database true; visual review pending. []"
 };

@@ -70,7 +70,33 @@ export const metadata={
     ],
     "note": "Wildflower Center expert response 3–6 ft height; spread unknown. Preserve Mahonia swaseyi palette name despite alternate Berberis treatment. No verified continuous colony mechanism. Stock, design and timing estimates, not field measurements."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Resumable: actual base/development/shared profile validators and triangle counts pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 110731,
+      "medium": 48704,
+      "low": 7083
+    },
+    "young": {
+      "high": 136651,
+      "medium": 58784,
+      "low": 8703
+    },
+    "mature": {
+      "high": 136651,
+      "medium": 58784,
+      "low": 8703
+    },
+    "fall": {
+      "high": 128011,
+      "medium": 54864,
+      "low": 7983
+    },
+    "dry": {
+      "high": 110731,
+      "medium": 48704,
+      "low": 7083
+    }
+  },
+  "tests": "Actual repo validators: 75 base, 150 development, profile errors 0; shared profile/proposed database true; visual review pending. []"
 };
