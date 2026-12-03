@@ -90,7 +90,33 @@ export const metadata={
     ],
     "note": "Height reference from Wildflower Center herbarium; Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 12992,
+      "medium": 9856,
+      "low": 6720
+    },
+    "young": {
+      "high": 34832,
+      "medium": 25648,
+      "low": 16464
+    },
+    "mature": {
+      "high": 34832,
+      "medium": 25648,
+      "low": 16464
+    },
+    "fall": {
+      "high": 36848,
+      "medium": 28336,
+      "low": 19824
+    },
+    "dry": {
+      "high": 25088,
+      "medium": 19712,
+      "low": 14336
+    }
+  },
+  "tests": "Actual repository validator functions in JavaScript: 75 base, 150 developmental cases; validProfile=true; validPublished=true; errors/warnings []; visual/browser review pending."
 };

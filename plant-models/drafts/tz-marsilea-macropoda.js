@@ -93,7 +93,33 @@ export const metadata={
     ],
     "note": "Height reference from City of Austin; Spread reference from same source; zero lower bound denotes unspecified minimum. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 8512,
+      "medium": 4928,
+      "low": 2240
+    },
+    "young": {
+      "high": 8512,
+      "medium": 4928,
+      "low": 2240
+    },
+    "mature": {
+      "high": 8512,
+      "medium": 4928,
+      "low": 2240
+    },
+    "fall": {
+      "high": 12880,
+      "medium": 7392,
+      "low": 3248
+    },
+    "dry": {
+      "high": 3032,
+      "medium": 2832,
+      "low": 2360
+    }
+  },
+  "tests": "Actual repository validator functions in JavaScript: 75 base, 150 developmental cases; validProfile=true; validPublished=true; errors/warnings []; visual/browser review pending."
 };

@@ -86,7 +86,33 @@ export const metadata={
     ],
     "note": "Height reference from UT Williamson County flora; Converted typical 30–120 cm; source also reports smaller and taller outliers. Width not verified. Height zero lower bound denotes unknown minimum of stated upper limit. Editable design target, stock and timing are estimates. County nativity unchanged, BONAP not independently reviewed."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: full base/development/profile checks pending."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 1856,
+      "medium": 1408,
+      "low": 960
+    },
+    "young": {
+      "high": 3752,
+      "medium": 2776,
+      "low": 1800
+    },
+    "mature": {
+      "high": 3752,
+      "medium": 2776,
+      "low": 1800
+    },
+    "fall": {
+      "high": 3992,
+      "medium": 3016,
+      "low": 2040
+    },
+    "dry": {
+      "high": 2312,
+      "medium": 1784,
+      "low": 1256
+    }
+  },
+  "tests": "Actual repository validator functions in JavaScript: 75 base, 150 developmental cases; validProfile=true; validPublished=true; errors/warnings []; visual/browser review pending."
 };
