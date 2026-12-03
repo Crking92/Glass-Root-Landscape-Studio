@@ -14,7 +14,7 @@ function ball(p,x,y,c){const n=6+L*2;for(let i=0;i<n;i++){const q=a(p,rad(i*T/n,
 function lip(p,q,sz,c){const end=a(p,rad(q,sz*.75,sz*.12)),hood=a(end,[0,sz*.23,0]),lo=a(end,rad(q,sz*.42,-sz*.24)),x=rad(q+T/4,sz*.24,0);tube(p,end,sz*.13,sz*.19,c,4+L);quad(end,a(hood,x),a(hood,rad(q,sz*.28,0)),sub(hood,x),tone(c,.80));quad(end,a(lo,x),a(lo,rad(q,sz*.15,0)),sub(lo,x),tone(c,1.12));}
 function petals(p,q,sz,c){ball(p,sz*.20,sz*.16,[.65,.48,.12]);for(let i=0;i<5;i++){const z=q+i*T/5,x=rad(z+T/4,sz*.23,0),mid=a(p,rad(z,sz*.58,.003)),tip=a(p,rad(z,sz,.004));quad(p,a(mid,x),tip,sub(mid,x),c);}}
 if(M==='elder'){
-const branches=Math.round(4+9*d),nodes=Math.round(3+3*d);for(let i=0;i<branches;i++){const q=i*2.399963+j(-.3,.3),root=rad(q,W*.075*(.5+.5*d),0),h=H*j(.65,1)*(.7+.3*d),w=W*j(.48,.86);let prev=root;for(let k=1;k<=nodes;k++){const t=k/nodes,p=a(root,rad(q+j(-.12,.12),w*t,h*Math.sin(t*1.8)));tube(prev,p,H*.009*(1-.83*t),H*.006*(1-.86*t),wood,5);if(k>=2)for(let v=0;v<1+L;v++){const z=q+(v%2?1:-1)*j(.6,1.5),tip=a(p,rad(z,W*.15,H*.06));tube(p,tip,.009,.003,wood,4);if(!dry)for(let n=0;n<3+L;n++){const at=a(p,m(sub(tip,p),(n+.5)/(3+L)));for(const side of [-1,1])compound(at,z+side*1.2,.21*(L===0?1.3:1),.031,3,true);}if((bloom||fall)&&r()<.45){const ct=6+L*4;for(let f=0;f<ct;f++){const angle=z+f*2.399963,at=a(tip,rad(angle,.095*Math.sqrt((f+.5)/ct),.023));tube(tip,at,.0018,.0006,stem,3);if(fall)ball(at,.005,.005,[.16,.12,.22]);else petals(at,angle,.006,[.92,.92,.80]);}}}prev=p;}}
+const branches=Math.round(4+9*d),nodes=Math.round(3+3*d);for(let i=0;i<branches;i++){const q=i*2.399963+j(-.3,.3),root=rad(q,W*.075*(.5+.5*d),0),h=H*j(.65,1)*(.7+.3*d),w=W*j(.48,.86);let prev=root;for(let k=1;k<=nodes;k++){const t=k/nodes,p=a(root,rad(q+j(-.12,.12),w*t,h*Math.sin(t*1.8)));tube(prev,p,H*.009*(1-.83*t),H*.006*(1-.86*t),wood,5);if(k>=2)for(let v=0;v<[1,2,2][L];v++){const z=q+(v%2?1:-1)*j(.6,1.5),tip=a(p,rad(z,W*.15,H*.06));tube(p,tip,.009,.003,wood,4);if(!dry)for(let n=0;n<[1,2,3][L];n++){const at=a(p,m(sub(tip,p),(n+.5)/[1,2,3][L]));for(const side of [-1,1])compound(at,z+side*1.2,.21*(L===0?1.3:1),.031,3,true);}if((bloom||fall)&&r()<.45){const ct=6+L*4;for(let f=0;f<ct;f++){const angle=z+f*2.399963,at=a(tip,rad(angle,.095*Math.sqrt((f+.5)/ct),.023));tube(tip,at,.0018,.0006,stem,3);if(fall)ball(at,.005,.005,[.16,.12,.22]);else petals(at,angle,.006,[.92,.92,.80]);}}}prev=p;}}
 }else{
 const roots=M==='skull'?Math.round(2+7*d):M==='lyre'?Math.round(1+2*d):1;
 for(let i=0;i<roots;i++){const q=i*2.399963+j(-.1,.1),root=i?rad(q,W*.68*Math.sqrt(i/roots),0):[0,0,0],count=Math.round((M==='azure'?12:M==='senna'?9:M==='skull'?3:4)*(.34+.66*d)),nodes=Math.round((M==='senna'?8:6)*(.6+.4*d));
@@ -32,7 +32,7 @@ export const metadata={
   "common": "Black Elderberry",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=SANI4",
   "morphology": "https://ask.ifas.ufl.edu/publication/ST578",
-  "notes": "Opposite compound leaves, flat white cymes and dark fruit clusters. Regional American elderberry suckers; UF treats it as S. nigra subsp. canadensis. Do not infer European elderberry eligibility. Hold publication until regional taxonomic scope and reference sizes resolved. Simplified leaf panels and reproductive geometry; no visual review or county nativity reassessment.",
+  "notes": "Opposite compound leaves, flat white cymes and dark fruit clusters. Regional American elderberry suckers; UF treats it as S. nigra subsp. canadensis. Do not infer European elderberry eligibility. Hold publication until regional taxonomic scope and reference sizes resolved. Simplified leaf panels and reproductive geometry; no visual review or county nativity reassessment. Reduced twig and compound-leaf spray counts at lower LOD to improve geometry cost; visual density needs review.",
   "stageLabels": {
     "leafy": "Vegetative",
     "young": "Early bloom",
@@ -72,6 +72,32 @@ export const metadata={
     "note": "Exact palette name preserved; regional subspecies and applicable reference dimensions unresolved. All target sizes and timing estimated."
   },
   "ready": false,
-  "triangleCounts": {},
-  "tests": "RESUMABLE: repository base/development and Studio profile validation pending; no ready claim. Exact-taxon size and regional scope unresolved."
+  "triangleCounts": {
+    "leafy": {
+      "high": 170300,
+      "medium": 85020,
+      "low": 14820
+    },
+    "young": {
+      "high": 199028,
+      "medium": 102620,
+      "low": 20196
+    },
+    "mature": {
+      "high": 199028,
+      "medium": 102620,
+      "low": 20196
+    },
+    "fall": {
+      "high": 191048,
+      "medium": 97120,
+      "low": 18276
+    },
+    "dry": {
+      "high": 1820,
+      "medium": 1820,
+      "low": 1300
+    }
+  },
+  "tests": "RESUMABLE HOLD: Actual repository base validator 75 cases, errors [], warnings []. Development validator 0 cases; blocked before architecture testing: Reference ranges missing or invalid; unknowns must be null; at least one measured range required. Confirm regional interpretation of exact palette taxon, source reference height/spread (without changing native status), rerun development and Studio profile gates, inspect crown density visually. No publication or approval."
 };
