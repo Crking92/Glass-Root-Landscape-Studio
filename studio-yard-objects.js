@@ -19,6 +19,9 @@ const rows=[
 ['playmetallophone','Outdoor metallophone (concept)',3.6,1.8,3.4,'#527e91'],
 ['playdrum','Outdoor standing drum (concept)',2.4,1.7,2.8,'#628c70'],
 ['playmoundtunnel','Synthetic turf play mound with crawl tunnel (concept)',10,10,3.2,'#d9b329'],
+['playtrackride','Two-way overhead playground track ride (concept)',34,5,10,'#168f9c'],
+['playagejunior','Playground welcome sign — ages 2–5',1.5,.4,3.5,'#687573'],
+['playagesenior','Playground welcome sign — ages 5–12',1.5,.4,3.5,'#687573'],
 ['parkrestroom','Park restroom / storage masonry enclosure (concept)',16,12,9,'#b9aa87'],
 ['ironpicketfence','Decorative metal picket fence — white',8,.35,4,'#e4e3da'],
 ['darkpicketfence','Decorative metal picket fence — charcoal',8,.35,4,'#343b38'],
@@ -134,6 +137,22 @@ else if(k==='parkfountain'){
  p('pedestal',stone,0,.77,0,.10,.21,.10);cy(rim,0,.90,0,.065,.07,.065);
  for(let j=0;j<(detail?12:6);j++){const t=j*2*Math.PI/(detail?12:6);cy('#a8c9cb',.155*Math.cos(t),.42,.155*Math.sin(t),.009,.40,.009);out.at(-1).opacity=.75;}
  cy('#b8d2d0',0,.965,0,.012,.07,.012);out.at(-1).opacity=.75;
+}
+else if(k==='playtrackride'){
+ // Static visualization of an overhead trolley track, two starting decks and disc seat.
+ const post='#b8c4c5',rail='#168f9c',deck='#394341',chain='#353d3c',tube=Math.min(.4,o.w*.035,o.h*.09,o.height*.06);
+ const beam=(A,B,t,col,wide=t)=>{const dx=(B[0]-A[0])*o.w,dy=(B[1]-A[1])*o.height,dz=(B[2]-A[2])*o.h,L=Math.hypot(dx,dy,dz);if(L<1e-7)return;b(col,(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2,L/o.w,t/o.height,wide/o.h,Math.atan2(dz,dx));out.at(-1).pitch=Math.atan2(dy,Math.hypot(dx,dz));};
+ const y=x=>.78+.18*Math.pow(Math.abs(x)/.48,2);
+ for(const x of [-.44,0,.44]){cy(post,x,y(x)*.47,-.28,tube/o.w,y(x)*.94,tube/o.h);beam([x,y(x)*.9,-.28],[x,y(x),0],tube,post);}
+ const n=detail?32:16;for(let j=0;j<n;j++){const a=-.48+j*.96/n,z=a+.96/n;beam([a,y(a),0],[z,y(z),0],tube*.7,rail,tube*1.1);}
+ for(const x of [-.44,.44]){const w=Math.min(3.2/o.w,.16),d=Math.min(3.2/o.h,.78);b(deck,x,.14,0,w,.075,d);for(const s of [-1,1])cy(post,x,.06,s*d*.25,tube/o.w,.12,tube/o.h);}
+ const x=-.08; b(deck,x,y(x)-.035,0,.04,.065,.11);cy(chain,x,(y(x)-.05+.24)/2,0,.075/o.w,y(x)-.05-.24,.075/o.h);cy(deck,x,.22,0,Math.min(1.1/o.w,.12),.035,Math.min(1.1/o.h,.5));
+}
+else if(k==='playagejunior'||k==='playagesenior'){
+ // Generic gray aluminum sign with original simple seven-segment age numerals, no copied graphics.
+ cy('#687573',0,.43,0,.20,.86,.55);b('#343d3e',0,.79,0,.98,.39,.28);b('#e0e5df',0,.79,-.16,.90,.32,.06);
+ const digits=k==='playagejunior'?'2-5':'5-12',codes={1:'bc',2:'abdeg',5:'afgcd','-':'g'},seg={a:[0,.095,.14,.018],b:[.07,.048,.018,.09],c:[.07,-.048,.018,.09],d:[0,-.095,.14,.018],e:[-.07,-.048,.018,.09],f:[-.07,.048,.018,.09],g:[0,0,.14,.018]};
+ for(let i=0;i<digits.length;i++)for(const s of codes[digits[i]]){const [x,y,w,h]=seg[s];b('#294c52',(i-(digits.length-1)/2)*.20+x,.79+y,-.20,w,h,.025);}
 }
 else if(k==='playmoundtunnel'){
  p(detail?'play-mound-shell-high':'play-mound-shell-low','#d9b329',0,.5,0,1,1,1);
