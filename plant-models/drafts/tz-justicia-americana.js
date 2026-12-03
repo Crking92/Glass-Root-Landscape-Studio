@@ -13,9 +13,10 @@ const green=dry?[.48,.38,.19]:fall?[.32,.42,.18]:stage==='young'?[.30,.53,.17]:[
 
 function disk(p,r,col,n=10+2*D,scallop=.07){let pts=[];for(let j=0;j<n;j++){let z=j*TAU/n,rr=r*(1+(j%2?scallop:-scallop));pts.push(add(p,add(mul(dir(z),rr),[0,-r*.09,0])))}for(let j=0;j<n;j++){let a=pts[j],b=pts[(j+1)%n];tri(p,b,a,col);tri(p,a,b,mul(col,.84));if(D>1&&j%2===0){let c=mix(p,a,.90),d=add(mix(p,a,.08),[0,.0005,0]);tri(d,add(c,[.0004,.0006,0]),add(c,[-.0004,.0006,0]),mul(col,1.12))}}}
 function bilip(o,z,size,col,throat){let p=add(o,add(mul(dir(z),size*.65),[0,size*.45,0]));tube(o,p,size*.12,size*.22,col,4);leaf(p,z,size*.48,size*.20,size*.35,col,'ellipse');for(let k=-1;k<=1;k++)leaf(p,z+k*.5,size*.72,size*.22,-size*.14,k===0?throat:col,'ellipse',size*.08)}
-for(let i=0;i<count(5+4*D,2);i++){let a=i*2.399+rnd()*.4,o=mul(dir(a),(.07+.28*age)*Math.sqrt(rnd())),h=.33+.32*rnd(),end=add(o,add(mul(dir(a),.025+.04*rnd()),[0,h,0]));tube(o,end,.0038,.002,stem,4);let n=count(6+D,3);for(let j=0;j<n;j++){let p=mix(o,end,(j+1)/(n+1)),z=a+j*Math.PI/2;for(let side of [0,Math.PI])if(!dry||j<2)leaf(p,z+side,.055+.055*rnd(),.008+.004*rnd(),.026,green,'grass',.015);if(stage!=='leafy'&&j>n*.55&&j%2===0){let q=add(p,add(mul(dir(z),.055),[0,.08,0]));tube(p,q,.0016,.0011,stem,4);for(let k=0;k<3+D;k++){let u=add(q,add(mul(dir(z+k*Math.PI),.004),[0,k*.006,0]));if(flower)bilip(u,z+k*Math.PI,.013,[.93,.91,.87],[.53,.30,.66]);else tube(u,add(u,[0,.012,0]),.0027,.001,[.43,.33,.18],4)}}}}
+for(let i=0;i<count(3+3*D,2);i++){let a=i*2.399+rnd()*.4,o=mul(dir(a),(.07+.28*age)*Math.sqrt(rnd())),h=.33+.32*rnd(),end=add(o,add(mul(dir(a),.025+.04*rnd()),[0,h,0]));tube(o,end,.0038,.002,stem,4);let n=count(5+D,3);for(let j=0;j<n;j++){let p=mix(o,end,(j+1)/(n+1)),z=a+j*Math.PI/2;for(let side of [0,Math.PI])if(!dry||j<2)leaf(p,z+side,.055+.055*rnd(),.008+.004*rnd(),.026,green,'grass',.015);if(stage!=='leafy'&&j>n*.55&&j%2===0){let q=add(p,add(mul(dir(z),.055),[0,.08,0]));tube(p,q,.0016,.0011,stem,4);for(let k=0;k<2+D;k++){let u=add(q,add(mul(dir(z+k*Math.PI),.004),[0,k*.006,0]));if(flower)bilip(u,z+k*Math.PI,.013,[.93,.91,.87],[.53,.30,.66]);else tube(u,add(u,[0,.012,0]),.0027,.001,[.43,.33,.18],4)}}}}
 return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
+
 
 export const metadata={
   "id": "tz-justicia-americana",
@@ -23,35 +24,35 @@ export const metadata={
   "common": "American Water-willow",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=JUAM",
   "morphology": "https://www.wildflower.org/plants/result.php?id_plant=JUAM",
-  "notes": "Missouri conservation gives typical 1 ft, up to 3 ft. Opposite narrow lanceolate leaves, axillary pedunculate spikes, white bilabiate flowers with purple markings. Creeping rhizomes form stands; nominate bounded upright leafy shoot overlay in shallow water, illustrative 0/.3/.65/.9/1/1. No flat mat or assumed spread outside footprint. Original stylized geometry; tiny reproductive structures enlarged for legibility. Visual review pending.",
+  "notes": "Missouri conservation gives typical 1 ft, up to 3 ft. Opposite narrow lanceolate leaves, axillary pedunculate spikes, white bilabiate flowers with purple markings. Creeping rhizomes form stands; nominate bounded upright leafy shoot overlay in shallow water, illustrative 0/.3/.65/.9/1/1. No flat mat or assumed spread outside footprint. Original stylized geometry; tiny reproductive structures enlarged for legibility. Visual review pending. Geometry cost optimized by reducing selected twig, leaf, shoot or floral repetition; actual silhouette density needs browser comparison.",
   "triangleCounts": {
     "leafy": {
-      "high": 19720,
-      "medium": 10088,
-      "low": 4104
+      "high": 12384,
+      "medium": 6120,
+      "low": 2352
     },
     "young": {
-      "high": 73848,
-      "medium": 23192,
-      "low": 14040
+      "high": 28320,
+      "medium": 20664,
+      "low": 4848
     },
     "mature": {
-      "high": 73848,
-      "medium": 23192,
-      "low": 14040
+      "high": 28320,
+      "medium": 20664,
+      "low": 4848
     },
     "fall": {
-      "high": 21624,
-      "medium": 10712,
-      "low": 4824
+      "high": 12960,
+      "medium": 6840,
+      "low": 2544
     },
     "dry": {
-      "high": 6392,
-      "medium": 3224,
-      "low": 1944
+      "high": 3744,
+      "medium": 2520,
+      "low": 1008
     }
   },
-  "tests": "Actual repository validator functions evaluated: 75 base, 150 developmental, 0 profile errors, 0 warnings. Visual review pending.",
+  "tests": "Actual repository validator functions rerun after LOD optimization: 75 base, 150 developmental; profile errors 0; warnings 0. Visual review pending.",
   "stageLabels": {
     "leafy": "Leafy shoots",
     "young": "Opening spikes",
