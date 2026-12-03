@@ -81,6 +81,25 @@ async function run(name,fn){
 }
 try{
 
+
+await run('park-equipment-import-compatibility',async p=>{
+ const m=await p.evaluate(()=>{
+  const Y=window.StudioYardObjects,P=window.StudioPavilion;
+  const kinds=['playhexlarge','playhexjunior','playroundaboutcanopy','playtrackride','playmoundtunnel','playagejunior','playagesenior','playswingmixed','parkrestroom','playdoublerocker','playmetallophone','playdrum'];
+  const objects=kinds.map((kind,i)=>{const c=Y.catalog[kind];const o={id:'qa-park-'+i,type:'hard',kind,x:20+(i%4)*35,y:25+Math.floor(i/4)*25,w:c.w,h:c.h,height:c.height,angle:0};if(Y.themeKinds.includes(kind))o.playTheme='coastal';if(kind==='playswingmixed')o.swingSeats=['belt','belt','toddler','harness'];return o;});
+  const canopy={id:'qa-canopy',type:'hard',kind:'pavilion',x:60,y:70,w:38,h:26,height:16,angle:0,pavilion:{roof:'hip',roofMaterial:'fabric',roofFinish:'blue',frame:'gray',columns:2,floor:'none'}};canopy.pavilion=P.normalize(canopy);objects.push(canopy);
+  objects.push({id:'qa-turf',type:'bed',material:'playturfgreen',points:[[5,5],[10,5],[10,10],[5,10]],edging:{kind:'concretecurb',width:10/12,height:.05,piece:6,sideCount:4,sides:[0,1]}},{id:'qa-accent',type:'bed',material:'playturfyellow',points:[[10,5],[15,5],[15,10],[10,10]]});
+  return {version:1,width:160,depth:140,objects,draftNotes:[{id:'qa-note',kind:'note',a:[5,5],text:'Synthetic import regression fixture'}],views:[{id:'qa-overview',name:'Overview',mode:'orbit',camera:{az:.5,el:1,dist:200,target:[0,0,0],walk:{x:10,y:10,yaw:0,pitch:0,height:5.5,step:1.5}},lighting:{style:'day',az:135,alt:50,exposure:1,shadows:true},month:3,detail:'standard',prototypes:true}]};
+ });
+ await load(p,m);assert.deepEqual((await project(p)).objects,m.objects);
+ // Exercise the normal save/reopen path without touching private property data.
+ await button(p,'file').setInputFiles({name:'park-roundtrip.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(await project(p)))});
+ await waitText(p,'fileStatus',/Opened park-roundtrip.json/);
+ await enter3(p,0);
+ assert.deepEqual((await project(p)).objects,m.objects);
+ return {objects:m.objects.length};
+});
+
 await run('seeded-meadow-shared-mesh-toggle',async p=>{
  const meadow={density:.8,grass:.7,height:2.5,patchiness:.55,seed:1220,savedStage:'3'};
  const seedMix={name:'Native American Seed — Pocket Prairie Mix',preset:'pocket',method:'hydroseed',basis:'product',rate:null,area:3600,rows:[]};

@@ -1276,3 +1276,6 @@ Pavilions support a blue roof and dark-green frame in the existing customizable 
 
 ### Playground color themes and covered roundabout
 Per-object original, coastal, woodland and bright color themes are editable in the selection inspector. The new covered roundabout is an original static concept with curved support rails and a dome cap; yellow synthetic play turf is separate from living grass. Existing projects without themes retain prior colors. No safety certification, exact manufacturer geometry or play motion is implied. Focused tests in `qa/playground-equipment.mjs`; live visual verification pending.
+
+### Project import diagnostics
+The editor preserves the existing validation rules and explains common rejected imports (unknown catalog object or plant, unsupported equipment/pavilion settings, growth, edging, polygons, wall runs, notes and saved camera views). Invalid files do not replace the current project. Added a synthetic park-equipment round-trip and 3D smoke case to browser QA; no private property coordinates included. Browser/deployment verification pending.
