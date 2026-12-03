@@ -105,7 +105,15 @@
     "tz-carex-blanda",
     "tz-calylophus-berlandieri",
     "tz-brickellia-eupatorioides",
-    "tz-capsicum-annuum"
+    "tz-capsicum-annuum",
+    "tz-setaria-scheelei",
+    "tz-sisyrinchium-angustifolium",
+    "tz-sorghastrum-nutans",
+    "tz-symphyotrichum-praealtum",
+    "tz-teucrium-canadense",
+    "tz-tinantia-anomala",
+    "tz-tridens-albescens",
+    "tz-verbesina-encelioides"
   ],
   "needsRevision": [
     "tz-bernardia-myricifolia",

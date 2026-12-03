@@ -2664,6 +2664,250 @@
         ]
       ],
       "note": "Species-level Arizona arboretum gives 4–6 ft height and spread up to 15 ft; lower spread bound unknown (0). Wildflower Center variety lindheimeri informs existing morphology, not separate ID. Retain narrow 4.5 x 3 ft editable palette envelope, not a maximum; stock and timing estimates. Regional classification unchanged; BONAP county colors not independently rechecked."
+    },
+    "tz-setaria-scheelei": {
+      "scientific": "Setaria scheelei",
+      "habit": "Warm-season fibrous-rooted bunchgrass; linear foliage and cylindrical bristly foxtails.",
+      "reference": {
+        "height": [
+          0,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=SESC2"
+        ]
+      ],
+      "note": "Wildflower Center upper height about 4 ft; retain palette midpoint. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-sisyrinchium-angustifolium": {
+      "scientific": "Sisyrinchium angustifolium",
+      "habit": "Tufted iris-family perennial, flattened leaves and six blue-violet tepals with yellow eyes.",
+      "reference": {
+        "height": [
+          1.5,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/sisyrinchium-angustifolium/common-name/blue-eyed-grass/"
+        ],
+        [
+          "Penn State Extension",
+          "https://extension.psu.edu/rain-garden-plants-blue-eyed-grass"
+        ]
+      ],
+      "note": "NC Extension 1.5–2 ft; Penn State reports shorter plants; retain palette 1.5 ft. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-sorghastrum-nutans": {
+      "scientific": "Sorghastrum nutans",
+      "habit": "Tall warm-season tufted grass with short rhizomes and golden-brown branched awned panicles.",
+      "reference": {
+        "height": [
+          3,
+          8
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 2.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/yellow-indiangrass/"
+        ],
+        [
+          "Utah State Extension",
+          "https://extension.usu.edu/rangeplants/grasses-and-grasslikes/indiangrass"
+        ]
+      ],
+      "note": "Texas A&M 36–96 in; retain palette midpoint. Recommend bounded stand fill 0/.10/.35/.60/.85/1; illustrative only. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-symphyotrichum-praealtum": {
+      "scientific": "Symphyotrichum praealtum",
+      "habit": "Upright perennial with narrow alternate willowlike leaves and branched pale lavender daisy heads.",
+      "reference": {
+        "height": [
+          2,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?gen=Symphyotrichum&isprofile=0&taxonid=292657"
+        ],
+        [
+          "Massachusetts Natural Heritage",
+          "https://www.mass.gov/info-details/willow-aster"
+        ]
+      ],
+      "note": "Missouri Botanical Garden 2–5 ft; retain palette midpoint. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-teucrium-canadense": {
+      "scientific": "Teucrium canadense",
+      "habit": "Rhizomatous upright perennial with square stems, opposite serrate leaves and pinkish bilabiate flower spikes.",
+      "reference": {
+        "height": [
+          0.98,
+          3.28
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "South Dakota State University",
+          "https://openprairie.sdstate.edu/nativeplant/477/"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TECA3"
+        ]
+      ],
+      "note": "South Dakota State herbarium 30–100 cm; retain palette midpoint. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-tinantia-anomala": {
+      "scientific": "Tinantia anomala",
+      "habit": "Leafy spring annual with spreading branches, two lavender-blue petals and one smaller white petal.",
+      "reference": {
+        "height": [
+          0,
+          2.62
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 0.25,
+        "spreadYears": 0.25
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TIAN"
+        ],
+        [
+          "World Flora Online",
+          "https://worldfloraonline.org/taxon/wfo-0000587433"
+        ]
+      ],
+      "note": "World Flora Online up to 80 cm; target 2 ft. Later snapshots represent replacement annuals, not survival. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-tridens-albescens": {
+      "scientific": "Tridens albescens",
+      "habit": "Erect bunchgrass with pale bases and dense narrow white, green or purple panicles.",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 3,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/white-tridens/"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=TRAL2"
+        ]
+      ],
+      "note": "Texas A&M 12–36 in; design height 2.5 ft instead of 4 ft palette midpoint. Width, installation dimensions and growth timing are estimates, not measured rates."
+    },
+    "tz-verbesina-encelioides": {
+      "scientific": "Verbesina encelioides",
+      "habit": "Branching annual with silvery triangular foliage and yellow composite heads with notched rays.",
+      "reference": {
+        "height": [
+          0,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2,
+        "initialHeight": 0.3,
+        "initialSpread": 0.25,
+        "heightYears": 0.25,
+        "spreadYears": 0.25
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VEEN"
+        ],
+        [
+          "UT Austin Plant Resources Center",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Verbesina%20encelioides.html"
+        ]
+      ],
+      "note": "Wildflower Center up to 4 ft; retain palette midpoint. Later years represent replacement annuals. Width, installation dimensions and growth timing are estimates, not measured rates."
     }
   }
 }
