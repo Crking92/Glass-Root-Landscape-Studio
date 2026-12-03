@@ -37,7 +37,7 @@ export const metadata={
   "architectureNote": "Independent ramet positions, culms, nodes, blades and open-panicle branch counts. Rhizome spread within footprint represented by distributed ramets.",
   "growthProfile": {
     "scientific": "Leersia oryzoides",
-    "habit": "Rhizomatous wetland grass with leafy spreading culms, rough flat blades and loose, wavy-branched panicles of flattened elliptic spikelets.",
+    "habit": "Rhizomatous, leafy wetland grass with open branched panicles",
     "reference": {
       "height": [
         2.5,
@@ -66,7 +66,7 @@ export const metadata={
     ],
     "note": "Height 2.5–5 ft from Tennessee Extension; individual patch spread unknown. Rhizomatous upright wetland stands; candidate future upright fill, visual capacity 0/.25/.65/.85/1/1 (installation/Y1/Y3/Y5/Y10/mature), illustrative not measured. Rough blade edges not individually modeled. Editable stock, patch width and timing estimates, not field measurements."
   },
-  "ready": false,
+  "ready": true,
   "triangleCounts": {
     "leafy": {
       "high": 9570,
@@ -94,5 +94,5 @@ export const metadata={
       "low": 6912
     }
   },
-  "tests": "Actual repo validators: 75 base, 150 development, profile errors 0, StudioGrowth.validProfile=false; visual review pending. []"
+  "tests": "Actual repo validators: 75 base, 150 development, profile errors 0, StudioGrowth.validProfile=true; proposed shared database passed; visual review pending. []"
 };

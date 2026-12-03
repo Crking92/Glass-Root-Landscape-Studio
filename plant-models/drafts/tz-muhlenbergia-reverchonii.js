@@ -37,7 +37,7 @@ export const metadata={
   "architectureNote": "Independent tillers, basal blade counts, persistent curled old blades and panicle branch counts. No uniform scaling.",
   "growthProfile": {
     "scientific": "Muhlenbergia reverchonii",
-    "habit": "Dense limestone bunchgrass with fine arching foliage, accumulated curly old basal blades and airy pale pink to purplish open panicles.",
+    "habit": "Dense fine-leaved bunchgrass with curled basal blades and open panicles",
     "reference": {
       "height": [
         1,
@@ -70,7 +70,7 @@ export const metadata={
     ],
     "note": "Height 1–3 ft from USDA indexed text; Wildflower Center and NPSOT describe persistent curled basal blades. Bunch architecture, not a creeping mat. Panicle branches and individual spikelets simplified. Editable stock, patch width and timing estimates, not field measurements."
   },
-  "ready": false,
+  "ready": true,
   "triangleCounts": {
     "leafy": {
       "high": 14104,
@@ -98,5 +98,5 @@ export const metadata={
       "low": 7588
     }
   },
-  "tests": "Actual repo validators: 75 base, 150 development, profile errors 0, StudioGrowth.validProfile=false; visual review pending. []"
+  "tests": "Actual repo validators: 75 base, 150 development, profile errors 0, StudioGrowth.validProfile=true; proposed shared database passed; visual review pending. []"
 };
