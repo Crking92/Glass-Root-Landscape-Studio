@@ -68,7 +68,33 @@ export const metadata={
     ],
     "note": "WFC upper 65 ft, yellow autumn foliage, aggregate fruit 0.75–1.25 inches. Fruit-bearing representation is illustrative, not all trees fruit. Large broad serrate leaves with occasional lobed forms, hanging flower catkins and red-black fruit. Branch tiers and leafy shoots change; no continuous colony fill. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 37008,
+      "medium": 16832,
+      "low": 6360
+    },
+    "young": {
+      "high": 66708,
+      "medium": 34652,
+      "low": 18240
+    },
+    "mature": {
+      "high": 76128,
+      "medium": 46532,
+      "low": 26032
+    },
+    "fall": {
+      "high": 37008,
+      "medium": 16832,
+      "low": 6360
+    },
+    "dry": {
+      "high": 824,
+      "medium": 824,
+      "low": 824
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };

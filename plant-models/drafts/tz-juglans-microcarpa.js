@@ -68,7 +68,33 @@ export const metadata={
     ],
     "note": "TFS up to 30 ft; 11–25 narrow leaflets, hanging catkins, small green husked walnuts. Crown tier, secondary branches and foliage sprays develop. Low LOD simplifies leaflet count and enlarges silhouettes. No clonal colony assumed. Palette design dimensions retained. Initial stock and target timing estimated, not measured."
   },
-  "ready": false,
-  "triangleCounts": {},
-  "tests": "Pending actual validators."
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 105480,
+      "medium": 26180,
+      "low": 6380
+    },
+    "young": {
+      "high": 109980,
+      "medium": 30680,
+      "low": 10880
+    },
+    "mature": {
+      "high": 105480,
+      "medium": 26180,
+      "low": 6380
+    },
+    "fall": {
+      "high": 106080,
+      "medium": 26780,
+      "low": 6980
+    },
+    "dry": {
+      "high": 680,
+      "medium": 680,
+      "low": 680
+    }
+  },
+  "tests": "Actual repo validation: 75 base, 150 development, shared profile pass; 0 errors/warnings; . Visual/browser review pending."
 };
