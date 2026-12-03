@@ -1479,6 +1479,121 @@
         ]
       ],
       "note": "Austin landscape ranges 50–75 ft height and 25–35 ft spread. USDA reports mature heights from 20 ft on Edwards Plateau to about 98 ft elsewhere. Existing editable 40 x 25 ft palette target intentionally conservative, not a maximum. Installation sizes and 25/30-year growth times are estimates."
+    },
+    "tz-liatris-punctata-var-mucronata": {
+      "scientific": "Liatris punctata var. mucronata",
+      "habit": "Corm-bearing multi-stemmed upright to ascending perennial clump",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=LIPUM2"
+        ],
+        [
+          "UT Austin vascular plants morphology",
+          "https://w3.biosci.utexas.edu/prc/K12/pages/Liatris%20punctata%20mucronata.html"
+        ],
+        [
+          "UT Austin Hays County flora",
+          "https://w3.biosci.utexas.edu/prc/HaysFlora/uts/liatris.html"
+        ]
+      ],
+      "note": "Wildflower Center height 1–3 ft; UT local floral description 25–60 cm in flower. Retain existing 2 ft tall x 1.5 ft wide palette design; no independently verified spread range. Installation size and three-year growth assumptions are adjustable estimates, not measured rates."
+    },
+    "tz-ratibida-columnifera": {
+      "scientific": "Ratibida columnifera",
+      "habit": "Taprooted upright branching perennial clump with divided lower foliage and elevated flower heads",
+      "reference": {
+        "height": [
+          1,
+          3
+        ],
+        "spread": [
+          1,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=RACO3"
+        ],
+        [
+          "Texas A&M Plants of Texas Rangelands",
+          "https://rangeplants.tamu.edu/plant/upright-prairie-coneflower/"
+        ],
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=277224"
+        ],
+        [
+          "World Flora Online",
+          "https://www.worldfloraonline.org/taxon/wfo-0000083837"
+        ]
+      ],
+      "note": "Missouri Botanical Garden gives 1–3 ft height and 1–1.5 ft spread; preserve palette 2 x 1.5 ft target. Stock and two-year timing are design assumptions, not measured annual rates; flower timing not predicted."
+    },
+    "tz-oenothera-lindheimeri": {
+      "scientific": "Oenothera lindheimeri",
+      "habit": "Taprooted herbaceous perennial with basal leafy clump and airy branched flowering stems",
+      "reference": {
+        "height": [
+          3,
+          5
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 4,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=OELI2"
+        ],
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/oenothera-lindheimeri/"
+        ],
+        [
+          "University of Wisconsin Extension",
+          "https://hort.extension.wisc.edu/articles/gaura-gaura-lindheimeri/"
+        ]
+      ],
+      "note": "NC State lists 3–5 ft height and 1–2 ft width; Wildflower Center up to 5 ft tall. Existing 3.5 x 4 ft palette envelope retained as a wider ornamental design footprint, not a verified biological spread. Installation sizes and 2/3-year timing are editable estimates. BONAP distribution map https://bonap.net/TDC/Image/Map?taxonType=Species&taxonId=15760&locationType=County&mapType=Normal located; Hays County color not verified."
     }
   }
 }

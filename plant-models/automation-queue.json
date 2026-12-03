@@ -2436,7 +2436,10 @@
       "tz-sabal-minor",
       "tz-eysenhardtia-texana",
       "tz-quercus-muehlenbergii",
-      "tz-ulmus-crassifolia"
+      "tz-ulmus-crassifolia",
+      "tz-liatris-punctata-var-mucronata",
+      "tz-ratibida-columnifera",
+      "tz-oenothera-lindheimeri"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }
