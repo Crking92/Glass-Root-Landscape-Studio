@@ -1250,3 +1250,6 @@ The age-preview pilot now adds bounded terrain-draped recruitment cells for frog
 
 ### Upright colony pilot
 Inland sea oats now thickens through simplified upright leafy shoots rather than low mat surfaces, with its own estimated age curve. See the [colony contract](docs/COLONY-FILL-CONTRACT.md) for bounds, evidence, limitations and tests. It does not yet expand outside its current projected footprint. Browser and actual GPU verification remain pending.
+
+### Groundcover overlay correction
+Colony-fill and gap-recruitment overlays now use individual leaf/blade silhouettes instead of continuous green sheets. Existing geometry caps, growth curves and barrier planner are retained. Focused geometry regressions passed; live appearance and performance remain to be confirmed.
