@@ -13,10 +13,11 @@ const green=dry?[.48,.38,.19]:fall?[.32,.42,.18]:stage==='young'?[.30,.53,.17]:[
 
 function disk(p,r,col,n=10+2*D,scallop=.07){let pts=[];for(let j=0;j<n;j++){let z=j*TAU/n,rr=r*(1+(j%2?scallop:-scallop));pts.push(add(p,add(mul(dir(z),rr),[0,-r*.09,0])))}for(let j=0;j<n;j++){let a=pts[j],b=pts[(j+1)%n];tri(p,b,a,col);tri(p,a,b,mul(col,.84));if(D>1&&j%2===0){let c=mix(p,a,.90),d=add(mix(p,a,.08),[0,.0005,0]);tri(d,add(c,[.0004,.0006,0]),add(c,[-.0004,.0006,0]),mul(col,1.12))}}}
 function bilip(o,z,size,col,throat){let p=add(o,add(mul(dir(z),size*.65),[0,size*.45,0]));tube(o,p,size*.12,size*.22,col,4);leaf(p,z,size*.48,size*.20,size*.35,col,'ellipse');for(let k=-1;k<=1;k++)leaf(p,z+k*.5,size*.72,size*.22,-size*.14,k===0?throat:col,'ellipse',size*.08)}
-for(let i=0;i<count(4+3*D,2);i++){let a=i*2.399+rnd()*.3,o=mul(dir(a),(.025+.18*age)*Math.sqrt(rnd())),h=.48+.27*rnd(),e=add(o,add(mul(dir(a),.035+.07*rnd()),[0,h,0]));tube(o,e,.004,.002,stem,4);let n=count(5+D,3);for(let j=0;j<n;j++){let p=mix(o,e,(j+1)/(n+1)),z=a+j*Math.PI/2;for(let side of [0,Math.PI])if(!dry)leaf(p,z+side,.075*(1-.42*j/n)+rnd()*.018,.022*(1-.45*j/n),.032,green,'scallop',.015);if(j===Math.floor(n*.55)&&i%3===0){let q=add(p,add(mul(dir(z),.07),[0,.12,0]));tube(p,q,.0023,.0012,stem,4);if(!dry)leaf(q,z,.045,.014,.025,green,'scallop')}}
-if(stage==='leafy')continue;for(let j=0;j<6;j++)leaf(e,j*TAU/6,.026,.009,-.01,dry?[.43,.32,.18]:[.38,.39,.21],'ellipse');bulb(e,.017,dry||fall?[.39,.29,.16]:[.42,.40,.34]);for(let k=0;k<10+8*D;k++){let z=k*2.399,r=.006+.012*rnd(),p=add(e,add(mul(dir(z),r),[0,.006+.016*rnd(),0]));if(flower){let q=add(p,add(mul(dir(z),.016+.008*rnd()),[0,.018+.012*rnd(),0]));tube(p,q,.0017,.0024,[.67,.47,.76],4);leaf(q,z,.009,.0028,.004,[.75,.57,.82],'ellipse');leaf(q,z,.009,.0024,-.004,[.72,.50,.79],'ellipse')}else tube(p,add(p,add(mul(dir(z),.005),[0,.014,0])),.0018,.001,[.47,.34,.18],3)}}
+for(let i=0;i<count(3+3*D,2);i++){let a=i*2.399+rnd()*.3,o=mul(dir(a),(.025+.18*age)*Math.sqrt(rnd())),h=.48+.27*rnd(),e=add(o,add(mul(dir(a),.035+.07*rnd()),[0,h,0]));tube(o,e,.004,.002,stem,4);let n=count(5+D,3);for(let j=0;j<n;j++){let p=mix(o,e,(j+1)/(n+1)),z=a+j*Math.PI/2;for(let side of [0,Math.PI])if(!dry)leaf(p,z+side,.075*(1-.42*j/n)+rnd()*.018,.022*(1-.45*j/n),.032,green,'scallop',.015);if(j===Math.floor(n*.55)&&i%3===0){let q=add(p,add(mul(dir(z),.07),[0,.12,0]));tube(p,q,.0023,.0012,stem,4);if(!dry)leaf(q,z,.045,.014,.025,green,'scallop')}}
+if(stage==='leafy')continue;for(let j=0;j<6;j++)leaf(e,j*TAU/6,.026,.009,-.01,dry?[.43,.32,.18]:[.38,.39,.21],'ellipse');bulb(e,.017,dry||fall?[.39,.29,.16]:[.42,.40,.34]);for(let k=0;k<6+8*D;k++){let z=k*2.399,r=.006+.012*rnd(),p=add(e,add(mul(dir(z),r),[0,.006+.016*rnd(),0]));if(flower){let q=add(p,add(mul(dir(z),.016+.008*rnd()),[0,.018+.012*rnd(),0]));tube(p,q,.0017,.0024,[.67,.47,.76],4);leaf(q,z,.009,.0028,.004,[.75,.57,.82],'ellipse');leaf(q,z,.009,.0024,-.004,[.72,.50,.79],'ellipse')}else tube(p,add(p,add(mul(dir(z),.005),[0,.014,0])),.0018,.001,[.47,.34,.18],3)}}
 return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)};
 }
+
 
 export const metadata={
   "id": "tz-monarda-fistulosa",
@@ -24,35 +25,35 @@ export const metadata={
   "common": "Wild Bergamot",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=MOFI",
   "morphology": "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/",
-  "notes": "NC State gives 2–4 ft height; SDSU documents rhizomatous perennial and square stems. Opposite serrate foliage and lavender tubular florets radiate from bracted heads. Nominate bounded upright shoot fill for compatible meadow beds, illustrative capacity 0/.15/.45/.75/1/1; site-dependent, not observed rate. Persistent dry heads, not seed recruitment simulation. Original stylized geometry; tiny reproductive structures enlarged for legibility. Visual review pending.",
+  "notes": "NC State gives 2–4 ft height; SDSU documents rhizomatous perennial and square stems. Opposite serrate foliage and lavender tubular florets radiate from bracted heads. Nominate bounded upright shoot fill for compatible meadow beds, illustrative capacity 0/.15/.45/.75/1/1; site-dependent, not observed rate. Persistent dry heads, not seed recruitment simulation. Original stylized geometry; tiny reproductive structures enlarged for legibility. Visual review pending. Geometry cost optimized by reducing selected twig, leaf, shoot or floral repetition; actual silhouette density needs browser comparison.",
   "triangleCounts": {
     "leafy": {
-      "high": 13776,
-      "medium": 7024,
-      "low": 2864
+      "high": 12672,
+      "medium": 6288,
+      "low": 2432
     },
     "young": {
-      "high": 79062,
-      "medium": 37064,
-      "low": 13350
+      "high": 66408,
+      "medium": 29580,
+      "low": 9692
     },
     "mature": {
-      "high": 79062,
-      "medium": 37064,
-      "low": 13350
+      "high": 66408,
+      "medium": 29580,
+      "low": 9692
     },
     "fall": {
-      "high": 21602,
-      "medium": 11584,
-      "low": 5034
+      "high": 19608,
+      "medium": 10176,
+      "low": 4148
     },
     "dry": {
-      "high": 7970,
-      "medium": 4672,
-      "low": 2250
+      "high": 7064,
+      "medium": 3984,
+      "low": 1780
     }
   },
-  "tests": "Actual repository validator functions evaluated: 75 base, 150 developmental, 0 profile errors, 0 warnings. Visual review pending.",
+  "tests": "Actual repository validator functions rerun after LOD optimization: 75 base, 150 developmental; profile errors 0; warnings 0. Visual review pending.",
   "stageLabels": {
     "leafy": "Opposite foliage",
     "young": "Emerging heads",
