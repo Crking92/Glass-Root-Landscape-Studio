@@ -2489,6 +2489,67 @@
         ]
       ],
       "note": "Austin lists 12–20 ft tall and 15–20 ft wide; Wildflower Center describes a clumping shrub or small tree usually to 15 ft. Retain existing 12.5 x 12.5 ft managed design target; unconstrained suckering colonies can exceed this spread. Stock dimensions and 10/12-year timing are editable design estimates, not measured growth rates."
+    },
+    "tz-condalia-hookeri": {
+      "scientific": "Condalia hookeri",
+      "habit": "Slow-growing thorny thicket-forming semi-evergreen shrub or small tree",
+      "reference": {
+        "height": [
+          12,
+          36
+        ],
+        "spread": [
+          8,
+          10
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 24,
+        "spread": 9,
+        "initialHeight": 3,
+        "initialSpread": 1.5,
+        "heightYears": 20,
+        "spreadYears": 15
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/condalia-hookeri/"
+        ]
+      ],
+      "note": "NPSOT lists 12–36 ft height and 8–10 ft spread and slow growth. Retain existing palette target 24 x 9 ft; individual shrubby or tree forms vary. Initial stock and timing are editable design estimates, not measured rates. Wildflower Center species page unavailable during this pass."
+    },
+    "tz-chloracantha-spinosa": {
+      "scientific": "Chloracantha spinosa",
+      "habit": "Rhizomatous perennial subshrub with erect green stems and ascending lateral branches; sparse short-lived leaves",
+      "reference": {
+        "height": [
+          1,
+          9
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 5,
+        "initialHeight": 0.8,
+        "initialSpread": 0.7,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Texas A&M Plants of Texas Rangelands",
+          "https://rangeplants.tamu.edu/plant/spiny-aster-wolfweed-mexican-devil-weed/"
+        ],
+        [
+          "University of Arizona Extension",
+          "https://yavapaiplants.extension.arizona.edu/chloracantha-spinosa"
+        ]
+      ],
+      "note": "Texas A&M and Arizona Extension report 1–9 ft height and rhizomatous colonies. No verified spread range; 5 x 5 ft represents existing palette design patch, not a maximum colony extent. Stock and timing estimated. Wildflower Center species page unavailable during this pass."
     }
   }
 }
