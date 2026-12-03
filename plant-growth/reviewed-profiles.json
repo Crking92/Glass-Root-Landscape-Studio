@@ -3948,6 +3948,226 @@
         ]
       ],
       "note": "NPSOT tree form 15–20 x 5–6 ft; Arizona describes shorter shrubs (about 6 ft) and taller tree forms; editable 10 x 9 ft shrub envelope is illustrative. Hooked prickles, delicate bipinnate foliage, pale yellow cylindrical flowers, constricted pods. AgriLife reports thicket habit; no automatic spread overlay without exact clonal evidence. WFC assigned URL inaccessible. Design targets, stock and durations are adjustable estimates, not observed annual rates. Existing eligibility unchanged; BONAP county colors not independently checked."
+    },
+    "tz-solidago-nemoralis": {
+      "scientific": "Solidago nemoralis",
+      "habit": "Compact gray-green shoots with narrow alternate leaves and recurved, one-sided yellow panicles.",
+      "reference": {
+        "height": [
+          0.5,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Missouri Botanical Garden",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=g306"
+        ],
+        [
+          "Wildflower Center herbarium",
+          "https://www.wildflower.org/herbaria/show.php?id=667"
+        ]
+      ],
+      "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Rhizomes and seed recruitment documented by Missouri Botanical Garden; candidate for upright stand fill, not flat mat. Original exact palette height and width retained as design targets; source range remains independent."
+    },
+    "tz-symphyotrichum-ericoides": {
+      "scientific": "Symphyotrichum ericoides",
+      "habit": "Numerous tiny narrow leaves on wiry, much-branched shoots; small white rays around yellow discs.",
+      "reference": {
+        "height": [
+          1.5,
+          3
+        ],
+        "spread": [
+          1,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/symphyotrichum-ericoides/"
+        ],
+        [
+          "South Dakota State University",
+          "https://openprairie.sdstate.edu/nativeplant/400/"
+        ]
+      ],
+      "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Creeping rhizomes form colonies (SDSU); candidate for upright stand fill, not flat mat. Original exact palette height and width retained as design targets; source range remains independent."
+    },
+    "tz-tetraneuris-scaposa": {
+      "scientific": "Tetraneuris scaposa",
+      "habit": "Dense silvery narrow basal leaves, woody crown and solitary yellow heads on leafless stalks.",
+      "reference": {
+        "height": [
+          0,
+          1.3333333333333333
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Lady Bird Johnson Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=tesc2"
+        ],
+        [
+          "Texas Master Gardeners",
+          "https://txmg.org/hendersonmg/plant-library/four-nerve-daisy/"
+        ]
+      ],
+      "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Crown clumping, seed propagation; no verified creeping colony mechanism. Original exact palette height and width retained as design targets; source range remains independent."
+    },
+    "tz-tilia-americana": {
+      "scientific": "Tilia americana",
+      "habit": "Broad rounded-pyramidal crown, heart-shaped toothed leaves, pale cymes on bracts and dry nutlets.",
+      "reference": {
+        "height": [
+          60,
+          80
+        ],
+        "spread": [
+          30,
+          60
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 70,
+        "spread": 35,
+        "initialHeight": 6,
+        "initialSpread": 2,
+        "heightYears": 30,
+        "spreadYears": 35
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/tilia-americana/"
+        ]
+      ],
+      "note": "Reference range from NC State Extension; current palette target retained. Installation stock and development duration are estimates, not measured local rates. Elm samaras are spring organs; combined fall display is illustrative, not calendar phenology."
+    },
+    "tz-tradescantia-occidentalis": {
+      "scientific": "Tradescantia occidentalis",
+      "habit": "Ascending succulent stems, long strap leaves, terminal bracted clusters of three blue-violet petals and yellow stamens.",
+      "reference": {
+        "height": [
+          1.5,
+          3
+        ],
+        "spread": [
+          0.5,
+          1
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/tradescantia-occidentalis/"
+        ],
+        [
+          "South Dakota State University",
+          "https://openprairie.sdstate.edu/nativeplant/121/"
+        ]
+      ],
+      "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. Clump architecture; no confirmed spreading mechanism used in this model. Original exact palette height and width retained as design targets; source range remains independent."
+    },
+    "tz-ulmus-americana": {
+      "scientific": "Ulmus americana",
+      "habit": "Open-grown vase-shaped crown, ascending arching limbs, offset serrated leaves and papery samaras.",
+      "reference": {
+        "height": [
+          60,
+          80
+        ],
+        "spread": [
+          30,
+          60
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 70,
+        "spread": 40,
+        "initialHeight": 6,
+        "initialSpread": 2,
+        "heightYears": 30,
+        "spreadYears": 35
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
+        ]
+      ],
+      "note": "Reference range from NC State Extension; current palette target retained. Installation stock and development duration are estimates, not measured local rates. Elm samaras are spring organs; combined fall display is illustrative, not calendar phenology."
+    },
+    "tz-verbena-xutha": {
+      "scientific": "Verbena xutha",
+      "habit": "Low lobed leaves and tall wiry spikes with tiny violet-blue five-lobed flowers.",
+      "reference": {
+        "height": [
+          4,
+          6
+        ],
+        "spread": [
+          1,
+          2
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 5,
+        "spread": 1.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.35,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/verbena-xutha/"
+        ]
+      ],
+      "note": "Reference range from linked evidence; unknown values null. Design and installation targets and growth timing are editable estimates, not measured annual rates. NPSOT documents rhizomes and self-seeding; candidate for upright stand fill, not flat mat. Original exact palette height and width retained as design targets; source range remains independent."
     }
   }
 }

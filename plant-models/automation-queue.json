@@ -2506,7 +2506,14 @@
       "p3",
       "tz-salvia-roemeriana",
       "tz-sapindus-saponaria-var-drummondii",
-      "tz-senegalia-greggii"
+      "tz-senegalia-greggii",
+      "tz-solidago-nemoralis",
+      "tz-symphyotrichum-ericoides",
+      "tz-tetraneuris-scaposa",
+      "tz-tilia-americana",
+      "tz-tradescantia-occidentalis",
+      "tz-ulmus-americana",
+      "tz-verbena-xutha"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }
