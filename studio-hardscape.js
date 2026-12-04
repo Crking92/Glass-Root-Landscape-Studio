@@ -81,7 +81,7 @@ export function hardParts(o,detail=true){
  return out;
  }
  if(kind==='boulder'||kind==='stepping'){part(Number.isInteger(o.rockVariant)&&o.rockVariant>=0&&o.rockVariant<16?'rock'+o.rockVariant:rock(),pick(stone),0,.5,0,1,1,1);return out;}
- if(!detail&&kind!=='birdbath'){b(kind==='wall'?stone[0]:wood[0],0,.5,0,1,1,1);return out;}
+ if(!detail&&!['birdbath','galvanizedcistern'].includes(kind)){b(kind==='wall'?stone[0]:wood[0],0,.5,0,1,1,1);return out;}
  if(kind==='bench'){for(const x of [-.36,.36]){for(const z of [-.31,.31])b(metal,x,.23,z,.055,.46,.09);b(metal,x,.44,0,.055,.075,.85);b(metal,x,.71,-.35,.045,.50,.09);}for(let i=0;i<5;i++)b(pick(wood),0,.49,-.34+i*.15,1,.065,.135);for(let i=0;i<4;i++)b(pick(wood),0,.65+i*.10,-.37,1,.085,.08);}
  else if(kind==='table'){for(const x of [-.37,.37]){for(const z of [-.16,.16])b(dark,x,.45,z,.075,.90,.09);b(dark,x,.44,0,.085,.10,1);}for(let i=0;i<6;i++)b(pick(wood),0,.96,-.22+i*.088,1,.08,.082);for(const z of [-.40,.40])for(let i=0;i<2;i++)b(pick(wood),0,.49,z+(i-.5)*.10,1,.08,.095);}
  else if(kind==='planter'){const t=Math.min(.08,.28/o.w),d=Math.min(.12,.28/o.h);for(const z of [-.5+d/2,.5-d/2])for(let row=0;row<3;row++)b(pick(wood),0,(row+.5)/3,z,1,.323,d);for(const x of [-.5+t/2,.5-t/2])for(let row=0;row<3;row++)b(pick(wood),x,(row+.5)/3,0,t,.323,1-2*d);b('#72553b',0,.82,0,1-2*t,.10,1-2*d);for(const x of [-.5+t/2,.5-t/2])for(const z of [-.5+d/2,.5-d/2])b(dark,x,.5,z,t,1,d);}
@@ -93,7 +93,17 @@ export function hardParts(o,detail=true){
  else if(kind==='utilitylid'){part('cylinder','#638c77',0,.46,0,1,.92,1);part('cylinder','#7ba18c',0,.94,0,.88,.12,.88);for(const x of [-.26,.26])b('#526f61',x,1.04,0,.09,.04,.21);}
  else if(kind==='utilitycontrol'){b('#747b78',0,.33,0,.13,.66,.20);b('#b3bab9',0,.78,0,.94,.42,.90);b('#727b7e',0,.78,.465,.85,.34,.06);part('cylinder','#ab3830',0,.98,0,.22,.12,.30);b('#303b3d',-.24,.80,.51,.11,.05,.04);}
  else if(kind==='trellis'){for(const x of [-.46,.46])b(dark,x,.5,0,.08,1,1);for(let i=0;i<7;i++)b(pick(wood),-.36+i*.12,.56,0,.035,.80,.38);for(let i=0;i<7;i++)b(pick(wood),0,.22+i*.12,0,.94,.026,.50);b(wood[2],0,.96,0,1,.08,1);}
- else if(kind==='rainbarrel'){part('cylinder','#536c61',0,.48,0,.96,.90,.96);for(const y of [.13,.39,.69,.89])part('cylinder','#354940',0,y,0,1,.045,1);part('cylinder','#394e43',0,.96,0,1,.08,1);part('cylinder',metal,0,.13,.49,.10,.06,.16);b(metal,0,.18,.47,.13,.025,.09);}
+ else if(kind==='galvanizedcistern'){
+  // Original concept tank: ribbed galvanized shell, rolled rim, lid, hatch and outlet.
+  part('cistern-cylinder','#aebbc0',0,.47,0,.95,.88,.95);
+  for(let i=0;i<(detail?24:10);i++){const n=detail?24:10,y=.07+i*.80/(n-1);part('cistern-cylinder',i%2?'#9aa9ae':'#bcc7ca',0,y,0,.98,.014,.98);}
+  part('cistern-cylinder','#89999e',0,.035,0,1,.055,1);
+  part('cistern-cylinder','#c4ced0',0,.925,0,1,.036,1);
+  part('cistern-cylinder','#b8c4c7',0,.952,0,.96,.027,.96);
+  part('cistern-cylinder','#7b8c91',.12,.978,-.10,.21,.038,.21);
+  part('cistern-cylinder','#d1d8d9',.12,.993,-.10,.18,.014,.18);
+  b('#7c8b8e',0,.12,.475,.06,.045,.05);
+ }else if(kind==='rainbarrel'){part('cylinder','#536c61',0,.48,0,.96,.90,.96);for(const y of [.13,.39,.69,.89])part('cylinder','#354940',0,y,0,1,.045,1);part('cylinder','#394e43',0,.96,0,1,.08,1);part('cylinder',metal,0,.13,.49,.10,.06,.16);b(metal,0,.18,.47,.13,.025,.09);}
  else if(kind==='compostbin'){const t=.065;for(const x of [-.46,.46])for(const z of [-.46,.46])b(dark,x,.5,z,.08,1,.08);for(let i=0;i<7;i++){const y=(i+.5)/7;for(const z of [-.46,.46])b(pick(wood),0,y,z,1,.107,t);for(const x of [-.46,.46])b(pick(wood),x,y,0,t,.107,.88);}b('#61513b',0,.72,0,.84,.08,.84);}
  else if(kind==='nestbox'){b(dark,0,.36,0,.17,.72,.17);b(wood[1],0,.80,-.08,.78,.30,.58);b('#30302a',0,.81,.29,.65,.25,.02);part('roof',dark,0,.965,0,1,.07,1);part('nestfront',wood[2],0,.81,.40,.78,.28,.06);b(dark,0,.675,.43,.25,.025,.22);}
  else if(kind==='gardensign'){for(const x of [-.36,.36])b(dark,x,.42,0,.08,.84,.40);b(wood[1],0,.79,0,1,.38,1);b('#46644f',0,.79,.51,.88,.30,.035);for(let i=0;i<3;i++)b('#dfd9ba',.06,.86-i*.055,.535,.54-i*.06,.015,.012);b('#a8b989',-.32,.79,.535,.12,.15,.015);}
@@ -247,6 +257,7 @@ export function makeHardscapeRenderer(T,{mat,geo,world,box,cylinder,scene,shadow
  function geometry(shape){if(geos.has(shape))return geos.get(shape);let g;
  if(shape.startsWith('grow-')){g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(globalThis.StudioGrowing.vertices(shape),3));g.computeVertexNormals();}
  else if(shape.startsWith('play-mound-')){const [, ,section,quality]=shape.split('-');g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(globalThis.StudioYardObjects.moundVertices(section,quality==='high'),3));g.computeVertexNormals();}
+ else if(shape==='cistern-cylinder'){g=new T.CylinderGeometry(.5,.5,1,48);}
  else if(shape==='yardwheel'){g=new T.CylinderGeometry(.5,.5,1,16);g.rotateZ(Math.PI/2);}
  else if(shape.startsWith('rustic-')){const [,wild,v]=shape.split('-');g=rusticLogGeometry(T,+v,+wild);}
  else if(shape.startsWith('stone-')){const [,finish,variant]=shape.split('-');g=naturalStoneGeometry(T,Number(variant),finish);}
