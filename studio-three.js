@@ -312,9 +312,9 @@ const optionalModule=(path,label)=>import(path).catch(e=>{console.warn(label,e);
 const [T,terrainModule,buildingModule,groundModule,hardscapeModule,structureModule,aoModule,motionModule,performanceModule,waterModule,sceneryModule,detailModule,sharedRegistry,edgingModule]=await Promise.all([
 import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),
 import('./studio-terrain.js?v=3'),
-optionalModule('./studio-buildings.js?v=16-joined-eaves',"Building module unavailable; using basic building models."),
+optionalModule('./studio-buildings.js?v=green-roof-cistern-1',"Building module unavailable; using basic building models."),
 optionalModule('./studio-materials.js?v=1450-ground',"Ground texture module unavailable; using flat materials."),
-optionalModule('./studio-hardscape.js?v=1528-swing-seats',"Hardscape module unavailable; using basic objects."),
+optionalModule('./studio-hardscape.js?v=green-roof-cistern-1',"Hardscape module unavailable; using basic objects."),
 optionalModule('./studio-structure-materials.js?v=2',"Structure texture module unavailable"),
 optionalModule('./studio-occlusion.js?v=2',"Ambient occlusion unavailable"),
 optionalModule('./studio-motion.js?v=1',"Environmental motion unavailable"),

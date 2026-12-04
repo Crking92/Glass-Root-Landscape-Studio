@@ -1279,3 +1279,8 @@ Per-object original, coastal, woodland and bright color themes are editable in t
 
 ### Project import diagnostics
 The editor preserves the existing validation rules and explains common rejected imports (unknown catalog object or plant, unsupported equipment/pavilion settings, growth, edging, polygons, wall runs, notes and saved camera views). Invalid files do not replace the current project. Added a synthetic park-equipment round-trip and 3D smoke case to browser QA; no private property coordinates included. Browser/deployment verification pending.
+
+
+### Dark green metal roofing and galvanized cistern (2026-12-04)
+- Adds editable `greenmetal` roof finish and `galvanizedcistern` hardscape object: plan textures, procedural Three.js geometry, catalog thumbnail and water-feature category. Existing roof and rain-barrel IDs unchanged. Concept model only, not a capacity or plumbing specification.
+- No private site plans or photos included. 20 connector-side checks passed; full browser QA and visual review pending.
