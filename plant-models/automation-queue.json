@@ -2665,7 +2665,11 @@
       "tz-acer-negundo",
       "tz-cercis-canadensis-var-mexicana",
       "tz-fraxinus-albicans",
-      "tz-gaillardia-amblyodon"
+      "tz-gaillardia-amblyodon",
+      "tz-eryngium-leavenworthii",
+      "tz-geum-canadense",
+      "tz-grindelia-squarrosa",
+      "tz-helenium-autumnale"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }

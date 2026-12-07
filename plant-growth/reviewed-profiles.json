@@ -9193,6 +9193,122 @@
         ]
       ],
       "note": "Original blanketflower primitives adapted to predominantly dark red/purple rays, 8–12 rays, narrower bush and toothed leaves. Source height 12–20 inches; retain existing 2-ft design target as editable estimate. Annual growth represents one season; no individual multi-year survival or colony recruitment implied. Stock size and growth duration are estimates."
+    },
+    "tz-eryngium-leavenworthii": {
+      "scientific": "Eryngium leavenworthii",
+      "habit": "Erect annual with deeply spiny-lobed leaves and purple pineapple-like heads crowned with bracts.",
+      "reference": {
+        "height": [
+          0,
+          3
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 1.5,
+        "initialHeight": 0.18,
+        "initialSpread": 0.2,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "UT Austin Plant Resources Center",
+          "https://w3.biosci.utexas.edu/prc/wildflowers/flower/eryngium-leavenworthii"
+        ],
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=erle11"
+        ]
+      ],
+      "note": "Distinct elongated purple heads with pointed florets, lower radiating spiny bracts and a terminal tuft; deeply cut leaves rather than rattlesnake-master straps. Annual development is one growing season. No automatic recruitment. Head and spine details are stylized. Width unverified; stock size and growth duration are editable estimates. Palette dimensions retained."
+    },
+    "tz-geum-canadense": {
+      "scientific": "Geum canadense",
+      "habit": "Low semi-evergreen basal leaves with slender flowering stems, small white flowers and hooked seed clusters.",
+      "reference": {
+        "height": [
+          0.3333333333333333,
+          1.5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 1.5,
+        "initialHeight": 0.2,
+        "initialSpread": 0.25,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=geca7"
+        ]
+      ],
+      "note": "Typical 4–18 inches, occasional taller stems up to 4 ft. Lyrate basal compound leaves with enlarged terminal leaflet; small white five-petaled flowers and clustered hooked achenes. Basal foliage retained in mild dry-season preview. Seed recruitment can maintain a patch but no creeping mat modeled. Width unverified; stock size and growth duration are editable estimates. Palette dimensions retained."
+    },
+    "tz-grindelia-squarrosa": {
+      "scientific": "Grindelia squarrosa",
+      "habit": "Stiff branched forb with clasping saw-toothed leaves and yellow heads above recurved resinous bracts.",
+      "reference": {
+        "height": [
+          0.6666666666666666,
+          2.9166666666666665
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2.5,
+        "initialHeight": 0.2,
+        "initialSpread": 0.3,
+        "heightYears": 1,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Texas A&M AgriLife",
+          "https://rangeplants.tamu.edu/plant/curlycup-gumweed/"
+        ],
+        [
+          "Utah State Extension",
+          "https://extension.usu.edu/rangeplants/forbs-herbaceous/curlycup-gumweed"
+        ]
+      ],
+      "note": "Distinguished by recurved tips on several tiers of involucre bracts, thick toothed leaves and yellow rays. Resinous cup shown geometrically rather than glossy texture. Short-lived annual/biennial/perennial habits vary; no persistent clonal mat assumed. Width unverified; stock size and growth duration are editable estimates. Palette dimensions retained."
+    },
+    "tz-helenium-autumnale": {
+      "scientific": "Helenium autumnale",
+      "habit": "Tall erect perennial with winged stems, lanceolate leaves and drooping toothed yellow rays around raised disks.",
+      "reference": {
+        "height": [
+          2,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 2.5,
+        "initialHeight": 0.35,
+        "initialSpread": 0.3,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=HEAU"
+        ]
+      ],
+      "note": "Winged stem segments, broader leaves than bitter sneezeweed, raised yellow-green spherical disks and wedge-shaped three-toothed downward rays. Original stylized geometry; no exact flowering calendar or automatic recruitment. Width unverified; stock size and growth duration are editable estimates. Palette dimensions retained."
     }
   }
 }

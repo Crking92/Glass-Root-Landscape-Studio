@@ -300,7 +300,11 @@
     "tz-acer-negundo",
     "tz-cercis-canadensis-var-mexicana",
     "tz-fraxinus-albicans",
-    "tz-gaillardia-amblyodon"
+    "tz-gaillardia-amblyodon",
+    "tz-eryngium-leavenworthii",
+    "tz-geum-canadense",
+    "tz-grindelia-squarrosa",
+    "tz-helenium-autumnale"
   ],
   "needsRevision": [
     "tz-diospyros-texana",
