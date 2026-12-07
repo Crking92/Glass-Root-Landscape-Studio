@@ -179,18 +179,18 @@
     "developmentCases": 2100,
     "scope": "Fourteen existing landscaping prototypes, 75 base and 150 developmental cases per final model",
     "warnings": 0,
-    "browserVisualReview": "All eleven mature Mesh Lab prototypes inspected. Latest batch verified live through 6e92ac57a843963f5e58571ba209be29fdd738cc: final Winter Gem high/low mature crowns, final Baby Gem high mature and low evergreen-winter crowns, and revised African lily high mature umbels from multiple angles plus low installation and mature dry seedheads/evergreen leaves. Initial Baby Gem low installation also inspected. All three final dedicated Three.js catalog previews render in the regular Studio Non-native landscaping plants section at retained design sizes. Owner visual approval remains pending; no large-scene performance or field timing claim. Latest three sage/artemisia prototypes await live inspection; no owner approval inferred.",
+    "browserVisualReview": "All fourteen mature Mesh Lab prototypes inspected. Latest sage/artemisia batch verified through a88213162c859cf33d809ba16cfbbe38eab20fb0: Mexican bush sage high/low mature flowering and low frost-browned; final Powis Castle high/low mature, low installation and reduced cool-season foliage; final Longin high/low mature flowering, with initial low installation and bare winter views also inspected. All three final dedicated Three.js catalog previews render in the regular Non-native landscaping plants section at retained design sizes. Leaf/flower visibility treatments are artistic. Owner visual approval remains pending; large-scene performance and field timing unverified.",
     "largeScenePerformance": "unverified",
-    "deploymentCommit": "6e92ac57a843963f5e58571ba209be29fdd738cc",
+    "deploymentCommit": "a88213162c859cf33d809ba16cfbbe38eab20fb0",
     "browserEvidence": {
       "date": "2026-12-07",
       "latestBatch": [
-        "orn-wintergem-boxwood",
-        "orn-babygem-boxwood",
-        "orn-agapanthus"
+        "orn-mexican-bush-sage",
+        "orn-powis-castle",
+        "orn-longin-russian-sage"
       ],
       "studioCatalog": true,
-      "latestGeometryCommit": "6e92ac57a843963f5e58571ba209be29fdd738cc",
+      "latestGeometryCommit": "a88213162c859cf33d809ba16cfbbe38eab20fb0",
       "ownerApproval": "pending",
       "largeScenePerformance": "unverified"
     }
@@ -209,7 +209,8 @@
     "Final live checks confirmed the revised domed boxwood crowns and separated African lily umbels in Mesh Lab and regular Studio Three.js previews. Retained 3.5 x 3.5 ft Winter Gem, 3 x 3 ft Baby Gem and 2.5 x 2.5 ft African lily targets. All 153 owner-approved records and revision holds preserved; new prototypes remain pending owner review.",
     "Fourth batch: bicolor purple-calyx/white-corolla Salvia leucantha, finely divided silver Artemisia Powis Castle mound, and upright airy Longin Russian sage. Preserve existing exact names and 4 x 4, 2 x 3 and 3.5 x 3 ft targets. Conflicting horticultural reference dimensions remain distinct from design estimates. Powis Castle rhizomatous spread documented, but no colony overlay or off-footprint recruitment enabled.",
     "Initial live Mesh Lab views confirmed all three mature assets; Mexican bush sage also checked at low detail and frost-browned, Longin at low installation and winter. Powis Castle's fine leaf segments were hard to see at landscape scale, so widths were enlarged artistically at all LODs, with extra low-detail emphasis. Triangle counts and existing design dimensions unchanged. Revised live appearance and regular Studio previews still pending; owner approvals untouched.",
-    "Regular Studio previews confirmed Mexican bush sage and Longin exact identities and retained sizes. Longin's very small flowers faded against silvery stems at landscape scale; individual flowers enlarged artistically without extra triangles while preserving airy whorl/panicle placement. New review version remains pending owner approval."
+    "Regular Studio previews confirmed Mexican bush sage and Longin exact identities and retained sizes. Longin's very small flowers faded against silvery stems at landscape scale; individual flowers enlarged artistically without extra triangles while preserving airy whorl/panicle placement. New review version remains pending owner approval.",
+    "Final deployed Mesh Lab and regular Studio previews confirmed all three dedicated assets. Powis Castle's wider segments and Longin's larger illustrative flowers remain readable without increased triangle counts. Retained existing 4 x 4, 2 x 3 and 3.5 x 3 ft design targets. Owner approvals/revision holds unchanged; all new variants pending owner review."
   ],
   "batches": [
     {
