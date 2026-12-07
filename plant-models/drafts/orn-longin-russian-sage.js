@@ -5,7 +5,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  const m=sageMesh(seed,detail),{L,rnd}=m,d=Math.max(0,Math.min(1,development)),dry=stage==='dry',stemColor=[.60,.63,.54],green=[.45,.56,.43],stems=3+Math.round(10*d);
  function whorls(spike,a,count){
   for(let k=0;k<count;k++){const p=spike.at(.12+.80*(k+.5)/count),flowers=L===0?2:3;
-   for(let j=0;j<flowers;j++){const q=a+j*TAU/flowers+k*.51,open=!dry&&(stage==='mature'||stage==='young'&&k%2===0||stage==='fall'&&k%5===0);m.bloom(add(p,rad(q,.0025)),rad(q,1,.18),rnd(.007,.009)*(L===0?1.18:1),dry?[.46,.42,.38]:[.50,.43,.64],[.53,.48,.77],open);}
+   for(let j=0;j<flowers;j++){const q=a+j*TAU/flowers+k*.51,open=!dry&&(stage==='mature'||stage==='young'&&k%2===0||stage==='fall'&&k%5===0);m.bloom(add(p,rad(q,.0025)),rad(q,1,.18),rnd(.011,.014)*(L===0?1.18:1),dry?[.46,.42,.38]:[.50,.43,.64],[.53,.48,.77],open);}
   }
  }
  for(let i=0;i<stems;i++){
@@ -26,7 +26,7 @@ export const metadata={
   "common": "Longin Russian sage (non-native / ornamental)",
   "primary": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?isprofile=0&taxonid=270954",
   "morphology": "https://hort.extension.wisc.edu/articles/russian-sage-perovskia-atriplicifolia/",
-  "notes": "Upright woody-based stems, gray-green opposite shallowly lobed leaves and airy narrow branched panicles with small lavender-blue two-lipped flowers. Foliage less divided than many Russian sage forms; flower lips/hairs simplified. Bare silvery stems and dry calyces retained in winter. References use Perovskia Longin or Salvia Longin; preserve existing palette Salvia yangii Longin name without asserting hybrid parentage or renaming saved records. No automatic suckering/colony overlay. Original procedural geometry; owner approval pending.",
+  "notes": "Upright woody-based stems, gray-green opposite shallowly lobed leaves and airy narrow branched panicles with small lavender-blue two-lipped flowers. Foliage less divided than many Russian sage forms; flower lips/hairs simplified. Live Studio review prompted enlarged individual flowers for landscape readability while keeping the airy panicle spacing; illustrated flower sizes are not measured dimensions. Bare silvery stems and dry calyces retained in winter. References use Perovskia Longin or Salvia Longin; preserve existing palette Salvia yangii Longin name without asserting hybrid parentage or renaming saved records. No automatic suckering/colony overlay. Original procedural geometry; owner approval pending.",
   "stageLabels": {
     "leafy": "Gray-green leafy growth",
     "young": "Buds / early lavender-blue flowers",

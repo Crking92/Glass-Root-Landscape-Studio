@@ -6,11 +6,11 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
   const axis=unit(rad(a,1,rnd(.10,.55))),tip=add(p,mul(axis,len)),pairs=2+L,rachis={at:t=>add(p,mul(axis,len*t))};m.tube(p,tip,.0008,.0002,silver,3);
   for(let k=0;k<pairs;k++){const t=.14+.65*(k+.5)/pairs,base=rachis.at(t),l=len*(.44-.23*t);
    for(const sign of [-1,1]){const q=a+sign*.94,branch={tip:add(base,rad(q,l,l*.15)),at:t=>add(base,rad(q,l*t,l*.15*t))};m.tube(base,branch.tip,.0004,.0001,silver,3);
-    for(let b=0;b<2;b++){const r=branch.at(.28+.45*b),s=q+(b%2?-1:1)*.77;m.leaf(r,s,l*.63,l*.065,tint(silver,rnd(.92,1.08)),.20,'oval');}
-    m.leaf(branch.tip,q,l*.45,l*.055,silver,.25,'oval');
+    for(let b=0;b<2;b++){const r=branch.at(.28+.45*b),s=q+(b%2?-1:1)*.77;m.leaf(r,s,l*.63,l*(L===0?.19:.14),tint(silver,rnd(.92,1.08)),.20,'oval');}
+    m.leaf(branch.tip,q,l*.45,l*(L===0?.16:.12),silver,.25,'oval');
    }
   }
-  m.leaf(tip,a,len*.21,len*.025,silver,.25,'oval');
+  m.leaf(tip,a,len*.21,len*(L===0?.065:.05),silver,.25,'oval');
  }
  for(let i=0;i<stems;i++){
   const a=i*2.399963+rnd(-.18,.18),root=rad(a,i%3===0?.07:.02,.003),main=m.curve(root,rad(a,.08,.28+.18*(i+.5)/stems),.008,.0018,wood,rad(a,.01,.025)),shoots=3+Math.round((4+L)*d);
@@ -27,7 +27,7 @@ export const metadata={
   "common": "Powis Castle artemisia (non-native / ornamental)",
   "primary": "https://plants.ces.ncsu.edu/plants/artemisia-powis-castle/",
   "morphology": "https://www.rhs.org.uk/plants/92327/artemisia-powis-castle/details",
-  "notes": "Low woody-based mound with alternate, finely divided silver-gray leaves. Slender terminal leaf segments are simplified original geometry, not flat solid foliage sheets. Rare small dull-yellow heads are sparse and inconspicuous; no showy daisy flowers. Mild-winter foliage retention varies; reduced cool-season foliage is illustrative. NC State documents rhizomatous spread beyond individual mounds: model only bounded crown additions, no colony overlay, automatic recruitment or native/ecology credit. Owner approval pending.",
+  "notes": "Low woody-based mound with alternate, finely divided silver-gray leaves. Slender terminal leaf segments are simplified original geometry, not flat solid foliage sheets. Live scale review prompted enlarged segment widths, especially at low detail, to preserve silver foliage visibility without extra triangles; these are artistic widths, not measured leaf dimensions. Rare small dull-yellow heads are sparse and inconspicuous; no showy daisy flowers. Mild-winter foliage retention varies; reduced cool-season foliage is illustrative. NC State documents rhizomatous spread beyond individual mounds: model only bounded crown additions, no colony overlay, automatic recruitment or native/ecology credit. Owner approval pending.",
   "stageLabels": {
     "leafy": "Silver foliage",
     "young": "Fresh silver foliage",
