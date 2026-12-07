@@ -1,5 +1,5 @@
 // MIT. Original cultivar-specific managed boxwood prototype.
-import {buildBoxwoodCultivar} from '../boxwood-cultivars.mjs';
+import {buildBoxwoodCultivar} from '../boxwood-cultivars.mjs?v=20261207-boxwood-2';
 export function buildSpecies(seed=42,stage='mature',detail='high',development=1){return buildBoxwoodCultivar(seed,stage,detail,development,'winter-gem');}
 export const metadata={
   "id": "orn-wintergem-boxwood",
@@ -7,7 +7,7 @@ export const metadata={
   "common": "Winter Gem boxwood (non-native / ornamental)",
   "primary": "https://www.saundersbrothers.com/index.cfm/fuseaction/plants.plantDetail/plant_id/1732/typeID/16/index.htm",
   "morphology": "https://hgic.clemson.edu/factsheet/boxwood/",
-  "notes": "Original procedural geometry. Small opposite entire leaves on connected shoots; rounded notched leaf tips and inconspicuous axillary flower clusters/capsules. Leaf scale is enlarged for landscape readability. Managed rounded crown is an artistic pruning treatment, not a cultivar identification test. No suckering/colony overlay is assumed. Owner approval pending. Winter Gem includes lime-green new shoot tips and a rounded crown. Taxonomic placement and published size descriptions differ among references; retain the existing palette identity rather than merging another cultivar.",
+  "notes": "Original procedural geometry. Small opposite entire leaves on connected shoots; rounded notched leaf tips and inconspicuous axillary flower clusters/capsules. Leaf scale is enlarged for landscape readability. Managed rounded crown is an artistic pruning treatment, not a cultivar identification test. Live Studio review prompted a more domed crown and lower attached foliage, reducing the initial upright outline. No suckering/colony overlay is assumed. Owner approval pending. Winter Gem includes lime-green new shoot tips and a rounded crown. Taxonomic placement and published size descriptions differ among references; retain the existing palette identity rather than merging another cultivar.",
   "stageLabels": {
     "leafy": "Evergreen foliage",
     "young": "New foliage / small flowers",

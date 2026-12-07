@@ -12,9 +12,9 @@ export function buildBoxwoodCultivar(seed,stage,detail,development,cultivar){
   for(let k=0;k<3;k++){const q=k*TAU/3,tip=add(p,rad(q,.004,.011));m.berry(add(p,rad(q,.003,.002)),.005,[.38,.29,.16],3);m.tube(p,tip,.0015,.0001,[.38,.29,.16],3);}
  }
  for(let i=0;i<stems;i++){
-  const a=i*2.399963+rnd(-.16,.16),h=.35+.43*(i+.5)/stems,stem=m.curve(rad(a,.025,.002),rad(a,.10,h),.012,.0025,wood,rad(a,.025,.025));
+  const a=i*2.399963+rnd(-.16,.16),h=.25+.45*(i+.5)/stems,stem=m.curve(rad(a,.025,.002),rad(a,.10,h),.012,.0025,wood,rad(a,.025,.025));
   for(let j=0;j<shoots;j++){
-   const q=a+j*2.399963+rnd(-.12,.12),y=.14+.66*(j+.5)/shoots,r=(baby?.39:.405)*Math.sqrt(Math.max(.15,1-((y-.46)/.48)**2))*rnd(.93,1.04),root=stem.at(.13+.78*(j+.5)/shoots),tip=rad(q,r,y);
+   const q=a+j*2.399963+rnd(-.12,.12),y=.07+.86*(j+.5)/shoots,r=(baby?.39:.405)*Math.sqrt(Math.max(.15,1-((y-.48)/.43)**2))*rnd(.93,1.04),root=stem.at(.13+.78*(j+.5)/shoots),tip=rad(q,r,y);
    const twig=m.curve(root,tip,.0035,.00055,wood,rad(q,.025,.015));
    for(let k=0;k<nodes;k++){
     const t=.18+.80*(k+.5)/nodes,p=twig.at(t),az=q+(k%2)*Math.PI/2,len=rnd(baby?.035:.044,baby?.047:.060)*(L===0?1.16:1),fresh=stage==='young'&&k>=nodes-2,color=fresh?(baby?[.44,.59,.24]:[.53,.65,.24]):tint(green,rnd(.88,1.12));

@@ -1,5 +1,5 @@
 // MIT. Original cultivar-specific managed boxwood prototype.
-import {buildBoxwoodCultivar} from '../boxwood-cultivars.mjs';
+import {buildBoxwoodCultivar} from '../boxwood-cultivars.mjs?v=20261207-boxwood-2';
 export function buildSpecies(seed=42,stage='mature',detail='high',development=1){return buildBoxwoodCultivar(seed,stage,detail,development,'gregem');}
 export const metadata={
   "id": "orn-babygem-boxwood",
@@ -7,7 +7,7 @@ export const metadata={
   "common": "Baby Gem boxwood (non-native / ornamental)",
   "primary": "https://southernlivingplants.com/wp-content/uploads/Boxwood_Baby_Gem.pdf",
   "morphology": "https://hgic.clemson.edu/factsheet/boxwood/",
-  "notes": "Original procedural geometry. Small opposite entire leaves on connected shoots; rounded notched leaf tips and inconspicuous axillary flower clusters/capsules. Leaf scale is enlarged for landscape readability. Managed rounded crown is an artistic pruning treatment, not a cultivar identification test. No suckering/colony overlay is assumed. Owner approval pending. Baby Gem (Gregem) has a finer, denser green managed crown; it is distinct from Winter Gem and the unnamed species record.",
+  "notes": "Original procedural geometry. Small opposite entire leaves on connected shoots; rounded notched leaf tips and inconspicuous axillary flower clusters/capsules. Leaf scale is enlarged for landscape readability. Managed rounded crown is an artistic pruning treatment, not a cultivar identification test. Live Studio review prompted a more domed crown and lower attached foliage, reducing the initial upright outline. No suckering/colony overlay is assumed. Owner approval pending. Baby Gem (Gregem) has a finer, denser green managed crown; it is distinct from Winter Gem and the unnamed species record.",
   "stageLabels": {
     "leafy": "Evergreen foliage",
     "young": "New foliage / small flowers",
