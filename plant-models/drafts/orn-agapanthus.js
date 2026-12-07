@@ -22,7 +22,7 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
   }
  }
  if(stage!=='leafy')for(let i=0;i<1+Math.round(3*d);i++){
-  const a=i*2.399963+rnd(-.2,.2),root=rad(a,i?rnd(.03,.09):0,.004),center=add(root,rad(a,.015,rnd(.55,.65))),scape=m.curve(root,center,.0045,.003,dry?[.43,.36,.23]:[.28,.42,.24],rad(a,.01,.006)),florets=[15,21,27][L];
+  const a=i*2.399963+rnd(-.2,.2),root=rad(a,i?rnd(.03,.09):0,.004),center=add(root,rad(a,i?.16:.015,.55+.07*i/Math.max(1,Math.round(3*d))+rnd(-.022,.022))),scape=m.curve(root,center,.0045,.003,dry?[.43,.36,.23]:[.28,.42,.24],rad(a,.01,.006)),florets=[15,21,27][L];
   for(let j=0;j<florets;j++){const y=-.36+1.32*(j+.5)/florets,q=j*2.399963+a,axis=unit(rad(q,Math.sqrt(1-y*y),y)),p=add(center,mul(axis,rnd(.071,.09)));
    m.tube(scape.tip,p,.0012,.00065,dry?[.43,.36,.23]:[.32,.45,.27],3);
    if(stage==='fall'||dry){for(let k=0;k<3;k++)m.berry(add(p,rad(q+k*TAU/3,.003,.002)),.006,dry?[.43,.31,.18]:[.34,.44,.23],3);}
@@ -38,7 +38,7 @@ export const metadata={
   "common": "African lily (non-native / ornamental)",
   "primary": "https://pza.sanbi.org/agapanthus-africanus",
   "morphology": "https://pza.sanbi.org/agapanthus-praecox",
-  "notes": "Evergreen basal strap-leaf crowns and upright leafless scapes carry outward/upward-facing blue umbels with six perianth segments and darker midstripes. Follows the existing exact A. africanus identity and open-faced africanus morphology, not nodding walshii or commonly mislabeled A. praecox/hybrids. SANBI notes true africanus is difficult in cultivation. Illustrated flower/crown counts and managed design footprint are artistic choices. Rhizomatous clump growth stays inside the instance; no continuous colony overlay or added saved plants. Original procedural geometry; owner approval pending.",
+  "notes": "Evergreen basal strap-leaf crowns and upright leafless scapes carry outward/upward-facing blue umbels with six perianth segments and darker midstripes. Follows the existing exact A. africanus identity and open-faced africanus morphology, not nodding walshii or commonly mislabeled A. praecox/hybrids. SANBI notes true africanus is difficult in cultivation. Illustrated flower/crown counts and managed design footprint are artistic choices. First live preview prompted wider separated scape tips and varied head heights so distinct umbels remain legible. Rhizomatous clump growth stays inside the instance; no continuous colony overlay or added saved plants. Original procedural geometry; owner approval pending.",
   "stageLabels": {
     "leafy": "Evergreen foliage",
     "young": "Buds / opening umbel",
