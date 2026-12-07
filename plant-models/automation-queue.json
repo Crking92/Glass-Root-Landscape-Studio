@@ -2670,7 +2670,8 @@
       "tz-geum-canadense",
       "tz-grindelia-squarrosa",
       "tz-helenium-autumnale",
-      "tz-vernonia-guadalupensis"
+      "tz-vernonia-guadalupensis",
+      "tz-cynanchum-barbigerum"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }

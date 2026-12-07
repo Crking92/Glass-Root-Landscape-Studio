@@ -9344,6 +9344,41 @@
         ]
       ],
       "note": "Wildflower Center reports height up to 4 ft. A.C. Gibson's Williamson County treatment describes a highly variable hybrid population near Georgetown; Kew accepts the named natural hybrid. Model depicts an illustrative intermediate, not a fixed diagnostic species portrait. Connected peduncles, simple involucres and tubular florets replace spherical placeholders; leaf width varies. No automatic colony fill. Existing native eligibility unchanged; visual review pending. Retain design 3 × 2.5 ft, unknown width null, stock and timing estimates."
+    },
+    "tz-cynanchum-barbigerum": {
+      "scientific": "Cynanchum barbigerum",
+      "habit": "Slender perennial twining vine with opposite leaves and axillary white flowers",
+      "reference": {
+        "height": null,
+        "spread": [
+          2,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 6,
+        "initialHeight": 0.4,
+        "initialSpread": 1,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "South Texas Flora",
+          "https://stxflora.org/climbing-milkweed-thicket-threadvine-aphid-vine/"
+        ],
+        [
+          "A.C. Gibson, Vascular Plants of Williamson County",
+          "https://w3.biosci.utexas.edu/prc/K12/pdf/Cynanchum%20barbigerum%20barbigerum"
+        ],
+        [
+          "PlantNative supported spread",
+          "https://plantnative.org/native-plants/bearded-swallow-wort-cynanchum-barbigerum.htm"
+        ]
+      ],
+      "note": "Original species-specific approximation of wiry trailing/twining shoots, opposite narrow leaves, axillary five-lobed pale flowers and narrow follicles. Unsupported trailing preview; no automatic climbing support or continuous colony fill. Regional source gives stem length, not vertical height. PlantNative gives supported spread of 2–4 ft; use this only as a conditional reference. The 1.5 × 6 ft trailing design is an editable estimate retained from the draft, distinct from supported spread. Source height unknown. Metastelma barbigerum is a taxonomic synonym; existing palette ID retained. Visual review pending."
     }
   }
 }

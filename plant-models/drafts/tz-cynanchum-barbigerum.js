@@ -1,18 +1,116 @@
-// Original procedural geometry, Y-up meters. Adapted from lane starter ring and leaf primitives.
+// Original MIT procedural botanical prototype. Metres; unsupported trailing form.
+import {mesh} from '../mesh-toolkit.mjs';
 export function buildSpecies(seed=42,stage='mature',detail='high',development=1){
-let s=seed>>>0;const rnd=()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296);
-const p=[],n=[],c=[],T=Math.PI*2,L=detail==='high'?3:detail==='medium'?2:1;
-const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
-function tri(a,b,d,col){let v=unit(cross(sub(b,a),sub(d,a)));for(const q of [a,b,d]){p.push(...q);n.push(...v);c.push(...col)}}
-function quad(a,b,d,e,col){tri(a,b,d,col);tri(a,d,e,col)}
-function rings(o,axis,profile,k,col){let w=unit(axis),u=unit(cross(w,Math.abs(w[1])>.9?[1,0,0]:[0,1,0])),v=cross(w,u);let rows=profile.map(([h,r])=>Array.from({length:k},(_,i)=>add(add(o,mul(w,h)),add(mul(u,r*Math.cos(T*i/k)),mul(v,r*Math.sin(T*i/k)))));for(let j=1;j<rows.length;j++)for(let i=0;i<k;i++){let h=(i+1)%k;quad(rows[j-1][i],rows[j-1][h],rows[j][h],rows[j][i],col)}}
-const dry=stage==='dry',fall=stage==='fall',scale=stage==='young'?.55:1,wood=dry?[.45,.32,.20]:[.30,.43,.23];
-const stem=(a,b,r)=>rings(a,sub(b,a),[[0,r],[Math.hypot(...sub(b,a)),r*.72]],L+3,wood);
-function leaf(o,az,len){let d=[Math.cos(az),.15,Math.sin(az)],side=[-Math.sin(az),0,Math.cos(az)],base=add(o,mul(d,len*.22));stem(o,base,.00055);let co=fall?[.52,.48,.23]:[.25,.46,.22],prev;for(let i=0;i<=L+4;i++){let t=i/(L+4),w=len*.31*Math.pow(Math.sin(Math.PI*t),.8)*(1.4-.8*t)+.00005,mid=add(base,add(mul(d,len*t),[0,.004*Math.sin(Math.PI*t),0])),row=[add(mid,mul(side,w)),add(mid,[0,.001,0]),add(mid,mul(side,-w))];if(prev)for(let j=0;j<2;j++){quad(prev[j],row[j],row[j+1],prev[j+1],co);quad(prev[j+1],row[j+1],row[j],prev[j],co)}prev=row}}
-function flower(o,az){let axis=unit([.3*Math.cos(az),1,.3*Math.sin(az)]);rings(o,axis,[[0,.0006],[.0015,.0018],[.003,.001]],5,[.82,.83,.63]);let center=add(o,mul(axis,.002));for(let j=0;j<5;j++){let a=az+j*T/5,u=[Math.cos(a),0,Math.sin(a)],v=[-Math.sin(a),0,Math.cos(a)],mid=add(center,add(mul(u,.003),[0,.0007,0])),tip=add(center,add(mul(u,.005),[0,-.0008,0]));quad(center,add(mid,mul(v,.0014)),tip,add(mid,mul(v,-.0014)),[.89,.88,.72]);if(L>1)for(let h=-1;h<=1;h++){let root=add(mid,mul(v,h*.00055));rings(root,add([0,1,0],mul(u,-.35)),[[0,.00009],[.0008,.000025]],3,[.94,.92,.79])}}}
-const d=Math.max(0,Math.min(1,development)),shoots=1+Math.floor(4*d+1e-9),nodes=5+Math.floor(9*d+1e-9);
-for(let i=0;i<shoots;i++){let a=i*2.399+rnd()*.6,R=(.65+rnd()*.45)*scale,H=(.22+rnd()*.28)*scale,prev=[0,.005,0];for(let j=1;j<=nodes;j++){let t=j/14,az=a+.38*Math.sin(t*7+i),at=[R*t*Math.cos(az),.008+H*Math.sin(t*2.5),R*t*Math.sin(az)];stem(prev,at,.0022*scale*(1-t*.7));prev=at;let len=(.035+rnd()*.025)*scale;for(let k=0;k<2;k++){let dir=az+Math.PI/2+k*Math.PI+j*.35;if(!dry&&(!fall||j%3!==0))leaf(at,dir,len);if(j%3===0&&j>3&&k===0&&(stage==='mature'||stage==='young'||(fall&&j%2===0))){let end=add(at,[.045*Math.cos(dir),.025,.045*Math.sin(dir)]);stem(at,end,.0008);if(stage==='mature'||stage==='young'){for(let m=0;m<(stage==='young'?2:3+L);m++){let phi=m*2.399,tip=add(end,[.009*Math.cos(phi),.006,.009*Math.sin(phi)]);stem(end,tip,.00035);flower(tip,phi)}}else if(fall&&j%2===0){rings(end,[Math.cos(dir),.4,Math.sin(dir)],[[0,.0006],[.012,.003],[.035,.0035],[.065,.0003]],L+4,[.48,.42,.25])}}}}}
-return {positions:new Float32Array(p),normals:new Float32Array(n),colors:new Float32Array(c)}}
-export const metadata={id:'tz-cynanchum-barbigerum',scientific:'Cynanchum barbigerum',common:'Thicket Threadvine',primary:'https://www.wildflower.org/plants/result.php?id_plant=CYBA',morphology:['Slender twining vine with opposite leaves, small five-part flowers in axillary clusters and slender follicles; provisional morphology pending profile verification.'],notes:['Young stage has sparse early flower clusters; leafy stage omits reproductive peduncles. Dry stems omit empty reproductive peduncles; fall peduncles retained only where follicles are modeled. Unsupported trailing form, not a climbing support simulation. Leaf proportions, simplified three-bristle petal beard, reflexed petal tips, follicle dimensions and seasonal colors are artistic approximations. Wildflower Center gallery confirms taxon as Bearded Swallow-wort / Thicket Threadvine; detailed profile verification pending.'],triangleCounts:{},tests:{smokeCases:0,fullPublisherValidation:false},stageLabels:{leafy:'Leafy',young:'Young',mature:'Flowering',fall:'Fruiting',dry:'Dry stems'},framing:'bounds',ready:false};
-
-Object.assign(metadata,{growthArchitecture:true,architectureNote:'Establishment adds basal twining shoots and extends each shoot by successive opposite-leaved nodes; internode geometry and mature buffers are retained. Unsupported trailing habit is an artistic proxy, not a trellis simulation. Wind-dispersed seed recruitment is documented but continuous colony fill is not established.',growthProfile:{scientific:'Cynanchum barbigerum',habit:'Slender perennial twining vine with opposite leaves and axillary white flower clusters',reference:{height:null,spread:null,foliage:null},design:{height:1.5,spread:6,initialHeight:.4,initialSpread:1,heightYears:2,spreadYears:3},sources:[['South Texas Flora','https://stxflora.org/climbing-milkweed-thicket-threadvine-aphid-vine/'],['PlantNative','https://plantnative.org/native-plants/bearded-swallow-wort-cynanchum-barbigerum.htm']],note:'South Texas Flora reports stems reaching 2 m or longer; PlantNative reports 3–6 ft stem length and 2–4 ft supported spread. Stem length is not vertical height; supported spread is not an unsupported footprint. Design dimensions, installation stock and timing are estimates. Wildflower Center detailed profile remains unverified. Hold for independently supported comparable size range.'},ready:false});
+ const m=mesh(seed),{random:r,add,mul,unit,tube,leaf,tri,berry}=m;
+ const L=detail==='high'?3:detail==='medium'?2:1,D=Math.max(0,Math.min(1,development)),T=Math.PI*2;
+ const dry=stage==='dry',fall=stage==='fall',flowering=stage==='mature'||stage==='young',young=stage==='young';
+ const green=fall?[.48,.48,.25]:[.24,.46,.21],stem=dry?[.43,.35,.24]:[.36,.43,.22];
+ const root=[0,.005,0],shoots=1+Math.floor(4*D+1e-9),nodes=5+Math.floor(17*D+1e-9);
+ function cluster(at,az){
+   const end=add(at,[.011*Math.cos(az),.012,.011*Math.sin(az)]);tube(at,end,.00065,.0004,stem,4);
+   if(fall){const p=add(end,[.018*Math.cos(az),.013,.018*Math.sin(az)]),q=add(p,[.035*Math.cos(az),-.008,.035*Math.sin(az)]);tube(end,p,.0005,.0019,[.52,.46,.24],5);tube(p,q,.0019,.0002,[.49,.42,.23],5);return;}
+   for(let k=0;k<(young?3:5+2*L);k++){
+     const a=az+k*2.39996,p=add(end,[.008*Math.cos(a),.003+.004*r(),.008*Math.sin(a)]);tube(end,p,.00025,.00015,stem,3);
+     berry(p,.0008,[.78,.81,.59],4);
+     for(let j=0;j<5;j++){const b=a+j*T/5,u=[Math.cos(b),0,Math.sin(b)],v=[-Math.sin(b),0,Math.cos(b)],tip=add(p,add(mul(u,.0026),[0,-.0006,0])),mid=add(p,mul(u,.0014));tri(p,add(mid,mul(v,.0008)),tip,[.95,.94,.84]);tri(p,tip,add(mid,mul(v,-.0008)),[.95,.94,.84]);if(L>1)tri(mid,add(mid,[0,.0007,0]),add(mid,mul(u,.00055)),[1,.98,.89]);}
+   }
+ }
+ function shoot(origin,az,n,R,H,phase,side=false){
+  let prev=origin;
+  for(let j=1;j<=n;j++){
+   const t=j/(side?8:22),a=az+.45*Math.sin(t*6+phase),at=add(origin,[R*t*Math.cos(a),H*Math.sin(t*2.35)+.025*t,R*t*Math.sin(a)]);
+   tube(prev,at,.0011*(1-.5*t),.001*(1-.55*t),stem,L+3);prev=at;
+   if(!dry&&(!fall||j%3!==0))for(let k=0;k<2;k++){const b=a+Math.PI/2+k*Math.PI+j*.28,dir=unit([Math.cos(b),.12,Math.sin(b)]),base=add(at,mul(dir,.0035));tube(at,base,.0004,.0003,stem,3);leaf(base,dir,.018+.021*r(),.0024+.003*r(),green,L+2);}
+   if((flowering||fall)&&j>=4&&j%3===1)cluster(at,a+Math.PI/2);
+   if(!side&&j%6===0&&j<n)shoot(at,a+(j%2?-.9:.9),Math.min(8,2+Math.floor(6*D)),R*.30,H*.28,phase+1,true);
+  }
+ }
+ for(let i=0;i<shoots;i++)shoot(root,i*2.39996+r()*.5,nodes,.65+r()*.35,.24+r()*.16,i);
+ return m.finish();
+}
+export const metadata={
+  "id": "tz-cynanchum-barbigerum",
+  "scientific": "Cynanchum barbigerum",
+  "common": "Cynanchum",
+  "primary": "https://www.wildflower.org/plants/result.php?id_plant=CYBA",
+  "morphology": [
+    "Slender twining or trailing perennial with opposite narrow leaves, small pale five-part flowers in axillary clusters, and narrow follicles."
+  ],
+  "notes": [
+    "Original species-specific approximation of wiry trailing/twining shoots, opposite narrow leaves, axillary five-lobed pale flowers and narrow follicles. Unsupported trailing preview; no automatic climbing support or continuous colony fill. Regional source gives stem length, not vertical height. PlantNative gives supported spread of 2–4 ft; use this only as a conditional reference. The 1.5 × 6 ft trailing design is an editable estimate retained from the draft, distinct from supported spread. Source height unknown. Metastelma barbigerum is a taxonomic synonym; existing palette ID retained. Visual review pending."
+  ],
+  "framing": "bounds",
+  "stageLabels": {
+    "leafy": "Vegetative",
+    "young": "Early flowering",
+    "mature": "Flowering",
+    "fall": "Fruit",
+    "dry": "Dry stems"
+  },
+  "growthArchitecture": true,
+  "architectureNote": "Development adds basal shoots, successive nodes and laterals independently; not uniform scaling.",
+  "growthProfile": {
+    "scientific": "Cynanchum barbigerum",
+    "habit": "Slender perennial twining vine with opposite leaves and axillary white flowers",
+    "reference": {
+      "height": null,
+      "spread": [
+        2,
+        4
+      ],
+      "foliage": null
+    },
+    "design": {
+      "height": 1.5,
+      "spread": 6,
+      "initialHeight": 0.4,
+      "initialSpread": 1,
+      "heightYears": 2,
+      "spreadYears": 3
+    },
+    "sources": [
+      [
+        "South Texas Flora",
+        "https://stxflora.org/climbing-milkweed-thicket-threadvine-aphid-vine/"
+      ],
+      [
+        "A.C. Gibson, Vascular Plants of Williamson County",
+        "https://w3.biosci.utexas.edu/prc/K12/pdf/Cynanchum%20barbigerum%20barbigerum"
+      ],
+      [
+        "PlantNative supported spread",
+        "https://plantnative.org/native-plants/bearded-swallow-wort-cynanchum-barbigerum.htm"
+      ]
+    ],
+    "note": "Original species-specific approximation of wiry trailing/twining shoots, opposite narrow leaves, axillary five-lobed pale flowers and narrow follicles. Unsupported trailing preview; no automatic climbing support or continuous colony fill. Regional source gives stem length, not vertical height. PlantNative gives supported spread of 2–4 ft; use this only as a conditional reference. The 1.5 × 6 ft trailing design is an editable estimate retained from the draft, distinct from supported spread. Source height unknown. Metastelma barbigerum is a taxonomic synonym; existing palette ID retained. Visual review pending."
+  },
+  "ready": true,
+  "triangleCounts": {
+    "leafy": {
+      "high": 14720,
+      "medium": 12420,
+      "low": 10120
+    },
+    "young": {
+      "high": 20895,
+      "medium": 18595,
+      "low": 15320
+    },
+    "mature": {
+      "high": 35975,
+      "medium": 29905,
+      "low": 21560
+    },
+    "fall": {
+      "high": 13160,
+      "medium": 11380,
+      "low": 9600
+    },
+    "dry": {
+      "high": 2760,
+      "medium": 2300,
+      "low": 1840
+    }
+  },
+  "tests": "Repository validator functions: 75 base, 150 developmental; no errors or warnings. Visual/browser review pending."
+};
