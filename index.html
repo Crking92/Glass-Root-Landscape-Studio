@@ -54,10 +54,10 @@ let paletteKey=null;
 function applyGrowthPalette(){for(const s of species){const size=window.StudioGrowth.paletteSize(s);if(size){s.w=size.w;s.h=size.h;s.growthSizeNote=size.note;}}}
 applyGrowthPalette();
 const speciesById=new Map(species.map(s=>[s.id,s]));const plantById=id=>speciesById.get(id)||species[0];
-const viewLayerDefs=[['tree','Trees'],['shrub','Shrubs'],['grass','Grasses / grass-like'],['forb','Wildflowers / herbs'],['ground','Groundcovers'],['fern','Ferns'],['succulent','Succulents'],['vine','Vines'],['building','Buildings'],['hardscape','Hardscape / structures'],['surface','Beds / paths / patios']];
+const viewLayerDefs=[['tree','Trees'],['shrub','Shrubs'],['grass','Grasses / grass-like'],['forb','Wildflowers / herbs'],['ground','Groundcovers'],['fern','Ferns'],['succulent','Succulents'],['vine','Vines'],['building','Buildings'],['hardscape','Hardscape / structures'],['irrigation','Irrigation'],['surface','Beds / paths / patios']];
 const hiddenViewLayers=new Set(),lockedViewLayers=new Set();
 const layerSpeciesKinds=new Map(species.map(s=>[s.id,s.kind]));
-function viewLayer(o){if(!o)return null;if(o.type==='plant')return layerSpeciesKinds.get(o.species)||'forb';if(o.type==='house')return 'building';if(o.type==='hard')return 'hardscape';if(o.type==='path'||o.type==='bed'&&!o.basinDepth&&!isWater(o))return 'surface';return null;}
+function viewLayer(o){if(!o)return null;if(o.type==='plant')return layerSpeciesKinds.get(o.species)||'forb';if(o.type==='house')return 'building';if(o.type==='hard')return window.StudioIrrigation.kinds.includes(o.kind)?'irrigation':'hardscape';if(o.type==='path'||o.type==='bed'&&!o.basinDepth&&!isWater(o))return 'surface';return null;}
 function layerVisible(o){return !hiddenViewLayers.has(viewLayer(o));}
 function layerEditable(o){return !!o&&layerVisible(o)&&!lockedViewLayers.has(viewLayer(o));}
 function lockedObjectsUnchanged(before,after){if(!lockedViewLayers.size)return true;const next=new Map(after.objects.map(o=>[o.id,o]));return before.objects.every(o=>!lockedViewLayers.has(viewLayer(o))||JSON.stringify(o)===JSON.stringify(next.get(o.id)));}
