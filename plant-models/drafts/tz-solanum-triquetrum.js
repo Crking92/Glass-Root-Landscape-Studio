@@ -36,10 +36,10 @@ export const metadata={
     "dry": "Dormant stems"
   },
   "growthArchitecture": true,
-  "architectureNote": "Development independently adds basal shoots, nodes, lateral branches or inflorescence subdivisions; no uniform mesh scaling. Rhizomes implied by spaced shoots for lizard's tail; no off-footprint spread.",
+  "architectureNote": "Development independently adds basal shoots, nodes, lateral branches and reproductive structures; no uniform scaling or off-footprint spread.",
   "growthProfile": {
     "scientific": "Solanum triquetrum",
-    "habit": "Low sprawling to ascending angular stems, triangular leaves, white five-point flowers with yellow anthers and red berries.",
+    "habit": "Sprawling or ascending forb with angular stems, triangular leaves, white star flowers and red berries.",
     "reference": {
       "height": [
         1,

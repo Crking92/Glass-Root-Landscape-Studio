@@ -8892,6 +8892,60 @@
         ]
       ],
       "note": "Landscape height range; smaller local design target. No continuous colony mechanism verified. Unknown spread remains null. Zero lower bound denotes upper limit only. Design stock and timing estimated."
+    },
+    "tz-rhus-lanceolata": {
+      "scientific": "Rhus lanceolata",
+      "habit": "Suckering small tree with pinnate leaflets, pale bark, red fall color and terminal fruit panicles.",
+      "reference": {
+        "height": [
+          0,
+          30
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 12,
+        "initialHeight": 3,
+        "initialSpread": 2,
+        "heightYears": 10,
+        "spreadYears": 12
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=rhla3"
+        ]
+      ],
+      "note": "Usually under 20 ft, exceptional 30 ft. Basal suckering documented: potential woody thicket candidate, not a flat mat. Unknown spread null; zero lower limit denotes upper-only range. Design stock and timing estimated."
+    },
+    "tz-solanum-triquetrum": {
+      "scientific": "Solanum triquetrum",
+      "habit": "Sprawling or ascending forb with angular stems, triangular leaves, white star flowers and red berries.",
+      "reference": {
+        "height": [
+          1,
+          2
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 2,
+        "initialHeight": 0.35,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 2
+      },
+      "sources": [
+        [
+          "Native Plant Society of Texas",
+          "https://www.npsot.org/posts/native-plant/solanum-triquetrum/"
+        ]
+      ],
+      "note": "Source-linked typical dimensions. Typical 1–2 ft, can scramble to 7 ft; no continuous mat claim; berries toxic to humans. Design, installation sizes and growth durations are editable illustrative estimates, not field measurements. Unknown width remains null."
     }
   }
 }

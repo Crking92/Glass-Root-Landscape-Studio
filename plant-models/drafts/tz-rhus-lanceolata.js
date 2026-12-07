@@ -34,7 +34,7 @@ export const metadata={
   "architectureNote": "Independent basal trunks, major branches, leafy twigs and compound foliage; no automatic recruitment.",
   "growthProfile": {
     "scientific": "Rhus lanceolata",
-    "habit": "Pale-barked, suckering small tree with pinnate narrow leaflets, red autumn foliage and terminal pyramidal fruit panicles.",
+    "habit": "Suckering small tree with pinnate leaflets, pale bark, red fall color and terminal fruit panicles.",
     "reference": {
       "height": [
         0,
