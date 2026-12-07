@@ -9000,6 +9000,60 @@
         ]
       ],
       "note": "Reference height upper bound; spread unverified. Preserve palette design defaults. No off-footprint recruitment. Stock dimensions and calendar growth durations are illustrative estimates."
+    },
+    "tz-amorpha-roemeriana": {
+      "scientific": "Amorpha roemeriana",
+      "habit": "Deciduous branching shrub with alternate pinnate leaves and purple flower spikes.",
+      "reference": {
+        "height": [
+          0,
+          10
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 3,
+        "initialHeight": 0.7,
+        "initialSpread": 0.5,
+        "heightYears": 4,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=AMRO2"
+        ]
+      ],
+      "note": "Upper height limit from source; retain existing smaller design target, width not independently sourced. Stock dimensions and calendar growth durations are illustrative estimates."
+    },
+    "tz-clematis-pitcheri": {
+      "scientific": "Clematis pitcheri",
+      "habit": "Herbaceous climbing vine with opposite compound leaves and nodding purple urn-shaped flowers.",
+      "reference": {
+        "height": [
+          0,
+          12
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 10,
+        "spread": 5,
+        "initialHeight": 1,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=clpi"
+        ]
+      ],
+      "note": "Source gives stem length up to 12 ft, not unsupported height. Existing supported design target retained; trellis not modeled. Stock dimensions and calendar growth durations are illustrative estimates."
     }
   }
 }
