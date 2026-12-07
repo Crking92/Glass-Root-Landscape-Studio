@@ -8,7 +8,7 @@ const groups=[
  ['Stone & walls','stone','segmentalwall smoothwall tumbledwall largeblockwall buriedslab rockoutcrop fieldstone fieldstoneborder fieldstonewall boulder limestoneblock sandstoneblock limestoneslab sandstoneslab limestoneborder sandstoneborder wall sandstonewall'],
  ['Patios & paving','patios','flagstonepaving stepping'],
  ['Steps & ramps','patios','concretestairs limestonestairs blockstairs timberstairs floatingstairs concreteramp paverramp curbramp'],
- ['Water features','water','caststonefountain parkfountain modernfountain birdbath rainbarrel'],
+ ['Water features','water','caststonefountain parkfountain modernfountain birdbath rainbarrel galvanizedcistern'],
  ['Irrigation components','irrigation','irspray irrotor irbubbler iremitter irdrip irmain irlateral irvalve irbackflow ircontroller irfilter irmeter irbooster irquickcoupler'],
  ['Drainage components','terrain','catchbasin rounddrain popupemitter drainoutlet downspout channeldrain solidpipe frenchdrain draincleanout'],
  ['Ecological habitat','eco','rockpile brushpile deadwoodsnag hollowlog rootedstump habitatlog wildlifebasin deadhedge dormantstems vinepatch grassclump compostbin nestbox gardensign'],
