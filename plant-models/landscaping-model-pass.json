@@ -3,9 +3,9 @@
   "date": "2026-12-07",
   "scope": "Existing palette only; no added taxa or native reclassification",
   "batch": [
-    "orn-knockout-rose",
-    "orn-apricot-drift-rose",
-    "orn-stella-daylily"
+    "orn-wintergem-boxwood",
+    "orn-babygem-boxwood",
+    "orn-agapanthus"
   ],
   "retiredElderberry": {
     "id": "tz-sambucus-nigra",
@@ -58,16 +58,16 @@
       "scientific": "Buxus microphylla 'Winter Gem'",
       "common": "Winter Gem boxwood (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-babygem-boxwood",
       "scientific": "Buxus microphylla 'Gregem'",
       "common": "Baby Gem boxwood (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-knockout-rose",
@@ -90,8 +90,8 @@
       "scientific": "Agapanthus africanus",
       "common": "African lily (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-stella-daylily",
@@ -175,11 +175,11 @@
     }
   ],
   "validation": {
-    "baseCases": 600,
-    "developmentCases": 1200,
-    "scope": "Eight existing landscaping prototypes, 75 base and 150 developmental cases per final model",
+    "baseCases": 825,
+    "developmentCases": 1650,
+    "scope": "Eleven existing landscaping prototypes, 75 base and 150 developmental cases per final model",
     "warnings": 0,
-    "browserVisualReview": "Live verification at 25b57785ed0bbb0ce2b0708f9684a46b90bff378: all eight mature Mesh Lab previews inspected. New roses checked at high/low detail; Stella checked at high detail, low-detail installation and dormant mature states. All three new regular Studio catalog previews render their dedicated geometry in Non-native landscaping plants; the former Meimirrot search finds corrected Meimirrote. Owner approval remains pending.",
+    "browserVisualReview": "Live verification at 25b57785ed0bbb0ce2b0708f9684a46b90bff378: all eight mature Mesh Lab previews inspected. New roses checked at high/low detail; Stella checked at high detail, low-detail installation and dormant mature states. All three new regular Studio catalog previews render their dedicated geometry in Non-native landscaping plants; the former Meimirrot search finds corrected Meimirrote. Owner approval remains pending. Next three (Winter Gem, Baby Gem, African lily) await live deployment/visual inspection; no owner approval inferred.",
     "largeScenePerformance": "unverified",
     "deploymentCommit": "25b57785ed0bbb0ce2b0708f9684a46b90bff378"
   },
@@ -190,7 +190,8 @@
     "First live check found boxwood lower crown too open and rosemary needles hard to see; denser low shoots / larger readable leaf widths added. Dedicated new asset review versions preserve version-aware decisions.",
     "Second batch: Radrazz has ten-petal open cups; Apricot Drift has 32-petal double flowers; Stella de Oro has basal leaf fans and six-tepaled golden funnels. Source sizes and retained design targets remain separate.",
     "Apricot Drift breeder denomination Meimirrote corrected from Meimirrot, preserving orn-apricot-drift-rose and former spelling as search alias. Breeder nominal 1.5 x 2.5 ft; retained design 1.8 x 3 ft.",
-    "Stella de Oro source registration gives 11-inch scapes; Denton gives 1 ft height and 1.5 ft width. Existing 1.5 x 2 ft editable design retained and identified as larger than these source references."
+    "Stella de Oro source registration gives 11-inch scapes; Denton gives 1 ft height and 1.5 ft width. Existing 1.5 x 2 ft editable design retained and identified as larger than these source references.",
+    "Third batch: managed Winter Gem and finer-leaved Baby Gem share original boxwood architecture with separate exact cultivar profiles; older boxwood assets unchanged. Winter Gem source size/taxonomic treatment differences are recorded; Baby Gem 3-ft design is a managed target below the brand's 4 x 4-5 ft reference. African lily retains exact A. africanus identity and 2.5-ft design, with unknown reference spread; not silently changed to commonly confused praecox."
   ],
   "batches": [
     {
@@ -209,6 +210,14 @@
         "orn-knockout-rose",
         "orn-apricot-drift-rose",
         "orn-stella-daylily"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "ids": [
+        "orn-wintergem-boxwood",
+        "orn-babygem-boxwood",
+        "orn-agapanthus"
       ]
     }
   ]

@@ -314,7 +314,10 @@
     "orn-rosemary",
     "orn-knockout-rose",
     "orn-apricot-drift-rose",
-    "orn-stella-daylily"
+    "orn-stella-daylily",
+    "orn-wintergem-boxwood",
+    "orn-babygem-boxwood",
+    "orn-agapanthus"
   ],
   "needsRevision": [
     "tz-diospyros-texana",

@@ -9635,6 +9635,117 @@
         ]
       ],
       "note": "Reference dimensions describe the exact cultivar in the linked sources; point values are encoded as equal endpoints, not a measured population range. Existing editable palette design targets retained. Installation dimensions and times are estimates, not local field rates. ADS scape height 11 inches, Denton gives 1 ft height and 1.5 ft width. Existing 1.5 x 2 ft design is larger than these references and remains an explicit editable design assumption."
+    },
+    "orn-wintergem-boxwood": {
+      "scientific": "Buxus microphylla 'Winter Gem'",
+      "habit": "Rounded managed evergreen boxwood; lime-green new tips",
+      "reference": {
+        "height": [
+          3,
+          4
+        ],
+        "spread": [
+          3,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 3.5,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 5,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Saunders Brothers cultivar reference",
+          "https://www.saundersbrothers.com/index.cfm/fuseaction/plants.plantDetail/plant_id/1732/typeID/16/index.htm"
+        ],
+        [
+          "Clemson Extension cultivar comparison",
+          "https://hgic.clemson.edu/factsheet/boxwood/"
+        ],
+        [
+          "NC State Extension morphology and alternate size",
+          "https://plants.ces.ncsu.edu/plants/buxus-microphylla/"
+        ],
+        [
+          "Missouri Botanical Garden alternate treatment",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=449822"
+        ]
+      ],
+      "note": "Reference ranges use Saunders Brothers 3-4 ft height and spread; Clemson gives 4 ft, NC State lists 4-6 ft height, and Missouri Botanical Garden describes 2-3 ft under a different taxonomic treatment. These are conflicting horticultural references, not a local measured range. Retain exact palette name and 3.5 x 3.5 ft editable managed target. Installation dimensions and time estimates are not sourced field growth rates."
+    },
+    "orn-babygem-boxwood": {
+      "scientific": "Buxus microphylla 'Gregem'",
+      "habit": "Dense fine-leaved rounded evergreen boxwood, managed compact",
+      "reference": {
+        "height": [
+          4,
+          4
+        ],
+        "spread": [
+          4,
+          5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 3,
+        "initialHeight": 0.6,
+        "initialSpread": 0.65,
+        "heightYears": 6,
+        "spreadYears": 6
+      },
+      "sources": [
+        [
+          "Southern Living Plant Collection cultivar fact sheet",
+          "https://southernlivingplants.com/wp-content/uploads/Boxwood_Baby_Gem.pdf"
+        ],
+        [
+          "Clemson Extension cultivar habit and managed size",
+          "https://hgic.clemson.edu/factsheet/boxwood/"
+        ],
+        [
+          "NC State Extension species morphology",
+          "https://plants.ces.ncsu.edu/plants/buxus-microphylla/"
+        ]
+      ],
+      "note": "Brand reference gives Gregem nominal 4 ft tall and 4-5 ft wide; equal height endpoints encode a nominal value. Clemson gives 4 x 4 ft and notes plants often pruned to 2-3 ft. Existing 3 x 3 ft design remains a managed target below unpruned reference size. Installation dimensions and time estimates remain editable assumptions, not local field rates."
+    },
+    "orn-agapanthus": {
+      "scientific": "Agapanthus africanus",
+      "habit": "Evergreen rhizomatous clump; strap leaves and blue umbels",
+      "reference": {
+        "height": [
+          0,
+          2.296587926509186
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2.5,
+        "spread": 2.5,
+        "initialHeight": 0.4,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "SANBI PlantZAfrica exact-species description",
+          "https://pza.sanbi.org/agapanthus-africanus"
+        ],
+        [
+          "SANBI PlantZAfrica identity/misapplication comparison",
+          "https://pza.sanbi.org/agapanthus-praecox"
+        ]
+      ],
+      "note": "SANBI gives flower stalks usually under 700 mm; reference height encodes that upper-limit scape measurement in feet with zero meaning an unknown lower bound, not zero-height mature plants. Leaf length about 350 mm and width about 15 mm are not foliage-height measurements. Exact spread and foliage height remain unverified/null. Retained 2.5 x 2.5 ft palette design is an editable illustrative target, not a measured species maximum. Installation sizes and timing are estimates. Many cultivated plants called africanus are actually praecox or hybrids; no silent retaxonomizing."
     }
   }
 }

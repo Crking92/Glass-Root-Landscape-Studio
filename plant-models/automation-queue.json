@@ -2183,7 +2183,7 @@
       ]
     }
   ],
-  "workflow": "Four disjoint hourly builders, one complete growth-aware species draft per run, plus one hourly integration coordinator. Read AGENTS.md and plant-models/GROWTH-CONTRACT.md before work. Freeze approved mature geometry; backfill existing age variants and size profiles before new species, preserve stable IDs. Only coordinator edits registry, lab, review ledger and studio-growth.js. Every new ready draft and new publication requires validated independent development plus sourced size profile. Respect review holds and avoid exotic additions. Owner request 2026-12-07 authorizes species-model work for the five existing ownerAuthorizedOrnamentals only, outside regional lanes; retain nonNative/opt-in/ecology restrictions. Retired assignments must not be republished. Owner continuation 2026-12-07 adds the existing Radrazz rose, Meimirrote Apricot Drift rose and Stella de Oro daylily records to the ornamental pass, outside regional lanes. No other palette additions authorized by this entry.",
+  "workflow": "Four disjoint hourly builders, one complete growth-aware species draft per run, plus one hourly integration coordinator. Read AGENTS.md and plant-models/GROWTH-CONTRACT.md before work. Freeze approved mature geometry; backfill existing age variants and size profiles before new species, preserve stable IDs. Only coordinator edits registry, lab, review ledger and studio-growth.js. Every new ready draft and new publication requires validated independent development plus sourced size profile. Respect review holds and avoid exotic additions. Owner request 2026-12-07 authorizes species-model work for the listed existing ownerAuthorizedOrnamentals only, outside regional lanes; retain nonNative/opt-in/ecology restrictions. Retired assignments must not be republished. Owner continuation 2026-12-07 adds the existing Radrazz rose, Meimirrote Apricot Drift rose and Stella de Oro daylily records to the ornamental pass, outside regional lanes. No other palette additions authorized by this entry. Owner continuation 2026-12-07 authorizes the existing Winter Gem, Baby Gem (Gregem) and Agapanthus africanus records for this coordinated ornamental pass; no other taxa or native eligibility changes.",
   "reviewLedger": "plant-models/model-review-log.json",
   "growthMigration": {
     "schema": "glass-root-growth-migration-v1",
@@ -2672,7 +2672,10 @@
       "orn-rosemary",
       "orn-knockout-rose",
       "orn-apricot-drift-rose",
-      "orn-stella-daylily"
+      "orn-stella-daylily",
+      "orn-wintergem-boxwood",
+      "orn-babygem-boxwood",
+      "orn-agapanthus"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   },
@@ -2735,6 +2738,24 @@
     {
       "id": "orn-stella-daylily",
       "scientific": "Hemerocallis 'Stella de Oro'",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    },
+    {
+      "id": "orn-wintergem-boxwood",
+      "scientific": "Buxus microphylla 'Winter Gem'",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    },
+    {
+      "id": "orn-babygem-boxwood",
+      "scientific": "Buxus microphylla 'Gregem'",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    },
+    {
+      "id": "orn-agapanthus",
+      "scientific": "Agapanthus africanus",
       "date": "2026-12-07",
       "status": "prototype-pending-visual-review"
     }
