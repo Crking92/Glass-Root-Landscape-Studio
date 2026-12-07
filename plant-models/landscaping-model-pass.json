@@ -179,8 +179,9 @@
     "developmentCases": 1200,
     "scope": "Eight existing landscaping prototypes, 75 base and 150 developmental cases per final model",
     "warnings": 0,
-    "browserVisualReview": "First five have live mature previews; newest roses and daylily pending live inspection. No owner approval inferred.",
-    "largeScenePerformance": "unverified"
+    "browserVisualReview": "Live verification at 25b57785ed0bbb0ce2b0708f9684a46b90bff378: all eight mature Mesh Lab previews inspected. New roses checked at high/low detail; Stella checked at high detail, low-detail installation and dormant mature states. All three new regular Studio catalog previews render their dedicated geometry in Non-native landscaping plants; the former Meimirrot search finds corrected Meimirrote. Owner approval remains pending.",
+    "largeScenePerformance": "unverified",
+    "deploymentCommit": "25b57785ed0bbb0ce2b0708f9684a46b90bff378"
   },
   "notes": [
     "Mondo grass: Austin advises against planting near preserves; runner behavior documented. No colony overlay or off-footprint recruitment added.",
