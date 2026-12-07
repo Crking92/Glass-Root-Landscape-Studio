@@ -9054,6 +9054,87 @@
         ]
       ],
       "note": "Source gives stem length up to 12 ft, not unsupported height. Existing supported design target retained; trellis not modeled. Stock dimensions and calendar growth durations are illustrative estimates."
+    },
+    "tz-aesculus-glabra": {
+      "scientific": "Aesculus glabra",
+      "habit": "Rounded deciduous tree with palmately compound foliage and upright yellow-green flower panicles.",
+      "reference": {
+        "height": [
+          20,
+          40
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 30,
+        "spread": 22.5,
+        "initialHeight": 5,
+        "initialSpread": 3,
+        "heightYears": 18,
+        "spreadYears": 20
+      },
+      "sources": [
+        [
+          "Oregon State University",
+          "https://landscapeplants.oregonstate.edu/plants/aesculus-glabra"
+        ]
+      ],
+      "note": "Height reference from Oregon State; WFC page inaccessible. Existing palette targets retained. Former draft exceeded all triangle budgets; fewer twig and petal panels and leaf tessellation reduce cost. Visual review of density required. Stock dimensions and growth durations are editable estimates."
+    },
+    "tz-acer-negundo": {
+      "scientific": "Acer negundo",
+      "habit": "Irregular spreading deciduous maple with opposite pinnate leaves and paired winged fruit.",
+      "reference": {
+        "height": [
+          0,
+          50
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 48,
+        "spread": 40,
+        "initialHeight": 6,
+        "initialSpread": 4,
+        "heightYears": 15,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=acne2"
+        ]
+      ],
+      "note": "Source gives upper height; width unverified. Existing palette dimensions retained. Reduced leaf panels and branch subdivisions to fit existing budgets; visual canopy review required. Stock dimensions and growth durations are editable estimates."
+    },
+    "tz-cercis-canadensis-var-mexicana": {
+      "scientific": "Cercis canadensis var. mexicana",
+      "habit": "Compact multistem redbud with glossy wavy heart-shaped foliage and spring pink flowers on bare branches.",
+      "reference": {
+        "height": [
+          18,
+          25
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 25,
+        "spread": 25,
+        "initialHeight": 4,
+        "initialSpread": 3,
+        "heightYears": 12,
+        "spreadYears": 14
+      },
+      "sources": [
+        [
+          "University of Florida IFAS",
+          "https://ask.ifas.ufl.edu/publication/ST151"
+        ]
+      ],
+      "note": "Source uses synonym Cercis mexicana. Existing design dimensions retained. Wildflower Center describes western native distribution; no new county eligibility claim or change. Stock dimensions and growth durations are editable estimates."
     }
   }
 }

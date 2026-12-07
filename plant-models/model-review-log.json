@@ -295,7 +295,10 @@
     "tz-campsis-radicans",
     "tz-asclepias-incarnata",
     "tz-amorpha-roemeriana",
-    "tz-clematis-pitcheri"
+    "tz-clematis-pitcheri",
+    "tz-aesculus-glabra",
+    "tz-acer-negundo",
+    "tz-cercis-canadensis-var-mexicana"
   ],
   "needsRevision": [
     "tz-diospyros-texana",
