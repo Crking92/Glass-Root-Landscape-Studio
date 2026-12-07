@@ -298,7 +298,9 @@
     "tz-clematis-pitcheri",
     "tz-aesculus-glabra",
     "tz-acer-negundo",
-    "tz-cercis-canadensis-var-mexicana"
+    "tz-cercis-canadensis-var-mexicana",
+    "tz-fraxinus-albicans",
+    "tz-gaillardia-amblyodon"
   ],
   "needsRevision": [
     "tz-diospyros-texana",

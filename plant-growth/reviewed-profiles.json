@@ -9135,6 +9135,64 @@
         ]
       ],
       "note": "Source uses synonym Cercis mexicana. Existing design dimensions retained. Wildflower Center describes western native distribution; no new county eligibility claim or change. Stock dimensions and growth durations are editable estimates."
+    },
+    "tz-fraxinus-albicans": {
+      "scientific": "Fraxinus albicans",
+      "habit": "Rounded, densely branched deciduous ash with five rounded leaflets and vivid autumn color.",
+      "reference": {
+        "height": [
+          30,
+          45
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 37.5,
+        "spread": 25,
+        "initialHeight": 5,
+        "initialSpread": 3,
+        "heightYears": 15,
+        "spreadYears": 18
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=FRAL3"
+        ]
+      ],
+      "note": "Adapted original ash primitives into a smaller, rounded dense crown, five wider leaflets at each LOD and shorter female samaras. Separate sexes approximated by seed variation. No native eligibility changes. Ash borer survival not simulated; model represents existing or proposed specimens, not planting advice. Stock size and growth duration are estimates."
+    },
+    "tz-gaillardia-amblyodon": {
+      "scientific": "Gaillardia amblyodon",
+      "habit": "Branching annual with toothed leaves and dark red to maroon ray flowers.",
+      "reference": {
+        "height": [
+          1,
+          1.6666666666666667
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 1.5,
+        "initialHeight": 0.2,
+        "initialSpread": 0.2,
+        "heightYears": 0.5,
+        "spreadYears": 0.5
+      },
+      "sources": [
+        [
+          "Texas Wildbuds regional flora references",
+          "https://www.texaswildbuds.com/gaillardia-amblyodon.html"
+        ],
+        [
+          "Flora of North America indexed record",
+          "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=250066783"
+        ]
+      ],
+      "note": "Original blanketflower primitives adapted to predominantly dark red/purple rays, 8–12 rays, narrower bush and toothed leaves. Source height 12–20 inches; retain existing 2-ft design target as editable estimate. Annual growth represents one season; no individual multi-year survival or colony recruitment implied. Stock size and growth duration are estimates."
     }
   }
 }
