@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8'),html=await read('index.html');
 const palette=JSON.parse(html.split('const species=')[1].split('];')[0]+']'),native='tz-sambucus-nigra-ssp-canadensis',retired='tz-sambucus-nigra';
 const queue=JSON.parse(await read('plant-models/automation-queue.json')),ledger=JSON.parse(await read('plant-models/model-review-log.json')),data=JSON.parse(await read('plant-growth/reviewed-profiles.json'));
-const ids=['orn-boxwood','orn-loropetalum','orn-crape','orn-mondo','orn-rosemary'],context={};
+const ids=['orn-boxwood','orn-loropetalum','orn-crape','orn-mondo','orn-rosemary','orn-knockout-rose','orn-apricot-drift-rose','orn-stella-daylily'],context={};
 vm.runInNewContext(await read('studio-growth.js'),context);assert(context.StudioGrowth.validPublished(data));
 const groups=html.split('\n').filter(l=>['function paletteGroups(','function plantSection(','function catalogPlantGroups('].some(prefix=>l.startsWith(prefix))).join('\n');
 const elements={showNonNative:{checked:false}},selection={species:palette,$:id=>elements[id],passesPlant:()=>true,plantCompare:(a,b)=>a.name.localeCompare(b.name),plantCategories:[]};
@@ -25,8 +25,9 @@ assert(!queue.lanes.flatMap(l=>l.species).some(p=>p.id===retired));assert(queue.
 const registry=await read('plant-models/registry.js'),bindings={Float32Array};
 for(const id of ids){const {buildSpecies,metadata}=await import('../plant-models/drafts/'+id+'.js');bindings['orn_'+id.slice(4).replaceAll('-','_')]=buildSpecies;const p=palette.find(p=>p.id===id);assert.equal(metadata.scientific,p.latin);assert.equal(metadata.growthProfile.design.height,p.h);assert.equal(metadata.growthProfile.design.spread,p.w);assert(p.nonNative);assert(!p.nativeCultivar);assert(!p.eco.nectar&&!p.eco.larval&&!p.eco.bird&&!p.eco.beeGenus);assert(metadata.ready);assert(ledger.publishedPending.includes(id));assert(!ledger.ownerApproved.includes(id));assert(queue.growthMigration.ageReady.includes(id));}
 vm.createContext(bindings);vm.runInContext(registry.replace(/^import .*;\r?\n/gm,'').replace(/\bexport /g,'')+';this.models=plantModels;this.build=buildPlantModel;',bindings);
-assert.equal(bindings.models.length,322);assert.equal(new Set(bindings.models.map(p=>p.id)).size,322);assert(bindings.models.some(p=>p.id===native));assert(!bindings.models.some(p=>p.id===retired));
+assert.equal(bindings.models.length,325);assert.equal(new Set(bindings.models.map(p=>p.id)).size,325);assert(bindings.models.some(p=>p.id===native));assert(!bindings.models.some(p=>p.id===retired));
 let normalizedCases=0;
 for(const id of ids)for(const age of [0,.25,.5,.75,1])for(const detail of ['low','high']){const a=bindings.build(id,{detail,development:age,units:'normalized'});assert.equal(a.development,age);assert(a.positions.length>0);assert.equal(a.modelId,id);let ymax=0,xmax=0;for(let i=0;i<a.positions.length;i+=3){xmax=Math.max(xmax,Math.abs(a.positions[i]),Math.abs(a.positions[i+2]));ymax=Math.max(ymax,a.positions[i+1]);}assert(xmax<=.500001);assert(Math.abs(ymax-1)<.00001);normalizedCases++;}
-const inventory=JSON.parse(await read('plant-models/landscaping-model-pass.json'));assert.equal(inventory.entries.length,20);assert.equal(inventory.entries.filter(p=>p.modelStatus.startsWith('generic')).length,15);
-console.log('PASS landscaping: '+normalizedCases+' actual registry dispatch/normalized cases, exact profiles and design sizes, opt-in labeling, native elderberry retained, retired ID compatible but excluded from new choices, 20-record inventory');
+const apricot=palette.find(p=>p.id==='orn-apricot-drift-rose');assert.equal(apricot.latin,"Rosa 'Meimirrote'");assert.equal(apricot.formerScientific,"Rosa 'Meimirrot'");assert(apricot.aliases.includes('Meimirrot'));
+const inventory=JSON.parse(await read('plant-models/landscaping-model-pass.json'));assert.equal(inventory.entries.length,20);assert.equal(inventory.entries.filter(p=>p.modelStatus.startsWith('generic')).length,12);
+console.log('PASS landscaping: '+normalizedCases+' actual registry dispatch/normalized cases, exact profiles and design sizes, separate section labels, native elderberry retained, retired ID compatible but excluded from new choices, 20-record inventory');

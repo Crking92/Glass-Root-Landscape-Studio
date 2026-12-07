@@ -9529,6 +9529,112 @@
         ]
       ],
       "note": "Source height/spread are horticultural reference ranges, not Hays County measurements. Preserve existing palette design targets. Installation sizes and height/spread timing are editable estimates. Seasonal states do not predict exact calendar dates."
+    },
+    "orn-knockout-rose": {
+      "scientific": "Rosa 'Radrazz'",
+      "habit": "Rounded bushy landscape rose with open cherry-red flower cups",
+      "reference": {
+        "height": [
+          3,
+          4
+        ],
+        "spread": [
+          3,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 4,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Knock Out Roses, cultivar originator",
+          "https://www.knockoutroses.com/the-knock-out-rose"
+        ],
+        [
+          "Star Roses and Plants",
+          "https://starrosesandplants.com/plants/knock-out/"
+        ],
+        [
+          "UF IFAS Extension",
+          "https://blogs.ifas.ufl.edu/nassauco/2017/05/28/fact-sheet-knock-rose-radrazz/"
+        ]
+      ],
+      "note": "Reference dimensions describe the exact cultivar in the linked sources; point values are encoded as equal endpoints, not a measured population range. Existing editable palette design targets retained. Installation dimensions and times are estimates, not local field rates. Source 3–4 ft height and width; retain existing 4 x 4 ft design."
+    },
+    "orn-apricot-drift-rose": {
+      "scientific": "Rosa 'Meimirrote'",
+      "habit": "Low arching groundcover rose with double apricot flowers",
+      "reference": {
+        "height": [
+          1.5,
+          1.5
+        ],
+        "spread": [
+          2.5,
+          2.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.8,
+        "spread": 3,
+        "initialHeight": 0.35,
+        "initialSpread": 0.6,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Drift Roses, official cultivar page",
+          "https://www.driftroses.com/apricot-drift"
+        ],
+        [
+          "Star Roses and Plants",
+          "https://starrosesandplants.com/plants/apricot-drift/"
+        ]
+      ],
+      "note": "Reference dimensions describe the exact cultivar in the linked sources; point values are encoded as equal endpoints, not a measured population range. Existing editable palette design targets retained. Installation dimensions and times are estimates, not local field rates. Breeder nominal target 1.5 x 2.5 ft; retain existing 1.8 x 3 ft design. Meimirrot corrected to Meimirrote, same stable ID."
+    },
+    "orn-stella-daylily": {
+      "scientific": "Hemerocallis 'Stella de Oro'",
+      "habit": "Dormant clump-forming daylily with strap-leaf fans and gold trumpets",
+      "reference": {
+        "height": [
+          0.9166666666666666,
+          1
+        ],
+        "spread": [
+          1.5,
+          1.5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 1.5,
+        "spread": 2,
+        "initialHeight": 0.25,
+        "initialSpread": 0.45,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "American Daylily Society cultivar registration",
+          "https://daylilies.org/cultivar/stella-de-oro/"
+        ],
+        [
+          "Denton County Master Gardener Association / AgriLife",
+          "https://www.dcmga.com/plant/daylily-stella-doro/"
+        ]
+      ],
+      "note": "Reference dimensions describe the exact cultivar in the linked sources; point values are encoded as equal endpoints, not a measured population range. Existing editable palette design targets retained. Installation dimensions and times are estimates, not local field rates. ADS scape height 11 inches, Denton gives 1 ft height and 1.5 ft width. Existing 1.5 x 2 ft design is larger than these references and remains an explicit editable design assumption."
     }
   }
 }

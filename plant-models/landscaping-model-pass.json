@@ -3,11 +3,9 @@
   "date": "2026-12-07",
   "scope": "Existing palette only; no added taxa or native reclassification",
   "batch": [
-    "orn-boxwood",
-    "orn-loropetalum",
-    "orn-crape",
-    "orn-mondo",
-    "orn-rosemary"
+    "orn-knockout-rose",
+    "orn-apricot-drift-rose",
+    "orn-stella-daylily"
   ],
   "retiredElderberry": {
     "id": "tz-sambucus-nigra",
@@ -76,16 +74,16 @@
       "scientific": "Rosa 'Radrazz'",
       "common": "Red Knock Out rose (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-apricot-drift-rose",
-      "scientific": "Rosa 'Meimirrot'",
+      "scientific": "Rosa 'Meimirrote'",
       "common": "Apricot Drift rose (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-agapanthus",
@@ -100,8 +98,8 @@
       "scientific": "Hemerocallis 'Stella de Oro'",
       "common": "Stella de Oro daylily (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-giant-liriope",
@@ -177,16 +175,40 @@
     }
   ],
   "validation": {
-    "baseCases": 375,
-    "developmentCases": 750,
+    "baseCases": 600,
+    "developmentCases": 1200,
+    "scope": "Eight existing landscaping prototypes, 75 base and 150 developmental cases per final model",
     "warnings": 0,
-    "browserVisualReview": "Live Mesh Lab mature high-detail previews inspected for all five. Revised boxwood and rosemary also rendered in the Studio Three.js catalog preview (25,410 / 62,440 triangles). Owner approval remains pending.",
+    "browserVisualReview": "First five have live mature previews; newest roses and daylily pending live inspection. No owner approval inferred.",
     "largeScenePerformance": "unverified"
   },
   "notes": [
     "Mondo grass: Austin advises against planting near preserves; runner behavior documented. No colony overlay or off-footprint recruitment added.",
     "Purple loropetalum remains an unnamed purple-leaf/pink-flowering ornamental concept; exact cultivar unverified.",
     "New models retain previous palette design dimensions and stay pending owner review.",
-    "First live check found boxwood lower crown too open and rosemary needles hard to see; denser low shoots / larger readable leaf widths added. Dedicated new asset review versions preserve version-aware decisions."
+    "First live check found boxwood lower crown too open and rosemary needles hard to see; denser low shoots / larger readable leaf widths added. Dedicated new asset review versions preserve version-aware decisions.",
+    "Second batch: Radrazz has ten-petal open cups; Apricot Drift has 32-petal double flowers; Stella de Oro has basal leaf fans and six-tepaled golden funnels. Source sizes and retained design targets remain separate.",
+    "Apricot Drift breeder denomination Meimirrote corrected from Meimirrot, preserving orn-apricot-drift-rose and former spelling as search alias. Breeder nominal 1.5 x 2.5 ft; retained design 1.8 x 3 ft.",
+    "Stella de Oro source registration gives 11-inch scapes; Denton gives 1 ft height and 1.5 ft width. Existing 1.5 x 2 ft editable design retained and identified as larger than these source references."
+  ],
+  "batches": [
+    {
+      "date": "2026-12-07",
+      "ids": [
+        "orn-boxwood",
+        "orn-loropetalum",
+        "orn-crape",
+        "orn-mondo",
+        "orn-rosemary"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "ids": [
+        "orn-knockout-rose",
+        "orn-apricot-drift-rose",
+        "orn-stella-daylily"
+      ]
+    }
   ]
 }
