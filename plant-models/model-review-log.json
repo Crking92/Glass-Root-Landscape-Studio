@@ -317,7 +317,10 @@
     "orn-stella-daylily",
     "orn-wintergem-boxwood",
     "orn-babygem-boxwood",
-    "orn-agapanthus"
+    "orn-agapanthus",
+    "orn-mexican-bush-sage",
+    "orn-powis-castle",
+    "orn-longin-russian-sage"
   ],
   "needsRevision": [
     "tz-diospyros-texana",

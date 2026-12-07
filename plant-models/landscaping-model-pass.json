@@ -3,9 +3,9 @@
   "date": "2026-12-07",
   "scope": "Existing palette only; no added taxa or native reclassification",
   "batch": [
-    "orn-wintergem-boxwood",
-    "orn-babygem-boxwood",
-    "orn-agapanthus"
+    "orn-mexican-bush-sage",
+    "orn-powis-castle",
+    "orn-longin-russian-sage"
   ],
   "retiredElderberry": {
     "id": "tz-sambucus-nigra",
@@ -154,32 +154,32 @@
       "scientific": "Artemisia 'Powis Castle'",
       "common": "Powis Castle artemisia (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-mexican-bush-sage",
       "scientific": "Salvia leucantha",
       "common": "Mexican bush sage (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     },
     {
       "id": "orn-longin-russian-sage",
       "scientific": "Salvia yangii 'Longin'",
       "common": "Longin Russian sage (non-native / ornamental)",
       "classification": "non-native ornamental",
-      "modelStatus": "generic-form-awaiting-species-pass",
-      "growthProfile": "not-reviewed-in-this-pass"
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
     }
   ],
   "validation": {
-    "baseCases": 825,
-    "developmentCases": 1650,
-    "scope": "Eleven existing landscaping prototypes, 75 base and 150 developmental cases per final model",
+    "baseCases": 1050,
+    "developmentCases": 2100,
+    "scope": "Fourteen existing landscaping prototypes, 75 base and 150 developmental cases per final model",
     "warnings": 0,
-    "browserVisualReview": "All eleven mature Mesh Lab prototypes inspected. Latest batch verified live through 6e92ac57a843963f5e58571ba209be29fdd738cc: final Winter Gem high/low mature crowns, final Baby Gem high mature and low evergreen-winter crowns, and revised African lily high mature umbels from multiple angles plus low installation and mature dry seedheads/evergreen leaves. Initial Baby Gem low installation also inspected. All three final dedicated Three.js catalog previews render in the regular Studio Non-native landscaping plants section at retained design sizes. Owner visual approval remains pending; no large-scene performance or field timing claim.",
+    "browserVisualReview": "All eleven mature Mesh Lab prototypes inspected. Latest batch verified live through 6e92ac57a843963f5e58571ba209be29fdd738cc: final Winter Gem high/low mature crowns, final Baby Gem high mature and low evergreen-winter crowns, and revised African lily high mature umbels from multiple angles plus low installation and mature dry seedheads/evergreen leaves. Initial Baby Gem low installation also inspected. All three final dedicated Three.js catalog previews render in the regular Studio Non-native landscaping plants section at retained design sizes. Owner visual approval remains pending; no large-scene performance or field timing claim. Latest three sage/artemisia prototypes await live inspection; no owner approval inferred.",
     "largeScenePerformance": "unverified",
     "deploymentCommit": "6e92ac57a843963f5e58571ba209be29fdd738cc",
     "browserEvidence": {
@@ -206,7 +206,8 @@
     "Third batch: managed Winter Gem and finer-leaved Baby Gem share original boxwood architecture with separate exact cultivar profiles; older boxwood assets unchanged. Winter Gem source size/taxonomic treatment differences are recorded; Baby Gem 3-ft design is a managed target below the brand's 4 x 4-5 ft reference. African lily retains exact A. africanus identity and 2.5-ft design, with unknown reference spread; not silently changed to commonly confused praecox.",
     "Initial deployed Mesh Lab inspection confirmed mature/high and low Winter Gem, Baby Gem mature/high, juvenile/low and evergreen-winter/low geometry. African lily flower heads overlapped excessively; scape-tip separation and height variation revised, with 75 base + 150 developmental cases passing again. Revised live view and regular Studio previews pending.",
     "Regular Studio Three.js previews confirmed both new boxwood generators. Their first managed outlines were too upright, so tapered the top/lower crown profile into a dome and brought lower attached foliage closer to the base. Shared helper is used only by the two new cultivar drafts; no previously existing model geometry altered. New review versions retain pending owner approval.",
-    "Final live checks confirmed the revised domed boxwood crowns and separated African lily umbels in Mesh Lab and regular Studio Three.js previews. Retained 3.5 x 3.5 ft Winter Gem, 3 x 3 ft Baby Gem and 2.5 x 2.5 ft African lily targets. All 153 owner-approved records and revision holds preserved; new prototypes remain pending owner review."
+    "Final live checks confirmed the revised domed boxwood crowns and separated African lily umbels in Mesh Lab and regular Studio Three.js previews. Retained 3.5 x 3.5 ft Winter Gem, 3 x 3 ft Baby Gem and 2.5 x 2.5 ft African lily targets. All 153 owner-approved records and revision holds preserved; new prototypes remain pending owner review.",
+    "Fourth batch: bicolor purple-calyx/white-corolla Salvia leucantha, finely divided silver Artemisia Powis Castle mound, and upright airy Longin Russian sage. Preserve existing exact names and 4 x 4, 2 x 3 and 3.5 x 3 ft targets. Conflicting horticultural reference dimensions remain distinct from design estimates. Powis Castle rhizomatous spread documented, but no colony overlay or off-footprint recruitment enabled."
   ],
   "batches": [
     {
@@ -233,6 +234,14 @@
         "orn-wintergem-boxwood",
         "orn-babygem-boxwood",
         "orn-agapanthus"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "ids": [
+        "orn-mexican-bush-sage",
+        "orn-powis-castle",
+        "orn-longin-russian-sage"
       ]
     }
   ]

@@ -9746,6 +9746,112 @@
         ]
       ],
       "note": "SANBI gives flower stalks usually under 700 mm; reference height encodes that upper-limit scape measurement in feet with zero meaning an unknown lower bound, not zero-height mature plants. Leaf length about 350 mm and width about 15 mm are not foliage-height measurements. Exact spread and foliage height remain unverified/null. Retained 2.5 x 2.5 ft palette design is an editable illustrative target, not a measured species maximum. Installation sizes and timing are estimates. Many cultivated plants called africanus are actually praecox or hybrids; no silent retaxonomizing."
+    },
+    "orn-mexican-bush-sage": {
+      "scientific": "Salvia leucantha",
+      "habit": "Spreading arching subshrub with purple calyces and white corollas",
+      "reference": {
+        "height": [
+          4,
+          5
+        ],
+        "spread": [
+          4,
+          5
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4,
+        "spread": 4,
+        "initialHeight": 0.6,
+        "initialSpread": 0.65,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "City of Austin Watershed Protection regional plant guide",
+          "https://www.austintexas.gov/watershed-protection/plant-guide/sage-mexican-bush"
+        ],
+        [
+          "NC State Extension morphology and alternate dimensions",
+          "https://plants.ces.ncsu.edu/plants/salvia-leucantha/"
+        ]
+      ],
+      "note": "Reference uses Austin's 4-5 ft height and spread, while NC State gives 2-3 ft height/spread; these differing horticultural contexts are not combined into a local measured range. Existing 4 x 4 ft editable design retained. Installation sizes and times are estimates, not measured Hays County rates. Source winter behavior varies by climate; illustrative frost-browned state does not guarantee hardiness."
+    },
+    "orn-powis-castle": {
+      "scientific": "Artemisia 'Powis Castle'",
+      "habit": "Woody-based silver mound with finely divided alternate leaves",
+      "reference": {
+        "height": [
+          2,
+          3
+        ],
+        "spread": [
+          1,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 2,
+        "spread": 3,
+        "initialHeight": 0.4,
+        "initialSpread": 0.6,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "NC State Extension exact-cultivar morphology and dimensions",
+          "https://plants.ces.ncsu.edu/plants/artemisia-powis-castle/"
+        ],
+        [
+          "RHS cultivar habit",
+          "https://www.rhs.org.uk/plants/92327/artemisia-powis-castle/details"
+        ]
+      ],
+      "note": "Reference uses NC State height 2-3 ft and dimension-table width 1-4 ft. Its text distinguishes individual mounds about 2 ft wide from unrestrained rhizomatous spread to about 6 ft; the latter is not a fixed single-plant width or a spread rate. Retain existing managed 2 x 3 ft editable target. Installation sizes and times are estimates, not field measurements. No continuous colony fill enabled for this ornamental."
+    },
+    "orn-longin-russian-sage": {
+      "scientific": "Salvia yangii 'Longin'",
+      "habit": "Upright woody-based sage with narrow airy lavender-blue panicles",
+      "reference": {
+        "height": [
+          3,
+          4
+        ],
+        "spread": [
+          2,
+          3
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 3,
+        "initialHeight": 0.55,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Missouri Botanical Garden exact-cultivar reference",
+          "https://plantfinder.mobot.org/PlantFinderDetails.aspx?isprofile=0&taxonid=270954"
+        ],
+        [
+          "Wisconsin Extension Longin morphology/alternate size",
+          "https://hort.extension.wisc.edu/articles/russian-sage-perovskia-atriplicifolia/"
+        ],
+        [
+          "RHS cultivar treatment",
+          "https://www.rhs.org.uk/plants/383689/salvia-longin-pe/details"
+        ]
+      ],
+      "note": "Reference uses Missouri Botanical Garden Longin height 3-4 ft and spread 2-3 ft; Wisconsin gives about 4 x 4 ft and RHS gives 1-1.5 m by 0.5-1 m. Do not combine these into measured local rates. References vary in nomenclatural placement; existing exact palette identity is retained. Existing editable 3.5 x 3 ft target retained. Installation dimensions and independent height/spread times are estimates."
     }
   }
 }
