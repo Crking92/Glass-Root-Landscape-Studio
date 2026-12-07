@@ -306,7 +306,12 @@
     "tz-grindelia-squarrosa",
     "tz-helenium-autumnale",
     "tz-vernonia-guadalupensis",
-    "tz-cynanchum-barbigerum"
+    "tz-cynanchum-barbigerum",
+    "orn-boxwood",
+    "orn-loropetalum",
+    "orn-crape",
+    "orn-mondo",
+    "orn-rosemary"
   ],
   "needsRevision": [
     "tz-diospyros-texana",

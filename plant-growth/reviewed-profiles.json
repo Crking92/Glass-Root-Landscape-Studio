@@ -9379,6 +9379,156 @@
         ]
       ],
       "note": "Original species-specific approximation of wiry trailing/twining shoots, opposite narrow leaves, axillary five-lobed pale flowers and narrow follicles. Unsupported trailing preview; no automatic climbing support or continuous colony fill. Regional source gives stem length, not vertical height. PlantNative gives supported spread of 2–4 ft; use this only as a conditional reference. The 1.5 × 6 ft trailing design is an editable estimate retained from the draft, distinct from supported spread. Source height unknown. Metastelma barbigerum is a taxonomic synonym; existing palette ID retained. Visual review pending."
+    },
+    "orn-boxwood": {
+      "scientific": "Buxus microphylla",
+      "habit": "Rounded evergreen shrub with dense opposite obovate leaves",
+      "reference": {
+        "height": [
+          3,
+          4
+        ],
+        "spread": [
+          2,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 3.5,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 6,
+        "spreadYears": 6
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/buxus-microphylla/"
+        ]
+      ],
+      "note": "Source height/spread are horticultural reference ranges, not Hays County measurements. Preserve existing palette design targets. Installation sizes and height/spread timing are editable estimates. Managed pruning target; not a cultivar-specific size. Seasonal states do not predict exact calendar dates."
+    },
+    "orn-loropetalum": {
+      "scientific": "Loropetalum chinense",
+      "habit": "Arching purple-leaf ornamental shrub; exact clone unknown",
+      "reference": {
+        "height": [
+          6,
+          8
+        ],
+        "spread": [
+          6,
+          8
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 7,
+        "spread": 7,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 4,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/loropetalum-chinense/"
+        ]
+      ],
+      "note": "Source height/spread are horticultural reference ranges, not Hays County measurements. Preserve existing palette design targets. Installation sizes and height/spread timing are editable estimates. Species-wide range; purple ornamental clone unknown. Seasonal states do not predict exact calendar dates."
+    },
+    "orn-crape": {
+      "scientific": "Lagerstroemia indica",
+      "habit": "Multi-trunked deciduous tree with terminal flower panicles",
+      "reference": {
+        "height": [
+          6,
+          30
+        ],
+        "spread": [
+          6,
+          30
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 15,
+        "spread": 12,
+        "initialHeight": 5,
+        "initialSpread": 2.5,
+        "heightYears": 12,
+        "spreadYears": 14
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/"
+        ]
+      ],
+      "note": "Source height/spread are horticultural reference ranges, not Hays County measurements. Preserve existing palette design targets. Installation sizes and height/spread timing are editable estimates. Seasonal states do not predict exact calendar dates."
+    },
+    "orn-mondo": {
+      "scientific": "Ophiopogon japonicus",
+      "habit": "Evergreen strap-leaf clumps connected by underground runners",
+      "reference": {
+        "height": [
+          0.5,
+          1
+        ],
+        "spread": [
+          0.5,
+          1
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 0.75,
+        "spread": 1,
+        "initialHeight": 0.25,
+        "initialSpread": 0.35,
+        "heightYears": 3,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/ophiopogon-japonicus/"
+        ]
+      ],
+      "note": "Source height/spread are horticultural reference ranges, not Hays County measurements. Preserve existing palette design targets. Installation sizes and height/spread timing are editable estimates. Seasonal states do not predict exact calendar dates."
+    },
+    "orn-rosemary": {
+      "scientific": "Salvia rosmarinus",
+      "habit": "Upright evergreen woody shrub with opposite linear leaves",
+      "reference": {
+        "height": [
+          4,
+          5
+        ],
+        "spread": [
+          3,
+          4
+        ],
+        "foliage": null
+      },
+      "design": {
+        "height": 4.5,
+        "spread": 4,
+        "initialHeight": 0.75,
+        "initialSpread": 0.75,
+        "heightYears": 4,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "NC State Extension",
+          "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/"
+        ]
+      ],
+      "note": "Source height/spread are horticultural reference ranges, not Hays County measurements. Preserve existing palette design targets. Installation sizes and height/spread timing are editable estimates. Seasonal states do not predict exact calendar dates."
     }
   }
 }

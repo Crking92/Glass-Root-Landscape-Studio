@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "date": "2026-12-07",
+  "scope": "Existing palette only; no added taxa or native reclassification",
+  "batch": [
+    "orn-boxwood",
+    "orn-loropetalum",
+    "orn-crape",
+    "orn-mondo",
+    "orn-rosemary"
+  ],
+  "retiredElderberry": {
+    "id": "tz-sambucus-nigra",
+    "keptNativeId": "tz-sambucus-nigra-ssp-canadensis",
+    "savedProjectIdPreserved": true
+  },
+  "entries": [
+    {
+      "id": "orn-boxwood",
+      "scientific": "Buxus microphylla",
+      "common": "Littleleaf boxwood (non-native)",
+      "classification": "non-native ornamental",
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
+    },
+    {
+      "id": "orn-loropetalum",
+      "scientific": "Loropetalum chinense",
+      "common": "Purple-leaf loropetalum (non-native)",
+      "classification": "non-native ornamental",
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
+    },
+    {
+      "id": "orn-crape",
+      "scientific": "Lagerstroemia indica",
+      "common": "Crape myrtle (non-native)",
+      "classification": "non-native ornamental",
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
+    },
+    {
+      "id": "orn-mondo",
+      "scientific": "Ophiopogon japonicus",
+      "common": "Mondo grass (non-native)",
+      "classification": "non-native ornamental",
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
+    },
+    {
+      "id": "orn-rosemary",
+      "scientific": "Salvia rosmarinus",
+      "common": "Rosemary (non-native)",
+      "classification": "non-native ornamental",
+      "modelStatus": "prototype-pending-visual-review",
+      "growthProfile": "source-linked-reference-estimated-timing"
+    },
+    {
+      "id": "orn-wintergem-boxwood",
+      "scientific": "Buxus microphylla 'Winter Gem'",
+      "common": "Winter Gem boxwood (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-babygem-boxwood",
+      "scientific": "Buxus microphylla 'Gregem'",
+      "common": "Baby Gem boxwood (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-knockout-rose",
+      "scientific": "Rosa 'Radrazz'",
+      "common": "Red Knock Out rose (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-apricot-drift-rose",
+      "scientific": "Rosa 'Meimirrot'",
+      "common": "Apricot Drift rose (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-agapanthus",
+      "scientific": "Agapanthus africanus",
+      "common": "African lily (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-stella-daylily",
+      "scientific": "Hemerocallis 'Stella de Oro'",
+      "common": "Stella de Oro daylily (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-giant-liriope",
+      "scientific": "Liriope muscari",
+      "common": "Giant liriope (non-native; spread caution)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-berkeley-sedge",
+      "scientific": "Carex divulsa",
+      "common": "Berkeley sedge (non-native; spread caution)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "cv-brakelights-red-yucca",
+      "scientific": "Hesperaloe parviflora 'Perpa'",
+      "common": "Brakelights red yucca (cultivar)",
+      "classification": "native-species cultivar",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "cv-stokes-dwarf-yaupon",
+      "scientific": "Ilex vomitoria 'Stokes Dwarf'",
+      "common": "Stokes Dwarf yaupon (cultivar)",
+      "classification": "native-species cultivar",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "cv-henry-duelberg-salvia",
+      "scientific": "Salvia farinacea 'Henry Duelberg'",
+      "common": "Henry Duelberg salvia (cultivar)",
+      "classification": "native-species cultivar",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "cv-pink-autumn-sage",
+      "scientific": "Salvia greggii 'Pink'",
+      "common": "Pink autumn sage (cultivar)",
+      "classification": "native-species cultivar",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-powis-castle",
+      "scientific": "Artemisia 'Powis Castle'",
+      "common": "Powis Castle artemisia (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-mexican-bush-sage",
+      "scientific": "Salvia leucantha",
+      "common": "Mexican bush sage (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    },
+    {
+      "id": "orn-longin-russian-sage",
+      "scientific": "Salvia yangii 'Longin'",
+      "common": "Longin Russian sage (non-native / ornamental)",
+      "classification": "non-native ornamental",
+      "modelStatus": "generic-form-awaiting-species-pass",
+      "growthProfile": "not-reviewed-in-this-pass"
+    }
+  ],
+  "validation": {
+    "baseCases": 375,
+    "developmentCases": 750,
+    "warnings": 0,
+    "browserVisualReview": "pending",
+    "largeScenePerformance": "unverified"
+  },
+  "notes": [
+    "Mondo grass: Austin advises against planting near preserves; runner behavior documented. No colony overlay or off-footprint recruitment added.",
+    "Purple loropetalum remains an unnamed purple-leaf/pink-flowering ornamental concept; exact cultivar unverified.",
+    "New models retain previous palette design dimensions and stay pending owner review."
+  ]
+}

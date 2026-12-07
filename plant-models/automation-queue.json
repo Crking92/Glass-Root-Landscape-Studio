@@ -458,13 +458,6 @@
           "primary": "https://www.wildflower.org/plants/result.php?id_plant=SALY2"
         },
         {
-          "id": "tz-sambucus-nigra",
-          "scientific": "Sambucus nigra",
-          "common": "Black Elderberry",
-          "kind": "shrub",
-          "primary": "https://www.wildflower.org/plants/result.php?id_plant=SANI4"
-        },
-        {
           "id": "tz-scutellaria-ovata",
           "scientific": "Scutellaria ovata",
           "common": "Heartleaf Skullcap",
@@ -2190,7 +2183,7 @@
       ]
     }
   ],
-  "workflow": "Four disjoint hourly builders, one complete growth-aware species draft per run, plus one hourly integration coordinator. Read AGENTS.md and plant-models/GROWTH-CONTRACT.md before work. Freeze approved mature geometry; backfill existing age variants and size profiles before new species, preserve stable IDs. Only coordinator edits registry, lab, review ledger and studio-growth.js. Every new ready draft and new publication requires validated independent development plus sourced size profile. Respect review holds and avoid exotic additions.",
+  "workflow": "Four disjoint hourly builders, one complete growth-aware species draft per run, plus one hourly integration coordinator. Read AGENTS.md and plant-models/GROWTH-CONTRACT.md before work. Freeze approved mature geometry; backfill existing age variants and size profiles before new species, preserve stable IDs. Only coordinator edits registry, lab, review ledger and studio-growth.js. Every new ready draft and new publication requires validated independent development plus sourced size profile. Respect review holds and avoid exotic additions. Owner request 2026-12-07 authorizes species-model work for the five existing ownerAuthorizedOrnamentals only, outside regional lanes; retain nonNative/opt-in/ecology restrictions. Retired assignments must not be republished.",
   "reviewLedger": "plant-models/model-review-log.json",
   "growthMigration": {
     "schema": "glass-root-growth-migration-v1",
@@ -2671,8 +2664,58 @@
       "tz-grindelia-squarrosa",
       "tz-helenium-autumnale",
       "tz-vernonia-guadalupensis",
-      "tz-cynanchum-barbigerum"
+      "tz-cynanchum-barbigerum",
+      "orn-boxwood",
+      "orn-loropetalum",
+      "orn-crape",
+      "orn-mondo",
+      "orn-rosemary"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
-  }
+  },
+  "retiredAssignments": [
+    {
+      "id": "tz-sambucus-nigra",
+      "scientific": "Sambucus nigra",
+      "common": "Black Elderberry",
+      "kind": "shrub",
+      "primary": "https://www.wildflower.org/plants/result.php?id_plant=SANI4",
+      "status": "owner-excluded-ambiguous-taxon",
+      "date": "2026-12-07",
+      "replacementId": "tz-sambucus-nigra-ssp-canadensis",
+      "note": "Owner wants native American elderberry only. Preserve old ID in saved files, exclude from new selections and publication; do not alias or replace placed plants."
+    }
+  ],
+  "ownerAuthorizedOrnamentals": [
+    {
+      "id": "orn-boxwood",
+      "scientific": "Buxus microphylla",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    },
+    {
+      "id": "orn-loropetalum",
+      "scientific": "Loropetalum chinense",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    },
+    {
+      "id": "orn-crape",
+      "scientific": "Lagerstroemia indica",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    },
+    {
+      "id": "orn-mondo",
+      "scientific": "Ophiopogon japonicus",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    },
+    {
+      "id": "orn-rosemary",
+      "scientific": "Salvia rosmarinus",
+      "date": "2026-12-07",
+      "status": "prototype-pending-visual-review"
+    }
+  ]
 }

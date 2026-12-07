@@ -14,6 +14,8 @@ const assigned=new Map(queue.lanes.flatMap(l=>l.species).map(s=>[s.id,s]));
 // Explicit owner-authorized supplemental visualization exceptions only; never expand the regional lane queue.
 const supplementalPalette=JSON.parse((await readFile('index.html','utf8')).split('const species=')[1].split('];')[0]+']');
 for(const [id,scientific] of [['supp-lippia-graveolens','Lippia graveolens'],['supp-nassella-tenuissima','Nassella tenuissima'],['tz-viguiera-stenoloba','Viguiera stenoloba']]){const p=supplementalPalette.find(x=>x.id===id);if(p?.supplemental===true&&p.latin===scientific&&!(p.eco?.months?.length||p.eco?.nectar||p.eco?.larval||p.eco?.bird||p.eco?.attractBird||p.eco?.hummingbird||p.eco?.beeGenus))assigned.set(id,{id,scientific});}
+// Owner-authorized existing ornamentals only; no new palette taxa or native eligibility.
+for(const [id,scientific] of [["orn-boxwood","Buxus microphylla"],["orn-loropetalum","Loropetalum chinense"],["orn-crape","Lagerstroemia indica"],["orn-mondo","Ophiopogon japonicus"],["orn-rosemary","Salvia rosmarinus"]]){const p=supplementalPalette.find(x=>x.id===id);if(p?.nonNative===true&&!p.retired&&p.latin===scientific&&!(p.eco?.nectar||p.eco?.larval||p.eco?.bird||p.eco?.attractBird||p.eco?.hummingbird||p.eco?.beeGenus))assigned.set(id,{id,scientific});}
 const ids=new Set(plantModels.map(x=>x.id)),names=new Set(plantModels.map(x=>x.scientific));
 const veto=new Set(ledger.needsRevision.map(x=>typeof x==='string'?x:x.id));
 const approved=new Set(ledger.ownerApproved),pending=new Set(ledger.publishedPending);
