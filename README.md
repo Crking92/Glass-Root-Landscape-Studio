@@ -1,5 +1,11 @@
 # Glass Root Landscape Studio v0.14.70
 
+## Independent irrigation layer
+
+The synchronized Layers menus now include **Irrigation**, with independent Show and Lock controls. All 14 irrigation catalog kinds (including pipes, drip tubing, sprinklers, valves, meter, backflow and controller) are separate from Hardscape / structures. In 2D, choose **Technical** to display buried pipework and coverage symbols; Illustrated and Presentation retain their existing display rules. Hide plants and turn off Hardscape / structures to inspect irrigation against the remaining site surfaces. Visibility and locks remain session-only, and existing project JSON, quantities and object settings are unchanged. Terrain and water retain their existing controls.
+
+Validation: ten isolated assertions executed against the updated layer classifier and actual irrigation catalog passed, covering all 14 kinds, existing categories, default visibility, independent hiding, lock/edit protection, Hide plants and Show all. Live browser, GPU rendering and deployment verification have not been performed.
+
 ## Six brick paving layouts
 
 The **Brick / pavers** shortcut starts a clay-red running-bond patio. Its pattern selector and **Browse paving samples** include running bond, running & stack bond, diagonal herringbone, double basketweave, single basketweave and box basketweave. Existing paving IDs remain compatible; `basketweave` is now explicitly labeled double basketweave. Rectangular stack bond, natural stone and concrete styles remain available. New brick layouts default to nominal 8 × 4 in modules; existing saved finishes, sizes and angles are retained. Select a patio or path to edit finish, module length, joint width and rotation. Search **brick** in the sample browser to see all six.
