@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import '../studio-drainage.js';
+const D=globalThis.StudioDrainage;
+for(const reverse of [true,false])for(const endHeight of [2,7,10,12]){const o={type:'hard',kind:'rainwaterpipe',w:10,h:.35,height:10,drainage:{diameter:4,endHeight,reverse,finish:'white'}};assert(D.valid(o));const [p]=D.parts(o);const len=p.h*o.height,lo=Math.min(o.height,endHeight);assert(Math.abs(len*Math.abs(Math.sin(p.pitch))-o.w)<1e-8);assert(Math.abs(len*Math.cos(p.pitch)-(reverse?o.height-lo:lo-o.height))<1e-8);assert(Math.abs(p.y*o.height-(lo+o.height)/2)<1e-8);assert.equal(D.visible(o,false),true);}
+assert(!D.valid({type:'hard',kind:'rainwaterpipe',drainage:{endHeight:-1}}));assert(!D.valid({type:'hard',kind:'downspout',drainage:{endHeight:7}}));console.log('PASS elevated rainwater pipe endpoints and validation');

@@ -1289,3 +1289,5 @@ The editor preserves the existing validation rules and explains common rejected 
 ### Editable roof vents (2026-12-07)
 - Optional `architecture.roofVents` stores relative plan X/Y offsets and dimensions in feet, with editor add/remove controls. Original procedural cylinders follow the actual roof envelope in Three.js, with symbols in 2D. Legacy projects need no changes. Concept only, not an engineered ventilation specification.
 - Syntax and connector-side `qa/roof-vents.mjs` assertions passed for 12 roof/ridge combinations and validation/legacy cases. Live browser QA and appearance review pending. No site imagery or private property geometry included.
+
+- Added elevated rainwater conveyance pipe to drainage catalog with editable horizontal span, high/low endpoint height, diameter, finish and slope direction. Independently placed, schematic connection only. Syntax and eight endpoint cases plus validation checked; browser QA pending.
