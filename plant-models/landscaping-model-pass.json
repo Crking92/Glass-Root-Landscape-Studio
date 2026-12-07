@@ -180,7 +180,7 @@
     "baseCases": 375,
     "developmentCases": 750,
     "warnings": 0,
-    "browserVisualReview": "Initial mature high-detail pass observed on live deployment for all five; no owner approval inferred. Boxwood and rosemary density refined after first pass.",
+    "browserVisualReview": "Live Mesh Lab mature high-detail previews inspected for all five. Revised boxwood and rosemary also rendered in the Studio Three.js catalog preview (25,410 / 62,440 triangles). Owner approval remains pending.",
     "largeScenePerformance": "unverified"
   },
   "notes": [

@@ -124,6 +124,7 @@ await run('parking-builder-insert-and-undo',async p=>{
 });
 
 await run('growth-timeline-and-saved-project-safety',async p=>{
+ const oak=JSON.parse(await readFile(new URL('../plant-growth/reviewed-profiles.json',import.meta.url),'utf8')).profiles.p8.design;
  const m={version:1,width:100,depth:100,objects:[
   {id:'growth-oak',type:'plant',species:'p8',x:25,y:60,w:40,h:40,height:40,angle:15},
   {id:'growth-sage',type:'plant',species:'p0',x:65,y:60,w:3,h:3,height:4,angle:0},
@@ -140,9 +141,9 @@ await run('growth-timeline-and-saved-project-safety',async p=>{
   // Development and colony fill are transient render hints; existing trees stay fixed.
   assert.deepEqual(shot.objects[2],{...m.objects[2],development:1,colonyFill:0});
  }
- assert.equal(snapshots[0].objects[0].height,9.6);
- assert(snapshots[4].objects[0].height<40);
- assert.equal(snapshots[5].objects[0].height,40);
+ assert.equal(snapshots[0].objects[0].height,oak.initialHeight);
+ assert(snapshots[4].objects[0].height<oak.height);
+ assert.equal(snapshots[5].objects[0].height,oak.height);
  await button(p,'growthStage').selectOption('3');
  const shown=await p.evaluate(()=>viewLayerSnapshot());
  assert(shown.objects[0].height>snapshots[0].objects[0].height);
