@@ -179,9 +179,21 @@
     "developmentCases": 1650,
     "scope": "Eleven existing landscaping prototypes, 75 base and 150 developmental cases per final model",
     "warnings": 0,
-    "browserVisualReview": "Live verification at 25b57785ed0bbb0ce2b0708f9684a46b90bff378: all eight mature Mesh Lab previews inspected. New roses checked at high/low detail; Stella checked at high detail, low-detail installation and dormant mature states. All three new regular Studio catalog previews render their dedicated geometry in Non-native landscaping plants; the former Meimirrot search finds corrected Meimirrote. Owner approval remains pending. Next three (Winter Gem, Baby Gem, African lily) await live deployment/visual inspection; no owner approval inferred.",
+    "browserVisualReview": "All eleven mature Mesh Lab prototypes inspected. Latest batch verified live through 6e92ac57a843963f5e58571ba209be29fdd738cc: final Winter Gem high/low mature crowns, final Baby Gem high mature and low evergreen-winter crowns, and revised African lily high mature umbels from multiple angles plus low installation and mature dry seedheads/evergreen leaves. Initial Baby Gem low installation also inspected. All three final dedicated Three.js catalog previews render in the regular Studio Non-native landscaping plants section at retained design sizes. Owner visual approval remains pending; no large-scene performance or field timing claim.",
     "largeScenePerformance": "unverified",
-    "deploymentCommit": "25b57785ed0bbb0ce2b0708f9684a46b90bff378"
+    "deploymentCommit": "6e92ac57a843963f5e58571ba209be29fdd738cc",
+    "browserEvidence": {
+      "date": "2026-12-07",
+      "latestBatch": [
+        "orn-wintergem-boxwood",
+        "orn-babygem-boxwood",
+        "orn-agapanthus"
+      ],
+      "studioCatalog": true,
+      "latestGeometryCommit": "6e92ac57a843963f5e58571ba209be29fdd738cc",
+      "ownerApproval": "pending",
+      "largeScenePerformance": "unverified"
+    }
   },
   "notes": [
     "Mondo grass: Austin advises against planting near preserves; runner behavior documented. No colony overlay or off-footprint recruitment added.",
@@ -193,7 +205,8 @@
     "Stella de Oro source registration gives 11-inch scapes; Denton gives 1 ft height and 1.5 ft width. Existing 1.5 x 2 ft editable design retained and identified as larger than these source references.",
     "Third batch: managed Winter Gem and finer-leaved Baby Gem share original boxwood architecture with separate exact cultivar profiles; older boxwood assets unchanged. Winter Gem source size/taxonomic treatment differences are recorded; Baby Gem 3-ft design is a managed target below the brand's 4 x 4-5 ft reference. African lily retains exact A. africanus identity and 2.5-ft design, with unknown reference spread; not silently changed to commonly confused praecox.",
     "Initial deployed Mesh Lab inspection confirmed mature/high and low Winter Gem, Baby Gem mature/high, juvenile/low and evergreen-winter/low geometry. African lily flower heads overlapped excessively; scape-tip separation and height variation revised, with 75 base + 150 developmental cases passing again. Revised live view and regular Studio previews pending.",
-    "Regular Studio Three.js previews confirmed both new boxwood generators. Their first managed outlines were too upright, so tapered the top/lower crown profile into a dome and brought lower attached foliage closer to the base. Shared helper is used only by the two new cultivar drafts; no previously existing model geometry altered. New review versions retain pending owner approval."
+    "Regular Studio Three.js previews confirmed both new boxwood generators. Their first managed outlines were too upright, so tapered the top/lower crown profile into a dome and brought lower attached foliage closer to the base. Shared helper is used only by the two new cultivar drafts; no previously existing model geometry altered. New review versions retain pending owner approval.",
+    "Final live checks confirmed the revised domed boxwood crowns and separated African lily umbels in Mesh Lab and regular Studio Three.js previews. Retained 3.5 x 3.5 ft Winter Gem, 3 x 3 ft Baby Gem and 2.5 x 2.5 ft African lily targets. All 153 owner-approved records and revision holds preserved; new prototypes remain pending owner review."
   ],
   "batches": [
     {
