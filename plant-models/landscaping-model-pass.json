@@ -180,12 +180,13 @@
     "baseCases": 375,
     "developmentCases": 750,
     "warnings": 0,
-    "browserVisualReview": "pending",
+    "browserVisualReview": "Initial mature high-detail pass observed on live deployment for all five; no owner approval inferred. Boxwood and rosemary density refined after first pass.",
     "largeScenePerformance": "unverified"
   },
   "notes": [
     "Mondo grass: Austin advises against planting near preserves; runner behavior documented. No colony overlay or off-footprint recruitment added.",
     "Purple loropetalum remains an unnamed purple-leaf/pink-flowering ornamental concept; exact cultivar unverified.",
-    "New models retain previous palette design dimensions and stay pending owner review."
+    "New models retain previous palette design dimensions and stay pending owner review.",
+    "First live check found boxwood lower crown too open and rosemary needles hard to see; denser low shoots / larger readable leaf widths added. Dedicated new asset review versions preserve version-aware decisions."
   ]
 }

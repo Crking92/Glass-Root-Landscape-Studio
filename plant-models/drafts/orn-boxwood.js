@@ -2,13 +2,13 @@
 import {plantMesh,add,mix,rad,tint} from '../ornamental-primitives.mjs';
 export function buildSpecies(seed=42,stage='mature',detail='high',development=1){
  const m=plantMesh(seed,detail),{L,rnd}=m,d=Math.max(0,Math.min(1,development)),wood=[.36,.30,.20],green=stage==='dry'?[.33,.39,.20]:stage==='fall'?[.32,.43,.20]:[.23,.40,.18];
- const stems=3+Math.round(8*d),twigs=3+Math.round((3+L*2)*d);
- for(let i=0;i<stems;i++){const a=i*2.39996+rnd(-.15,.15),r=rnd(.21,.43),h=rnd(.50,.88);
+ const stems=3+Math.round(8*d),twigs=5+Math.round((6+L*2)*d);
+ for(let i=0;i<stems;i++){const a=i*2.39996+rnd(-.15,.15),h=.16+.72*(i+.5)/stems,r=rnd(.28,.43)*Math.sqrt(Math.max(.15,1-((h-.46)/.56)**2));
   const stem=m.curve(rad(a,.025),rad(a,r,h),.012,.002,wood,rad(a,-.06,.07));
-  for(let j=0;j<twigs;j++){const t=.22+.75*(j+.5)/twigs,root=stem.at(t),az=a+(j%2?1:-1)*rnd(.7,1.9),tip=add(root,rad(az,rnd(.12,.25),rnd(.03,.14))),shoot=m.curve(root,tip,.003,.0006,wood,rad(az,.02,.025));
+  for(let j=0;j<twigs;j++){const t=.10+.85*(j+.5)/twigs,root=stem.at(t),az=a+(j%2?1:-1)*rnd(.7,1.9),tip=add(root,rad(az,rnd(.14,.29),rnd(-.02,.16))),shoot=m.curve(root,tip,.003,.0006,wood,rad(az,.02,.025));
    const nodes=4+Math.round(3*d)+L*2;
-   for(let k=0;k<nodes;k++){const p=shoot.at((k+.5)/nodes),q=az+k*Math.PI/2,len=rnd(.045,.068)*(L===0?1.16:1);
-    for(const sign of [-1,1])m.leaf(p,q+sign*Math.PI/2,len,len*.28,tint(green,rnd(.83,1.18)),rnd(-.05,.7),'obovate');
+   for(let k=0;k<nodes;k++){const p=shoot.at((k+.5)/nodes),q=az+k*Math.PI/2,len=rnd(.065,.089)*(L===0?1.18:1);
+    for(const sign of [-1,1])m.leaf(p,q+sign*Math.PI/2,len,len*.31,tint(green,rnd(.83,1.18)),rnd(-.05,.7),'obovate');
     if((stage==='young'||stage==='mature')&&k===nodes-2&&j%3===0)m.berry(p,.007,[.68,.70,.35],3);
     if(stage==='fall'&&k===nodes-1&&j%4===0)m.berry(p,.009,[.39,.31,.18],3);
    }
@@ -23,7 +23,7 @@ export const metadata={
   "common": "Littleleaf boxwood (non-native)",
   "primary": "https://plants.ces.ncsu.edu/plants/buxus-microphylla/",
   "morphology": "https://plants.ces.ncsu.edu/plants/buxus-microphylla/",
-  "notes": "Small obovate opposite leaves on connected fine twigs; inconspicuous flowers and brown capsules. Managed rounded form, not Winter Gem or Baby Gem. Existing owner-authorized nonnative record only; no local native or ecology credit. Original procedural geometry; visual approval pending.",
+  "notes": "Small obovate opposite leaves on connected fine twigs; inconspicuous flowers and brown capsules. Managed rounded form, not Winter Gem or Baby Gem. Live first-pass check prompted more low attached shoots and denser foliage; leaf size enlarged illustratively for landscape readability. Existing owner-authorized nonnative record only; no local native or ecology credit. Original procedural geometry; visual approval pending.",
   "stageLabels": {
     "leafy": "Foliage",
     "young": "Early flowering",
@@ -68,29 +68,29 @@ export const metadata={
   "ready": true,
   "triangleCounts": {
     "leafy": {
-      "high": 16940,
-      "medium": 10296,
-      "low": 5544
+      "high": 25080,
+      "medium": 16456,
+      "low": 9944
     },
     "young": {
-      "high": 17204,
-      "medium": 10494,
-      "low": 5676
+      "high": 25410,
+      "medium": 16786,
+      "low": 10208
     },
     "mature": {
-      "high": 17204,
-      "medium": 10494,
-      "low": 5676
+      "high": 25410,
+      "medium": 16786,
+      "low": 10208
     },
     "fall": {
-      "high": 17138,
-      "medium": 10428,
-      "low": 5676
+      "high": 25344,
+      "medium": 16720,
+      "low": 10142
     },
     "dry": {
-      "high": 16940,
-      "medium": 10296,
-      "low": 5544
+      "high": 25080,
+      "medium": 16456,
+      "low": 9944
     }
   },
   "tests": "75 base and 150 developmental cases passed with repository validators; visual review and real-scene performance pending."
