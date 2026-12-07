@@ -9309,6 +9309,41 @@
         ]
       ],
       "note": "Winged stem segments, broader leaves than bitter sneezeweed, raised yellow-green spherical disks and wedge-shaped three-toothed downward rays. Original stylized geometry; no exact flowering calendar or automatic recruitment. Width unverified; stock size and growth duration are editable estimates. Palette dimensions retained."
+    },
+    "tz-vernonia-guadalupensis": {
+      "scientific": "Vernonia ×guadalupensis",
+      "habit": "Variable natural hybrid of V. baldwinii and V. lindheimeri",
+      "reference": {
+        "height": [
+          0,
+          4
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3,
+        "spread": 2.5,
+        "initialHeight": 0.5,
+        "initialSpread": 0.5,
+        "heightYears": 3,
+        "spreadYears": 4
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=VEGU"
+        ],
+        [
+          "A.C. Gibson, Vascular Plants of Williamson County",
+          "https://w3.biosci.utexas.edu/prc/K12/pdf/Vernonia%20guadalupensis"
+        ],
+        [
+          "Kew POWO",
+          "https://powo.science.kew.org/taxon/264113-2"
+        ]
+      ],
+      "note": "Wildflower Center reports height up to 4 ft. A.C. Gibson's Williamson County treatment describes a highly variable hybrid population near Georgetown; Kew accepts the named natural hybrid. Model depicts an illustrative intermediate, not a fixed diagnostic species portrait. Connected peduncles, simple involucres and tubular florets replace spherical placeholders; leaf width varies. No automatic colony fill. Existing native eligibility unchanged; visual review pending. Retain design 3 × 2.5 ft, unknown width null, stock and timing estimates."
     }
   }
 }

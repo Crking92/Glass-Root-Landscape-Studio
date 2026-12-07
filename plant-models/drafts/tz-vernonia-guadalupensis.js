@@ -10,7 +10,8 @@ export function buildSpecies(seed=42,stage='mature',detail='high',development=1)
  function leaf(o,a,len,width,rise=.25,arch=.1,col=green,teeth=false){let prev;const side=rad(a+Math.PI/2,1),steps=L+2;for(let j=0;j<=steps;j++){let t=j/steps,w=width*Math.sin(Math.PI*t)*(teeth&&j%2===0?.75:1),mid=add(o,rad(a,len*t,len*(rise*t+arch*Math.sin(Math.PI*t)))),row=[add(mid,mul(side,w)),add(mid,[0,len*.025*Math.sin(Math.PI*t),0]),add(mid,mul(side,-w))];if(prev){quad(prev[0],row[0],row[1],prev[1],col,true);quad(prev[1],row[1],row[2],prev[2],mul(col,.88),true)}prev=row}}
  function ball(o,r,col){tube(add(o,[0,-r,0]),[0,1,0],[[0,.1*r],[r,r],[2*r,.1*r]],col,4+L*2)}
  function head(o,r,n,col,disk){ball(o,r*.32,fruit?tan:disk);if(!fruit)for(let i=0;i<n;i++)leaf(add(o,rad(T*i/n,r*.2,r*.05)),T*i/n,r*.8,r*.13,-.13,.08,col)}
- let n=2+Math.round(5*d),h=H*(.5+.5*d);for(let i=0;i<n;i++){let a=i*2.399+rnd(),base=rad(a,W*.13*Math.sqrt(i/n),.01),top=add(base,rad(a,W*.12,h*(.76+.22*rnd()))),prev=base;for(let j=1;j<=7;j++){let t=j/7,q=mix(base,top,t);stem(prev,q,.004*(1-.6*t));prev=q;if(!dry)leaf(q,a+j*2.399,.12*(1-.6*t),.022*(1-.5*t),.2,.08,green,true);if(j>4&&(bloom||fruit))for(let k=0;k<2+Math.round(d*3);k++){let tip=add(q,rad(a+k*2.399,W*.15,h*.12));stem(q,tip,.002);for(let x=0;x<3;x++)ball(add(tip,rad(x*2.399,.013,.008)),.009,fruit?tan:[.67,.21,.67])}}if(bloom||fruit)ball(top,.018,fruit?tan:[.67,.21,.67])}
+ function ironhead(o){const col=fruit?tan:[.34,.44,.23];tube(o,[0,1,0],[[0,.003],[.003,.0045],[.008,.0045]],col,5+L);for(let j=0;j<5+L*3;j++){let a=j*2.39996,f=(j+.5)/(5+L*3),p=add(o,rad(a,.0038*Math.sqrt(f),.007)),end=add(p,rad(a,.0015,.0065));stem(p,end,.0005,fruit?[.73,.62,.45]:[.63,.20,.64],.35);if(!fruit){for(let j=0;j<5;j++){let z=a+j*T/5,b=add(end,rad(z,.002,.001)),s=rad(z+Math.PI/2,.00045);tri(end,add(b,s),sub(b,s),[.69,.28,.72]);}}}}
+ let n=2+Math.round(5*d),h=H*(.5+.5*d);for(let i=0;i<n;i++){let a=i*2.399+rnd(),base=rad(a,W*.13*Math.sqrt(i/n),.01),top=add(base,rad(a,W*.12,h*(.76+.22*rnd()))),prev=base;for(let j=1;j<=7;j++){let t=j/7,q=mix(base,top,t);stem(prev,q,.004*(1-.6*t));prev=q;if(!dry){let az=a+j*2.399,baseLeaf=add(q,rad(az,.005,.002));stem(q,baseLeaf,.0009,green);leaf(baseLeaf,az,.12*(1-.6*t),(.013+.011*rnd())*(1-.5*t),.2,.08,green,true);}if(j>4&&(bloom||fruit))for(let k=0;k<2+Math.round(d*3);k++){let tip=add(q,rad(a+k*2.399,W*.15,h*.12));stem(q,tip,.002);for(let x=0;x<3;x++){let b=add(tip,rad(x*2.399,.010,.010+.003*rnd()));stem(tip,b,.0009);ironhead(b)}}}if(bloom||fruit)ironhead(top)}
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C)}
 }
 export const metadata={
@@ -18,15 +19,18 @@ export const metadata={
   "scientific": "Vernonia ×guadalupensis",
   "common": "Guadalupe Ironweed",
   "primary": "https://www.wildflower.org/plants/result.php?id_plant=VEGU",
-  "morphology": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:264113-2 ; https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=134497",
-  "notes": "RESUMABLE: parentage verified, exact hybrid dimension range and diagnostic morphology not independently sourced. Tentative intermediate silhouette only, not validated taxon portrait. Obtain hybrid field measurements and regional flora description, then rerun growth and profile validation. No colony mechanism assigned. Original procedural approximation; LOD simplification; no imported assets. Visual and browser review pending. Existing county status unchanged; BONAP maps not individually reverified.",
+  "morphology": "Variable natural hybrid; short-petioled, narrow elliptic toothed leaves, green undersides and purple tubular florets.",
+  "notes": "Wildflower Center reports height up to 4 ft. A.C. Gibson's Williamson County treatment describes a highly variable hybrid population near Georgetown; Kew accepts the named natural hybrid. Model depicts an illustrative intermediate, not a fixed diagnostic species portrait. Connected peduncles, simple involucres and tubular florets replace spherical placeholders; leaf width varies. No automatic colony fill. Existing native eligibility unchanged; visual review pending.",
   "architectureNote": "Development changes actual shoot, branch and leaf counts; seasonal states independent.",
   "growthArchitecture": true,
   "growthProfile": {
     "scientific": "Vernonia ×guadalupensis",
     "habit": "Variable natural hybrid of V. baldwinii and V. lindheimeri",
     "reference": {
-      "height": null,
+      "height": [
+        0,
+        4
+      ],
       "spread": null,
       "foliage": null
     },
@@ -40,15 +44,19 @@ export const metadata={
     },
     "sources": [
       [
-        "Kew POWO",
-        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:264113-2"
+        "Wildflower Center",
+        "https://www.wildflower.org/plants/result.php?id_plant=VEGU"
       ],
       [
-        "Flora of North America genus account",
-        "https://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=134497"
+        "A.C. Gibson, Vascular Plants of Williamson County",
+        "https://w3.biosci.utexas.edu/prc/K12/pdf/Vernonia%20guadalupensis"
+      ],
+      [
+        "Kew POWO",
+        "https://powo.science.kew.org/taxon/264113-2"
       ]
     ],
-    "note": "RESUMABLE: parentage verified, exact hybrid dimension range and diagnostic morphology not independently sourced. Tentative intermediate silhouette only, not validated taxon portrait. Obtain hybrid field measurements and regional flora description, then rerun growth and profile validation. No colony mechanism assigned. Installation and calendar timing estimates; unknown dimensions null."
+    "note": "Wildflower Center reports height up to 4 ft. A.C. Gibson's Williamson County treatment describes a highly variable hybrid population near Georgetown; Kew accepts the named natural hybrid. Model depicts an illustrative intermediate, not a fixed diagnostic species portrait. Connected peduncles, simple involucres and tubular florets replace spherical placeholders; leaf width varies. No automatic colony fill. Existing native eligibility unchanged; visual review pending. Retain design 3 × 2.5 ft, unknown width null, stock and timing estimates."
   },
   "stageLabels": {
     "leafy": "Vegetative",
@@ -58,41 +66,33 @@ export const metadata={
     "dry": "Dry"
   },
   "framing": "bounds",
-  "ready": false,
+  "ready": true,
   "triangleCounts": {
     "leafy": {
-      "high": 2254,
-      "medium": 1764,
-      "low": 1274
+      "high": 2940,
+      "medium": 2352,
+      "low": 1764
     },
     "young": {
-      "high": 16604,
-      "medium": 13328,
-      "low": 10052
+      "high": 104776,
+      "medium": 76622,
+      "low": 52332
     },
     "mature": {
-      "high": 16604,
-      "medium": 13328,
-      "low": 10052
+      "high": 104776,
+      "medium": 76622,
+      "low": 52332
     },
     "fall": {
-      "high": 16604,
-      "medium": 13328,
-      "low": 10052
+      "high": 82236,
+      "medium": 58912,
+      "low": 39452
     },
     "dry": {
-      "high": 15036,
-      "medium": 12152,
-      "low": 9268
+      "high": 79982,
+      "medium": 57148,
+      "low": 38178
     }
   },
-  "tests": {
-    "baseCases": 75,
-    "developmentCases": 0,
-    "profilePassed": false,
-    "errors": [
-      "Reference ranges missing or invalid; unknowns must be null; at least one measured range required"
-    ],
-    "method": "Repository validator functions evaluated in connector; CLI and browser not run."
-  }
+  "tests": "Repository validator functions: 75 base, 150 developmental; no errors or budget warnings. Visual/browser review pending."
 };
