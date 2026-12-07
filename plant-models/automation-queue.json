@@ -2656,7 +2656,9 @@
       "tz-senna-lindheimeriana",
       "tz-sideroxylon-lanuginosum",
       "tz-rhus-lanceolata",
-      "tz-solanum-triquetrum"
+      "tz-solanum-triquetrum",
+      "tz-campsis-radicans",
+      "tz-asclepias-incarnata"
     ],
     "policy": "Legacy draft files may pass existing base validation until upgraded, but cannot be newly published without growth contract. Existing registered mature assets remain available; retrofit by species. Existing eight calibrated size profiles remain authoritative."
   }

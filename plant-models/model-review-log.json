@@ -291,7 +291,9 @@
     "tz-senna-lindheimeriana",
     "tz-sideroxylon-lanuginosum",
     "tz-rhus-lanceolata",
-    "tz-solanum-triquetrum"
+    "tz-solanum-triquetrum",
+    "tz-campsis-radicans",
+    "tz-asclepias-incarnata"
   ],
   "needsRevision": [
     "tz-diospyros-texana",

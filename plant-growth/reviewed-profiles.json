@@ -8946,6 +8946,60 @@
         ]
       ],
       "note": "Source-linked typical dimensions. Typical 1–2 ft, can scramble to 7 ft; no continuous mat claim; berries toxic to humans. Design, installation sizes and growth durations are editable illustrative estimates, not field measurements. Unknown width remains null."
+    },
+    "tz-campsis-radicans": {
+      "scientific": "Campsis radicans",
+      "habit": "Woody climbing vine with aerial rootlets, pinnate foliage and terminal trumpet flowers.",
+      "reference": {
+        "height": [
+          0,
+          35
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 30,
+        "spread": 4.5,
+        "initialHeight": 2,
+        "initialSpread": 1,
+        "heightYears": 8,
+        "spreadYears": 5
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=cara2"
+        ]
+      ],
+      "note": "Reference is potential supported climbing length, not freestanding height. Preserve palette dimensions; support required. Rootlet attachment approximated; no automatic colony expansion. Stock dimensions and calendar growth durations are illustrative estimates."
+    },
+    "tz-asclepias-incarnata": {
+      "scientific": "Asclepias incarnata",
+      "habit": "Upright wetland perennial with opposite narrow leaves and terminal pink umbels.",
+      "reference": {
+        "height": [
+          0,
+          5
+        ],
+        "spread": null,
+        "foliage": null
+      },
+      "design": {
+        "height": 3.5,
+        "spread": 2,
+        "initialHeight": 0.5,
+        "initialSpread": 0.4,
+        "heightYears": 2,
+        "spreadYears": 3
+      },
+      "sources": [
+        [
+          "Wildflower Center",
+          "https://www.wildflower.org/plants/result.php?id_plant=ASIN"
+        ]
+      ],
+      "note": "Reference height upper bound; spread unverified. Preserve palette design defaults. No off-footprint recruitment. Stock dimensions and calendar growth durations are illustrative estimates."
     }
   }
 }
