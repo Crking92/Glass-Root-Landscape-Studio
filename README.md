@@ -1284,3 +1284,8 @@ The editor preserves the existing validation rules and explains common rejected 
 ### Dark green metal roofing and galvanized cistern (2026-12-04)
 - Adds editable `greenmetal` roof finish and `galvanizedcistern` hardscape object: plan textures, procedural Three.js geometry, catalog thumbnail and water-feature category. Existing roof and rain-barrel IDs unchanged. Concept model only, not a capacity or plumbing specification.
 - No private site plans or photos included. 20 connector-side checks passed; full browser QA and visual review pending.
+
+
+### Editable roof vents (2026-12-07)
+- Optional `architecture.roofVents` stores relative plan X/Y offsets and dimensions in feet, with editor add/remove controls. Original procedural cylinders follow the actual roof envelope in Three.js, with symbols in 2D. Legacy projects need no changes. Concept only, not an engineered ventilation specification.
+- Syntax and connector-side `qa/roof-vents.mjs` assertions passed for 12 roof/ridge combinations and validation/legacy cases. Live browser QA and appearance review pending. No site imagery or private property geometry included.
